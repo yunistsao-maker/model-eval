@@ -21,9 +21,32 @@ def _unit(*parts: str) -> float:
 class MockProvider(Provider):
     def generate(self, prompt: str, system: str | None = None, **ctx: Any) -> ModelResponse:
         case, run = ctx.get("case"), ctx.get("run")
-        text = self._judge(case, run, ctx.get("judge_id", "")) if ctx.get("role") == "judge" else self._answer(case, prompt)
+        role = ctx.get("role")
+        if role == "draft":
+            text = self._draft(ctx["chunk"])
+        elif role == "draft_answer":
+            text = json.dumps({"answer": f"（mock 草稿，需人工改寫）{str(ctx.get('input', ''))[:30]}", "key": ""}, ensure_ascii=False)
+        else:
+            text = self._judge(case, run, ctx.get("judge_id", "")) if role == "judge" else self._answer(case, prompt)
         return ModelResponse(text=text, input_tokens=max(1, len(prompt) // 3), output_tokens=max(1, len(text) // 3),
                              latency_ms=120 + 400 * _unit(prompt[:200], "lat"))
+
+    # ---- as a dataset drafter (aief ingest) ----
+    def _draft(self, chunk: dict) -> str:
+        """One grounded pair from the first sentence that carries a number; every third passage also gets a
+        pair with made-up evidence, so the 'evidence must be verbatim' guard has something to reject."""
+        import re
+
+        sentences = [x.strip() for x in re.split(r"(?<=[。！？!?])|\n", chunk["text"]) if len(x.strip()) >= 8 and not x.strip().startswith("#")]
+        if not sentences:
+            return "[]"
+        ev = next((x for x in sentences if re.search(r"\d", x)), sentences[0])
+        num = re.search(r"\d+(?:[.,]\d+)?\s*(?:個工作天|個字元|小時|分鐘|天|元|年|%)?", ev)
+        topic = re.split(r"[：:，,]", ev)[0][:14]
+        items = [{"question": f"關於「{topic}」，規定是什麼？", "answer": ev.rstrip("。.!！"), "evidence": ev, "key": num.group(0).strip() if num else ""}]
+        if _unit(chunk["doc_id"], "bad") < 0.34:
+            items.append({"question": f"「{topic}」有哪些例外？", "answer": "主管核准後可不受限制", "evidence": "經主管核准後可不受上述限制。", "key": "主管核准"})
+        return json.dumps(items, ensure_ascii=False)
 
     # ---- as the system under test ----
     def _answer(self, case, prompt: str) -> str:

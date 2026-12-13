@@ -53,9 +53,16 @@ def sample_human_label(case, results) -> str | None:
 
 
 def build(root: str | Path = "usecases", preview_cases: int | None = 3, mode: str = "demo") -> dict[str, Any]:
-    usecases, hitl_items = [], []
+    usecases, hitl_items, load_errors = [], [], []
     for d in usecase_dirs(root):
-        u = run_usecase(d, preview_cases)
+        try:
+            u = run_usecase(d, preview_cases)
+        except FileNotFoundError as e:        # typically drafts only: cases.jsonl appears after `aief approve`
+            load_errors.append({"id": d.name, "error": f"no approved cases yet ({Path(str(e.filename or e)).name} is missing); run aief approve"})
+            continue
+        except Exception as e:                # one broken taskspec must not take the whole UI down
+            load_errors.append({"id": d.name, "error": f"{type(e).__name__}: {e}"[:300]})
+            continue
         out = u.pop("_out")
         if u["id"] == "qa-open-helpdesk":
             cmap = {c.id: c for c in out.cases}
@@ -77,6 +84,6 @@ def build(root: str | Path = "usecases", preview_cases: int | None = 3, mode: st
         "judges": {k: {"criterion": v["criterion"], "version": v["version"]} for k, v in JUDGES.items()},
         "adapters": [a.describe() for a in ADAPTERS.values()],
         "endpoints": [e.public() for e in load_endpoints().values()],
-        "usecases": usecases,
+        "usecases": usecases, "load_errors": load_errors,
         "hitl": {"items": hitl_items, "sample_annotator": SAMPLE_ANNOTATOR, "thresholds": Thresholds().__dict__},
     }

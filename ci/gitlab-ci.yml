@@ -12,6 +12,17 @@ unit:
   script: pytest -q --junitxml=junit-unit.xml
   artifacts: {reports: {junit: junit-unit.xml}}
 
+# Raw files dropped in inbox/ -> draft cases as a job artifact. Review them, then commit and `aief approve`.
+ingest:
+  stage: test
+  rules: [{changes: ["inbox/**/*"]}]
+  script:
+    - pip install openpyxl
+    - aief ingest inbox            # add --endpoint NAME to let a model draft cases from documents
+  artifacts:
+    when: always
+    paths: [usecases/*/cases.draft.jsonl, usecases/*/ingest_report.md, usecases/*/docs.jsonl, usecases/*/taskspec.yaml]
+
 # One job per use case. Merge requests run the deterministic gates; judges only warn until calibrated.
 .eval:
   stage: eval

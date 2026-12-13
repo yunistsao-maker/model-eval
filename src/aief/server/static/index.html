@@ -235,6 +235,8 @@ async function boot() {
   catch (e) { $("banner").hidden = false; $("banner").textContent = "Could not load data: start the server with `aief serve`, or keep bundle.json next to this page."; return; }
   $("mode").textContent = SERVER ? "connected to local server" : "demo data";
   if (!SERVER) { $("banner").hidden = false; $("banner").innerHTML = "<b>Demo data.</b> Outputs and judge verdicts come from an offline mock model, not a real one. To call your Bedrock, Azure or Google Cloud endpoints, run <code>aief serve</code> from the repository and open http://127.0.0.1:8000."; }
+  if ((B.load_errors || []).length) { $("banner").hidden = false; $("banner").innerHTML += (SERVER ? "" : "<br>") + "<b>Not loaded:</b> " + B.load_errors.map(e => `<code>${esc(e.id)}</code> (${esc(e.error)})`).join("; "); }
+  if (!B.usecases.length) { $("banner").hidden = false; $("banner").innerHTML += "<br>No use case could be loaded. Fix the ones listed, or run <code>aief approve</code> on a draft set."; return; }
   S.uc = B.usecases[0].id;
   for (const id of ["pg-usecase", "ds-usecase", "fw-usecase"]) $(id).innerHTML = B.usecases.map(u => `<option value="${u.id}">${esc(u.title)} · ${u.scenario} · ${u.task}</option>`).join("");
   try { S.labels = JSON.parse(localStorage.getItem("aief-demo-labels-v1") || "{}"); } catch { S.labels = {}; }

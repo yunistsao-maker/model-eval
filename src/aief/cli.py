@@ -1,6 +1,8 @@
 """aief command line.
 
   aief init my-usecase --task translation            scaffold taskspec.yaml + cases.jsonl
+  aief ingest                                        raw files in inbox/<usecase>/ -> usecases/<usecase>/cases.draft.jsonl
+  aief approve usecases/my-usecase --all --reviewer NAME   reviewed drafts -> cases.jsonl (the golden dataset)
   aief validate usecases/my-usecase/taskspec.yaml    check the dataset carries what the task needs
   aief run usecases/my-usecase/taskspec.yaml         run, score, write out/<id>/, exit 0 / 1 (blocked) / 3 (warnings)
   aief export usecases/x/taskspec.yaml --to promptfoo,bedrock
@@ -38,8 +40,13 @@ def cmd_run(a) -> int:
     if a.endpoint:
         spec.sut.endpoint = a.endpoint
     runs = load_runs(a.runs) if a.runs else None
+    cases = None
+    if a.cases:                      # e.g. try cases.draft.jsonl before approving it
+        from .schema import load_cases
+
+        cases = load_cases(a.cases)
     store, lookup = _calibration_lookup(a.hitl)
-    out = execute(spec, runs=runs, endpoints=load_endpoints(a.endpoints), with_judges=not a.no_judges, calibration=lookup, limit=a.limit)
+    out = execute(spec, cases=cases, runs=runs, endpoints=load_endpoints(a.endpoints), with_judges=not a.no_judges, calibration=lookup, limit=a.limit)
     d = write_outputs(out, a.out or f"out/{spec.id}")
     if a.hitl:
         from .hitl import LabelStore
@@ -75,6 +82,54 @@ def cmd_init(a) -> int:
     write_jsonl(d / "cases.jsonl", examples.get(key) or examples.get(a.task) or examples["qa.closed"])
     print(f"created {d}/taskspec.yaml and cases.jsonl. Next: edit cases.jsonl, then `aief validate {d}/taskspec.yaml`")
     return 0
+
+
+def cmd_ingest(a) -> int:
+    from .ingest import DOC_EXT, TABLE_EXT, ingest_inbox, ingest_usecase
+
+    endpoints = load_endpoints(a.endpoints)
+    if a.endpoint and a.endpoint not in endpoints:
+        print(f"endpoint '{a.endpoint}' is not defined. Known: {', '.join(endpoints)}", file=sys.stderr)
+        return 1
+    opts = dict(task=a.task, target_lang=a.target_lang, per_passage=a.per_passage, max_cases=a.max_cases, refresh=a.refresh or None)
+    raw = lambda d: sorted(f for f in d.iterdir() if f.is_file() and f.suffix.lower() in TABLE_EXT | DOC_EXT and f.name.lower() != "readme.md")
+    is_inbox = lambda d: d.name == "inbox" or any(x.is_dir() and raw(x) for x in d.iterdir())
+    reports = []
+    for path in map(Path, a.paths or ["inbox"]):
+        if not path.exists():
+            print(f"{path} does not exist", file=sys.stderr)
+            return 1
+        if path.is_file() or (not is_inbox(path) and raw(path)):   # one file, or a folder of raw files = one use case
+            files = [path] if path.is_file() else raw(path)
+            name = a.usecase or (path.stem if path.is_file() else path.name)
+            reports.append(ingest_usecase(name, files, Path(a.out), endpoint=endpoints[a.endpoint] if a.endpoint else None,
+                                          **{k: v for k, v in opts.items() if v is not None}))
+        else:                                           # an inbox: every sub-folder is a use case
+            reports += ingest_inbox(path, Path(a.out), endpoints, a.endpoint, **opts)
+    if not reports:
+        print("nothing to ingest: put files in inbox/<usecase>/ (csv, tsv, jsonl, json, xlsx, txt, md)")
+        return 0
+    for r in reports:
+        print(f"{r.usecase}: task={r.task} new={r.new} kept={r.kept_draft} approved_already={r.already_approved} "
+              f"dropped={len(r.dropped)} flagged={len(r.flagged)} problems={len(r.problems)} -> {a.out}/{r.usecase}/ingest_report.md")
+        for n in r.notes:
+            print(f"   note: {n}")
+    return 0
+
+
+def cmd_approve(a) -> int:
+    from .ingest import approve
+
+    if not a.all and not a.ids:
+        print("say which drafts: --all, or --ids id1,id2", file=sys.stderr)
+        return 1
+    r = approve(Path(a.usecase_dir), a.reviewer, None if a.all else [i for i in a.ids.split(",") if i], a.allow_flagged)
+    print(f"approved {r['approved']} (golden dataset now {r['golden_total']} cases), {r['remaining_drafts']} draft(s) left")
+    for x in r["refused"]:
+        print(f"   not approved {x['id']}: {x['why']}")
+    for i in r["unknown_ids"]:
+        print(f"   no draft with id {i}")
+    return 0 if r["approved"] or not (r["refused"] or r["unknown_ids"]) else 1
 
 
 def cmd_export(a) -> int:
@@ -159,6 +214,20 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("taskspec"); s.add_argument("--endpoint"); s.add_argument("--runs"); s.add_argument("--out")
     s.add_argument("--endpoints", default=None); s.add_argument("--no-judges", action="store_true")
     s.add_argument("--limit", type=int); s.add_argument("--hitl", help="SQLite label store: queue judged results and enforce judge gates only when calibrated")
+    s.add_argument("--cases", help="score this case file instead of the taskspec's dataset, e.g. cases.draft.jsonl")
+
+    s = sub.add_parser("ingest", help="turn raw files into draft cases"); s.set_defaults(fn=cmd_ingest)
+    s.add_argument("paths", nargs="*", help="inbox folder (default: inbox), a folder of raw files, or one file")
+    s.add_argument("--usecase", help="use case name when the path is a file or a plain folder")
+    s.add_argument("--task", choices=list(TAXONOMY), help="override the task inferred from the columns")
+    s.add_argument("--endpoint", help="model endpoint that drafts cases from documents or from inputs without answers")
+    s.add_argument("--endpoints", default=None); s.add_argument("--out", default="usecases"); s.add_argument("--target-lang")
+    s.add_argument("--per-passage", type=int, default=2); s.add_argument("--max-cases", type=int, default=200)
+    s.add_argument("--refresh", action="store_true", help="regenerate drafts that already exist (hand edits to them are lost)")
+
+    s = sub.add_parser("approve", help="promote reviewed drafts to the golden dataset"); s.set_defaults(fn=cmd_approve)
+    s.add_argument("usecase_dir"); s.add_argument("--reviewer", required=True); s.add_argument("--all", action="store_true")
+    s.add_argument("--ids"); s.add_argument("--allow-flagged", action="store_true")
 
     s = sub.add_parser("validate"); s.set_defaults(fn=cmd_validate); s.add_argument("taskspec")
 

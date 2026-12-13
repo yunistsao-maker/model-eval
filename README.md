@@ -15,7 +15,7 @@ Everything runs offline first, on a built-in mock endpoint, so you can try it wi
 
 ```bash
 pip install -e ".[dev]"
-pytest -q                                              # 29 tests, offline
+pytest -q                                              # offline
 aief run usecases/binary-escalation/taskspec.yaml      # exit 0 pass, 1 blocked, 3 warnings only
 aief serve                                             # UI at http://127.0.0.1:8000
 ```
@@ -66,13 +66,67 @@ selection, tool args, trajectory, step efficiency, forbidden tools), `multi_agen
 and efficiency, loops) and `skill` (routing, plus lift measured with `aief compare`). Run `aief catalog tasks`,
 `aief catalog metrics` or open the UI for the full list.
 
+## From raw data to a golden dataset
+
+Drop raw files into `inbox/<usecase>/` and run `aief ingest`. It writes **draft** cases; a dataset becomes golden
+only when a person has reviewed the drafts and approved them.
+
+```bash
+mkdir -p inbox/my-faq && cp ~/Downloads/faq.xlsx inbox/my-faq/
+aief ingest                                   # -> usecases/my-faq/cases.draft.jsonl, ingest_report.md, taskspec.yaml
+# read usecases/my-faq/ingest_report.md, then fix or delete lines in cases.draft.jsonl
+aief approve usecases/my-faq --all --reviewer your-name      # -> usecases/my-faq/cases.jsonl
+aief validate usecases/my-faq/taskspec.yaml && aief run usecases/my-faq/taskspec.yaml
+```
+
+Try it with the samples: `aief ingest examples/raw/faq.csv --usecase my-faq`.
+
+| Raw data | What `aief ingest` does | Model needed |
+| --- | --- | --- |
+| A table (csv, tsv, jsonl, json, xlsx) that holds the expectation: a label, an answer, a translation, a summary or expected JSON | Maps columns to case fields by header name and infers the task category. Deterministic. | no |
+| A table with inputs only | Nothing by rule: a case needs an expectation. With `--endpoint`, a model drafts a reference answer for the reviewer to correct. | `--endpoint` |
+| Documents (txt, md) | Splits them into passages (`docs.jsonl`). With `--endpoint`, a model drafts question and answer pairs per passage, each citing its passage as the gold document. | `--endpoint` |
+
+What protects the result:
+
+- **Drafts and golden cases are separate files.** `aief ingest` only ever writes `cases.draft.jsonl`. `aief run` and
+  the gates read `cases.jsonl`, which only `aief approve` writes, with the reviewer's name and time on every case.
+- **A model's draft must quote its evidence.** A drafted pair is discarded unless the evidence sentence it gives is
+  found word for word in the passage. This removes invented answers; it does not prove a question is a good one.
+- **Sensitive-looking content is held back.** Drafts containing an email address, phone number, Taiwan national ID,
+  card number or API-key pattern are flagged and cannot be approved without `--allow-flagged`.
+- **Nothing reviewed is overwritten.** Ids are derived from the input text, so re-running ingest adds only new rows,
+  keeps hand-edited drafts, and never touches an approved case (`--refresh` regenerates drafts).
+
+Recognised column headers (case-insensitive; set `columns:` in `inbox/<usecase>/ingest.yaml` for anything else):
+
+| Case field | Headers |
+| --- | --- |
+| input | input, question, query, prompt, text, message, 問題, 提問, 輸入, 訊息, 內容, 工單 |
+| answer | answer, expected, expected_answer, reference, ground_truth, 答案, 參考答案, 標準答案, 預期答案, 回覆 |
+| label / labels | label, class, category, intent, 標籤, 類別, 分類, 意圖 / labels, 標籤集 |
+| translation | source, original, 原文 with target, translation, 譯文, 翻譯 |
+| summary / expected JSON | summary, 摘要 / json, expected_json, fields, 預期欄位 |
+| extras | required, keywords, 關鍵字, 必要字串 · gold_doc_ids, doc_id, 文件編號 · rubric, 評分標準 · id, 編號 · language, difficulty, topic, tag_* become tags |
+
+**Raw data in `inbox/` is committed with the repository.** In a public repository that publishes it. Use only data
+you may publish, or work in a private copy. With `--endpoint`, the raw text is also sent to that model.
+
+Automation: `.github/workflows/ingest.yml` runs `aief ingest` when a pull request adds files under `inbox/` and
+commits the drafts to that branch, so the review happens in the pull request. Set the repository variable
+`INGEST_ENDPOINT` and its key secret to enable model drafting. `ci/gitlab-ci.yml` has an `ingest` job that
+publishes the drafts as a job artifact instead. Neither pipeline has been exercised on a hosted runner yet: try
+each on a test branch first.
+
 ## Commands
 
 | Command | Does |
 | --- | --- |
 | `aief init NAME --task translation [--scenario rag]` | scaffold `usecases/NAME/taskspec.yaml` and an example `cases.jsonl` |
+| `aief ingest [PATH] [--usecase N] [--endpoint E]` | turn raw files in `inbox/` (or one file) into draft cases |
+| `aief approve USECASE_DIR --all \| --ids a,b --reviewer NAME` | promote reviewed drafts to `cases.jsonl`, the golden dataset |
 | `aief validate TASKSPEC` | check every case carries the fields its task needs |
-| `aief run TASKSPEC [--endpoint E] [--runs FILE] [--hitl DB]` | run, score, write `out/<id>/` (summary, results, runs, JUnit, Markdown) |
+| `aief run TASKSPEC [--endpoint E] [--runs FILE] [--cases FILE] [--hitl DB]` | run, score, write `out/<id>/` (summary, results, runs, JUnit, Markdown) |
 | `aief export TASKSPEC --to promptfoo,bedrock [--runs FILE]` | write native config and dataset for other tools |
 | `aief compare BASE CAND --metric M` | paired comparison with McNemar mid-p: model A vs B, with skill vs without, multi-agent vs single agent |
 | `aief calibrate [--metric M]` | kappa, TPR, TNR of each judge against human labels, and whether it may block |
@@ -219,9 +273,9 @@ model, and labels entered there stay in the visitor's browser.
   endpoint and judges named in that use case's own taskspec, the first time the page is opened after a start. The
   shipped taskspecs use the mock endpoints, so this costs nothing. If you point a taskspec at a real model, every
   restart followed by a page load calls it for all of that use case's cases. Leave taskspecs on `mock` and choose
-  the endpoint in the Playground or with `--endpoint` unless you want that. A taskspec that names an endpoint
-  missing from the endpoints file makes the page fail to load (HTTP 500 from `/api/bootstrap`); endpoints added
-  in the UI for one session do not count.
+  the endpoint in the Playground or with `--endpoint` unless you want that. A use case that cannot be loaded
+  (a taskspec naming an endpoint missing from the endpoints file, or drafts not yet approved) is skipped and
+  listed in a banner at the top of the page; endpoints added in the UI for one session do not count.
 - **An empty label store gets sample data.** Unless `AIEF_NO_SAMPLE=1` is set, the first start runs the
   `qa-open-helpdesk` use case on mock endpoints and loads its verdicts with sample reviewer labels.
 - **Case content leaves the machine.** Inputs, references and outputs are sent to the model endpoint and to the
@@ -239,10 +293,12 @@ src/aief/
   providers/       bedrock, azure_openai / openai_compat, vertex, mock
   adapters/        exporters for nine evaluation tools
   hitl/            kappa, label store, review queue, trust decision
+  ingest.py        raw files -> draft cases -> approved golden dataset
   runner.py report.py stats.py cli.py
   server/          FastAPI app and the single-page UI
 usecases/          eleven worked examples: taskspec + golden dataset (+ sample runs)
-examples/          plain SDK -> regex -> metrics script, and the same through aief
+inbox/             drop raw data here, one folder per use case
+examples/          plain SDK -> regex -> metrics script, the same through aief, and raw/ sample files
 ci/gitlab-ci.yml   .github/workflows/eval.yml
 ```
 
