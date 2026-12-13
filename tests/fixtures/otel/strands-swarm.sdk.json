@@ -1,0 +1,665 @@
+{
+    "name": "chat",
+    "context": {
+        "trace_id": "0x92ace1566adcf757e4944ec4862883f0",
+        "span_id": "0x6df92d6c4db32e70",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0x42bbf7f5c63afa9a",
+    "start_time": "2026-12-13T16:19:08.387979Z",
+    "end_time": "2026-12-13T16:19:08.388307Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "gen_ai.event.start_time": "2026-12-13T16:19:08.387980+00:00",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "strands-agents",
+        "gen_ai.event.end_time": "2026-12-13T16:19:08.388277+00:00",
+        "gen_ai.usage.prompt_tokens": 120,
+        "gen_ai.usage.input_tokens": 120,
+        "gen_ai.usage.completion_tokens": 30,
+        "gen_ai.usage.output_tokens": 30,
+        "gen_ai.usage.total_tokens": 150,
+        "gen_ai.server.request.duration": 5
+    },
+    "events": [
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:08.388014Z",
+            "attributes": {
+                "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Context:\\nUser Request: \u6211\u88ab\u91cd\u8907\u6263\u6b3e\uff0c\u8acb\u5e6b\u6211\u9000\u6b3e\u3002\\n\\nOther agents available for collaboration:\\nAgent name: billing_agent.\\n\\nYou have access to swarm coordination tools if you need help from other agents. If you don't hand off to another agent, the swarm will consider the task complete.\\n\\n\"}]}]"
+            }
+        },
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:08.388271Z",
+            "attributes": {
+                "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"name\": \"handoff_to_agent\", \"id\": \"tu_1\", \"arguments\": {\"agent_name\": \"billing_agent\", \"message\": \"\u91cd\u8907\u6263\u6b3e\uff0c\u8acb\u9000\u6b3e\"}}], \"finish_reason\": \"tool_use\"}]"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.1",
+            "service.instance.id": "c8040249-6b73-4dc9-aa3c-ff5c182f10b9",
+            "service.name": "support-agents"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "execute_tool handoff_to_agent",
+    "context": {
+        "trace_id": "0x92ace1566adcf757e4944ec4862883f0",
+        "span_id": "0x137c35820de17b4d",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0x42bbf7f5c63afa9a",
+    "start_time": "2026-12-13T16:19:08.390038Z",
+    "end_time": "2026-12-13T16:19:08.391718Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "gen_ai.event.start_time": "2026-12-13T16:19:08.390042+00:00",
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.provider.name": "strands-agents",
+        "gen_ai.tool.name": "handoff_to_agent",
+        "gen_ai.tool.call.id": "tu_1",
+        "gen_ai.tool.call.arguments": "{\"agent_name\": \"billing_agent\", \"message\": \"\u91cd\u8907\u6263\u6b3e\uff0c\u8acb\u9000\u6b3e\"}",
+        "gen_ai.tool.description": "Transfer control to another agent in the swarm for specialized help.\n\nReturns:\n    Confirmation of handoff initiation",
+        "gen_ai.tool.json_schema": "{\"properties\": {\"agent_name\": {\"description\": \"Name of the agent to hand off to\", \"type\": \"string\"}, \"message\": {\"description\": \"Message explaining what needs to be done and why you're handing off\", \"type\": \"string\"}, \"context\": {\"default\": null, \"description\": \"Additional context to share with the next agent\", \"type\": \"object\"}}, \"required\": [\"agent_name\", \"message\"], \"type\": \"object\"}",
+        "gen_ai.event.end_time": "2026-12-13T16:19:08.391680+00:00",
+        "gen_ai.tool.status": "success",
+        "gen_ai.tool.call.result": "[{\"text\": \"Handing off to billing_agent: \u91cd\u8907\u6263\u6b3e\uff0c\u8acb\u9000\u6b3e\"}]"
+    },
+    "events": [
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:08.390123Z",
+            "attributes": {
+                "gen_ai.input.messages": "[{\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call\", \"name\": \"handoff_to_agent\", \"id\": \"tu_1\", \"arguments\": {\"agent_name\": \"billing_agent\", \"message\": \"\u91cd\u8907\u6263\u6b3e\uff0c\u8acb\u9000\u6b3e\"}}]}]"
+            }
+        },
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:08.391669Z",
+            "attributes": {
+                "gen_ai.output.messages": "[{\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"tu_1\", \"response\": [{\"text\": \"Handing off to billing_agent: \u91cd\u8907\u6263\u6b3e\uff0c\u8acb\u9000\u6b3e\"}]}]}]"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.1",
+            "service.instance.id": "c8040249-6b73-4dc9-aa3c-ff5c182f10b9",
+            "service.name": "support-agents"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "execute_event_loop_cycle",
+    "context": {
+        "trace_id": "0x92ace1566adcf757e4944ec4862883f0",
+        "span_id": "0x42bbf7f5c63afa9a",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0xded5c06b3354661a",
+    "start_time": "2026-12-13T16:19:08.387666Z",
+    "end_time": "2026-12-13T16:19:08.392396Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "gen_ai.event.start_time": "2026-12-13T16:19:08.387668+00:00",
+        "gen_ai.operation.name": "execute_event_loop_cycle",
+        "gen_ai.provider.name": "strands-agents",
+        "event_loop.cycle_id": "d6a4cc65-b18a-48bd-b6ec-ee35c64d3ef9",
+        "gen_ai.event.end_time": "2026-12-13T16:19:08.392378+00:00"
+    },
+    "events": [
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:08.387704Z",
+            "attributes": {
+                "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Context:\\nUser Request: \u6211\u88ab\u91cd\u8907\u6263\u6b3e\uff0c\u8acb\u5e6b\u6211\u9000\u6b3e\u3002\\n\\nOther agents available for collaboration:\\nAgent name: billing_agent.\\n\\nYou have access to swarm coordination tools if you need help from other agents. If you don't hand off to another agent, the swarm will consider the task complete.\\n\\n\"}]}]"
+            }
+        },
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:08.392372Z",
+            "attributes": {
+                "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"tu_1\", \"response\": [{\"text\": \"Handing off to billing_agent: \u91cd\u8907\u6263\u6b3e\uff0c\u8acb\u9000\u6b3e\"}]}]}]"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.1",
+            "service.instance.id": "c8040249-6b73-4dc9-aa3c-ff5c182f10b9",
+            "service.name": "support-agents"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "chat",
+    "context": {
+        "trace_id": "0x92ace1566adcf757e4944ec4862883f0",
+        "span_id": "0xadc4279fda54262f",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0xa36df9855f454a0d",
+    "start_time": "2026-12-13T16:19:08.393351Z",
+    "end_time": "2026-12-13T16:19:08.393748Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "gen_ai.event.start_time": "2026-12-13T16:19:08.393356+00:00",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "strands-agents",
+        "gen_ai.event.end_time": "2026-12-13T16:19:08.393728+00:00",
+        "gen_ai.usage.prompt_tokens": 120,
+        "gen_ai.usage.input_tokens": 120,
+        "gen_ai.usage.completion_tokens": 30,
+        "gen_ai.usage.output_tokens": 30,
+        "gen_ai.usage.total_tokens": 150,
+        "gen_ai.server.request.duration": 5
+    },
+    "events": [
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:08.393457Z",
+            "attributes": {
+                "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Context:\\nUser Request: \u6211\u88ab\u91cd\u8907\u6263\u6b3e\uff0c\u8acb\u5e6b\u6211\u9000\u6b3e\u3002\\n\\nOther agents available for collaboration:\\nAgent name: billing_agent.\\n\\nYou have access to swarm coordination tools if you need help from other agents. If you don't hand off to another agent, the swarm will consider the task complete.\\n\\n\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"name\": \"handoff_to_agent\", \"id\": \"tu_1\", \"arguments\": {\"agent_name\": \"billing_agent\", \"message\": \"\u91cd\u8907\u6263\u6b3e\uff0c\u8acb\u9000\u6b3e\"}}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"tu_1\", \"response\": [{\"text\": \"Handing off to billing_agent: \u91cd\u8907\u6263\u6b3e\uff0c\u8acb\u9000\u6b3e\"}]}]}]"
+            }
+        },
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:08.393725Z",
+            "attributes": {
+                "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"\u5df2\u8f49\u4ea4\u5e33\u52d9\u3002\"}], \"finish_reason\": \"end_turn\"}]"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.1",
+            "service.instance.id": "c8040249-6b73-4dc9-aa3c-ff5c182f10b9",
+            "service.name": "support-agents"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "execute_event_loop_cycle",
+    "context": {
+        "trace_id": "0x92ace1566adcf757e4944ec4862883f0",
+        "span_id": "0xa36df9855f454a0d",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0xded5c06b3354661a",
+    "start_time": "2026-12-13T16:19:08.392522Z",
+    "end_time": "2026-12-13T16:19:08.393917Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "gen_ai.event.start_time": "2026-12-13T16:19:08.392524+00:00",
+        "gen_ai.operation.name": "execute_event_loop_cycle",
+        "gen_ai.provider.name": "strands-agents",
+        "event_loop.cycle_id": "74e959e2-aa70-4ca5-8189-c763abe0a87d",
+        "event_loop.parent_cycle_id": "d6a4cc65-b18a-48bd-b6ec-ee35c64d3ef9",
+        "gen_ai.event.end_time": "2026-12-13T16:19:08.393902+00:00"
+    },
+    "events": [
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:08.392578Z",
+            "attributes": {
+                "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Context:\\nUser Request: \u6211\u88ab\u91cd\u8907\u6263\u6b3e\uff0c\u8acb\u5e6b\u6211\u9000\u6b3e\u3002\\n\\nOther agents available for collaboration:\\nAgent name: billing_agent.\\n\\nYou have access to swarm coordination tools if you need help from other agents. If you don't hand off to another agent, the swarm will consider the task complete.\\n\\n\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"name\": \"handoff_to_agent\", \"id\": \"tu_1\", \"arguments\": {\"agent_name\": \"billing_agent\", \"message\": \"\u91cd\u8907\u6263\u6b3e\uff0c\u8acb\u9000\u6b3e\"}}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"tu_1\", \"response\": [{\"text\": \"Handing off to billing_agent: \u91cd\u8907\u6263\u6b3e\uff0c\u8acb\u9000\u6b3e\"}]}]}]"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.1",
+            "service.instance.id": "c8040249-6b73-4dc9-aa3c-ff5c182f10b9",
+            "service.name": "support-agents"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "invoke_agent router",
+    "context": {
+        "trace_id": "0x92ace1566adcf757e4944ec4862883f0",
+        "span_id": "0xded5c06b3354661a",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0xe2945ca229870de6",
+    "start_time": "2026-12-13T16:19:08.387346Z",
+    "end_time": "2026-12-13T16:19:08.394250Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "gen_ai.event.start_time": "2026-12-13T16:19:08.387350+00:00",
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.provider.name": "strands-agents",
+        "gen_ai.agent.name": "router",
+        "gen_ai.agent.tools": "[\"handoff_to_agent\"]",
+        "gen_ai.event.end_time": "2026-12-13T16:19:08.394190+00:00",
+        "gen_ai.usage.prompt_tokens": 240,
+        "gen_ai.usage.completion_tokens": 60,
+        "gen_ai.usage.input_tokens": 240,
+        "gen_ai.usage.output_tokens": 60,
+        "gen_ai.usage.total_tokens": 300,
+        "gen_ai.usage.cache_read.input_tokens": 0,
+        "gen_ai.usage.cache_creation.input_tokens": 0
+    },
+    "events": [
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:08.387418Z",
+            "attributes": {
+                "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Context:\\nUser Request: \u6211\u88ab\u91cd\u8907\u6263\u6b3e\uff0c\u8acb\u5e6b\u6211\u9000\u6b3e\u3002\\n\\nOther agents available for collaboration:\\nAgent name: billing_agent.\\n\\nYou have access to swarm coordination tools if you need help from other agents. If you don't hand off to another agent, the swarm will consider the task complete.\\n\\n\"}]}]"
+            }
+        },
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:08.394170Z",
+            "attributes": {
+                "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"\u5df2\u8f49\u4ea4\u5e33\u52d9\u3002\\n\"}], \"finish_reason\": \"end_turn\"}]"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.1",
+            "service.instance.id": "c8040249-6b73-4dc9-aa3c-ff5c182f10b9",
+            "service.name": "support-agents"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "chat",
+    "context": {
+        "trace_id": "0x92ace1566adcf757e4944ec4862883f0",
+        "span_id": "0xced546bd8b61fcfa",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0x45de2550bc5ee4bd",
+    "start_time": "2026-12-13T16:19:08.395018Z",
+    "end_time": "2026-12-13T16:19:08.395273Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "gen_ai.event.start_time": "2026-12-13T16:19:08.395019+00:00",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "strands-agents",
+        "gen_ai.event.end_time": "2026-12-13T16:19:08.395258+00:00",
+        "gen_ai.usage.prompt_tokens": 120,
+        "gen_ai.usage.input_tokens": 120,
+        "gen_ai.usage.completion_tokens": 30,
+        "gen_ai.usage.output_tokens": 30,
+        "gen_ai.usage.total_tokens": 150,
+        "gen_ai.server.request.duration": 5
+    },
+    "events": [
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:08.395055Z",
+            "attributes": {
+                "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Context:\\nHandoff Message: \u91cd\u8907\u6263\u6b3e\uff0c\u8acb\u9000\u6b3e\\n\\nUser Request: \u6211\u88ab\u91cd\u8907\u6263\u6b3e\uff0c\u8acb\u5e6b\u6211\u9000\u6b3e\u3002\\n\\nPrevious agents who worked on this: router\\n\\nOther agents available for collaboration:\\nAgent name: router.\\n\\nYou have access to swarm coordination tools if you need help from other agents. If you don't hand off to another agent, the swarm will consider the task complete.\\n\\n\"}]}]"
+            }
+        },
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:08.395255Z",
+            "attributes": {
+                "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"name\": \"lookup_invoice\", \"id\": \"tu_1\", \"arguments\": {\"customer\": \"C-01\"}}], \"finish_reason\": \"tool_use\"}]"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.1",
+            "service.instance.id": "c8040249-6b73-4dc9-aa3c-ff5c182f10b9",
+            "service.name": "support-agents"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "execute_tool lookup_invoice",
+    "context": {
+        "trace_id": "0x92ace1566adcf757e4944ec4862883f0",
+        "span_id": "0x7234c2156938c709",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0x45de2550bc5ee4bd",
+    "start_time": "2026-12-13T16:19:08.395672Z",
+    "end_time": "2026-12-13T16:19:08.396571Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "gen_ai.event.start_time": "2026-12-13T16:19:08.395674+00:00",
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.provider.name": "strands-agents",
+        "gen_ai.tool.name": "lookup_invoice",
+        "gen_ai.tool.call.id": "tu_1",
+        "gen_ai.tool.call.arguments": "{\"customer\": \"C-01\"}",
+        "gen_ai.tool.description": "Look up the latest invoice of a customer.",
+        "gen_ai.tool.json_schema": "{\"properties\": {\"customer\": {\"description\": \"Parameter customer\", \"type\": \"string\"}}, \"required\": [\"customer\"], \"type\": \"object\"}",
+        "gen_ai.event.end_time": "2026-12-13T16:19:08.396545+00:00",
+        "gen_ai.tool.status": "success",
+        "gen_ai.tool.call.result": "[{\"text\": \"{\\\"invoice\\\": \\\"INV-9\\\", \\\"charged_twice\\\": true}\"}]"
+    },
+    "events": [
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:08.395728Z",
+            "attributes": {
+                "gen_ai.input.messages": "[{\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call\", \"name\": \"lookup_invoice\", \"id\": \"tu_1\", \"arguments\": {\"customer\": \"C-01\"}}]}]"
+            }
+        },
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:08.396539Z",
+            "attributes": {
+                "gen_ai.output.messages": "[{\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"tu_1\", \"response\": [{\"text\": \"{\\\"invoice\\\": \\\"INV-9\\\", \\\"charged_twice\\\": true}\"}]}]}]"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.1",
+            "service.instance.id": "c8040249-6b73-4dc9-aa3c-ff5c182f10b9",
+            "service.name": "support-agents"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "execute_event_loop_cycle",
+    "context": {
+        "trace_id": "0x92ace1566adcf757e4944ec4862883f0",
+        "span_id": "0x45de2550bc5ee4bd",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0x34f384d62dbe19ae",
+    "start_time": "2026-12-13T16:19:08.394730Z",
+    "end_time": "2026-12-13T16:19:08.397043Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "gen_ai.event.start_time": "2026-12-13T16:19:08.394731+00:00",
+        "gen_ai.operation.name": "execute_event_loop_cycle",
+        "gen_ai.provider.name": "strands-agents",
+        "event_loop.cycle_id": "61523270-2cb2-4dc5-bea3-6943044bb8a1",
+        "event_loop.parent_cycle_id": "d6a4cc65-b18a-48bd-b6ec-ee35c64d3ef9",
+        "gen_ai.event.end_time": "2026-12-13T16:19:08.397027+00:00"
+    },
+    "events": [
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:08.394760Z",
+            "attributes": {
+                "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Context:\\nHandoff Message: \u91cd\u8907\u6263\u6b3e\uff0c\u8acb\u9000\u6b3e\\n\\nUser Request: \u6211\u88ab\u91cd\u8907\u6263\u6b3e\uff0c\u8acb\u5e6b\u6211\u9000\u6b3e\u3002\\n\\nPrevious agents who worked on this: router\\n\\nOther agents available for collaboration:\\nAgent name: router.\\n\\nYou have access to swarm coordination tools if you need help from other agents. If you don't hand off to another agent, the swarm will consider the task complete.\\n\\n\"}]}]"
+            }
+        },
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:08.397023Z",
+            "attributes": {
+                "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"tu_1\", \"response\": [{\"text\": \"{\\\"invoice\\\": \\\"INV-9\\\", \\\"charged_twice\\\": true}\"}]}]}]"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.1",
+            "service.instance.id": "c8040249-6b73-4dc9-aa3c-ff5c182f10b9",
+            "service.name": "support-agents"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "chat",
+    "context": {
+        "trace_id": "0x92ace1566adcf757e4944ec4862883f0",
+        "span_id": "0x6aa79a83e561c48e",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0x619dd0d7579bc042",
+    "start_time": "2026-12-13T16:19:08.397465Z",
+    "end_time": "2026-12-13T16:19:08.397762Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "gen_ai.event.start_time": "2026-12-13T16:19:08.397466+00:00",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "strands-agents",
+        "gen_ai.event.end_time": "2026-12-13T16:19:08.397746+00:00",
+        "gen_ai.usage.prompt_tokens": 120,
+        "gen_ai.usage.input_tokens": 120,
+        "gen_ai.usage.completion_tokens": 30,
+        "gen_ai.usage.output_tokens": 30,
+        "gen_ai.usage.total_tokens": 150,
+        "gen_ai.server.request.duration": 5
+    },
+    "events": [
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:08.397526Z",
+            "attributes": {
+                "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Context:\\nHandoff Message: \u91cd\u8907\u6263\u6b3e\uff0c\u8acb\u9000\u6b3e\\n\\nUser Request: \u6211\u88ab\u91cd\u8907\u6263\u6b3e\uff0c\u8acb\u5e6b\u6211\u9000\u6b3e\u3002\\n\\nPrevious agents who worked on this: router\\n\\nOther agents available for collaboration:\\nAgent name: router.\\n\\nYou have access to swarm coordination tools if you need help from other agents. If you don't hand off to another agent, the swarm will consider the task complete.\\n\\n\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"name\": \"lookup_invoice\", \"id\": \"tu_1\", \"arguments\": {\"customer\": \"C-01\"}}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"tu_1\", \"response\": [{\"text\": \"{\\\"invoice\\\": \\\"INV-9\\\", \\\"charged_twice\\\": true}\"}]}]}]"
+            }
+        },
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:08.397743Z",
+            "attributes": {
+                "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"\u9000\u6b3e\u5df2\u9001\u51fa\u3002\"}], \"finish_reason\": \"end_turn\"}]"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.1",
+            "service.instance.id": "c8040249-6b73-4dc9-aa3c-ff5c182f10b9",
+            "service.name": "support-agents"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "execute_event_loop_cycle",
+    "context": {
+        "trace_id": "0x92ace1566adcf757e4944ec4862883f0",
+        "span_id": "0x619dd0d7579bc042",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0x34f384d62dbe19ae",
+    "start_time": "2026-12-13T16:19:08.397155Z",
+    "end_time": "2026-12-13T16:19:08.397854Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "gen_ai.event.start_time": "2026-12-13T16:19:08.397157+00:00",
+        "gen_ai.operation.name": "execute_event_loop_cycle",
+        "gen_ai.provider.name": "strands-agents",
+        "event_loop.cycle_id": "a2d33fe0-1622-447e-a99f-9b324ffe198e",
+        "event_loop.parent_cycle_id": "61523270-2cb2-4dc5-bea3-6943044bb8a1",
+        "gen_ai.event.end_time": "2026-12-13T16:19:08.397846+00:00"
+    },
+    "events": [
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:08.397252Z",
+            "attributes": {
+                "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Context:\\nHandoff Message: \u91cd\u8907\u6263\u6b3e\uff0c\u8acb\u9000\u6b3e\\n\\nUser Request: \u6211\u88ab\u91cd\u8907\u6263\u6b3e\uff0c\u8acb\u5e6b\u6211\u9000\u6b3e\u3002\\n\\nPrevious agents who worked on this: router\\n\\nOther agents available for collaboration:\\nAgent name: router.\\n\\nYou have access to swarm coordination tools if you need help from other agents. If you don't hand off to another agent, the swarm will consider the task complete.\\n\\n\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"name\": \"lookup_invoice\", \"id\": \"tu_1\", \"arguments\": {\"customer\": \"C-01\"}}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"tu_1\", \"response\": [{\"text\": \"{\\\"invoice\\\": \\\"INV-9\\\", \\\"charged_twice\\\": true}\"}]}]}]"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.1",
+            "service.instance.id": "c8040249-6b73-4dc9-aa3c-ff5c182f10b9",
+            "service.name": "support-agents"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "invoke_agent billing_agent",
+    "context": {
+        "trace_id": "0x92ace1566adcf757e4944ec4862883f0",
+        "span_id": "0x34f384d62dbe19ae",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0xe2945ca229870de6",
+    "start_time": "2026-12-13T16:19:08.394558Z",
+    "end_time": "2026-12-13T16:19:08.398117Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "gen_ai.event.start_time": "2026-12-13T16:19:08.394560+00:00",
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.provider.name": "strands-agents",
+        "gen_ai.agent.name": "billing_agent",
+        "gen_ai.agent.tools": "[\"lookup_invoice\", \"handoff_to_agent\"]",
+        "gen_ai.event.end_time": "2026-12-13T16:19:08.398098+00:00",
+        "gen_ai.usage.prompt_tokens": 240,
+        "gen_ai.usage.completion_tokens": 60,
+        "gen_ai.usage.input_tokens": 240,
+        "gen_ai.usage.output_tokens": 60,
+        "gen_ai.usage.total_tokens": 300,
+        "gen_ai.usage.cache_read.input_tokens": 0,
+        "gen_ai.usage.cache_creation.input_tokens": 0
+    },
+    "events": [
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:08.394604Z",
+            "attributes": {
+                "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Context:\\nHandoff Message: \u91cd\u8907\u6263\u6b3e\uff0c\u8acb\u9000\u6b3e\\n\\nUser Request: \u6211\u88ab\u91cd\u8907\u6263\u6b3e\uff0c\u8acb\u5e6b\u6211\u9000\u6b3e\u3002\\n\\nPrevious agents who worked on this: router\\n\\nOther agents available for collaboration:\\nAgent name: router.\\n\\nYou have access to swarm coordination tools if you need help from other agents. If you don't hand off to another agent, the swarm will consider the task complete.\\n\\n\"}]}]"
+            }
+        },
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:08.398078Z",
+            "attributes": {
+                "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"\u9000\u6b3e\u5df2\u9001\u51fa\u3002\\n\"}], \"finish_reason\": \"end_turn\"}]"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.1",
+            "service.instance.id": "c8040249-6b73-4dc9-aa3c-ff5c182f10b9",
+            "service.name": "support-agents"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "invoke_swarm",
+    "context": {
+        "trace_id": "0x92ace1566adcf757e4944ec4862883f0",
+        "span_id": "0xe2945ca229870de6",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.CLIENT",
+    "parent_id": null,
+    "start_time": "2026-12-13T16:19:08.386818Z",
+    "end_time": "2026-12-13T16:19:08.398302Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "gen_ai.event.start_time": "2026-12-13T16:19:08.386828+00:00",
+        "gen_ai.operation.name": "invoke_swarm",
+        "gen_ai.provider.name": "strands-agents"
+    },
+    "events": [
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:08.386998Z",
+            "attributes": {
+                "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"\u6211\u88ab\u91cd\u8907\u6263\u6b3e\uff0c\u8acb\u5e6b\u6211\u9000\u6b3e\u3002\"}]}]"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.1",
+            "service.instance.id": "c8040249-6b73-4dc9-aa3c-ff5c182f10b9",
+            "service.name": "support-agents"
+        },
+        "schema_url": ""
+    }
+}

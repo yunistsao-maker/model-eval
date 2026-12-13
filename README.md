@@ -134,10 +134,13 @@ Try it with the samples, which are real Strands Agents spans produced with a scr
 
 | It reads | Details |
 | --- | --- |
-| Files | OTLP/JSON (`{"resourceSpans": ...}`, one document or one per line, as the Collector's file exporter writes) and span JSON as the OpenTelemetry SDKs print it; `.json`, `.jsonl`, `.ndjson`, or a folder of them |
+| Files | OTLP/JSON (`{"resourceSpans": ...}`, one document or one per line, as the Collector's file exporter writes), span JSON as the OpenTelemetry SDKs print it, and flat span records with attributes as a plain object; `.json`, `.jsonl`, `.ndjson`, or a folder of them |
+| Content stored beside the spans | event records (`{"traceId", "spanId", "body": {"input": .., "output": ..}}` or OTLP `resourceLogs`), joined to their span by trace id and span id. This is how Bedrock AgentCore stores prompts and tool payloads when telemetry is split. Pass the span file and the record file together |
+| CloudWatch Logs downloads | the `filter-log-events` / `get-log-events` wrapper (`{"events": [{"message": ...}]}`) and Logs Insights results (`@message`) around either kind of record |
 | OpenTelemetry GenAI conventions | `gen_ai.operation.name` = `invoke_agent`, `execute_tool`, `retrieval`, `chat` and the other model calls; content on span attributes or on `gen_ai.client.inference.operation.details` events; `gen_ai.transfer.*` and `gen_ai.skill.name` |
 | Older message events | `gen_ai.user.message`, `gen_ai.choice` and the like, which Strands Agents emits unless `OTEL_SEMCONV_STABILITY_OPT_IN=gen_ai_latest_experimental` is set |
 | OpenInference | `openinference.span.kind`, `input.value`, `output.value`, `tool.name`, `retrieval.documents.N.document.*`, `llm.token_count.*` |
+| LangChain and LangGraph extras | serialised LangChain messages inside input and output values, and `langgraph_checkpoint_ns`, which names the sub-graph a span ran in when the spans carry no agent name |
 
 One trace becomes one run. How a trace finds its case, in this order:
 
@@ -157,15 +160,30 @@ What to know before trusting the result:
   instrumentation documents). A trace without content still gives tool names, hand-offs and usage, but no answer
   to grade; `import_report.md` counts those.
 - **Hand-offs are not tool calls.** A tool span with `gen_ai.transfer.target.name`, a tool that wraps another
-  agent's run, a Strands swarm's `handoff_to_agent`, and a skill load are left out of `tool_calls` and show up in
-  `handoffs` or `skills_loaded`. Name other transfer tools with `--handoff-tool NAME`, or keep them all with
-  `--keep-control-tools`.
+  agent's run, `handoff_to_agent` (Strands swarm), `transfer_to_agent` (ADK), any `transfer_to_*` tool (the usual
+  LangGraph name) and a skill load are left out of `tool_calls` and show up in `handoffs` or `skills_loaded`. Name
+  other transfer tools with `--handoff-tool NAME` (`*` is a wildcard), or keep them all with `--keep-control-tools`.
+- **A graph or workflow reported as an agent is not a hand-off.** An agent span that only wraps other agents and
+  makes no model or tool call of its own is left out of `handoffs`. Traces that only create an agent are skipped.
 - **The final answer** is the root span's, else that of the agent that finished last, else the last model call. The
   report says when it had to fall back.
-- **Verified against** Strands Agents 1.69 (agents as tools, a swarm, a failing tool, both convention modes) and
-  hand-built spans that follow the GenAI conventions as of December 2026 and OpenInference. The GenAI conventions
-  are still marked Development and will move. ADK, LangGraph, the OpenAI Agents SDK and Bedrock AgentCore exports
-  have not been tried: run one trace and read the report before relying on it.
+- **Verified against real spans** from each of these, run offline with a scripted model (the traces and the
+  scripts that made them are in `tests/fixtures/otel/`):
+
+  | Framework | Instrumentation | Result |
+  | --- | --- | --- |
+  | Strands Agents 1.69 | built in, default and `gen_ai_latest_experimental` | agents as tools, swarm, failing tool |
+  | Google ADK 2.16 | built in | content needs `OTEL_SEMCONV_STABILITY_OPT_IN=gen_ai_latest_experimental` and `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=SPAN_ONLY`; without them only the trajectory comes through |
+  | LangGraph 1.3 | OpenInference (`openinference-instrumentation-langchain` 0.1.93) | agent names come from the graph, not from span attributes |
+  | LangGraph 1.3 | OpenLLMetry (`opentelemetry-instrumentation-langchain` 0.64) | works; agent spans sit beside the work, not around it |
+  | Bedrock AgentCore SDK 1.30 | Strands, LangGraph and ADK spans after the AWS distro's content split (`aws-opentelemetry-distro` 0.24) | spans plus event records give the same run as unsplit spans |
+
+  All twelve variants produce the same hand-offs, tool calls with arguments and results, answer and token counts.
+- **Not verified:** spans downloaded from a deployed AgentCore runtime. The split was run locally with the
+  distro's own code, and the CloudWatch record layout follows the AWS documentation; neither has been compared
+  with an export from an AWS account. The OpenAI Agents SDK, CrewAI and AutoGen have not been tried. The GenAI
+  conventions are still marked Development and these instrumentations change often: after an upgrade, import one
+  trace and read `import_report.md` before relying on it.
 - **Traces are production data.** `out/` is git-ignored; keep `runs.jsonl` and draft cases made from traces out of a
   public repository.
 
@@ -177,7 +195,7 @@ What to know before trusting the result:
 | `aief ingest [PATH] [--usecase N] [--endpoint E]` | turn raw files in `inbox/` (or one file) into draft cases |
 | `aief approve USECASE_DIR --all \| --ids a,b --reviewer NAME` | promote reviewed drafts to `cases.jsonl`, the golden dataset |
 | `aief validate TASKSPEC` | check every case carries the fields its task needs |
-| `aief import PATH... [--cases FILE] [--emit-cases FILE] [--case-attr KEY]` | turn OpenTelemetry traces into `runs.jsonl` |
+| `aief import PATH... [--cases FILE] [--emit-cases FILE] [--case-attr KEY] [--handoff-tool NAME]` | turn OpenTelemetry traces into `runs.jsonl` |
 | `aief run TASKSPEC [--endpoint E] [--runs FILE] [--cases FILE] [--only-with-runs] [--hitl DB]` | run, score, write `out/<id>/` (summary, results, runs, JUnit, Markdown) |
 | `aief export TASKSPEC --to promptfoo,bedrock [--runs FILE]` | write native config and dataset for other tools |
 | `aief compare BASE CAND --metric M` | paired comparison with McNemar mid-p: model A vs B, with skill vs without, multi-agent vs single agent |
