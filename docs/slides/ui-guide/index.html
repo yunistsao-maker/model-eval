@@ -130,7 +130,7 @@ x-shape, x-icon, x-embed { display: block }
 <div class="hub">
 <div class="hub-col">
 <div class="hub-box hub-planned s1"><p class="card-title">各框架自己的格式</p><p class="card-text">promptfoo、DeepEval、Ragas、Bedrock…</p><p class="tag">匯入器：規劃中，尚未實作</p></div>
-<div class="hub-box hub-planned s2"><p class="card-title">OpenTelemetry trace</p><p class="card-text">工具呼叫、檢索段落、agent 交接</p><p class="tag">匯入器：規劃中，尚未實作</p></div>
+<div class="hub-box s2"><p class="card-title">OpenTelemetry trace</p><p class="card-text">工具呼叫、檢索段落、agent 交接</p><p class="tag-ok">匯入器：已完成，aief import</p></div>
 </div>
 <p class="arrow s3">→</p>
 <div class="hub-core p1"><p class="hub-core-t">共用格式</p><p class="hub-core-s">Case · Run · Result</p></div>
@@ -141,7 +141,7 @@ x-shape, x-icon, x-embed { display: block }
 </div>
 </div>
 <p class="body a6">不做「OTel → 各框架格式」的直接轉換：N 種來源配 M 種工具要 N×M 個轉換器，經過共用格式只要 N＋M 個。</p>
-<aside>OTel trace 只有「系統做了什麼」，對應 Run；期望（Case）仍要另外提供。虛線框是還沒做的部分，目前 RAG 與 agent 的 runs.jsonl 要自行從 trace 轉出。</aside>
+<aside>OTel trace 只有「系統做了什麼」，對應 Run；期望（Case）仍要另外提供。虛線框是還沒做的部分。aief import 已能把 Strands、ADK、LangGraph 的 trace 轉成 runs.jsonl。</aside>
 </section>
 <section id="calibration" data-transition="fade" style="background:#d6dcd7">
 <p class="eyebrow">JUDGE CALIBRATION</p>
@@ -169,7 +169,7 @@ x-shape, x-icon, x-embed { display: block }
 <div class="spacer"></div>
 <p class="lead a4">從一個用例、一份表格開始：</p>
 <p class="code a5">$ aief ingest examples/raw/faq.csv --usecase my-faq</p>
-<aside>收尾：請每個團隊先挑一個用例試跑。ingest 功能目前在 feat/ingest 分支，合併後才會出現在 main。</aside>
+<aside>收尾：請每個團隊先挑一個用例試跑。ingest、approve、import 都已經在 main。</aside>
 </section>
 </div>
 <div id="notes"></div>

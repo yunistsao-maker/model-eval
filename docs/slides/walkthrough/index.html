@@ -195,8 +195,8 @@ x-shape, x-icon, x-embed { display: block }
 <div class="kv seq" style="--i:9"><p class="k">tool_calls</p><div class="chips"><p class="chip">search_kb</p><p class="chip-miss">update_email 沒呼叫</p></div></div></div>
 </div>
 <div class="term"><div class="cmd"><p class="tok prompt" style="--i:28">$</p><p class="tok" style="--i:29">aief</p><p class="tok" style="--i:30">import</p><p class="tok" style="--i:31">traces/</p><p class="tok" style="--i:32">--cases</p><p class="tok" style="--i:33">usecases/multi-agent-triage/cases.jsonl</p></div><p class="out seq" style="--i:15">-> out/otel/runs.jsonl, import_report.md</p></div>
-<p class="small seq" style="--i:16">期望的交接與工具由人寫；trace 只說系統做了什麼。aief import 目前在 feat/import-otel 分支，合併前可以自己把 agent 的輸出寫成 runs.jsonl。</p>
-<aside>複雜範例。case 是人寫的期望，run 是系統實際做的事，兩者分開存。這一題系統少交接給 account_agent，所以也沒呼叫 update_email。aief import 把 OpenTelemetry trace 轉成 runs.jsonl，目前還在分支上。</aside>
+<p class="small seq" style="--i:16">期望的交接與工具由人寫；trace 只說系統做了什麼。沒有 trace 時，也可以自己把 agent 的輸出寫成 runs.jsonl。</p>
+<aside>複雜範例。case 是人寫的期望，run 是系統實際做的事，兩者分開存。這一題系統少交接給 account_agent，所以也沒呼叫 update_email。aief import 把 OpenTelemetry trace 轉成 runs.jsonl，已用 Strands、ADK、LangGraph 的 trace 試過。</aside>
 </section>
 <section id="c-metrics" lang="zh-TW" data-transition="fade">
 <div class="steps"><p class="lvl">複雜</p><p class="st">1 放資料</p><p class="st">2 起草</p><p class="st">3 審核</p><p class="st">4 核准</p><p class="st-on">5 讀指標</p></div>
@@ -389,7 +389,7 @@ x-shape, x-icon, x-embed { display: block }
 <div class="note seq" style="--i:5"><p class="note-n">1</p><p class="note-t">exit code 1：有 block 等級的閘門沒過</p></div>
 <div class="note seq" style="--i:6"><p class="note-n">3</p><p class="note-t">exit code 3：只有警告</p></div>
 </div>
-<aside>收尾。這張可以單獨截圖發給團隊。aief import 還在 feat/import-otel 分支，其餘指令都在 main。</aside>
+<aside>收尾。這張可以單獨截圖發給團隊。</aside>
 </section>
 </div>
 <div id="notes"></div>

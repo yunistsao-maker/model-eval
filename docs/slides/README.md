@@ -1,6 +1,13 @@
-# Slides
+# Slides and video
 
-Two decks in Traditional Chinese that explain the workbench to a team. Open a deck's `index.html` in a browser:
+Two decks in Traditional Chinese and one screen recording that explain the workbench to a team.
+
+**Video.** [`ui-walkthrough.mp4`](ui-walkthrough.mp4) (2 min 31 s, 1920×1080, no sound, about 10 MB) plays by itself:
+the real UI is on screen, a pointer moves to each control, the part to look at is outlined, and a caption in
+Traditional Chinese says what to do. It covers the same three examples as the walkthrough deck. GitHub plays it on
+the file's page.
+
+**Decks.** Open a deck's `index.html` in a browser:
 right arrow or click for the next step, left arrow to go back, `N` for speaker notes, `F` for full screen. Animations
 play when a slide appears.
 
@@ -28,5 +35,5 @@ The fonts load from Google Fonts; offline, the browser falls back to a system fo
 - Numbers on the slides are real output of the commands shown, run against the offline `mock` model and mock judges.
   They demonstrate the workflow and say nothing about any real model.
 - The screenshots show the demo data that ships with the repository.
-- The commands match the `main` branch at the time the decks were written. `aief import` reads Strands traces on
-  `main`; reading ADK, LangGraph and AgentCore traces is on the `feat/import-otel` branch until it is merged.
+- The commands match the `main` branch at the time the decks and the video were made. The video shows the UI only;
+  the command-line steps (`aief ingest`, `aief approve`, `aief import`) are in the decks and in the main README.
