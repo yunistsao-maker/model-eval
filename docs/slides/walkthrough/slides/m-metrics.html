@@ -1,0 +1,14 @@
+<section id="m-metrics" lang="zh-TW" data-transition="fade">
+<div class="steps"><p class="lvl">中等</p><p class="st">1 放資料</p><p class="st">2 起草</p><p class="st">3 審核</p><p class="st">4 核准</p><p class="st-on">5 讀指標</p></div>
+<h2>評審給的分數先只告警，不擋合併</h2>
+<p class="small">題目多了以後長這樣：repo 內建的 qa-open-helpdesk，36 題</p>
+<div class="mt"><div class="mr seq" style="--i:1"><p class="mh w-name">Metric</p><p class="mh w-n">n</p><p class="mh w-num">Mean</p><p class="mh w-num">Pass rate</p><p class="mh w-ci">95% CI</p><p class="mh w-fill">Kind</p></div><div class="mr seq" style="--i:2"><p class="mc w-name">contains_required</p><p class="mc w-n">36</p><p class="mc w-num">0.722</p><p class="mc w-num">0.722</p><p class="mc w-ci">0.56-0.84</p><p class="mc w-fill">deterministic</p></div><div class="mr seq" style="--i:3"><p class="mc w-name">judge.correctness</p><p class="mc w-n">36</p><p class="mc w-num">0.889</p><p class="mc w-num">0.889</p><p class="mc w-ci">0.75-0.96</p><p class="mc w-fill">judge, NOT calibrated</p></div><div class="mr-last seq" style="--i:4"><p class="mc w-name">judge.completeness</p><p class="mc w-n">36</p><p class="mc w-num">0.750</p><p class="mc w-num">0.750</p><p class="mc w-ci">0.59-0.86</p><p class="mc w-fill">judge, NOT calibrated</p></div></div>
+<div class="gate seq" style="--i:6"><p class="gate-l">Gate</p><p class="mc">contains_required</p><p class="gate-x">0.722，門檻 ≥ 0.80，等級 block</p><p class="pill-fail">FAIL</p></div>
+<div class="gate seq" style="--i:8"><p class="gate-l">Gate</p><p class="mc">judge.correctness</p><p class="gate-x">0.889，門檻 ≥ 0.85，降為 warn</p><p class="pill-pass">pass</p><p class="gate-x">只報告，不強制</p></div>
+<div class="row">
+<div class="note seq" style="--i:10"><p class="note-n">1</p><p class="note-t">Kind 分兩種：deterministic 是規則算的，judge 是模型當評審。</p></div>
+<div class="note seq" style="--i:12"><p class="note-n">2</p><p class="note-t">評審還沒和人工標註比對過，閘門自動降為 warn。</p></div>
+<div class="note seq" style="--i:14"><p class="note-n">3</p><p class="note-t">36 題的區間 0.56–0.84，比 4 題時窄得多。</p></div>
+</div>
+<aside>讀指標，重點在 Kind 欄。規則算的分數可重現，可以直接擋；評審的分數要先通過人工校準。數字是實際執行結果，模型與評審都是離線 mock。</aside>
+</section>

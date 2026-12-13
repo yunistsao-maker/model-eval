@@ -1,0 +1,14 @@
+<section id="m-review" lang="zh-TW" data-transition="fade">
+<div class="steps"><p class="lvl">中等</p><p class="st">1 放資料</p><p class="st">2 起草</p><p class="st-on">3 審核</p><p class="st">4 核准</p><p class="st">5 讀指標</p></div>
+<h2>模型起草的答案只是草稿，要由人改寫</h2>
+<div class="row" style="align-items:stretch">
+<div class="card-draft seq" style="--i:1"><div class="row-c"><p class="card-t">模型起草</p><p class="pill-draft">draft</p></div>
+<div class="kv seq" style="--i:2"><p class="k">input</p><p class="v">會議室怎麼預約？</p></div><div class="kv seq" style="--i:3"><p class="k">reference.answer</p><p class="v">（mock 草稿，需人工改寫）會議室怎麼預約？</p></div><div class="kv seq" style="--i:4"><p class="k">generated_by</p><p class="v">llm:mock</p></div></div>
+<p class="bigarrow seq" style="--i:6">→</p>
+<div class="card-gold popin" style="--i:7"><div class="row-c"><p class="card-t">人工改寫後（範例）</p><p class="pill-gold">可以核准</p></div>
+<div class="kv"><p class="k">reference.answer</p><p class="v">在行事曆系統的「會議室」分頁預約，每次最長 2 小時。</p></div><div class="kv"><p class="k">reference.facts</p><p class="v">行事曆系統；最長 2 小時</p></div></div>
+</div>
+<div class="term"><div class="cmd"><p class="tok prompt" style="--i:24">$</p><p class="tok" style="--i:25">aief</p><p class="tok" style="--i:26">approve</p><p class="tok" style="--i:27">usecases/helpdesk</p><p class="tok" style="--i:28">--all</p><p class="tok" style="--i:29">--reviewer</p><p class="tok" style="--i:30">your-name</p></div><p class="out seq" style="--i:14">approved 2 (golden dataset now 2 cases), 0 draft(s) left</p></div>
+<div class="note seq" style="--i:16"><p class="note-n">+</p><p class="note-t">文件（txt、md）也走這條路：模型依段落出題，證據句子必須在原文逐字找得到，否則整題丟棄。</p></div>
+<aside>第 3、4 步。左邊是工具實際產生的草稿（離線 mock 端點會直接寫「需人工改寫」）；右邊的改寫內容是示意。模型寫的答案沒有人看過之前，不能當標準答案。</aside>
+</section>

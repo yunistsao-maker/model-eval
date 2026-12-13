@@ -1,0 +1,17 @@
+<section id="ingest" data-transition="fade">
+<p class="eyebrow">從 INBOX 到 CASES.JSONL</p>
+<h2>放檔案、產生草稿、人工審核、核准</h2>
+<div class="row">
+<div class="col">
+<div class="step a1"><p class="step-n">1</p><p class="step-t">把檔案放進 <b>inbox/用例名稱/</b>：csv、tsv、jsonl、json、xlsx、txt、md</p></div>
+<div class="step a2"><p class="step-n">2</p><p class="step-t">執行 <b>aief ingest</b>：產生 cases.draft.jsonl、ingest_report.md、taskspec.yaml</p></div>
+<div class="step a3"><p class="step-n">3</p><p class="step-t"><b>讀報告、改草稿</b>：修正答案，刪掉不適合的題目</p></div>
+<div class="step a4"><p class="step-n">4</p><p class="step-t">執行 <b>aief approve</b>：核准的題目寫入 cases.jsonl，記下審核者與時間</p></div>
+</div>
+<div class="col">
+<p class="code p1">inbox/my-faq/faq.xlsx<br><br>$ aief ingest<br>$ aief approve usecases/my-faq \<br>&nbsp;&nbsp;&nbsp;&nbsp;--all --reviewer your-name<br>$ aief run usecases/my-faq/taskspec.yaml</p>
+<p class="small a5">在 GitHub 上：把檔案加進 inbox/ 開 PR，CI 會把草稿 commit 回同一個分支，審核就在 PR 裡進行。</p>
+</div>
+</div>
+<aside>可以現場用 examples/raw/faq.csv 示範：aief ingest examples/raw/faq.csv --usecase my-faq。GitHub 的自動化流程尚未在 runner 上實跑過。</aside>
+</section>

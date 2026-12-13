@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>從原始資料到 golden dataset：三個範例導覽</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+* { margin: 0 }
+html, body { height: 100%; background: #0b1412; overflow: hidden; font: 32px/1.2 sans-serif }
+#fit { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center; }
+#fit > section { width: 1920px !important; height: 1080px !important; overflow: hidden !important; box-sizing: border-box !important; position: absolute; left: 0; top: 0; isolation: isolate; display: none }
+#fit > section.on { display: flex }
+aside { display: none }
+h1 { font-size: 96px; font-weight: 600 } h2 { font-size: 64px; font-weight: 600 } h3 { font-size: 44px; font-weight: 600 }
+x-shape, x-icon, x-embed { display: block }
+#bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 8px 16px; font: 14px/1.4 system-ui, sans-serif; color: #9fb5af; display: flex; gap: 16px; justify-content: space-between; opacity: .85 }
+#notes { position: fixed; left: 5%; right: 5%; bottom: 40px; padding: 14px 18px; background: #12201dee; color: #eef3f0; font: 18px/1.6 system-ui, sans-serif; border-radius: 10px; display: none }
+</style>
+<link rel="stylesheet" href="deck.css">
+</head><body>
+<div id="fit">
+<section id="cover" lang="zh-TW" class="dark" data-transition="fade">
+<p class="eyebrow seq" style="--i:0">MODEL-EVAL · 自動播放導覽</p>
+<h1 class="seq" style="--i:1">從原始資料<br>到讀懂指標</h1>
+<p class="lead seq" style="--i:2">用三個範例走一遍：資料放哪裡、下什麼指令、去哪裡審核、怎麼讀結果</p>
+<div class="spacer"></div>
+<div class="row">
+<div class="card popin" style="--i:4"><p class="card-t">簡單</p><p class="card-x">已有答案的 FAQ 表格</p><p class="card-m">規則起草，確定性指標</p></div>
+<div class="card popin" style="--i:6"><p class="card-t">中等</p><p class="card-x">只有問題的清單</p><p class="card-m">模型起草，評審先告警</p></div>
+<div class="card popin" style="--i:8"><p class="card-t">複雜</p><p class="card-x">多 agent 客服分流</p><p class="card-m">trace 轉成 runs，看軌跡</p></div>
+</div>
+<p class="small seq" style="--i:10">按 Present 播放。每張投影片的動畫會自己跑完，再按 → 到下一張。</p>
+<aside>開場。請用 Present 模式播放：每張投影片的動畫會依序自己出現，播完再按右鍵到下一張。編輯畫面看到的是動畫結束後的樣子。</aside>
+</section>
+<section id="loop" lang="zh-TW" data-transition="fade">
+<p class="eyebrow">每個範例都走同一條路</p>
+<h2>五個步驟：放資料、起草、審核、核准、讀指標</h2>
+<div class="flow"><div class="fbox seq" style="--i:1"><p class="fbox-t">1 放資料</p><p class="fbox-s">inbox/&lt;用例&gt;/</p><p class="fbox-w">人</p></div><p class="farrow seq" style="--i:3">→</p><div class="fbox seq" style="--i:3"><p class="fbox-t">2 起草</p><p class="fbox-s">aief ingest</p><p class="fbox-w">機器</p></div><p class="farrow seq" style="--i:5">→</p><div class="fbox-h seq" style="--i:5"><p class="fbox-t">3 審核</p><p class="fbox-s">cases.draft.jsonl</p><p class="fbox-w">人</p></div><p class="farrow seq" style="--i:7">→</p><div class="fbox-h seq" style="--i:7"><p class="fbox-t">4 核准</p><p class="fbox-s">aief approve</p><p class="fbox-w">人，要署名</p></div><p class="farrow seq" style="--i:9">→</p><div class="fbox seq" style="--i:9"><p class="fbox-t">5 讀指標</p><p class="fbox-s">aief run</p><p class="fbox-w">機器算，人判讀</p></div></div>
+<p class="body seq" style="--i:11">綠色的兩步由人負責。自動產生的只是草稿；有人審過、署名核准，才是 golden dataset。</p>
+<div class="spacer"></div>
+<div class="row">
+<div class="card seq" style="--i:13"><p class="card-t">簡單：差在不需要模型</p><p class="card-x">表格已有答案欄，規則就能對應成題目。</p></div>
+<div class="card seq" style="--i:14"><p class="card-t">中等：差在要模型起草</p><p class="card-x">只有問題時，答案由模型起草、人改寫；評審分數先只告警。</p></div>
+<div class="card seq" style="--i:15"><p class="card-t">複雜：差在還要 trace</p><p class="card-x">agent 的實際行為來自 trace，另外轉成 runs 再評分。</p></div>
+</div>
+<aside>全貌。五個步驟每個範例都一樣，差別只在第 2 步用規則還是模型，以及複雜案例多一份 trace。</aside>
+</section>
+<section id="s-put" lang="zh-TW" data-transition="fade">
+<div class="steps"><p class="lvl">簡單</p><p class="st-on">1 放資料</p><p class="st">2 起草</p><p class="st">3 審核</p><p class="st">4 核准</p><p class="st">5 讀指標</p></div>
+<h2>把表格放進 inbox/my-faq/</h2>
+<div class="row">
+<div class="col" style="flex:none;width:520px">
+<div class="tree"><div class="node seq" style="--i:1"><p class="fdir">model-eval/</p></div><div class="node d1 seq" style="--i:2"><p class="fdir">inbox/</p></div><div class="node d2 seq" style="--i:3"><p class="fdir">my-faq/</p><p class="pill-info">用例名稱</p></div><div class="node d2 new" style="--i:4"><p class="fname">faq.csv</p><p class="pill-draft">你放的檔案</p></div></div>
+<p class="small seq" style="--i:5">資料夾名稱就是用例名稱。支援 csv、tsv、jsonl、json、xlsx；文件用 txt、md。</p>
+</div>
+<div class="col">
+<p class="eyebrow seq" style="--i:5">faq.csv 的內容</p>
+<div class="mt"><div class="mr seq" style="--i:5"><p class="mh" style="width:330px;flex:none">問題</p><p class="mh" style="flex:1">答案</p><p class="mh" style="width:150px;flex:none">必要字串</p></div><div class="mr seq" style="--i:6"><p class="card-x" style="width:330px;flex:none">忘記密碼怎麼辦？</p><p class="card-x" style="flex:1">到登入頁點「忘記密碼」，系統會寄重設連結…</p><p class="card-x" style="width:150px;flex:none">重設連結</p></div><div class="mr seq" style="--i:7"><p class="card-x" style="width:330px;flex:none">VPN 閒置多久會自動斷線？</p><p class="card-x" style="flex:1">30 分鐘</p><p class="card-x" style="width:150px;flex:none">30 分鐘</p></div><div class="mr-last seq" style="--i:8"><p class="card-x" style="width:330px;flex:none">筆電遺失要在多久內通報？</p><p class="card-x" style="flex:1">24 小時內通報資安專線</p><p class="card-x" style="width:150px;flex:none">24 小時</p></div></div>
+<div class="note seq" style="--i:10"><p class="note-n">✓</p><p class="note-t">已經有答案欄，規則就能把欄位對應成題目，不需要模型。欄名中英文都認得。</p></div>
+</div>
+</div>
+<aside>簡單範例第 1 步。範例檔在 repo 的 examples/raw/faq.csv，7 列資料。注意：inbox/ 的檔案會跟著 repo 一起 commit，公開的 repo 只放可公開的資料。</aside>
+</section>
+<section id="s-ingest" lang="zh-TW" data-transition="fade">
+<div class="steps"><p class="lvl">簡單</p><p class="st">1 放資料</p><p class="st-on">2 起草</p><p class="st">3 審核</p><p class="st">4 核准</p><p class="st">5 讀指標</p></div>
+<h2>執行 aief ingest，產生草稿與審核報告</h2>
+<div class="row">
+<div class="col">
+<div class="term"><div class="cmd"><p class="tok prompt" style="--i:0">$</p><p class="tok" style="--i:1">aief</p><p class="tok" style="--i:2">ingest</p></div><p class="out seq" style="--i:3">my-faq: task=qa.closed new=5 … dropped=1 flagged=1</p><p class="out seq" style="--i:4">-> usecases/my-faq/ingest_report.md</p></div>
+<div class="note seq" style="--i:10"><p class="note-n">1</p><p class="note-t">7 列資料變成 5 題草稿：1 列重複，1 列答案是空的被丟棄。</p></div>
+<div class="note seq" style="--i:11"><p class="note-n">2</p><p class="note-t">任務類別 qa.closed 是從欄位自動判斷的。</p></div>
+</div>
+<div class="col" style="flex:none;width:720px">
+<div class="tree"><div class="node seq" style="--i:5"><p class="fdir">usecases/</p></div><div class="node d1 seq" style="--i:5"><p class="fdir">my-faq/</p></div><div class="node d2 new" style="--i:6"><p class="fname">cases.draft.jsonl</p><p class="pill-draft">草稿，待審核</p></div><div class="node d2 new" style="--i:7"><p class="fname">ingest_report.md</p><p class="pill-info">先讀這份</p></div><div class="node d2 new" style="--i:8"><p class="fname">taskspec.yaml</p><p class="pill-info">評估設定</p></div></div>
+<p class="small seq" style="--i:9">重跑 aief ingest 只會新增，不會覆蓋你改過的草稿。</p>
+</div>
+</div>
+<aside>第 2 步。不帶參數時，aief ingest 會處理 inbox/ 底下每個資料夾。終端機的輸出是實際執行結果，中間省略了幾個計數。</aside>
+</section>
+<section id="s-review" lang="zh-TW" data-transition="fade">
+<div class="steps"><p class="lvl">簡單</p><p class="st">1 放資料</p><p class="st">2 起草</p><p class="st-on">3 審核</p><p class="st">4 核准</p><p class="st">5 讀指標</p></div>
+<h2>先讀報告，再逐題改草稿</h2>
+<div class="row">
+<div class="card seq" style="--i:1"><p class="card-m">usecases/my-faq/ingest_report.md</p>
+<div class="kv seq" style="--i:2"><p class="k">New drafts</p><p class="v">5</p></div><div class="kv seq" style="--i:3"><p class="k">Duplicates</p><p class="v">1</p></div><div class="kv seq" style="--i:4"><p class="k">Dropped</p><p class="v">1：faq.csv row 7: empty answer</p></div><div class="kv seq" style="--i:5"><p class="k">Flagged</p><p class="v">1：my-faq-45b44ec7: email, phone</p></div></div>
+<div class="card-draft seq" style="--i:6"><p class="card-m">usecases/my-faq/cases.draft.jsonl 的一題</p>
+<div class="kv seq" style="--i:7"><p class="k">input</p><p class="v">忘記密碼怎麼辦？</p></div><div class="kv seq" style="--i:8"><p class="k">reference.answer</p><p class="v">到登入頁點「忘記密碼」，系統會寄重設連結到公司信箱。</p></div><div class="kv seq" style="--i:9"><p class="k">reference.required</p><p class="v">重設連結</p></div><div class="kv seq" style="--i:10"><p class="k">meta.status</p><p class="pill-draft">draft</p></div></div>
+</div>
+<div class="row">
+<div class="note seq" style="--i:12"><p class="note-n">1</p><p class="note-t">答案對不對，現在還適用嗎？</p></div>
+<div class="note seq" style="--i:13"><p class="note-n">2</p><p class="note-t">必要字串是不是「答對就一定會出現」的字？</p></div>
+<div class="note seq" style="--i:14"><p class="note-n">3</p><p class="note-t">被標記的題目：拿掉個資，或確認可以保留。</p></div>
+</div>
+<aside>第 3 步，人工審核。用任何編輯器打開 cases.draft.jsonl，直接改或刪掉整行。報告裡的 Flagged 是疑似含個資的題目，預設不能核准。</aside>
+</section>
+<section id="s-approve" lang="zh-TW" data-transition="fade">
+<div class="steps"><p class="lvl">簡單</p><p class="st">1 放資料</p><p class="st">2 起草</p><p class="st">3 審核</p><p class="st-on">4 核准</p><p class="st">5 讀指標</p></div>
+<h2>署名核准，草稿才變成 golden dataset</h2>
+<div class="term"><div class="cmd"><p class="tok prompt" style="--i:0">$</p><p class="tok" style="--i:1">aief</p><p class="tok" style="--i:2">approve</p><p class="tok" style="--i:3">usecases/my-faq</p><p class="tok" style="--i:4">--all</p><p class="tok" style="--i:5">--reviewer</p><p class="tok" style="--i:6">your-name</p></div><p class="out seq" style="--i:4">approved 4 (golden dataset now 4 cases), 1 draft(s) left</p><p class="out-warn seq" style="--i:5">not approved my-faq-45b44ec7: looks sensitive (email, phone)</p></div>
+<div class="row" style="align-items:stretch">
+<div class="card-draft seq" style="--i:7"><p class="card-m">cases.draft.jsonl</p><div class="row-c"><p class="pill-draft">status: draft</p><p class="card-x">剩 1 題</p></div><p class="card-x">含 email 與電話，被擋下，等你處理。</p></div>
+<p class="bigarrow seq" style="--i:8">→</p>
+<div class="card-gold popin" style="--i:9"><p class="card-m">cases.jsonl</p><div class="row-c"><p class="pill-gold">status: approved</p><p class="card-x">4 題</p></div><div class="kv"><p class="k">reviewed_by</p><p class="v">your-name</p></div><div class="kv"><p class="k">reviewed_at</p><p class="v">核准的時間</p></div></div>
+</div>
+<p class="small seq" style="--i:11">閘門只讀 cases.jsonl。只核准部分題目用 --ids id1,id2；確認後仍要保留被標記的題目用 --allow-flagged。</p>
+<aside>第 4 步。--reviewer 是必填：每一題 golden case 都記錄誰審過、什麼時候審的。</aside>
+</section>
+<section id="s-metrics" lang="zh-TW" data-transition="fade">
+<div class="steps"><p class="lvl">簡單</p><p class="st">1 放資料</p><p class="st">2 起草</p><p class="st">3 審核</p><p class="st">4 核准</p><p class="st-on">5 讀指標</p></div>
+<h2>執行 aief run，讀三個數字和一個閘門</h2>
+<div class="term"><div class="cmd"><p class="tok prompt" style="--i:0">$</p><p class="tok" style="--i:1">aief</p><p class="tok" style="--i:2">run</p><p class="tok" style="--i:3">usecases/my-faq/taskspec.yaml</p></div></div>
+<div class="mt"><div class="mr seq" style="--i:3"><p class="mh w-name">Metric</p><p class="mh w-n">n</p><p class="mh w-num">Mean</p><p class="mh w-num">Pass rate</p><p class="mh w-ci">95% CI</p><p class="mh w-fill">Kind</p></div><div class="mr seq" style="--i:4"><p class="mc w-name">contains_required</p><p class="mc w-n">4</p><p class="mc w-num">0.750</p><p class="mc w-num">0.750</p><p class="mc w-ci">0.30-0.95</p><p class="mc w-fill">deterministic</p></div><div class="mr seq" style="--i:5"><p class="mc w-name">exact_match</p><p class="mc w-n">4</p><p class="mc w-num">0.750</p><p class="mc w-num">0.750</p><p class="mc w-ci">0.30-0.95</p><p class="mc w-fill">deterministic</p></div><div class="mr-last seq" style="--i:6"><p class="mc w-name">token_f1</p><p class="mc w-n">4</p><p class="mc w-num">0.824</p><p class="mc w-num">0.750</p><p class="mc w-ci">0.30-0.95</p><p class="mc w-fill">deterministic</p></div></div>
+<div class="gate seq" style="--i:8"><p class="gate-l">Gate</p><p class="mc">contains_required</p><p class="gate-x">0.750，門檻 ≥ 0.85，等級 block</p><p class="pill-fail">FAIL</p><p class="gate-x">exit code 1</p></div>
+<div class="row">
+<div class="note seq" style="--i:10"><p class="note-n">1</p><p class="note-t">Pass rate 0.750：4 題過 3 題。沒過的那題缺「重設連結」。</p></div>
+<div class="note seq" style="--i:12"><p class="note-n">2</p><p class="note-t">95% CI 0.30–0.95：只有 4 題，區間很寬，要再加題目。</p></div>
+<div class="note seq" style="--i:14"><p class="note-n">3</p><p class="note-t">block 等級沒過：exit code 1，CI 會擋下合併。</p></div>
+</div>
+<p class="small seq" style="--i:15">逐題結果在 out/my-faq/results.jsonl。這裡的模型是離線 mock；把 taskspec.yaml 的 endpoint 換成你的端點再跑。</p>
+<aside>第 5 步，讀指標。n 是題數；Pass rate 是通過比例；95% CI 是這個比例的可信範圍，題目越少越寬；Gate 決定 exit code：0 通過、1 被擋、3 只有警告。數字是實際執行結果，模型是刻意不完美的離線 mock。</aside>
+</section>
+<section id="m-put" lang="zh-TW" data-transition="fade">
+<div class="steps"><p class="lvl">中等</p><p class="st">1 放資料</p><p class="st-on">2 起草</p><p class="st">3 審核</p><p class="st">4 核准</p><p class="st">5 讀指標</p></div>
+<h2>只有問題、沒有答案：請模型起草</h2>
+<div class="row">
+<div class="col" style="flex:none;width:540px">
+<div class="tree"><div class="node seq" style="--i:1"><p class="fdir">inbox/</p></div><div class="node d1 seq" style="--i:2"><p class="fdir">helpdesk/</p></div><div class="node d2 new" style="--i:3"><p class="fname">questions.csv</p><p class="pill-draft">只有問題</p></div></div>
+<div class="card seq" style="--i:4"><p class="card-m">questions.csv</p><p class="card-x">會議室怎麼預約？</p><p class="card-x">如何申請多一台螢幕？</p></div>
+</div>
+<div class="col">
+<div class="term"><div class="cmd"><p class="tok prompt" style="--i:14">$</p><p class="tok" style="--i:15">aief</p><p class="tok" style="--i:16">ingest</p></div><p class="out-warn seq" style="--i:8">questions.csv has inputs but no expected answer …</p><p class="out-warn seq" style="--i:9">add that column, or pass --endpoint</p></div>
+<div class="term"><div class="cmd"><p class="tok prompt" style="--i:28">$</p><p class="tok" style="--i:29">aief</p><p class="tok" style="--i:30">ingest</p><p class="tok" style="--i:31">--endpoint</p><p class="tok" style="--i:32">claude-haiku</p></div><p class="out seq" style="--i:15">helpdesk: task=qa.open new=2 …</p></div>
+<div class="note seq" style="--i:17"><p class="note-n">!</p><p class="note-t">一題 golden case 一定要有「期望」。規則做不出期望，所以交給模型起草，再由人改。</p></div>
+</div>
+</div>
+<p class="small seq" style="--i:18">端點名稱定義在 config/endpoints.yaml，金鑰只放環境變數。示範輸出以離線 mock 端點產生。</p>
+<aside>中等範例。先不帶 --endpoint 跑一次，工具會說明缺什麼；加上 --endpoint 之後才會請模型起草。加了 --endpoint，原始文字會送到那個模型，注意資料是否可以外送。</aside>
+</section>
+<section id="m-review" lang="zh-TW" data-transition="fade">
+<div class="steps"><p class="lvl">中等</p><p class="st">1 放資料</p><p class="st">2 起草</p><p class="st-on">3 審核</p><p class="st">4 核准</p><p class="st">5 讀指標</p></div>
+<h2>模型起草的答案只是草稿，要由人改寫</h2>
+<div class="row" style="align-items:stretch">
+<div class="card-draft seq" style="--i:1"><div class="row-c"><p class="card-t">模型起草</p><p class="pill-draft">draft</p></div>
+<div class="kv seq" style="--i:2"><p class="k">input</p><p class="v">會議室怎麼預約？</p></div><div class="kv seq" style="--i:3"><p class="k">reference.answer</p><p class="v">（mock 草稿，需人工改寫）會議室怎麼預約？</p></div><div class="kv seq" style="--i:4"><p class="k">generated_by</p><p class="v">llm:mock</p></div></div>
+<p class="bigarrow seq" style="--i:6">→</p>
+<div class="card-gold popin" style="--i:7"><div class="row-c"><p class="card-t">人工改寫後（範例）</p><p class="pill-gold">可以核准</p></div>
+<div class="kv"><p class="k">reference.answer</p><p class="v">在行事曆系統的「會議室」分頁預約，每次最長 2 小時。</p></div><div class="kv"><p class="k">reference.facts</p><p class="v">行事曆系統；最長 2 小時</p></div></div>
+</div>
+<div class="term"><div class="cmd"><p class="tok prompt" style="--i:24">$</p><p class="tok" style="--i:25">aief</p><p class="tok" style="--i:26">approve</p><p class="tok" style="--i:27">usecases/helpdesk</p><p class="tok" style="--i:28">--all</p><p class="tok" style="--i:29">--reviewer</p><p class="tok" style="--i:30">your-name</p></div><p class="out seq" style="--i:14">approved 2 (golden dataset now 2 cases), 0 draft(s) left</p></div>
+<div class="note seq" style="--i:16"><p class="note-n">+</p><p class="note-t">文件（txt、md）也走這條路：模型依段落出題，證據句子必須在原文逐字找得到，否則整題丟棄。</p></div>
+<aside>第 3、4 步。左邊是工具實際產生的草稿（離線 mock 端點會直接寫「需人工改寫」）；右邊的改寫內容是示意。模型寫的答案沒有人看過之前，不能當標準答案。</aside>
+</section>
+<section id="m-metrics" lang="zh-TW" data-transition="fade">
+<div class="steps"><p class="lvl">中等</p><p class="st">1 放資料</p><p class="st">2 起草</p><p class="st">3 審核</p><p class="st">4 核准</p><p class="st-on">5 讀指標</p></div>
+<h2>評審給的分數先只告警，不擋合併</h2>
+<p class="small">題目多了以後長這樣：repo 內建的 qa-open-helpdesk，36 題</p>
+<div class="mt"><div class="mr seq" style="--i:1"><p class="mh w-name">Metric</p><p class="mh w-n">n</p><p class="mh w-num">Mean</p><p class="mh w-num">Pass rate</p><p class="mh w-ci">95% CI</p><p class="mh w-fill">Kind</p></div><div class="mr seq" style="--i:2"><p class="mc w-name">contains_required</p><p class="mc w-n">36</p><p class="mc w-num">0.722</p><p class="mc w-num">0.722</p><p class="mc w-ci">0.56-0.84</p><p class="mc w-fill">deterministic</p></div><div class="mr seq" style="--i:3"><p class="mc w-name">judge.correctness</p><p class="mc w-n">36</p><p class="mc w-num">0.889</p><p class="mc w-num">0.889</p><p class="mc w-ci">0.75-0.96</p><p class="mc w-fill">judge, NOT calibrated</p></div><div class="mr-last seq" style="--i:4"><p class="mc w-name">judge.completeness</p><p class="mc w-n">36</p><p class="mc w-num">0.750</p><p class="mc w-num">0.750</p><p class="mc w-ci">0.59-0.86</p><p class="mc w-fill">judge, NOT calibrated</p></div></div>
+<div class="gate seq" style="--i:6"><p class="gate-l">Gate</p><p class="mc">contains_required</p><p class="gate-x">0.722，門檻 ≥ 0.80，等級 block</p><p class="pill-fail">FAIL</p></div>
+<div class="gate seq" style="--i:8"><p class="gate-l">Gate</p><p class="mc">judge.correctness</p><p class="gate-x">0.889，門檻 ≥ 0.85，降為 warn</p><p class="pill-pass">pass</p><p class="gate-x">只報告，不強制</p></div>
+<div class="row">
+<div class="note seq" style="--i:10"><p class="note-n">1</p><p class="note-t">Kind 分兩種：deterministic 是規則算的，judge 是模型當評審。</p></div>
+<div class="note seq" style="--i:12"><p class="note-n">2</p><p class="note-t">評審還沒和人工標註比對過，閘門自動降為 warn。</p></div>
+<div class="note seq" style="--i:14"><p class="note-n">3</p><p class="note-t">36 題的區間 0.56–0.84，比 4 題時窄得多。</p></div>
+</div>
+<aside>讀指標，重點在 Kind 欄。規則算的分數可重現，可以直接擋；評審的分數要先通過人工校準。數字是實際執行結果，模型與評審都是離線 mock。</aside>
+</section>
+<section id="m-calibrate" lang="zh-TW" data-transition="fade">
+<div class="steps"><p class="lvl">中等</p><p class="st-on">人工校準評審</p></div>
+<h2>在 Judge calibration 頁標註，評審才能擋合併</h2>
+<div class="row">
+<div class="col">
+<div class="nstep seq" style="--i:1"><p class="note-n">1</p><div class="nstep-b"><p class="nstep-c">aief run … --hitl out/hitl.sqlite</p><p class="nstep-t">把評審判過的結果放進待審佇列</p></div></div>
+<div class="nstep seq" style="--i:3"><p class="note-n">2</p><div class="nstep-b"><p class="nstep-c">aief serve</p><p class="nstep-t">開 http://127.0.0.1:8000，進 Judge calibration 頁</p></div></div>
+<div class="nstep seq" style="--i:5"><p class="note-n">3</p><div class="nstep-b"><p class="nstep-t">先自己按 Pass 或 Fail，送出後才看到評審怎麼判</p></div></div>
+<div class="nstep seq" style="--i:7"><p class="note-n">4</p><div class="nstep-b"><p class="nstep-c">aief calibrate</p><p class="nstep-t">κ ≥ 0.60、TNR ≥ 0.70、TPR ≥ 0.80，至少 30 題，Pass 與 Fail 各 10 題</p></div></div>
+<div class="note seq" style="--i:11"><p class="note-n">✓</p><p class="note-t">通過之後，評審的閘門才會從 warn 回到 block。</p></div>
+</div>
+<div class="col" style="flex:none;width:796px">
+<img class="shot popin" style="--i:9" src="assets/calibration.png" alt="Judge calibration 頁面：上方是可信判定與 kappa、TNR、TPR，下方是混淆矩陣" width="790" height="486" style="--i:9;width:790px;height:486px">
+<p class="small seq" style="--i:10">畫面上的數字來自離線 mock 評審，只示範流程。</p>
+</div>
+</div>
+<aside>評審的人工校準。κ 是評審和人的一致程度；TNR 是壞答案被評審抓到的比例，寬鬆的評審這個數字會很低。先自己判再看評審，是為了不被評審的答案影響。</aside>
+</section>
+<section id="c-data" lang="zh-TW" data-transition="fade">
+<div class="steps"><p class="lvl">複雜</p><p class="st-on">1 放資料</p><p class="st">2 起草</p><p class="st">3 審核</p><p class="st">4 核准</p><p class="st">5 讀指標</p></div>
+<h2>多 agent：期望寫在 case，實際行為來自 trace</h2>
+<div class="row" style="align-items:stretch">
+<div class="card-gold seq" style="--i:1"><p class="card-m">期望 · cases.jsonl 的 ma-02</p>
+<div class="kv seq" style="--i:2"><p class="k">input</p><p class="v">App 一直閃退，而且我想順便改信箱。</p></div>
+<div class="kv seq" style="--i:3"><p class="k">expected_handoffs</p><div class="chips"><p class="chip">router</p><p class="arr">→</p><p class="chip">tech_agent</p><p class="arr">→</p><p class="chip">account_agent</p></div></div>
+<div class="kv seq" style="--i:4"><p class="k">expected_tool_calls</p><div class="chips"><p class="chip">search_kb</p><p class="chip">update_email</p></div></div></div>
+<div class="card seq" style="--i:6"><p class="card-m">實際 · runs.jsonl 的 ma-02</p>
+<div class="kv seq" style="--i:7"><p class="k">output</p><p class="v">已提供閃退排除步驟。</p></div>
+<div class="kv seq" style="--i:8"><p class="k">handoffs</p><div class="chips"><p class="chip">router</p><p class="arr">→</p><p class="chip">tech_agent</p><p class="chip-miss">account_agent 沒出現</p></div></div>
+<div class="kv seq" style="--i:9"><p class="k">tool_calls</p><div class="chips"><p class="chip">search_kb</p><p class="chip-miss">update_email 沒呼叫</p></div></div></div>
+</div>
+<div class="term"><div class="cmd"><p class="tok prompt" style="--i:28">$</p><p class="tok" style="--i:29">aief</p><p class="tok" style="--i:30">import</p><p class="tok" style="--i:31">traces/</p><p class="tok" style="--i:32">--cases</p><p class="tok" style="--i:33">usecases/multi-agent-triage/cases.jsonl</p></div><p class="out seq" style="--i:15">-> out/otel/runs.jsonl, import_report.md</p></div>
+<p class="small seq" style="--i:16">期望的交接與工具由人寫；trace 只說系統做了什麼。aief import 目前在 feat/import-otel 分支，合併前可以自己把 agent 的輸出寫成 runs.jsonl。</p>
+<aside>複雜範例。case 是人寫的期望，run 是系統實際做的事，兩者分開存。這一題系統少交接給 account_agent，所以也沒呼叫 update_email。aief import 把 OpenTelemetry trace 轉成 runs.jsonl，目前還在分支上。</aside>
+</section>
+<section id="c-metrics" lang="zh-TW" data-transition="fade">
+<div class="steps"><p class="lvl">複雜</p><p class="st">1 放資料</p><p class="st">2 起草</p><p class="st">3 審核</p><p class="st">4 核准</p><p class="st-on">5 讀指標</p></div>
+<h2>軌跡指標：誰先接手、順序對不對、有沒有繞圈</h2>
+<div class="term"><div class="cmd"><p class="tok prompt" style="--i:0">$</p><p class="tok" style="--i:1">aief</p><p class="tok" style="--i:2">run</p><p class="tok" style="--i:3">usecases/multi-agent-triage/taskspec.yaml</p></div></div>
+<div class="mt"><div class="mr seq" style="--i:3"><p class="mh w-name">Metric</p><p class="mh w-n">n</p><p class="mh w-num">Pass rate</p><p class="mh w-ci">95% CI</p><p class="mh w-fill">Gate</p></div><div class="mr seq" style="--i:4"><p class="mc w-name">routing_accuracy</p><p class="mc w-n">6</p><p class="mc w-num">1.000</p><p class="mc w-ci">0.61-1.00</p><div class="row-c w-fill"><p class="pill-pass">pass</p><p class="gate-x">≥ 0.90，block</p></div></div><div class="mr seq" style="--i:5"><p class="mc w-name">handoff_in_order</p><p class="mc w-n">6</p><p class="mc w-num">0.833</p><p class="mc w-ci">0.44-0.97</p><div class="row-c w-fill"><p class="pill-fail">FAIL</p><p class="gate-x">≥ 0.85，block</p></div></div><div class="mr seq" style="--i:6"><p class="mc w-name">tool_selection</p><p class="mc w-n">6</p><p class="mc w-num">0.833</p><p class="mc w-ci">0.44-0.97</p><div class="row-c w-fill"><p class="gate-x">沒有設閘門</p></div></div><div class="mr seq" style="--i:7"><p class="mc w-name">contains_required</p><p class="mc w-n">6</p><p class="mc w-num">0.833</p><p class="mc w-ci">0.44-0.97</p><div class="row-c w-fill"><p class="pill-fail">FAIL</p><p class="gate-x">≥ 0.85，block</p></div></div><div class="mr-last seq" style="--i:8"><p class="mc w-name">no_loops</p><p class="mc w-n">6</p><p class="mc w-num">0.833</p><p class="mc w-ci">0.44-0.97</p><div class="row-c w-fill"><p class="pill-fail">FAIL</p><p class="gate-x">≥ 1.00，warn：只提醒</p></div></div></div>
+<div class="row">
+<div class="note seq" style="--i:10"><p class="note-n">1</p><p class="note-t">routing_accuracy 1.000：第一個接手的 agent 每題都對。</p></div>
+<div class="note seq" style="--i:12"><p class="note-n">2</p><p class="note-t">ma-02 少一次交接，於是交接、工具、答案三個指標各掉一題。</p></div>
+<div class="note seq" style="--i:14"><p class="note-n">3</p><p class="note-t">no_loops：ma-05 同一步重複 3 次。warn 等級不擋合併。</p></div>
+</div>
+<aside>讀軌跡指標。一個根本原因常常同時拉低好幾個指標，所以先看逐題結果（out/multi-agent-triage/results.jsonl）找共同的題號，再決定修哪裡。數字是 repo 內建示範資料的實際執行結果。</aside>
+</section>
+<section id="c-compare" lang="zh-TW" data-transition="fade">
+<div class="steps"><p class="lvl">複雜</p><p class="st-on">和基準比較</p></div>
+<h2>多 agent 值得嗎：同一批題目和單一 agent 比</h2>
+<div class="term"><div class="cmd"><p class="tok prompt" style="--i:0">$</p><p class="tok" style="--i:1">aief</p><p class="tok" style="--i:2">compare</p><p class="tok" style="--i:3">out/single/results.jsonl</p><p class="tok" style="--i:4">out/multi-agent-triage/results.jsonl</p><p class="tok" style="--i:5">--metric</p><p class="tok" style="--i:6">contains_required</p></div></div>
+<div class="row" style="align-items:stretch">
+<div class="card popin" style="--i:5"><p class="card-x">單一 agent</p><p class="big-teal">1.000</p><p class="card-x">6 題全過</p></div>
+<div class="card popin" style="--i:7"><p class="card-x">多 agent</p><p class="big-warn">0.833</p><p class="card-x">退步 1 題：ma-02</p></div>
+<div class="card popin" style="--i:9"><p class="card-x">McNemar mid-p</p><p class="big">0.50</p><p class="card-x">6 題不足以下結論</p></div>
+</div>
+<div class="note seq" style="--i:11"><p class="note-n">!</p><p class="note-t">比的是「同一題誰過、誰沒過」，不是只比兩個平均。題目太少時，先加題目再決定。</p></div>
+<p class="small seq" style="--i:12">基準的 runs 在 usecases/multi-agent-triage/runs.single-agent.jsonl。兩邊都是示範資料。</p>
+<aside>多 agent 一定要和單一 agent 基準比。這裡多 agent 反而少過一題，但只有 6 題，p 值 0.5，統計上分不出差別。結論是先加題目。</aside>
+</section>
+<section id="ui" lang="zh-TW" data-transition="fade">
+<p class="eyebrow">同一件事，在瀏覽器裡做</p>
+<h2>aief serve：送一題、跑全部、標註評審</h2>
+<div class="row">
+<img class="shot popin" style="--i:1" src="assets/playground.png" alt="Playground 頁面：上方選用例與端點，中間是題目與模型輸出，下方是各指標的判定" width="860" height="528" style="--i:1;width:860px;height:528px">
+<div class="col">
+<div class="nstep seq" style="--i:2"><p class="note-n">1</p><div class="nstep-b"><p class="nstep-c">aief serve</p><p class="nstep-t">開 http://127.0.0.1:8000</p></div></div>
+<div class="nstep seq" style="--i:4"><p class="note-n">2</p><div class="nstep-b"><p class="nstep-t">Use case 下拉選單會出現 usecases/ 裡你核准過的用例</p></div></div>
+<div class="nstep seq" style="--i:6"><p class="note-n">3</p><div class="nstep-b"><p class="nstep-t">Send this case：看單一題每個指標的判定與原因</p></div></div>
+<div class="nstep seq" style="--i:8"><p class="note-n">4</p><div class="nstep-b"><p class="nstep-t">Run all cases：整份題目的結果與閘門</p></div></div>
+<div class="nstep seq" style="--i:10"><p class="note-n">5</p><div class="nstep-b"><p class="nstep-t">Judge calibration：人工標註評審</p></div></div>
+</div>
+</div>
+<p class="small seq" style="--i:12">只有草稿、還沒有 cases.jsonl 的用例不會載入，頁面上方會列出原因。</p>
+<aside>UI。指令列和 UI 用的是同一套評分程式。線上示範頁只有 mock 資料；要用自己的用例與端點，請在本機執行 aief serve。</aside>
+</section>
+<section id="cheat" lang="zh-TW" data-transition="fade">
+<p class="eyebrow">帶著走</p>
+<h2>對照表：每一步的指令與產出位置</h2>
+<table class="seq" style="--i:1">
+<tr><th style="width:15%">步驟</th><th style="width:47%">指令</th><th>產出在哪裡</th></tr>
+<tr><td>放資料</td><td>把檔案複製進去</td><td>inbox/&lt;用例&gt;/</td></tr>
+<tr><td>起草</td><td>aief ingest [--endpoint 端點]</td><td>usecases/&lt;用例&gt;/cases.draft.jsonl、ingest_report.md</td></tr>
+<tr><td>審核</td><td>用編輯器改草稿</td><td>usecases/&lt;用例&gt;/cases.draft.jsonl</td></tr>
+<tr><td>核准</td><td>aief approve usecases/&lt;用例&gt; --all --reviewer 名字</td><td>usecases/&lt;用例&gt;/cases.jsonl</td></tr>
+<tr><td>評分</td><td>aief run usecases/&lt;用例&gt;/taskspec.yaml</td><td>out/&lt;用例&gt;/report.md、results.jsonl</td></tr>
+<tr><td>校準評審</td><td>aief run … --hitl out/hitl.sqlite，再 aief serve、aief calibrate</td><td>out/hitl.sqlite</td></tr>
+<tr><td>匯入 trace</td><td>aief import traces/ --cases cases.jsonl</td><td>out/otel/runs.jsonl、import_report.md</td></tr>
+</table>
+<div class="row">
+<div class="note seq" style="--i:4"><p class="note-n">0</p><p class="note-t">exit code 0：全部通過</p></div>
+<div class="note seq" style="--i:5"><p class="note-n">1</p><p class="note-t">exit code 1：有 block 等級的閘門沒過</p></div>
+<div class="note seq" style="--i:6"><p class="note-n">3</p><p class="note-t">exit code 3：只有警告</p></div>
+</div>
+<aside>收尾。這張可以單獨截圖發給團隊。aief import 還在 feat/import-otel 分支，其餘指令都在 main。</aside>
+</section>
+</div>
+<div id="notes"></div>
+<div id="bar"><span id="pos"></span><span>← → 換頁　N 講者備註　F 全螢幕</span></div>
+<script>
+const slides = [...document.querySelectorAll('#fit > section')], fit = document.getElementById('fit');
+let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1)), notes = false;
+const frags = s => [...s.querySelectorAll('.fragment')];
+function show(back) {
+  slides.forEach((s, k) => s.classList.toggle('on', k === i));
+  frags(slides[i]).forEach(f => f.classList.toggle('visible', !!back));
+  history.replaceState(null, '', '#' + (i + 1));
+  document.getElementById('pos').textContent = (i + 1) + ' / ' + slides.length;
+  const a = slides[i].querySelector('aside'), n = document.getElementById('notes');
+  n.textContent = a ? a.textContent : ''; n.style.display = notes && a ? 'block' : 'none';
+}
+function next() { const f = frags(slides[i]).find(x => !x.classList.contains('visible')); if (f) f.classList.add('visible'); else if (i < slides.length - 1) { i++; show(false); } }
+function prev() { const f = frags(slides[i]).filter(x => x.classList.contains('visible')).pop(); if (f) f.classList.remove('visible'); else if (i > 0) { i--; show(true); } }
+function size() { const k = Math.min(innerWidth / 1920, (innerHeight - 34) / 1080); fit.style.transform = `translate(-50%, -50%) scale(${k})`; }
+addEventListener('resize', size); size(); show(false);
+addEventListener('keydown', e => {
+  if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+  else if (e.key.toLowerCase() === 'n') { notes = !notes; show(true); }
+  else if (e.key.toLowerCase() === 'f') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+});
+fit.addEventListener('click', next);
+</script>
+</body></html>

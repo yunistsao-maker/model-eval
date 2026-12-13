@@ -1,0 +1,13 @@
+<section id="loop" lang="zh-TW" data-transition="fade">
+<p class="eyebrow">每個範例都走同一條路</p>
+<h2>五個步驟：放資料、起草、審核、核准、讀指標</h2>
+<div class="flow"><div class="fbox seq" style="--i:1"><p class="fbox-t">1 放資料</p><p class="fbox-s">inbox/&lt;用例&gt;/</p><p class="fbox-w">人</p></div><p class="farrow seq" style="--i:3">→</p><div class="fbox seq" style="--i:3"><p class="fbox-t">2 起草</p><p class="fbox-s">aief ingest</p><p class="fbox-w">機器</p></div><p class="farrow seq" style="--i:5">→</p><div class="fbox-h seq" style="--i:5"><p class="fbox-t">3 審核</p><p class="fbox-s">cases.draft.jsonl</p><p class="fbox-w">人</p></div><p class="farrow seq" style="--i:7">→</p><div class="fbox-h seq" style="--i:7"><p class="fbox-t">4 核准</p><p class="fbox-s">aief approve</p><p class="fbox-w">人，要署名</p></div><p class="farrow seq" style="--i:9">→</p><div class="fbox seq" style="--i:9"><p class="fbox-t">5 讀指標</p><p class="fbox-s">aief run</p><p class="fbox-w">機器算，人判讀</p></div></div>
+<p class="body seq" style="--i:11">綠色的兩步由人負責。自動產生的只是草稿；有人審過、署名核准，才是 golden dataset。</p>
+<div class="spacer"></div>
+<div class="row">
+<div class="card seq" style="--i:13"><p class="card-t">簡單：差在不需要模型</p><p class="card-x">表格已有答案欄，規則就能對應成題目。</p></div>
+<div class="card seq" style="--i:14"><p class="card-t">中等：差在要模型起草</p><p class="card-x">只有問題時，答案由模型起草、人改寫；評審分數先只告警。</p></div>
+<div class="card seq" style="--i:15"><p class="card-t">複雜：差在還要 trace</p><p class="card-x">agent 的實際行為來自 trace，另外轉成 runs 再評分。</p></div>
+</div>
+<aside>全貌。五個步驟每個範例都一樣，差別只在第 2 步用規則還是模型，以及複雜案例多一份 trace。</aside>
+</section>

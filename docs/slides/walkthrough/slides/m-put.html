@@ -1,0 +1,17 @@
+<section id="m-put" lang="zh-TW" data-transition="fade">
+<div class="steps"><p class="lvl">中等</p><p class="st">1 放資料</p><p class="st-on">2 起草</p><p class="st">3 審核</p><p class="st">4 核准</p><p class="st">5 讀指標</p></div>
+<h2>只有問題、沒有答案：請模型起草</h2>
+<div class="row">
+<div class="col" style="flex:none;width:540px">
+<div class="tree"><div class="node seq" style="--i:1"><p class="fdir">inbox/</p></div><div class="node d1 seq" style="--i:2"><p class="fdir">helpdesk/</p></div><div class="node d2 new" style="--i:3"><p class="fname">questions.csv</p><p class="pill-draft">只有問題</p></div></div>
+<div class="card seq" style="--i:4"><p class="card-m">questions.csv</p><p class="card-x">會議室怎麼預約？</p><p class="card-x">如何申請多一台螢幕？</p></div>
+</div>
+<div class="col">
+<div class="term"><div class="cmd"><p class="tok prompt" style="--i:14">$</p><p class="tok" style="--i:15">aief</p><p class="tok" style="--i:16">ingest</p></div><p class="out-warn seq" style="--i:8">questions.csv has inputs but no expected answer …</p><p class="out-warn seq" style="--i:9">add that column, or pass --endpoint</p></div>
+<div class="term"><div class="cmd"><p class="tok prompt" style="--i:28">$</p><p class="tok" style="--i:29">aief</p><p class="tok" style="--i:30">ingest</p><p class="tok" style="--i:31">--endpoint</p><p class="tok" style="--i:32">claude-haiku</p></div><p class="out seq" style="--i:15">helpdesk: task=qa.open new=2 …</p></div>
+<div class="note seq" style="--i:17"><p class="note-n">!</p><p class="note-t">一題 golden case 一定要有「期望」。規則做不出期望，所以交給模型起草，再由人改。</p></div>
+</div>
+</div>
+<p class="small seq" style="--i:18">端點名稱定義在 config/endpoints.yaml，金鑰只放環境變數。示範輸出以離線 mock 端點產生。</p>
+<aside>中等範例。先不帶 --endpoint 跑一次，工具會說明缺什麼；加上 --endpoint 之後才會請模型起草。加了 --endpoint，原始文字會送到那個模型，注意資料是否可以外送。</aside>
+</section>
