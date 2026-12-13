@@ -97,8 +97,8 @@ main{max-width:1240px;margin:0 auto;padding:20px;display:flex;flex-direction:col
       </details>
   </div>
   <div class="panel">
-      <h2>Regex scorer</h2>
-      <p class="small muted">How <code>regex_extract_match</code> works: pull the answer out of free text, then compare it with the label.</p>
+      <h2>Regex tester</h2>
+      <p class="small muted">A scratchpad for trying a pattern. It does not affect the scoring above and is not applied to any case: each use case is scored by the metrics in its own taskspec. It shows how <code>regex_extract_match</code> works (pull the answer out of free text, then compare it with the label), so you can get a pattern right here and then copy it into a taskspec.</p>
       <div class="row">
         <label class="f" style="flex:2">Pattern<input type="text" id="rx-pattern" class="mono" value="(?i)\b(yes|no)\b"></label>
         <label class="f">Expected label<input type="text" id="rx-expected" value="yes"></label>
