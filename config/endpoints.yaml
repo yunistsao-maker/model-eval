@@ -1,0 +1,50 @@
+# Model endpoints for the system under test and for judges.
+# No secrets here: `api_key_env` is the NAME of an environment variable. Cloud SDKs use their own
+# credential chains (AWS role/profile, Entra ID, Google ADC). Model ids change often: confirm each id
+# in your own account before relying on it, and pin exact ids for judges so scores stay comparable.
+
+endpoints:
+  # --- AWS: Amazon Bedrock (Converse API) --------------------------------------
+  bedrock-haiku:
+    provider: bedrock
+    region: us-east-1
+    model: us.anthropic.claude-haiku-4-5-20251001-v1:0     # inference profile id
+    temperature: 0
+    max_tokens: 1024
+    # price_in_per_mtok: <USD per 1M input tokens>         # fill in to get the cost column
+    # price_out_per_mtok: <USD per 1M output tokens>
+
+  bedrock-sonnet-judge:
+    provider: bedrock
+    region: us-east-1
+    model: us.anthropic.claude-sonnet-4-6
+    temperature: 0
+    max_tokens: 1024
+
+  # --- Azure: Azure OpenAI / Microsoft Foundry models (v1 chat completions) ----
+  azure-gpt:
+    provider: azure_openai
+    base_url: https://YOUR-RESOURCE.openai.azure.com/openai/v1
+    model: YOUR-DEPLOYMENT-NAME
+    api_key_env: AZURE_OPENAI_API_KEY      # or `auth: entra` for keyless (pip install azure-identity)
+    max_tokens_param: max_completion_tokens
+    temperature: null                      # some reasoning models reject temperature; null omits it
+    max_tokens: 1024
+
+  # --- Google Cloud: Gemini Enterprise Agent Platform (formerly Vertex AI) -----
+  vertex-gemini:
+    provider: vertex
+    project: YOUR-GCP-PROJECT
+    region: global                         # `global` gives no data-residency guarantee; pick a region if you need one
+    model: gemini-3.5-flash
+    temperature: 0
+    max_tokens: 1024
+
+  # --- Any OpenAI-compatible serverless or self-hosted endpoint ----------------
+  local-vllm:
+    provider: openai_compat
+    base_url: http://localhost:8001/v1
+    model: your-model-name
+    auth: none
+    temperature: 0
+    max_tokens: 1024

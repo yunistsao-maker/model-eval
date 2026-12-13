@@ -1,0 +1,40 @@
+# Copy to .gitlab-ci.yml (works on self-managed GitLab with a Python runner image).
+# Exit codes from `aief run`: 0 = all gates pass, 1 = a block-level gate failed, 3 = only warn-level gates failed.
+stages: [test, eval, calibrate]
+
+default:
+  image: python:3.12-slim
+  before_script:
+    - pip install -e ".[dev]"
+
+unit:
+  stage: test
+  script: pytest -q --junitxml=junit-unit.xml
+  artifacts: {reports: {junit: junit-unit.xml}}
+
+# One job per use case. Merge requests run the deterministic gates; judges only warn until calibrated.
+.eval:
+  stage: eval
+  script:
+    - aief validate usecases/$USECASE/taskspec.yaml
+    - aief run usecases/$USECASE/taskspec.yaml --endpoint "$EVAL_ENDPOINT" --out out/$USECASE --hitl "$HITL_DB"
+    - aief export usecases/$USECASE/taskspec.yaml --runs out/$USECASE/runs.jsonl --out out/$USECASE/export
+  allow_failure: {exit_codes: 3}          # warnings show amber and do not block the merge
+  artifacts:
+    when: always
+    paths: [out/]
+    reports: {junit: out/$USECASE/junit.xml}
+  variables:
+    EVAL_ENDPOINT: mock                    # e.g. bedrock-haiku; authenticate with GitLab OIDC -> cloud role, never static keys
+    HITL_DB: out/hitl.sqlite               # in production, mount a shared volume or use a database so labels persist
+
+eval:binary-escalation: {extends: .eval, variables: {USECASE: binary-escalation}}
+eval:rag-kb-qa:         {extends: .eval, variables: {USECASE: rag-kb-qa}}
+eval:agent-it-ops:      {extends: .eval, variables: {USECASE: agent-it-ops}}
+
+# Nightly: report which judges have earned the right to block.
+judge-calibration:
+  stage: calibrate
+  rules: [{if: '$CI_PIPELINE_SOURCE == "schedule"'}]
+  script: aief calibrate --db "$HITL_DB"
+  allow_failure: {exit_codes: 3}

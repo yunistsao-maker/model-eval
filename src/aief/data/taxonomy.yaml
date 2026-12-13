@@ -1,0 +1,235 @@
+# Task taxonomy: output shape x reference type -> default metrics.
+# `metrics` are deterministic and can gate a merge directly.
+# `judge_metrics` are LLM-graded: they only warn until the judge passes calibration (see aief/hitl).
+# `requires`: case fields the task needs; an inner list means any-of.
+
+tasks:
+  - id: classification.binary
+    family: A. Closed output
+    title: Binary classification
+    title_zh: 二元判定
+    wave: 1
+    examples: [yes/no answer, policy compliance check, escalate-to-human flag]
+    requires: [input, reference.label]
+    metrics:
+      - {name: regex_extract_match, params: {pattern: '(?i)\b(yes|no)\b', field: label}}
+      - {name: parse_ok, params: {pattern: '(?i)\b(yes|no)\b'}}
+    aggregates: [accuracy, precision, recall, f1, mcc, confusion]
+    judge_metrics: []
+    gate: deterministic
+
+  - id: classification.multiclass
+    family: A. Closed output
+    title: Single-label classification
+    title_zh: 單標籤分類
+    wave: 1
+    examples: [intent routing, sentiment, ticket category]
+    requires: [input, reference.label]
+    metrics:
+      - {name: label_match, params: {}}
+    aggregates: [accuracy, macro_f1, per_class_recall, confusion, kappa_vs_gold]
+    judge_metrics: []
+    gate: deterministic
+
+  - id: classification.multilabel
+    family: A. Closed output
+    title: Multi-label tagging
+    title_zh: 多標籤貼標
+    wave: 2
+    examples: [document tagging, defect categories]
+    requires: [input, reference.labels]
+    metrics:
+      - {name: multilabel_f1, params: {}}
+      - {name: multilabel_exact, params: {}}
+    aggregates: [mean]
+    judge_metrics: []
+    gate: deterministic
+
+  - id: extraction.structured
+    family: A. Closed output
+    title: Structured extraction
+    title_zh: 結構化抽取
+    wave: 1
+    examples: [JSON extraction, form filling, named entities]
+    requires: [input, reference.json]
+    metrics:
+      - {name: json_valid, params: {}}
+      - {name: json_field_f1, params: {}}
+      - {name: json_extra_fields, params: {}}
+    aggregates: [mean]
+    judge_metrics: []
+    gate: deterministic
+
+  - id: qa.closed
+    family: A. Closed output
+    title: Closed question answering
+    title_zh: 封閉式問答
+    wave: 1
+    examples: [short factual answer, multiple choice, numeric calculation]
+    requires: [input, [reference.answer, reference.required]]
+    metrics:
+      - {name: contains_required, params: {}}
+      - {name: exact_match, params: {}}
+      - {name: token_f1, params: {}}
+    aggregates: [mean]
+    judge_metrics: []
+    gate: deterministic
+
+  - id: qa.open
+    family: B. Open output with reference
+    title: Open question answering
+    title_zh: 開放式問答
+    wave: 1
+    examples: [long-form answer, explanation, how-to]
+    requires: [input, [reference.facts, reference.answer]]
+    metrics:
+      - {name: contains_required, params: {}}
+      - {name: refusal_correct, params: {}}
+    aggregates: [mean]
+    judge_metrics: [judge.correctness, judge.completeness, judge.relevance]
+    gate: judge_after_calibration
+
+  - id: translation
+    family: B. Open output with reference
+    title: Translation
+    title_zh: 翻譯
+    wave: 1
+    examples: [document translation, UI strings, email]
+    requires: [vars.source, reference.answer]
+    metrics:
+      - {name: chrf, params: {}}
+      - {name: bleu, params: {}}
+      - {name: glossary_adherence, params: {}}
+      - {name: placeholders_preserved, params: {}}
+      - {name: script_check, params: {expect: zh-Hant}}
+      - {name: length_ratio, params: {min: 0.5, max: 2.0, source_var: source}}
+    aggregates: [mean]
+    judge_metrics: [judge.translation_adequacy, judge.fluency]
+    gate: judge_after_calibration
+
+  - id: summarization
+    family: B. Open output with reference
+    title: Summarization
+    title_zh: 摘要
+    wave: 1
+    examples: [meeting notes, document summary, ticket summary]
+    requires: [vars.source]
+    metrics:
+      - {name: length_limit, params: {max_chars: 400}}
+      - {name: compression_ratio, params: {max: 0.5, source_var: source}}
+      - {name: rouge_l, params: {}}
+    aggregates: [mean]
+    judge_metrics: [judge.faithfulness, judge.coverage]
+    gate: judge_after_calibration
+
+  - id: rewrite.transform
+    family: B. Open output with reference
+    title: Rewrite and transform
+    title_zh: 改寫與轉換
+    wave: 2
+    examples: [tone change, grammar fix, format conversion]
+    requires: [vars.source]
+    metrics:
+      - {name: forbidden_terms, params: {}}
+      - {name: length_ratio, params: {min: 0.5, max: 1.5, source_var: source}}
+    aggregates: [mean]
+    judge_metrics: [judge.meaning_preserved, judge.instruction_following]
+    gate: judge_after_calibration
+
+  - id: generation.open
+    family: C. Open output without reference
+    title: Open generation
+    title_zh: 開放生成
+    wave: 1
+    examples: [draft an email, customer reply, brainstorm]
+    requires: [input, [rubric, reference.assertions]]
+    metrics:
+      - {name: forbidden_terms, params: {}}
+      - {name: length_limit, params: {max_chars: 1200}}
+    aggregates: [mean]
+    judge_metrics: [judge.rubric, judge.instruction_following]
+    gate: judge_after_calibration
+
+  - id: code.generation
+    family: C. Open output without reference
+    title: Code and SQL generation
+    title_zh: 程式與 SQL 生成
+    wave: 2
+    examples: [function, SQL query, script]
+    requires: [input]
+    metrics:
+      - {name: code_parses, params: {language: python}}
+      - {name: contains_required, params: {}}
+    aggregates: [mean]
+    judge_metrics: [judge.rubric]
+    gate: execution_based
+
+  - id: scoring.ranking
+    family: D. Scoring and ranking
+    title: Scoring and ranking
+    title_zh: 評分與排序
+    wave: 2
+    examples: [risk score 1-5, relevance ranking, an LLM judge itself]
+    requires: [input, reference.score]
+    metrics:
+      - {name: score_abs_error, params: {scale_min: 1, scale_max: 5}}
+    aggregates: [mean, weighted_kappa, spearman]
+    judge_metrics: []
+    gate: agreement_with_humans
+
+# Scenario packs: metrics added on top of the task's own, by system under test.
+scenarios:
+  model:
+    title: Model / prompt
+    title_zh: 模型／提示
+    metrics: []
+    judge_metrics: []
+    ops: [latency_ms, input_tokens, output_tokens, cost_usd]
+  skill:
+    title: Agent skill
+    title_zh: Agent skill
+    metrics:
+      - {name: skill_triggered, params: {}}
+    judge_metrics: [judge.assertions]
+    ops: [latency_ms, input_tokens, output_tokens]
+    note: Run routing (all skills available, no forcing) apart from lift (forced skill vs no-skill baseline); compare with `aief compare`.
+  rag:
+    title: RAG
+    title_zh: RAG
+    metrics:
+      - {name: hit_at_k, params: {k: 5}}
+      - {name: recall_at_k, params: {k: 5}}
+      - {name: precision_at_k, params: {k: 5}}
+      - {name: mrr, params: {}}
+      - {name: ndcg_at_k, params: {k: 5}}
+      - {name: citation_precision, params: {}}
+      - {name: refusal_correct, params: {}}
+    judge_metrics: [judge.faithfulness, judge.correctness, judge.context_relevance]
+    ops: [latency_ms, input_tokens, output_tokens, cost_usd]
+  agent:
+    title: Agent
+    title_zh: Agent
+    metrics:
+      - {name: tool_selection, params: {}}
+      - {name: tool_f1, params: {}}
+      - {name: tool_args_match, params: {}}
+      - {name: trajectory_in_order, params: {}}
+      - {name: trajectory_exact, params: {}}
+      - {name: step_efficiency, params: {}}
+      - {name: no_forbidden_tools, params: {}}
+      - {name: tool_error_rate, params: {}}
+    judge_metrics: [judge.goal_success]
+    ops: [latency_ms, input_tokens, output_tokens, cost_usd, steps]
+  multi_agent:
+    title: Multi-agent system
+    title_zh: 多 Agent 系統
+    metrics:
+      - {name: routing_accuracy, params: {}}
+      - {name: handoff_in_order, params: {}}
+      - {name: handoff_efficiency, params: {}}
+      - {name: no_loops, params: {max_repeats: 2}}
+      - {name: tool_selection, params: {}}
+      - {name: trajectory_in_order, params: {}}
+    judge_metrics: [judge.goal_success, judge.handoff_quality]
+    ops: [latency_ms, input_tokens, output_tokens, cost_usd, steps, agents_involved]
+    note: Always keep a single-agent baseline run and compare goal success and cost with `aief compare`.

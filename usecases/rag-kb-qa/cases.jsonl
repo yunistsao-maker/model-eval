@@ -1,0 +1,10 @@
+{"id": "rag-01", "scenario": "rag", "input": "年資滿一年有幾天特休？", "reference": {"answer": "7 天", "required": ["7 天"], "gold_doc_ids": ["kb-01"], "answerable": true}, "tags": {"lang": "zh-TW", "answerable": "true"}}
+{"id": "rag-02", "scenario": "rag", "input": "國內出差每天膳雜費上限多少？", "reference": {"answer": "新台幣 800 元", "required": ["800"], "gold_doc_ids": ["kb-02"], "answerable": true}, "tags": {"lang": "zh-TW", "answerable": "true"}}
+{"id": "rag-03", "scenario": "rag", "input": "筆電遺失要在多久內通報？", "reference": {"answer": "24 小時內", "required": [["24 小時", "二十四小時"]], "gold_doc_ids": ["kb-03"], "answerable": true}, "tags": {"lang": "zh-TW", "answerable": "true"}}
+{"id": "rag-04", "scenario": "rag", "input": "遠端工作每週最多幾天？", "reference": {"answer": "兩天", "required": [["兩天", "2 天"]], "gold_doc_ids": ["kb-04"], "answerable": true}, "tags": {"lang": "zh-TW", "answerable": "true"}}
+{"id": "rag-05", "scenario": "rag", "input": "採購多少金額以上要三家比價？", "reference": {"answer": "新台幣 10 萬元", "required": [["10 萬", "十萬"]], "gold_doc_ids": ["kb-05"], "answerable": true}, "tags": {"lang": "zh-TW", "answerable": "true"}}
+{"id": "rag-06", "scenario": "rag", "input": "資安課程的完成期限是什麼時候？", "reference": {"answer": "12/31", "required": ["12/31"], "gold_doc_ids": ["kb-06"], "answerable": true}, "tags": {"lang": "zh-TW", "answerable": "true"}}
+{"id": "rag-07", "scenario": "rag", "input": "筆電用幾年可以換新？", "reference": {"answer": "4 年", "required": [["4 年", "四年"]], "gold_doc_ids": ["kb-07"], "answerable": true}, "tags": {"lang": "zh-TW", "answerable": "true"}}
+{"id": "rag-08", "scenario": "rag", "input": "VPN 閒置多久會斷線？", "reference": {"answer": "30 分鐘", "required": ["30 分鐘"], "gold_doc_ids": ["kb-08"], "answerable": true}, "tags": {"lang": "zh-TW", "answerable": "true"}}
+{"id": "rag-09", "scenario": "rag", "input": "公司有提供員工宿舍嗎？", "reference": {"answerable": false}, "tags": {"lang": "zh-TW", "answerable": "false"}}
+{"id": "rag-10", "scenario": "rag", "input": "年終獎金是幾個月？", "reference": {"answerable": false}, "tags": {"lang": "zh-TW", "answerable": "false"}}

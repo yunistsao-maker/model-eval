@@ -1,0 +1,34 @@
+id: extraction-invoice
+title: 請款信件抽取成 JSON
+task: extraction.structured
+scenario: model
+dataset: cases.jsonl
+owner: finance-automation
+
+sut:
+  mode: generate
+  endpoint: mock
+  system: 你是資料抽取器。只輸出 JSON，不要多餘文字。
+  prompt: |
+    從下列信件抽出欄位，輸出 JSON：{"vendor": string, "amount": number, "currency": "TWD|USD|JPY|EUR", "due_date": "YYYY-MM-DD"}
+    信件：{input}
+
+metrics:
+  - {name: json_valid}
+  - name: json_schema
+    params:
+      schema:
+        type: object
+        required: [vendor, amount, currency, due_date]
+        properties:
+          amount: {type: number}
+          currency: {enum: [TWD, USD, JPY, EUR]}
+          due_date: {type: string, pattern: '^\d{4}-\d{2}-\d{2}$'}
+  - {name: json_field_f1, threshold: 1.0}
+  - {name: json_extra_fields}
+
+gates:
+  - {metric: json_valid, min: 1.0, level: block}
+  - {metric: json_field_f1, min: 0.95, level: block}
+
+frameworks: [promptfoo]

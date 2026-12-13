@@ -1,0 +1,29 @@
+id: translation-en-zhtw
+title: 英文翻繁體中文（含術語表與佔位符）
+task: translation
+scenario: model
+dataset: cases.jsonl
+owner: localization
+
+sut:
+  mode: generate
+  endpoint: mock
+  system: 你是專業技術譯者。把英文翻成台灣慣用的繁體中文；保留佔位符、HTML 標籤與網址，不要翻譯它們。
+  prompt: |
+    術語表：wafer=晶圓, yield=良率, lot=批次, recipe=製程配方, tool=機台, downtime=停機時間
+    原文：{source}
+    只輸出譯文。
+
+# metrics omitted -> chrf, bleu, glossary_adherence, placeholders_preserved, script_check, length_ratio
+
+judges:
+  - {name: judge.translation_adequacy, endpoint: mock}
+
+gates:
+  - {metric: placeholders_preserved, min: 1.0, level: block}
+  - {metric: glossary_adherence, min: 0.95, level: block}
+  - {metric: script_check, min: 1.0, level: block}
+  - {metric: chrf, min: 0.50, level: warn}
+  - {metric: judge.translation_adequacy, min: 0.90, level: block}
+
+frameworks: [promptfoo, vertex, azure]

@@ -1,0 +1,34 @@
+id: multi-agent-triage
+title: 多 Agent 客服分流（router + 專責 agent）
+task: qa.closed
+scenario: multi_agent
+dataset: cases.jsonl
+owner: support-platform
+
+sut:
+  mode: precomputed
+  runs: runs.jsonl           # handoffs = agents in the order they took over; each tool call carries `agent`
+
+metrics:
+  - {name: routing_accuracy}
+  - {name: handoff_in_order}
+  - {name: handoff_efficiency}
+  - {name: no_loops, params: {max_repeats: 2}}
+  - {name: tool_selection}
+  - {name: trajectory_in_order}
+  - {name: contains_required}
+
+judges:
+  - {name: judge.goal_success, endpoint: mock}
+  - {name: judge.handoff_quality, endpoint: mock}
+
+gates:
+  - {metric: routing_accuracy, min: 0.90, level: block}
+  - {metric: handoff_in_order, min: 0.85, level: block}
+  - {metric: no_loops, min: 1.0, level: warn}
+  - {metric: contains_required, min: 0.85, level: block}
+
+frameworks: [strands, adk, mlflow]
+# Always compare with a single-agent baseline on the same cases:
+#   aief run usecases/multi-agent-triage/taskspec.yaml --runs usecases/multi-agent-triage/runs.single-agent.jsonl --out out/single
+#   aief compare out/single/results.jsonl out/multi-agent-triage/results.jsonl --metric contains_required

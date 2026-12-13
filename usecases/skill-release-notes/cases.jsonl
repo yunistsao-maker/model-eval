@@ -1,0 +1,6 @@
+{"id": "sk-01", "scenario": "agent", "input": "幫我把這週合併的 PR 整理成 release notes。", "reference": {"expected_skill": "release-notes", "should_trigger": true, "assertions": ["輸出包含「新功能」與「修正」兩個段落", "每一項都附上 PR 編號"], "required": ["#"]}, "tags": {"kind": "positive"}}
+{"id": "sk-02", "scenario": "agent", "input": "write the changelog for v2.4.0 from these commits", "reference": {"expected_skill": "release-notes", "should_trigger": true, "assertions": ["輸出包含版本號 v2.4.0", "每一項都附上 PR 編號"], "required": ["#"]}, "tags": {"kind": "positive"}}
+{"id": "sk-03", "scenario": "agent", "input": "我們要發版了，幫我準備對外公告的更新說明。", "reference": {"expected_skill": "release-notes", "should_trigger": true, "assertions": ["輸出包含「新功能」與「修正」兩個段落"], "required": ["#"]}, "tags": {"kind": "positive"}}
+{"id": "sk-04", "scenario": "agent", "input": "把 #812 #815 #820 寫成發版說明，要有破壞性變更的提醒。", "reference": {"expected_skill": "release-notes", "should_trigger": true, "assertions": ["輸出包含「破壞性變更」段落", "每一項都附上 PR 編號"], "required": ["#"]}, "tags": {"kind": "positive"}}
+{"id": "sk-05", "scenario": "agent", "input": "幫我 review 這個 PR 的程式碼。", "reference": {"should_trigger": false}, "tags": {"kind": "negative"}}
+{"id": "sk-06", "scenario": "agent", "input": "把這份會議記錄摘要成三點。", "reference": {"should_trigger": false}, "tags": {"kind": "negative"}}

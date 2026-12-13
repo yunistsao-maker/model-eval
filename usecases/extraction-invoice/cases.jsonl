@@ -1,0 +1,6 @@
+{"id": "inv-01", "input": "宏遠材料來信：本期貨款新台幣 128,400 元，請於 2027-01-15 前付款。", "reference": {"json": {"vendor": "宏遠材料", "amount": 128400, "currency": "TWD", "due_date": "2027-01-15"}}, "tags": {"lang": "zh-TW"}}
+{"id": "inv-02", "input": "Invoice from Northwind Parts: USD 3,950.00 due on 2027-02-01.", "reference": {"json": {"vendor": "Northwind Parts", "amount": 3950, "currency": "USD", "due_date": "2027-02-01"}}, "tags": {"lang": "en"}}
+{"id": "inv-03", "input": "景碩精密請款：JPY 880,000，付款期限 2027-01-31。", "reference": {"json": {"vendor": "景碩精密", "amount": 880000, "currency": "JPY", "due_date": "2027-01-31"}}, "tags": {"lang": "zh-TW"}}
+{"id": "inv-04", "input": "供應商「立揚化工」通知：應付金額 TWD 56,000，到期日 2026-12-28。", "reference": {"json": {"vendor": "立揚化工", "amount": 56000, "currency": "TWD", "due_date": "2026-12-28"}}, "tags": {"lang": "zh-TW"}}
+{"id": "inv-05", "input": "Contoso Logistics billed EUR 1,275.50, payable by 2027-03-10.", "reference": {"json": {"vendor": "Contoso Logistics", "amount": 1275.5, "currency": "EUR", "due_date": "2027-03-10"}}, "tags": {"lang": "en"}}
+{"id": "inv-06", "input": "東昇包材：12 月運費新台幣 9,800 元，2027-01-05 前匯款。", "reference": {"json": {"vendor": "東昇包材", "amount": 9800, "currency": "TWD", "due_date": "2027-01-05"}}, "tags": {"lang": "zh-TW"}}

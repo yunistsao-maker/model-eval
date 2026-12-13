@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI app eval workbench</title>
+<meta name="claude:search" content="A workbench for evaluating LLM applications. Send a sample to a configurable model endpoint and see its metric scores, browse golden dataset formats, compare evaluation frameworks side by side, and calibrate an LLM judge against human labels with Cohen's kappa. A tabbed developer tool with tables and code panels.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a top bar with five views; each view is a column of bordered panels on a cool grey-green ground. */
+:root{--bg:#f4f6f3;--surface:#fff;--ink:#18211e;--muted:#5d6a64;--line:#d6dcd7;--accent:#0a6a66;--accent-ink:#fff;--soft:#e7efec;--good:#26734d;--warn:#a05e00;--bad:#b3261e;
+ --sans:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111615;--surface:#191f1d;--ink:#e4eae7;--muted:#98a59f;--line:#2b3431;--accent:#5fc9bf;--accent-ink:#06201e;--soft:#20302d;--good:#6fcf97;--warn:#e2a03f;--bad:#f2857d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#111615;--surface:#191f1d;--ink:#e4eae7;--muted:#98a59f;--line:#2b3431;--accent:#5fc9bf;--accent-ink:#06201e;--soft:#20302d;--good:#6fcf97;--warn:#e2a03f;--bad:#f2857d}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}
+h1,h2,h3{text-wrap:balance;margin:0;font-weight:600}h2{font-size:17px}h3{font-size:14px}p{margin:0}
+button,select,input,textarea{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+code,pre,.mono{font-family:var(--mono);font-size:12.5px}.muted{color:var(--muted)}.small{font-size:13px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);min-width:150px}
+select,input[type=text],input[type=number],textarea{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:7px 9px;width:100%}
+textarea{font-family:var(--mono);font-size:12.5px;line-height:1.5;resize:vertical}
+.btn{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);border-radius:4px;padding:7px 14px;font-weight:500;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--muted);white-space:nowrap}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+pre{margin:0;background:var(--soft);border-radius:4px;padding:12px;overflow:auto;max-height:420px;white-space:pre}
+.chip{display:inline-block;border-radius:3px;padding:1px 7px;font-size:12px;font-weight:500;border:1px solid currentColor;white-space:nowrap}
+.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}.note{border-left:3px solid var(--warn);padding:6px 10px;background:var(--soft);font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--surface);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+header h1{font-size:16px;letter-spacing:.01em}nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{padding:6px 12px;border-radius:4px;color:var(--muted);text-decoration:none;font-weight:500;font-size:14px}
+nav a[aria-current=page]{background:var(--soft);color:var(--accent)}#mode{margin-left:auto}
+main{max-width:1240px;margin:0 auto;padding:20px;display:flex;flex-direction:column;gap:16px}
+.view{display:none;flex-direction:column;gap:16px}.view.on{display:flex}.lead{max-width:72ch}
+</style>
+<header>
+  <h1>AI app eval workbench</h1>
+  <nav id="nav">
+    <a href="#playground">Playground</a><a href="#datasets">Golden datasets</a><a href="#frameworks">Frameworks</a>
+    <a href="#calibration">Judge calibration</a><a href="#catalog">Tasks and metrics</a>
+  </nav>
+  <span id="mode" class="chip muted">loading</span>
+</header>
+<main>
+<div id="banner" class="note" hidden></div>
+
+<!-- ============ PLAYGROUND ============ -->
+<style>
+#caselist{display:flex;flex-wrap:wrap;gap:6px}#caselist button{font-family:var(--mono);font-size:12px;padding:3px 8px;border:1px solid var(--line);border-radius:3px;background:transparent;cursor:pointer}
+#caselist button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#out{white-space:pre-wrap;max-height:220px}
+</style>
+<section class="view" id="v-playground">
+  <p class="lead muted">Pick a use case and a model endpoint, send one case, and see every metric for it. Then run the whole golden set to get the gate decision.</p>
+  <div class="panel">
+    <div class="row">
+      <label class="f" style="flex:2">Use case<select id="pg-usecase"></select></label>
+      <label class="f" style="flex:1">Model endpoint<select id="pg-endpoint"></select></label>
+      <button class="btn" id="pg-send">Send this case</button>
+      <button class="btn ghost" id="pg-runall">Run all cases</button>
+    </div>
+    <div><span class="small muted">Cases</span><div id="caselist"></div></div>
+    <div class="grid2">
+      <label class="f">Case (JSON, editable)<textarea id="pg-case" rows="11" spellcheck="false"></textarea></label>
+      <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+        <label class="f">Prompt sent to the model<pre id="pg-prompt" style="max-height:120px;white-space:pre-wrap"></pre></label>
+        <label class="f">Model output<pre id="out">Send a case to see the output.</pre></label>
+        <div id="pg-usage" class="small muted"></div>
+      </div>
+    </div>
+    <div class="scroll"><table id="pg-results"></table></div>
+  </div>
+  <div class="panel" id="pg-summary" hidden></div>
+  <div class="panel">
+      <h2>Endpoints</h2>
+      <p class="small muted">Defined in <code>config/endpoints.yaml</code>. Keys stay in environment variables on the server; this page only ever sees the variable name.</p>
+      <div class="scroll"><table id="ep-table"></table></div>
+      <details id="ep-add"><summary class="small">Add an endpoint for this session</summary>
+        <div class="row" style="margin-top:10px">
+          <label class="f">Name<input type="text" id="ep-name" placeholder="bedrock-nova"></label>
+          <label class="f">Provider<select id="ep-provider"><option>bedrock</option><option>azure_openai</option><option>vertex</option><option>openai_compat</option></select></label>
+          <label class="f">Model or deployment<input type="text" id="ep-model"></label>
+          <label class="f">Region or location<input type="text" id="ep-region" placeholder="us-east-1"></label>
+          <label class="f" style="flex:2">Base URL (Azure, OpenAI-compatible)<input type="text" id="ep-url"></label>
+          <label class="f">Key variable name<input type="text" id="ep-key" placeholder="AZURE_OPENAI_API_KEY"></label>
+          <label class="f">GCP project<input type="text" id="ep-project"></label>
+          <button class="btn ghost" id="ep-save">Add endpoint</button>
+        </div><p id="ep-msg" class="small muted"></p>
+      </details>
+  </div>
+  <div class="panel">
+      <h2>Regex scorer</h2>
+      <p class="small muted">How <code>regex_extract_match</code> works: pull the answer out of free text, then compare it with the label.</p>
+      <div class="row">
+        <label class="f" style="flex:2">Pattern<input type="text" id="rx-pattern" class="mono" value="(?i)\b(yes|no)\b"></label>
+        <label class="f">Expected label<input type="text" id="rx-expected" value="yes"></label>
+        <label class="f">Use<select id="rx-which"><option>last</option><option>first</option></select></label>
+      </div>
+      <label class="f">Model output<textarea id="rx-text" rows="3">這則訊息提到重複扣款與申訴，屬於客訴。
+Answer: Yes</textarea></label>
+      <div id="rx-result" class="small"></div>
+  </div>
+</section>
+
+<!-- ============ DATASETS ============ -->
+<style>.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}.three>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}.tabs button{border:1px solid var(--line);background:transparent;border-radius:3px;padding:3px 9px;font-size:12.5px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--soft);color:var(--accent);border-color:var(--accent)}</style>
+<section class="view" id="v-datasets">
+  <p class="lead muted">A golden dataset is a file of cases. A case holds what you expect; a run holds what the system did; a result is one score. Keeping them apart lets many tools grade the same answers.</p>
+  <div class="panel">
+    <div class="row"><label class="f" style="flex:1;max-width:520px">Use case<select id="ds-usecase"></select></label><div id="ds-needs" class="small"></div></div>
+    <div class="three">
+      <div><h3>1. Case <span class="muted">cases.jsonl, written by you</span></h3><pre id="ds-case"></pre></div>
+      <div><h3>2. Run <span class="muted">runs.jsonl, written by the system</span></h3><pre id="ds-run"></pre></div>
+      <div><h3>3. Result <span class="muted">results.jsonl, written by a scorer</span></h3><pre id="ds-result"></pre></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <h2>Which field unlocks which metric</h2>
+      <div class="scroll"><table id="ds-fields"></table></div>
+    </div>
+    <div class="panel">
+      <h2>Check your own cases</h2>
+      <p class="small muted">Paste JSONL, one case per line. The check confirms each case carries what the selected task needs.</p>
+      <textarea id="ds-paste" rows="8" spellcheck="false"></textarea>
+      <div class="row"><button class="btn" id="ds-validate">Validate</button><span id="ds-vsummary" class="small"></span></div>
+      <div class="scroll"><table id="ds-problems"></table></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>The same cases in each framework's own format</h2>
+    <p class="small muted" id="ds-native-note"></p>
+    <div class="tabs" id="ds-fw"></div><div class="tabs" id="ds-file"></div>
+    <pre id="ds-native"></pre>
+  </div>
+</section>
+
+<!-- ============ FRAMEWORKS ============ -->
+<style>#fw-matrix td:nth-child(n+3):nth-child(-n+7){text-align:center}.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}.side>div{display:flex;flex-direction:column;gap:8px;min-width:0}</style>
+<section class="view" id="v-frameworks">
+  <p class="lead muted">One taskspec and one case file export to nine tools. Compare what each covers, then read the generated config for two of them next to each other.</p>
+  <div class="panel"><h2>What each tool covers</h2><div class="scroll"><table id="fw-matrix"></table></div></div>
+  <div class="panel"><h2>Which tool for which scenario</h2><div class="scroll"><table id="fw-pick"></table></div></div>
+  <div class="panel">
+    <h2>Generated config, side by side</h2>
+    <div class="row"><label class="f" style="flex:2">Use case<select id="fw-usecase"></select></label>
+      <label class="f" style="flex:1">Left<select id="fw-a"></select></label><label class="f" style="flex:1">Right<select id="fw-b"></select></label></div>
+    <p class="small muted" id="fw-note"></p>
+    <div class="side"><div><div class="tabs" id="fw-a-files"></div><pre id="fw-a-code"></pre><p class="small muted" id="fw-a-run"></p></div>
+      <div><div class="tabs" id="fw-b-files"></div><pre id="fw-b-code"></pre><p class="small muted" id="fw-b-run"></p></div></div>
+    <h3>How this use case's metrics map to native metrics</h3>
+    <div class="scroll"><table id="fw-map"></table></div>
+  </div>
+</section>
+
+<!-- ============ CALIBRATION ============ -->
+<style>.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.tile{border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.tile b{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}.tile span{font-size:12.5px;color:var(--muted)}
+#cal-decision{border-left:4px solid var(--warn);padding:10px 14px;background:var(--soft);border-radius:0 4px 4px 0}#cal-decision.ok{border-color:var(--good)}
+#cal-decision ul{margin:6px 0 0;padding-left:18px;font-size:13px}.cm td,.cm th{text-align:center;border:1px solid var(--line)}.cm td{font-size:18px;font-variant-numeric:tabular-nums}
+.qa{display:grid;gap:8px}.qa div{background:var(--soft);border-radius:4px;padding:8px 10px;white-space:pre-wrap;font-size:14px}.qa span{display:block;font-size:12px;color:var(--muted)}</style>
+<section class="view" id="v-calibration">
+  <p class="lead muted">An LLM judge is an instrument that has to be checked. Reviewers label a blind, balanced sample; the judge may block merges only when its agreement with them (kappa), its pass rate on good answers (TPR) and its catch rate on bad ones (TNR) all clear the bar.</p>
+  <div class="panel">
+    <div class="row">
+      <label class="f" style="flex:2">Judge<select id="cal-metric"></select></label>
+      <label class="f">Reviewer name<input type="text" id="cal-who" value="me"></label>
+      <label class="f" style="min-width:90px">Min kappa<input type="number" id="cal-k" value="0.6" step="0.05" min="0" max="1"></label>
+      <label class="f" style="min-width:90px">Min TNR<input type="number" id="cal-tnr" value="0.7" step="0.05" min="0" max="1"></label>
+      <label class="f" style="min-width:90px">Min TPR<input type="number" id="cal-tpr" value="0.8" step="0.05" min="0" max="1"></label>
+      <label class="f" style="min-width:90px">Min items<input type="number" id="cal-n" value="30" step="5" min="5"></label>
+    </div>
+    <div id="cal-decision"></div>
+    <div class="tiles" id="cal-tiles"></div>
+    <div class="grid2">
+      <div><h3>Human consensus against judge</h3><div class="scroll"><table class="cm" id="cal-cm" style="margin-top:8px"></table></div><p class="small muted" id="cal-corrected" style="margin-top:8px"></p></div>
+      <div><h3>How to read kappa</h3><table class="small" style="margin-top:8px"><tr><th>Kappa</th><th>Agreement (Landis and Koch)</th></tr>
+        <tr><td>below 0.20</td><td>slight or none</td></tr><tr><td>0.21 to 0.40</td><td>fair</td></tr><tr><td>0.41 to 0.60</td><td>moderate</td></tr>
+        <tr><td>0.61 to 0.80</td><td>substantial: the default bar for gating</td></tr><tr><td>above 0.80</td><td>almost perfect</td></tr></table></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <h2>Review queue <span class="muted small" id="cal-left"></span></h2>
+      <p class="small muted">The judge's verdict stays hidden until you answer, so it cannot sway you. Items the judge failed are interleaved, because bad answers are rare and TNR needs enough of them.</p>
+      <div id="cal-item" class="qa"></div>
+      <label class="f">Note (why, in a few words)<input type="text" id="cal-note"></label>
+      <div class="row"><button class="btn" id="cal-pass">Pass</button><button class="btn ghost" id="cal-fail">Fail</button><button class="btn ghost" id="cal-next" hidden>Next item</button></div>
+      <div id="cal-reveal" class="small"></div>
+    </div>
+    <div class="panel">
+      <h2>Disagreements</h2>
+      <p class="small muted">Where the human consensus and the judge differ. Read these to fix the judge prompt, bump its version, and re-grade the same frozen items.</p>
+      <div class="scroll" style="max-height:460px;overflow-y:auto"><table id="cal-dis"></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATALOG ============ -->
+<section class="view" id="v-catalog">
+  <p class="lead muted">Twelve task categories, defined by output shape and whether a reference exists. A taskspec names one; its default metrics follow. Scenario packs add metrics for RAG, agents, multi-agent systems and skills.</p>
+  <div class="panel"><h2>Task categories</h2><div class="scroll"><table id="cat-tasks"></table></div></div>
+  <div class="panel"><h2>Scenario packs</h2><div class="scroll"><table id="cat-scen"></table></div></div>
+  <div class="panel"><h2>Metrics</h2><div class="scroll"><table id="cat-metrics"></table></div></div>
+</section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = (v, d = 2) => v == null ? "–" : typeof v === "number" ? v.toFixed(d) : esc(v);
+const pct = v => v == null ? "–" : (v * 100).toFixed(0) + "%";
+const pretty = o => JSON.stringify(o, null, 2);
+let B = null, SERVER = false;
+const S = {uc: null, caseId: null, dsFw: null, dsFile: null, fwFiles: {a: null, b: null}, cur: null, labels: {}};
+
+async function api(path, body) {
+  const r = await fetch(path, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : undefined);
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText);
+  return r.json();
+}
+async function boot() {
+  SERVER = document.documentElement.dataset.mode === "server";     // set by `aief serve`; absent in the static demo
+  try { B = SERVER ? await api("/api/bootstrap") : await (await fetch("bundle.json")).json(); }
+  catch (e) { $("banner").hidden = false; $("banner").textContent = "Could not load data: start the server with `aief serve`, or keep bundle.json next to this page."; return; }
+  $("mode").textContent = SERVER ? "connected to local server" : "demo data";
+  if (!SERVER) { $("banner").hidden = false; $("banner").innerHTML = "<b>Demo data.</b> Outputs and judge verdicts come from an offline mock model, not a real one. To call your Bedrock, Azure or Google Cloud endpoints, run <code>aief serve</code> from the repository and open http://127.0.0.1:8000."; }
+  S.uc = B.usecases[0].id;
+  for (const id of ["pg-usecase", "ds-usecase", "fw-usecase"]) $(id).innerHTML = B.usecases.map(u => `<option value="${u.id}">${esc(u.title)} · ${u.scenario} · ${u.task}</option>`).join("");
+  try { S.labels = JSON.parse(localStorage.getItem("aief-demo-labels-v1") || "{}"); } catch { S.labels = {}; }
+  initPlayground(); initDatasets(); initFrameworks(); initCalibration(); renderCatalog();
+  addEventListener("hashchange", route); route();
+}
+function route() {
+  const v = ["playground", "datasets", "frameworks", "calibration", "catalog"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "playground";
+  document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
+  document.querySelectorAll("#nav a").forEach(a => a.getAttribute("href") === "#" + v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+}
+const uc = id => B.usecases.find(u => u.id === (id || S.uc));
+const verdict = r => r.passed == null ? `<span class="chip muted">${r.score == null ? "skipped" : "score"}</span>` : r.passed ? '<span class="chip good">pass</span>' : '<span class="chip bad">fail</span>';
+
+/* ---------- playground ---------- */
+function initPlayground() {
+  $("pg-usecase").onchange = e => { S.uc = e.target.value; S.caseId = null; renderPlayground(); };
+  $("pg-send").onclick = sendCase; $("pg-runall").onclick = runAll; $("ep-save").onclick = addEndpoint;
+  for (const id of ["rx-pattern", "rx-expected", "rx-which", "rx-text"]) $(id).oninput = regexTest;
+  $("pg-case").oninput = showPrompt;
+  $("ep-add").hidden = !SERVER; renderEndpoints(); renderPlayground(); regexTest();
+}
+function renderEndpoints() {
+  $("ep-table").innerHTML = "<tr><th>Name</th><th>Provider</th><th>Model</th><th>Region or URL</th><th>Key variable</th></tr>" + B.endpoints.map(e =>
+    `<tr><td class="mono" style="white-space:nowrap">${esc(e.name)}</td><td>${esc(e.provider)}</td><td class="mono">${esc(e.model)}</td><td class="mono">${esc(e.region || e.base_url || "")}</td>
+     <td>${e.api_key_env ? `<span class="mono">${esc(e.api_key_env)}</span> ${e.key_present ? '<span class="chip good">set</span>' : '<span class="chip warn">not set</span>'}` : '<span class="muted">cloud SDK credentials</span>'}</td></tr>`).join("");
+}
+function renderPlayground() {
+  const u = uc(), live = u.sut_mode === "generate";
+  $("pg-endpoint").innerHTML = (SERVER && live ? B.endpoints.map(e => e.name) : [live ? u.endpoint + " (bundled output)" : "precomputed runs.jsonl"])
+    .map(n => `<option ${n === u.endpoint ? "selected" : ""}>${esc(n)}</option>`).join("");
+  $("pg-endpoint").disabled = !(SERVER && live);
+  $("pg-send").textContent = live ? "Send this case" : "Score this case";
+  S.caseId = S.caseId || u.cases[0].id;
+  $("caselist").innerHTML = u.cases.map(c => `<button aria-pressed="${c.id === S.caseId}" data-id="${esc(c.id)}">${esc(c.id)}</button>`).join("");
+  $("caselist").querySelectorAll("button").forEach(b => b.onclick = () => { S.caseId = b.dataset.id; renderPlayground(); });
+  $("pg-case").value = pretty(u.cases.find(c => c.id === S.caseId));
+  showPrompt(); showSample(u.runs.find(r => r.case_id === S.caseId), u.results.filter(r => r.case_id === S.caseId), true);
+  showSummary(u.summary, true);
+}
+function showPrompt() {
+  const u = uc(); let c; try { c = JSON.parse($("pg-case").value); } catch { $("pg-prompt").textContent = "(case is not valid JSON)"; return; }
+  const map = {input: c.input || "", ...(c.vars || {})};
+  $("pg-prompt").textContent = u.sut_mode === "generate" ? (u.system ? "[system] " + u.system + "\n" : "") + (u.prompt || "{input}").replace(/\{([A-Za-z_]\w*)\}/g, (m, k) => k in map ? map[k] : m)
+    : "(no model call: this use case scores answers your application already produced)\n" + (c.input || "");
+}
+function showSample(run, results, bundled) {
+  $("out").textContent = run ? (run.error ? "ERROR " + run.error : run.output) : "Send a case to see the output.";
+  const us = run && run.usage || {};
+  $("pg-usage").innerHTML = run ? `${bundled ? "Stored result · " : ""}${esc(run.system || "")} · ${fmt(us.latency_ms, 0)} ms · ${us.input_tokens ?? 0} in / ${us.output_tokens ?? 0} out tokens` +
+    (run.tool_calls && run.tool_calls.length ? ` · tools: <span class="mono">${esc(run.tool_calls.map(t => t.name).join(" → "))}</span>` : "") +
+    (run.handoffs && run.handoffs.length ? ` · hand-offs: <span class="mono">${esc(run.handoffs.join(" → "))}</span>` : "") +
+    (run.retrieved && run.retrieved.length ? ` · retrieved: <span class="mono">${esc(run.retrieved.map(d => d.doc_id).join(", "))}</span>` : "") : "";
+  $("pg-results").innerHTML = "<tr><th>Metric</th><th>Result</th><th class='num'>Score</th><th>Kind</th><th>Detail</th></tr>" + (results || []).map(r =>
+    `<tr><td class="mono">${esc(r.metric)}</td><td>${verdict(r)}</td><td class="num">${fmt(r.score)}</td>
+     <td>${r.judge ? `<span class="chip warn">LLM judge</span>` : "deterministic"}</td><td class="small">${esc(r.reason || "")}</td></tr>`).join("");
+}
+async function sendCase() {
+  const u = uc(); let c;
+  try { c = JSON.parse($("pg-case").value); } catch { $("out").textContent = "The case is not valid JSON."; return; }
+  if (!SERVER) {
+    const run = u.runs.find(r => r.case_id === c.id);
+    if (!run || pretty(u.cases.find(x => x.id === c.id)) !== pretty(c)) { $("out").textContent = "Demo data only holds results for the bundled cases. Run `aief serve` to send your own."; $("pg-results").innerHTML = ""; $("pg-usage").textContent = ""; return; }
+    return showSample(run, u.results.filter(r => r.case_id === c.id), true);
+  }
+  $("pg-send").disabled = true; $("out").textContent = "Waiting for the endpoint…";
+  try {
+    const pre = u.sut_mode !== "generate" ? u.runs.find(r => r.case_id === c.id) : null;
+    if (u.sut_mode !== "generate" && !pre) throw new Error("no stored run for case " + c.id + ": add it to runs.jsonl");
+    const res = await api("/api/sample", {taskspec_yaml: u.taskspec_yaml, case: c, endpoint: u.sut_mode === "generate" ? $("pg-endpoint").value : null, run: pre || null});
+    showSample(res.run, res.results, false);
+  } catch (e) { $("out").textContent = "Request failed: " + e.message; }
+  $("pg-send").disabled = false;
+}
+async function runAll() {
+  const u = uc();
+  if (!SERVER) return showSummary(u.summary, true);
+  $("pg-runall").disabled = true; $("pg-summary").hidden = false; $("pg-summary").innerHTML = "<p class='muted'>Running all cases…</p>";
+  try { const r = await api("/api/run", {taskspec_yaml: u.taskspec_yaml, endpoint: u.sut_mode === "generate" ? $("pg-endpoint").value : null, queue_for_review: true});
+        showSummary(r.summary, false); loadCalibration(); }
+  catch (e) { $("pg-summary").innerHTML = `<p class="bad">Run failed: ${esc(e.message)}</p>`; }
+  $("pg-runall").disabled = false;
+}
+function showSummary(s, bundled) {
+  const gate = s.exit_code === 0 ? '<span class="chip good">gates passed</span>' : s.exit_code === 1 ? '<span class="chip bad">blocked</span>' : '<span class="chip warn">warnings only</span>';
+  const a = s.aggregates || {}, o = s.ops;
+  let h = `<h2>Whole golden set ${gate} <span class="muted small">${s.cases} cases · exit code ${s.exit_code}${bundled ? " · stored result" : ""}</span></h2>
+  <div class="grid2"><div class="scroll"><table><tr><th>Metric</th><th class="num">n</th><th class="num">Mean</th><th class="num">95% CI</th><th>Kind</th></tr>` +
+    Object.entries(s.metrics).map(([n, m]) => `<tr><td class="mono">${esc(n)}</td><td class="num">${m.n}</td><td class="num">${fmt(m.mean)}</td>
+      <td class="num">${m.ci95 ? fmt(m.ci95[0]) + "–" + fmt(m.ci95[1]) : "–"}</td><td>${m.is_judge ? (m.calibrated ? '<span class="chip good">judge, calibrated</span>' : '<span class="chip warn">judge, not calibrated</span>') : "deterministic"}</td></tr>`).join("") +
+    `</table></div><div class="scroll"><table><tr><th>Gate</th><th class="num">Value</th><th>Bound</th><th>Level</th><th>Result</th></tr>` +
+    s.gates.map(g => `<tr><td class="mono">${esc(g.metric)}</td><td class="num">${fmt(g.value)}</td><td>${g.min != null ? "≥ " + g.min : ""}${g.max != null ? "≤ " + g.max : ""}</td>
+      <td>${g.level}${g.level !== g.configured_level ? ` <span class="muted">(configured ${g.configured_level})</span>` : ""}</td><td>${g.passed ? '<span class="chip good">pass</span>' : `<span class="chip ${g.level === "block" ? "bad" : "warn"}">fail</span>`} <span class="small muted">${esc(g.note)}</span></td></tr>`).join("") +
+    `</table><p class="small muted" style="margin-top:8px">Latency p50 ${fmt(o.latency_p50_ms, 0)} ms, p95 ${fmt(o.latency_p95_ms, 0)} ms · ${o.input_tokens} in / ${o.output_tokens} out tokens · ${o.errors} run errors${o.cost_usd != null ? " · $" + fmt(o.cost_usd, 4) : ""}</p></div></div>`;
+  if (a.confusion) h += `<div><h3>Classification from <span class="mono">${esc(a.from_metric)}</span>: accuracy ${fmt(a.accuracy)}, macro-F1 ${fmt(a.macro_f1)}${a.f1 != null ? `, F1 ${fmt(a.f1)}, MCC ${fmt(a.mcc)}` : ""}, kappa against gold ${fmt(a.kappa_vs_gold)}</h3>
+    <div class="scroll"><table class="cm" style="width:auto;margin-top:8px"><tr><th>gold ↓ predicted →</th>${a.labels.map(l => `<th class="mono">${esc(l)}</th>`).join("")}</tr>` +
+    a.confusion.map((row, i) => `<tr><th class="mono">${esc(a.labels[i])}</th>${row.map(v => `<td>${v}</td>`).join("")}</tr>`).join("") + "</table></div></div>";
+  $("pg-summary").hidden = false; $("pg-summary").innerHTML = h;
+}
+async function addEndpoint() {
+  const cfg = {provider: $("ep-provider").value, model: $("ep-model").value};
+  for (const [k, id] of [["region", "ep-region"], ["base_url", "ep-url"], ["api_key_env", "ep-key"], ["project", "ep-project"]]) if ($(id).value) cfg[k] = $(id).value;
+  try { const e = await api("/api/endpoints", {name: $("ep-name").value, config: cfg}); B.endpoints = B.endpoints.filter(x => x.name !== e.name).concat(e); renderEndpoints(); renderPlayground(); $("ep-msg").textContent = "Added for this session. Add it to config/endpoints.yaml to keep it."; }
+  catch (e) { $("ep-msg").textContent = "Could not add: " + e.message; }
+}
+function regexTest() {
+  let p = $("rx-pattern").value, flags = "g"; if (p.startsWith("(?i)")) { p = p.slice(4); flags += "i"; }
+  try { const ms = [...$("rx-text").value.matchAll(new RegExp(p, flags))];
+    if (!ms.length) { $("rx-result").innerHTML = '<span class="chip bad">fail</span> nothing matched: the output is counted as unparsed'; return; }
+    const m = $("rx-which").value === "last" ? ms[ms.length - 1] : ms[0], got = (m[1] ?? m[0]).trim().toLowerCase(), ok = got === $("rx-expected").value.trim().toLowerCase();
+    $("rx-result").innerHTML = `${ok ? '<span class="chip good">pass</span>' : '<span class="chip bad">fail</span>'} extracted <code>${esc(got)}</code>, expected <code>${esc($("rx-expected").value.toLowerCase())}</code>, ${ms.length} match${ms.length > 1 ? "es" : ""} in the output`;
+  } catch (e) { $("rx-result").innerHTML = `<span class="bad">Invalid pattern: ${esc(e.message)}</span>`; }
+}
+
+/* ---------- datasets ---------- */
+const FIELDS = [["input / vars", "prompt text and template variables such as vars.source", "every metric"], ["reference.label / labels", "expected class or classes", "regex_extract_match, label_match, accuracy, F1, confusion matrix"],
+  ["reference.answer", "reference answer, translation or summary", "exact_match, token_f1, chrF, BLEU, ROUGE-L, judge.correctness"], ["reference.required", "strings that must appear; an inner list means any one of them", "contains_required"],
+  ["reference.facts", "facts a good answer must state", "judge.completeness, judge.coverage"], ["reference.json", "expected structured output", "json_field_f1, json_extra_fields"],
+  ["reference.answerable", "false when the knowledge base has no answer", "refusal_correct"], ["reference.gold_doc_ids", "ids of the passages that hold the answer", "hit@k, recall@k, precision@k, MRR, nDCG, citation_precision"],
+  ["reference.expected_tool_calls", "tools in order, args optional", "tool_selection, tool_args_match, trajectory_*, step_efficiency"], ["reference.forbidden_tools", "tools that must never be called", "no_forbidden_tools"],
+  ["reference.expected_handoffs", "agents in the order they should take over", "routing_accuracy, handoff_in_order, handoff_efficiency"], ["reference.expected_skill / should_trigger", "skill that should load; false marks a negative case", "skill_triggered"],
+  ["reference.assertions / rubric", "statements a judge checks one by one", "judge.goal_success, judge.assertions, judge.rubric"], ["reference.glossary", "term to required rendering", "glossary_adherence"],
+  ["tags", "language, intent, difficulty", "per-slice scores in the report"], ["meta", "source, annotator, data class", "audit trail, routing confidential data to approved judges"]];
+function initDatasets() {
+  $("ds-usecase").onchange = e => { S.dsFw = S.dsFile = null; renderDatasets(e.target.value); };
+  $("ds-validate").onclick = validate;
+  $("ds-fields").innerHTML = "<tr><th>Case field</th><th>Holds</th><th>Unlocks</th></tr>" + FIELDS.map(f => `<tr><td class="mono">${f[0]}</td><td>${f[1]}</td><td class="small">${f[2]}</td></tr>`).join("");
+  renderDatasets(S.uc);
+}
+function renderDatasets(id) {
+  const u = uc(id), t = B.taxonomy.find(x => x.id === u.task); $("ds-usecase").value = id;
+  $("ds-needs").innerHTML = `Task <code>${u.task}</code> needs: ` + t.requires.map(r => `<code>${esc(Array.isArray(r) ? r.join(" or ") : r)}</code>`).join(", ");
+  $("ds-case").textContent = pretty(u.cases[0]); $("ds-run").textContent = pretty(u.runs[0]);
+  $("ds-result").textContent = pretty(u.results.filter(r => r.case_id === u.cases[0].id).slice(0, 2));
+  $("ds-paste").value = u.cases.slice(0, 2).map(c => JSON.stringify(c)).join("\n") + '\n{"id": "broken-01", "input": "a case with no reference"}';
+  $("ds-problems").innerHTML = ""; $("ds-vsummary").textContent = "";
+  const fws = u.frameworks; S.dsFw = fws.includes(S.dsFw) ? S.dsFw : fws[0];
+  $("ds-fw").innerHTML = fws.map(f => `<button aria-pressed="${f === S.dsFw}" data-f="${f}">${esc(B.adapters.find(a => a.name === f).title)}</button>`).join("");
+  $("ds-fw").querySelectorAll("button").forEach(b => b.onclick = () => { S.dsFw = b.dataset.f; S.dsFile = null; renderDatasets(id); });
+  const files = Object.keys(u.exports[S.dsFw]).sort((a, b) => /\.(jsonl?|ya?ml)$/.test(b) - /\.(jsonl?|ya?ml)$/.test(a)); S.dsFile = files.includes(S.dsFile) ? S.dsFile : files[0];
+  $("ds-file").innerHTML = files.map(f => `<button aria-pressed="${f === S.dsFile}" data-f="${esc(f)}">${esc(f)}</button>`).join("");
+  $("ds-file").querySelectorAll("button").forEach(b => b.onclick = () => { S.dsFile = b.dataset.f; renderDatasets(id); });
+  $("ds-native").textContent = u.exports[S.dsFw][S.dsFile];
+  $("ds-native-note").textContent = u.export_preview_cases ? `Preview: the first ${u.export_preview_cases} cases. \`aief export\` writes the full files.` : "Generated by `aief export` from the taskspec, cases and runs.";
+}
+function present(c, f) {
+  const ref = c.reference || {}, k = f.split(".")[1];
+  if (f.startsWith("reference.")) { if (["answer", "required", "facts"].includes(k) && ref.answerable === false) return true; return !empty(ref[k]); }
+  if ((f === "rubric" || f === "reference.assertions") && ref.should_trigger === false) return true;
+  return !empty(f.startsWith("vars.") ? (c.vars || {})[k] : c[f]);
+}
+const empty = v => v == null || v === "" || (Array.isArray(v) && !v.length) || (typeof v === "object" && !Array.isArray(v) && !Object.keys(v).length);
+async function validate() {
+  const u = uc($("ds-usecase").value); let res;
+  if (SERVER) { try { res = await api("/api/validate", {task: u.task, jsonl: $("ds-paste").value}); } catch (e) { $("ds-vsummary").textContent = e.message; return; } }
+  else {
+    const t = B.taxonomy.find(x => x.id === u.task), problems = [], seen = new Set(); let n = 0;
+    $("ds-paste").value.split("\n").forEach((line, i) => { if (!line.trim()) return; let c;
+      try { c = JSON.parse(line); } catch (e) { problems.push({case: "line " + (i + 1), msg: "invalid JSON"}); return; } n++;
+      if (!c.id) return problems.push({case: "line " + (i + 1), msg: "missing id"});
+      if (seen.has(c.id)) problems.push({case: c.id, msg: "duplicate id"}); seen.add(c.id);
+      for (const g of t.requires) { const alts = Array.isArray(g) ? g : [g]; if (!alts.some(a => present(c, a)) && !(alts.includes("rubric") && (c.reference || {}).should_trigger === false)) problems.push({case: c.id, msg: `task ${t.id} needs ${alts.join(" or ")}`}); } });
+    res = {cases: n, problems};
+  }
+  $("ds-vsummary").innerHTML = `${res.cases} cases, ${res.problems.length ? `<span class="bad">${res.problems.length} problem(s)</span>` : '<span class="good">no problems</span>'}`;
+  $("ds-problems").innerHTML = res.problems.length ? "<tr><th>Case</th><th>Problem</th></tr>" + res.problems.map(p => `<tr><td class="mono">${esc(p.case)}</td><td>${esc(p.msg)}</td></tr>`).join("") : "";
+}
+
+/* ---------- frameworks ---------- */
+const PICK = [["Model, prompt: closed output (classification, extraction, short QA)", "aief deterministic metrics or promptfoo", "Bedrock Evaluations (BYOI) as a second opinion", "Rules decide; no judge needed. promptfoo adds the model × prompt matrix."],
+  ["Model, prompt: open output (QA, translation, summary)", "promptfoo or DeepEval / MLflow with a calibrated judge", "Foundry or Gen AI evals rubric metrics", "Needs an LLM judge, so it needs calibration. Keep a deterministic anchor beside it."],
+  ["RAG", "aief retrieval metrics + Ragas (id-based) + promptfoo faithfulness", "Bedrock RAG evaluation (citation metrics); Foundry groundedness", "Score retrieval with document ids, not a judge. Google Cloud has no managed retrieval metric."],
+  ["Agent (single)", "Strands Evals or ADK eval, matching your agent framework", "AgentCore Evaluations; Foundry agent evaluators; Gen AI evals", "Trajectory rules run in CI; managed services read production traces."],
+  ["Multi-agent", "Strands Evals (interactions) or MLflow trace scorers + aief hand-off metrics", "AgentCore or Foundry on OpenTelemetry traces", "Hand-off and routing checks are rules over the trace. Always compare with a single-agent baseline."],
+  ["Agent skill", "aief skill_triggered + paired compare; promptfoo for assertions", "none purpose-built", "Test routing (should it load) apart from lift (does it help once loaded)."],
+  ["Judge calibration with humans", "This workbench; MLflow judge alignment; Langfuse annotation queues", "Foundry human annotation (preview); Gen AI evals evaluate_autorater; Bedrock human evaluation", "Whatever the tool, report kappa with TPR and TNR on a frozen labelled set."]];
+function initFrameworks() {
+  const sc = ["model", "rag", "agent", "multi_agent", "skill"];
+  $("fw-matrix").innerHTML = `<tr><th>Tool</th><th>Type</th>${sc.map(s => `<th>${s.replace("_", "-")}</th>`).join("")}<th>Scores existing answers</th><th>Judge model</th><th>CI gate</th><th>Human review</th><th>Best for</th><th>Watch out</th></tr>` +
+    B.adapters.map(a => `<tr><td><b>${esc(a.title)}</b><br><span class="small muted">${esc(a.vendor)}</span></td><td>${a.kind === "managed" ? '<span class="chip warn">managed</span>' : a.kind === "csp-oss" ? '<span class="chip muted">open source, CSP</span>' : '<span class="chip good">open source</span>'}</td>
+      ${sc.map(s => `<td>${a.scenarios.includes(s) ? "●" : '<span class="muted">–</span>'}</td>`).join("")}<td class="small">${esc(a.byoi)}</td><td class="small">${esc(a.judge_control)}</td><td class="small">${esc(a.ci_gate)}</td><td class="small">${esc(a.hitl)}</td><td class="small">${esc(a.best_for)}</td><td class="small">${esc(a.watch_out)}</td></tr>`).join("");
+  $("fw-pick").innerHTML = "<tr><th>Scenario</th><th>Start with (self-hosted)</th><th>Managed option</th><th>Why</th></tr>" + PICK.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td class="small">${r[3]}</td></tr>`).join("");
+  $("fw-usecase").onchange = () => { $("fw-a").dataset.v = $("fw-b").dataset.v = ""; renderFw(); }; $("fw-a").onchange = $("fw-b").onchange = e => { e.target.dataset.v = e.target.value; S.fwFiles = {a: null, b: null}; renderFw(); };
+  renderFw();
+}
+function renderFw() {
+  const u = uc($("fw-usecase").value || S.uc), fws = u.frameworks, opts = fws.map(f => `<option value="${f}">${esc(B.adapters.find(a => a.name === f).title)}</option>`).join("");
+  const a = fws.includes($("fw-a").dataset.v) ? $("fw-a").dataset.v : fws[0], b = fws.includes($("fw-b").dataset.v) ? $("fw-b").dataset.v : (fws.find(f => B.adapters.find(x => x.name === f).kind === "managed" && f !== a) || fws[1] || fws[0]);
+  $("fw-a").innerHTML = opts; $("fw-b").innerHTML = opts; $("fw-a").value = a; $("fw-b").value = b;
+  $("fw-note").textContent = (u.export_preview_cases ? `Preview with the first ${u.export_preview_cases} cases. ` : "") + "Exports score the answers already in runs.jsonl (bring your own inference), so every tool grades the same outputs.";
+  for (const [side, f] of [["a", a], ["b", b]]) {
+    const files = Object.keys(u.exports[f]), ad = B.adapters.find(x => x.name === f); S.fwFiles[side] = files.includes(S.fwFiles[side]) ? S.fwFiles[side] : (files.find(x => /\.(py|ya?ml)$/.test(x)) || files[0]);
+    $(`fw-${side}-files`).innerHTML = files.map(x => `<button aria-pressed="${x === S.fwFiles[side]}" data-f="${esc(x)}">${esc(x)}</button>`).join("");
+    $(`fw-${side}-files`).querySelectorAll("button").forEach(btn => btn.onclick = () => { S.fwFiles[side] = btn.dataset.f; renderFw(); });
+    $(`fw-${side}-code`).textContent = u.exports[f][S.fwFiles[side]];
+    $(`fw-${side}-run`).innerHTML = `Install <code>${esc(ad.install)}</code> · run <code>${esc(ad.run)}</code>`;
+  }
+  const A = B.adapters.find(x => x.name === a), Bb = B.adapters.find(x => x.name === b), names = Object.keys(u.summary.metrics);
+  $("fw-map").innerHTML = `<tr><th>aief metric</th><th>${esc(A.title)}</th><th>${esc(Bb.title)}</th></tr>` + names.map(n =>
+    `<tr><td class="mono">${esc(n)}</td><td class="mono">${esc(A.metric_map[n] || "") || '<span class="muted">custom scorer</span>'}</td><td class="mono">${esc(Bb.metric_map[n] || "") || '<span class="muted">custom scorer</span>'}</td></tr>`).join("") +
+    `<tr><td colspan="3" class="small muted">Same name does not mean same number: each tool uses its own judge prompt and algorithm, so compare scores within one tool, never across tools.</td></tr>`;
+}
+
+/* ---------- calibration ---------- */
+function kappa(pairs) {
+  const n = pairs.length; if (!n) return null;
+  const po = pairs.filter(([h, j]) => h === j).length / n, pa = pairs.filter(p => p[0] === "PASS").length / n, pb = pairs.filter(p => p[1] === "PASS").length / n;
+  const pe = pa * pb + (1 - pa) * (1 - pb); return pe === 1 ? 1 : (po - pe) / (1 - pe);
+}
+const band = k => k == null ? "not enough data" : k <= 0 ? "poor" : k <= .2 ? "slight" : k <= .4 ? "fair" : k <= .6 ? "moderate" : k <= .8 ? "substantial" : "almost perfect";
+function thresholds() { return {kappa_min: +$("cal-k").value, tnr_min: +$("cal-tnr").value, tpr_min: +$("cal-tpr").value, min_items: +$("cal-n").value, min_per_class: 10}; }
+function demoState(metric, who) {                 // mirrors aief.hitl.store + kappa.calibrate for the static demo
+  const items = B.hitl.items.filter(i => i.metric === metric), th = thresholds(), humans = id => { const it = items.find(i => i.id === id), l = {...(S.labels[id] || {})}; if (it.sample_label) l[B.hitl.sample_annotator] = it.sample_label; return l; };
+  const pairs = [], dis = [];
+  for (const it of items) { const ls = Object.values(humans(it.id)); if (!ls.length) continue; const p = ls.filter(x => x === "PASS").length, f = ls.length - p; if (p === f) continue;
+    const h = p > f ? "PASS" : "FAIL"; pairs.push([h, it.judge_label]); if (h !== it.judge_label) dis.push({...it, human: h}); }
+  const tp = pairs.filter(p => p[0] === "PASS" && p[1] === "PASS").length, fn = pairs.filter(p => p[0] === "PASS" && p[1] !== "PASS").length, fp = pairs.filter(p => p[0] === "FAIL" && p[1] === "PASS").length, tn = pairs.length - tp - fn - fp;
+  const c = {n: pairs.length, kappa: kappa(pairs), agreement: pairs.length ? (tp + tn) / pairs.length : null, tpr: tp + fn ? tp / (tp + fn) : null, tnr: tn + fp ? tn / (tn + fp) : null, human_pass: tp + fn, human_fail: fp + tn, confusion: {tp, fn, fp, tn}, blockers: []};
+  c.band = band(c.kappa);
+  if (c.n < th.min_items) c.blockers.push(`label ${th.min_items - c.n} more items (have ${c.n}, need ${th.min_items})`);
+  if (c.human_fail < th.min_per_class) c.blockers.push(`need ${th.min_per_class} items humans marked FAIL (have ${c.human_fail}); sample more judge-FAIL and borderline cases`);
+  if (c.human_pass < th.min_per_class) c.blockers.push(`need ${th.min_per_class} items humans marked PASS (have ${c.human_pass})`);
+  if (c.kappa != null && c.kappa < th.kappa_min) c.blockers.push(`kappa ${c.kappa.toFixed(2)} is below ${th.kappa_min.toFixed(2)}`);
+  if (c.tnr != null && c.tnr < th.tnr_min) c.blockers.push(`TNR ${c.tnr.toFixed(2)} is below ${th.tnr_min.toFixed(2)}: the judge passes answers humans reject`);
+  if (c.tpr != null && c.tpr < th.tpr_min) c.blockers.push(`TPR ${c.tpr.toFixed(2)} is below ${th.tpr_min.toFixed(2)}: the judge rejects answers humans accept`);
+  c.trusted = !c.blockers.length;
+  const todo = items.filter(i => !(S.labels[i.id] || {})[who] && !(who === B.hitl.sample_annotator && i.sample_label)), fails = todo.filter(i => i.judge_label !== "PASS"), passes = todo.filter(i => i.judge_label === "PASS"), queue = [];
+  while (fails.length || passes.length) { if (fails.length) queue.push(fails.shift()); if (passes.length) queue.push(passes.shift()); }
+  return {metric, metrics: [...new Set(B.hitl.items.map(i => i.metric))], calibration: c, queue, disagreements: dis.map(d => ({...d, human_labels: Object.fromEntries(Object.entries(humans(d.id)).map(([k, v]) => [k, {label: v, note: ""}]))})),
+          judge_pass_rate: items.length ? items.filter(i => i.judge_label === "PASS").length / items.length : null};
+}
+function initCalibration() {
+  for (const id of ["cal-metric", "cal-who", "cal-k", "cal-tnr", "cal-tpr", "cal-n"]) $(id).onchange = () => loadCalibration();
+  $("cal-pass").onclick = () => label("PASS"); $("cal-fail").onclick = () => label("FAIL"); $("cal-next").onclick = () => loadCalibration();
+  loadCalibration();
+}
+async function loadCalibration() {
+  const who = $("cal-who").value.trim() || "me", th = thresholds(); let st;
+  if (SERVER) { try { st = await api(`/api/hitl/state?annotator=${encodeURIComponent(who)}&metric=${encodeURIComponent($("cal-metric").value || "")}&kappa_min=${th.kappa_min}&tnr_min=${th.tnr_min}&tpr_min=${th.tpr_min}&min_items=${th.min_items}`); } catch (e) { $("cal-decision").textContent = e.message; return; } }
+  else st = demoState($("cal-metric").value || "judge.correctness", who);
+  if (!S.calInit) { S.calInit = true; if (st.metric !== "judge.correctness" && (st.metrics || []).includes("judge.correctness")) { $("cal-metric").innerHTML = "<option selected>judge.correctness</option>"; return loadCalibration(); } }
+  if (!st.metric) { $("cal-decision").innerHTML = "No judged results yet. Run a use case that has judges from the Playground; its verdicts are queued here."; return; }
+  $("cal-metric").innerHTML = st.metrics.map(m => `<option ${m === st.metric ? "selected" : ""}>${esc(m)}</option>`).join("");
+  const c = st.calibration, cm = c.confusion;
+  $("cal-decision").className = c.trusted ? "ok" : "";
+  $("cal-decision").innerHTML = c.trusted ? `<b class="good">Trusted.</b> Gates on <code>${esc(st.metric)}</code> are enforced as configured (a failing gate blocks the merge).`
+    : `<b class="warn">Not trusted yet.</b> Gates on <code>${esc(st.metric)}</code> are downgraded to warnings until every point below is resolved.<ul>${c.blockers.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`;
+  $("cal-tiles").innerHTML = [[c.n, "items with a human label"], [fmt(c.kappa), "Cohen's kappa · " + c.band], [pct(c.tnr), `TNR · ${cm.tn} of ${c.human_fail} bad answers caught`], [pct(c.tpr), `TPR · ${cm.tp} of ${c.human_pass} good answers passed`], [pct(c.agreement), "raw agreement"],
+    ...(c.human_human_kappa != null ? [[fmt(c.human_human_kappa), "kappa between two reviewers (the ceiling)"]] : [])].map(t => `<div class="tile"><b>${t[0]}</b><span>${esc(t[1])}</span></div>`).join("");
+  $("cal-cm").innerHTML = `<tr><th></th><th>Judge PASS</th><th>Judge FAIL</th></tr><tr><th>Human PASS</th><td>${cm.tp}</td><td class="warn">${cm.fn}</td></tr><tr><th>Human FAIL</th><td class="bad">${cm.fp}</td><td>${cm.tn}</td></tr>`;
+  const obs = st.judge_pass_rate, den = (c.tpr ?? 0) + (c.tnr ?? 0) - 1;
+  $("cal-corrected").innerHTML = obs != null && c.tpr != null && c.tnr != null ? (den > 0 ? `The judge reports a ${pct(obs)} pass rate on this set. Corrected for its own error rates (Rogan–Gladen), the estimate is <b>${pct(Math.min(1, Math.max(0, (obs + c.tnr - 1) / den)))}</b>.` : `The judge reports a ${pct(obs)} pass rate, but it is no better than chance at separating good from bad answers, so the rate cannot be corrected.`)
+    : "Bottom-left cell: bad answers the judge let through. A lenient judge fills it while raw agreement still looks high.";
+  S.cur = st.queue[0] || null; $("cal-left").textContent = `${st.queue.length} left for ${who}`;
+  $("cal-item").innerHTML = S.cur ? `<div><span>Question</span>${esc(S.cur.input)}</div><div><span>Reference</span>${esc(S.cur.reference)}</div><div><span>Answer under review · ${esc(S.cur.case_id)}</span>${esc(S.cur.output)}</div><p class="small">Criterion: ${esc((B.judges[st.metric.replace("judge.", "")] || {}).criterion || "")}</p>`
+    : "<p class='muted'>Nothing left in the queue for this reviewer. Change the reviewer name to add a second opinion.</p>";
+  $("cal-pass").hidden = $("cal-fail").hidden = !S.cur; $("cal-pass").disabled = $("cal-fail").disabled = false; $("cal-next").hidden = true; $("cal-reveal").textContent = ""; $("cal-note").value = "";
+  $("cal-dis").innerHTML = st.disagreements.length ? "<tr><th>Case</th><th>Human</th><th>Judge</th><th>Answer</th><th>Judge's reason</th></tr>" + st.disagreements.map(d => { const hl = Object.values(d.human_labels || {})[0] || {};
+    return `<tr><td class="mono">${esc(d.case_id)}</td><td>${esc(d.human || hl.label || "")}</td><td>${esc(d.judge_label)}</td><td class="small">${esc(d.output)}</td><td class="small">${esc(d.judge_reason)}</td></tr>`; }).join("") : "<tr><td class='muted'>No disagreements among labelled items.</td></tr>";
+}
+async function label(lab) {
+  if (!S.cur) return; const who = $("cal-who").value.trim() || "me"; let rev;
+  $("cal-pass").disabled = $("cal-fail").disabled = true;
+  if (SERVER) { try { rev = await api("/api/hitl/label", {item_id: S.cur.id, annotator: who, label: lab, note: $("cal-note").value}); } catch (e) { $("cal-reveal").textContent = e.message; return; } }
+  else { (S.labels[S.cur.id] = S.labels[S.cur.id] || {})[who] = lab; try { localStorage.setItem("aief-demo-labels-v1", JSON.stringify(S.labels)); } catch {}
+         rev = {judge_label: S.cur.judge_label, judge_reason: S.cur.judge_reason, agrees: S.cur.judge_label === lab}; }
+  $("cal-reveal").innerHTML = `You said <b>${lab}</b>. The judge said <b>${esc(rev.judge_label)}</b> ${rev.agrees ? '<span class="chip good">agree</span>' : '<span class="chip bad">disagree</span>'}<br><span class="muted">${esc(rev.judge_reason)}</span>`;
+  $("cal-next").hidden = false; $("cal-next").focus();
+}
+
+/* ---------- catalog ---------- */
+function renderCatalog() {
+  $("cat-tasks").innerHTML = "<tr><th>Family</th><th>Task</th><th>Examples</th><th>Case needs</th><th>Deterministic metrics</th><th>Judge metrics</th><th class='num'>Wave</th></tr>" + B.taxonomy.map(t =>
+    `<tr><td class="small">${esc(t.family)}</td><td><span class="mono">${t.id}</span><br><span class="small muted">${esc(t.title)} · ${esc(t.title_zh)}</span></td><td class="small">${esc(t.examples.join("; "))}</td>
+     <td class="mono small">${t.requires.map(r => esc(Array.isArray(r) ? r.join(" | ") : r)).join("<br>")}</td><td class="mono small">${t.metrics.map(m => m.name).join("<br>")}<br><span class="muted">${(t.aggregates || []).join(", ")}</span></td>
+     <td class="mono small">${t.judge_metrics.join("<br>") || '<span class="muted">none</span>'}</td><td class="num">${t.wave}</td></tr>`).join("");
+  $("cat-scen").innerHTML = "<tr><th>Scenario</th><th>Adds deterministic metrics</th><th>Adds judge metrics</th><th>Operations</th><th>Note</th></tr>" + Object.entries(B.scenarios).map(([k, s]) =>
+    `<tr><td><b>${esc(s.title)}</b><br><span class="mono small muted">${k}</span></td><td class="mono small">${s.metrics.map(m => m.name).join(", ") || "–"}</td><td class="mono small">${s.judge_metrics.join(", ") || "–"}</td><td class="mono small">${s.ops.join(", ")}</td><td class="small">${esc(s.note || "")}</td></tr>`).join("");
+  $("cat-metrics").innerHTML = "<tr><th>Group</th><th>Metric</th><th>What it checks</th><th>Reads</th></tr>" + B.metrics.map(m => `<tr><td>${m.group}</td><td class="mono">${m.name}</td><td>${esc(m.doc)}</td><td class="mono small">${esc(m.needs.join(", "))}</td></tr>`).join("") +
+    Object.entries(B.judges).map(([k, j]) => `<tr><td>LLM judge</td><td class="mono">judge.${k}</td><td>${esc(j.criterion)}</td><td class="mono small">v${j.version}, needs calibration</td></tr>`).join("");
+}
+boot();
+</script>
+</body>
+</html>

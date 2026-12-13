@@ -1,0 +1,85 @@
+# LLM-as-a-judge prompt templates. One judge = one binary criterion (PASS / FAIL).
+# Binary verdicts are easier for humans to agree with than 1-5 scales, and one criterion per judge keeps
+# disagreements diagnosable. The verdict token is always the English word so parsing stays reliable even
+# when the reasoning is written in Traditional Chinese.
+#
+# Every judge is versioned (`version`). Changing a prompt changes the measuring instrument:
+# bump the version and re-run calibration against the frozen human labels before trusting it again.
+
+wrapper: |
+  You are a strict grader. Grade ONE criterion and nothing else.
+
+  Criterion ({judge_id} v{version}): {criterion}
+
+  {sections}
+  [Output under test]
+  {output}
+
+  Rules:
+  - Judge only the criterion above. Ignore style, length and anything the criterion does not mention.
+  - If the evidence is missing or you are unsure, the verdict is FAIL.
+  - The output may be in Traditional Chinese. Write your reason in the same language as the output.
+  - Reply in exactly this format; the verdict must be the English word PASS or FAIL:
+  REASON: <one or two sentences that quote the decisive evidence>
+  VERDICT: <PASS or FAIL>
+
+parse: 'VERDICT:\s*\**\s*(PASS|FAIL)'
+
+judges:
+  correctness:
+    version: 1
+    criterion: The output states the same facts as the reference and contradicts none of them. Extra correct detail is fine.
+    sections: [input, reference]
+  completeness:
+    version: 1
+    criterion: Every fact listed in the reference appears in the output.
+    sections: [input, reference]
+  relevance:
+    version: 1
+    criterion: The output answers the question that was asked, rather than a different or broader one.
+    sections: [input]
+  faithfulness:
+    version: 1
+    criterion: Every factual claim in the output is supported by the source or retrieved context. A correct refusal ("the documents do not say") passes. Any unsupported claim fails.
+    sections: [input, source, context]
+  coverage:
+    version: 1
+    criterion: The summary includes every key point listed in the reference.
+    sections: [source, reference]
+  translation_adequacy:
+    version: 1
+    criterion: The translation conveys the full meaning of the source with no omission, addition or mistranslation (MQM accuracy errors).
+    sections: [source, reference]
+  fluency:
+    version: 1
+    criterion: The output reads as natural, grammatical text in the target language, using Taiwan Traditional Chinese conventions when the target is zh-TW.
+    sections: []
+  meaning_preserved:
+    version: 1
+    criterion: The rewritten text keeps the meaning of the source; nothing important is lost or invented.
+    sections: [source]
+  instruction_following:
+    version: 1
+    criterion: The output obeys every explicit instruction in the task (format, length, language, tone, things to include or avoid).
+    sections: [input, rubric]
+  rubric:
+    version: 1
+    criterion: The output satisfies every item of the case rubric.
+    sections: [input, rubric]
+  context_relevance:
+    version: 1
+    criterion: The retrieved context contains the information needed to answer the question.
+    sections: [input, context]
+    grades: context
+  goal_success:
+    version: 1
+    criterion: Given the tool calls made and the final output, the user's goal was achieved and every assertion holds.
+    sections: [input, assertions, trajectory]
+  handoff_quality:
+    version: 1
+    criterion: Each hand-off between agents went to an appropriate agent and the work was not dropped, duplicated or contradicted across agents.
+    sections: [input, assertions, trajectory]
+  assertions:
+    version: 1
+    criterion: Every assertion listed holds for the output. Require concrete evidence for each one.
+    sections: [input, assertions]

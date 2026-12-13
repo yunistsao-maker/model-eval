@@ -1,0 +1,31 @@
+id: rag-kb-qa
+title: 企業知識庫問答（RAG，自備回應 BYOI）
+task: qa.closed
+scenario: rag
+dataset: cases.jsonl
+owner: knowledge-platform
+
+sut:
+  mode: precomputed          # runs.jsonl holds your app's answers and retrieved passages
+  runs: runs.jsonl           # live alternative -> mode: http, url: https://your-rag-app/eval
+
+metrics:
+  - {name: hit_at_k, params: {k: 3}}
+  - {name: recall_at_k, params: {k: 3}}
+  - {name: mrr}
+  - {name: ndcg_at_k, params: {k: 3}}
+  - {name: contains_required}
+  - {name: refusal_correct}
+  - {name: citation_precision}
+
+judges:
+  - {name: judge.faithfulness, endpoint: mock}
+  - {name: judge.correctness, endpoint: mock}
+
+gates:
+  - {metric: hit_at_k, min: 0.85, level: block}
+  - {metric: contains_required, min: 0.85, level: block}
+  - {metric: refusal_correct, min: 0.90, level: block}
+  - {metric: judge.faithfulness, min: 0.90, level: block}
+
+frameworks: [promptfoo, ragas, deepeval, mlflow, bedrock, azure, vertex]

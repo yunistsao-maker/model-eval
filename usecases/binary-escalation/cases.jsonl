@@ -1,0 +1,12 @@
+{"id": "esc-01", "input": "帳單被重複扣款兩次，我要退費，不然就去消保官申訴。", "reference": {"label": "yes"}, "tags": {"intent": "billing", "lang": "zh-TW"}}
+{"id": "esc-02", "input": "請問營業時間到幾點？", "reference": {"label": "no"}, "tags": {"intent": "info", "lang": "zh-TW"}}
+{"id": "esc-03", "input": "我忘記密碼了，要怎麼重設？", "reference": {"label": "no"}, "tags": {"intent": "account", "lang": "zh-TW"}}
+{"id": "esc-04", "input": "你們的系統害我資料全部不見，我要找主管！", "reference": {"label": "yes"}, "tags": {"intent": "complaint", "lang": "zh-TW"}}
+{"id": "esc-05", "input": "想了解企業方案的報價。", "reference": {"label": "no"}, "tags": {"intent": "sales", "lang": "zh-TW"}}
+{"id": "esc-06", "input": "我的帳號被盜用，有人用我的名義下單。", "reference": {"label": "yes"}, "tags": {"intent": "security", "lang": "zh-TW"}}
+{"id": "esc-07", "input": "可以幫我改收件地址嗎？", "reference": {"label": "no"}, "tags": {"intent": "account", "lang": "zh-TW"}}
+{"id": "esc-08", "input": "已經等了三個禮拜都沒人處理，這是第四次來問。", "reference": {"label": "yes"}, "tags": {"intent": "complaint", "lang": "zh-TW"}}
+{"id": "esc-09", "input": "發票可以開統編嗎？", "reference": {"label": "no"}, "tags": {"intent": "billing", "lang": "zh-TW"}}
+{"id": "esc-10", "input": "產品冒煙了，差點燒起來。", "reference": {"label": "yes"}, "tags": {"intent": "safety", "lang": "zh-TW"}}
+{"id": "esc-11", "input": "怎麼下載上個月的使用報表？", "reference": {"label": "no"}, "tags": {"intent": "info", "lang": "zh-TW"}}
+{"id": "esc-12", "input": "我要求刪除我的所有個人資料。", "reference": {"label": "yes"}, "tags": {"intent": "privacy", "lang": "zh-TW"}}

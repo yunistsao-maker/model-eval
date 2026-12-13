@@ -1,0 +1,28 @@
+id: binary-escalation
+title: 客服訊息是否需要轉人工（yes / no）
+task: classification.binary
+scenario: model
+dataset: cases.jsonl
+owner: support-platform
+positive_label: "yes"
+
+sut:
+  mode: generate
+  endpoint: mock            # change to bedrock-haiku / azure-gpt / vertex-gemini in config/endpoints.yaml
+  system: 你是客服分流助理。只判斷這則訊息是否需要轉給真人客服。
+  prompt: |
+    訊息：{input}
+    這則訊息需要轉給真人客服嗎？最後一行請寫 `Answer: yes` 或 `Answer: no`。
+
+metrics:
+  - name: regex_extract_match          # regex pulls the answer out, then compares with reference.label
+    params: {pattern: '(?i)\b(yes|no)\b', field: label, which: last}
+  - name: parse_ok                     # format compliance: did the model produce a parsable answer at all
+    params: {pattern: '(?i)\b(yes|no)\b'}
+
+gates:
+  - {metric: f1, min: 0.85, level: block}          # aggregate from the confusion matrix
+  - {metric: parse_ok, min: 0.98, level: block}
+  - {metric: latency_p95_ms, max: 3000, level: warn}
+
+frameworks: [promptfoo, bedrock, azure, vertex]

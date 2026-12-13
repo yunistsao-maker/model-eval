@@ -1,0 +1,25 @@
+id: intent-routing
+title: 工單意圖分類（四類）
+task: classification.multiclass
+scenario: model
+dataset: cases.jsonl
+owner: support-platform
+
+sut:
+  mode: generate
+  endpoint: mock
+  system: 你是工單分類器。只輸出一個類別，不要解釋。
+  prompt: |
+    類別：billing、technical、account、other
+    工單：{input}
+    請輸出 `Answer: <類別>`。
+
+metrics:
+  - name: label_match
+    params: {labels: [billing, technical, account, other]}
+
+gates:
+  - {metric: accuracy, min: 0.85, level: block}
+  - {metric: macro_f1, min: 0.80, level: block}
+
+frameworks: [promptfoo, deepeval]

@@ -1,0 +1,28 @@
+id: skill-release-notes
+title: Agent skill 評估（路由 + 品質增量）
+task: generation.open
+scenario: skill
+dataset: cases.jsonl
+owner: dev-productivity
+
+sut:
+  mode: precomputed
+  runs: runs.jsonl                 # with the skill available; runs.no-skill.jsonl is the baseline
+  skill: release-notes
+
+metrics:
+  - {name: skill_triggered}        # routing: loaded when it should be, not loaded for negative cases
+  - {name: contains_required}      # outcome: every item carries a PR number
+  - {name: length_limit, params: {max_chars: 1500}}
+
+judges:
+  - {name: judge.assertions, endpoint: mock}
+
+gates:
+  - {metric: skill_triggered, min: 0.85, level: block}
+  - {metric: judge.assertions, min: 0.80, level: block}
+
+frameworks: [promptfoo, strands]
+# Lift = with-skill vs no-skill on the same cases (run the quality set with the skill forced):
+#   aief run usecases/skill-release-notes/taskspec.yaml --runs usecases/skill-release-notes/runs.no-skill.jsonl --out out/skill-base
+#   aief compare out/skill-base/results.jsonl out/skill-release-notes/results.jsonl --metric contains_required

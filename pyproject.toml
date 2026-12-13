@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-app-eval-framework"
+version = "0.1.0"
+description = "A framework of evaluation frameworks: one taskspec + cases.jsonl, scored locally or exported to promptfoo, DeepEval, Ragas, MLflow, Strands Evals, ADK, Bedrock, Foundry and Gen AI evals, with human-calibrated LLM judges."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pydantic>=2.6", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+server = ["fastapi>=0.110", "uvicorn>=0.29"]
+aws = ["boto3>=1.35"]
+azure = ["azure-identity>=1.17"]
+gcp = ["google-genai>=1.0"]
+dev = ["pytest>=8", "fastapi>=0.110", "uvicorn>=0.29", "httpx>=0.27"]
+
+[project.scripts]
+aief = "aief.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aief"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

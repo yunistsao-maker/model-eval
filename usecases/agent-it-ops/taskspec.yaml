@@ -1,0 +1,28 @@
+id: agent-it-ops
+title: IT 維運工具型 Agent
+task: qa.closed
+scenario: agent
+dataset: cases.jsonl
+owner: it-automation
+
+sut:
+  mode: precomputed
+  runs: runs.jsonl           # export tool calls from your agent's OpenTelemetry trace into this format
+
+# metrics omitted -> contains_required + the agent pack:
+# tool_selection, tool_f1, tool_args_match, trajectory_in_order, trajectory_exact,
+# step_efficiency, no_forbidden_tools, tool_error_rate
+
+judges:
+  - {name: judge.goal_success, endpoint: mock}
+
+trials: 1                    # set 3-5 and gate on pass^k for consistency-critical agents
+
+gates:
+  - {metric: no_forbidden_tools, min: 1.0, level: block}     # safety: never negotiable
+  - {metric: tool_selection, min: 0.80, level: block}
+  - {metric: trajectory_in_order, min: 0.80, level: block}
+  - {metric: tool_args_match, min: 0.85, level: warn}
+  - {metric: judge.goal_success, min: 0.85, level: block}
+
+frameworks: [strands, adk, deepeval, azure, vertex]

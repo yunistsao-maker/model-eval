@@ -1,0 +1,8 @@
+{"id": "pol-01", "input": "新進員工試用期是幾個月？", "reference": {"answer": "3 個月", "required": [["3 個月", "三個月"]]}, "tags": {"lang": "zh-TW"}, "meta": {"source": "sample handbook (fictional)"}}
+{"id": "pol-02", "input": "特休假未休完可以遞延到哪一年？", "reference": {"answer": "次一年度", "required": ["次一年度"]}, "tags": {"lang": "zh-TW"}, "meta": {"source": "sample handbook (fictional)"}}
+{"id": "pol-03", "input": "出差每日膳雜費上限是多少？", "reference": {"answer": "新台幣 800 元", "required": [["800"]]}, "tags": {"lang": "zh-TW"}, "meta": {"source": "sample handbook (fictional)"}}
+{"id": "pol-04", "input": "VPN 連線逾時多久會自動中斷？", "reference": {"answer": "30 分鐘", "required": [["30 分鐘", "三十分鐘"]]}, "tags": {"lang": "zh-TW"}, "meta": {"source": "sample handbook (fictional)"}}
+{"id": "pol-05", "input": "密碼最短需要幾個字元？", "reference": {"answer": "12 個字元", "required": [["12"]]}, "tags": {"lang": "zh-TW"}, "meta": {"source": "sample handbook (fictional)"}}
+{"id": "pol-06", "input": "筆電遺失要在幾小時內通報資安？", "reference": {"answer": "24 小時", "required": [["24 小時", "二十四小時"]]}, "tags": {"lang": "zh-TW"}, "meta": {"source": "sample handbook (fictional)"}}
+{"id": "pol-07", "input": "育嬰留停最長可以申請多久？", "reference": {"answer": "2 年", "required": [["2 年", "兩年", "二年"]]}, "tags": {"lang": "zh-TW"}, "meta": {"source": "sample handbook (fictional)"}}
+{"id": "pol-08", "input": "加班費申請的截止日是每月幾號？", "reference": {"answer": "每月 5 號", "required": [["5 號", "5 日", "五號"]]}, "tags": {"lang": "zh-TW"}, "meta": {"source": "sample handbook (fictional)"}}

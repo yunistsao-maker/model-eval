@@ -1,0 +1,6 @@
+{"case_id": "sk-01", "system": "agent (no skill)", "output": "這週合併了幾個 PR，包含 CSV 匯出與登入修正。", "skills_loaded": [], "usage": {"input_tokens": 2100, "output_tokens": 120, "latency_ms": 8200}}
+{"case_id": "sk-02", "system": "agent (no skill)", "output": "v2.4.0: CSV export, login fix (#812)", "skills_loaded": [], "usage": {"input_tokens": 2100, "output_tokens": 120, "latency_ms": 8200}}
+{"case_id": "sk-03", "system": "agent (no skill)", "output": "本次更新改善了效能與穩定性。", "skills_loaded": [], "usage": {"input_tokens": 2100, "output_tokens": 120, "latency_ms": 8200}}
+{"case_id": "sk-04", "system": "agent (no skill)", "output": "發版說明：移除 v1 API (#820)、CSV 匯出、登入逾時修正。", "skills_loaded": [], "usage": {"input_tokens": 2100, "output_tokens": 120, "latency_ms": 8200}}
+{"case_id": "sk-05", "system": "agent (no skill)", "output": "這個 PR 有兩個問題：缺少錯誤處理與測試。", "skills_loaded": [], "usage": {"input_tokens": 2100, "output_tokens": 120, "latency_ms": 8200}}
+{"case_id": "sk-06", "system": "agent (no skill)", "output": "1. 進度正常 2. 預算待核 3. 下週上線", "skills_loaded": [], "usage": {"input_tokens": 2100, "output_tokens": 120, "latency_ms": 8200}}

@@ -1,0 +1,29 @@
+id: summarization-meeting
+title: 會議與事件摘要
+task: summarization
+scenario: model
+dataset: cases.jsonl
+owner: productivity-tools
+
+sut:
+  mode: generate
+  endpoint: mock
+  system: 你是摘要助理。用繁體中文寫一到兩句摘要，只寫原文有的內容。
+  prompt: "請摘要下列內容：\n{source}"
+
+metrics:
+  - {name: length_limit, params: {max_chars: 120}}
+  - {name: compression_ratio, params: {max: 0.8, source_var: source}}
+  - {name: rouge_l}
+  - {name: script_check, params: {expect: zh-Hant}}
+
+judges:
+  - {name: judge.faithfulness, endpoint: mock}   # every claim supported by the source
+  - {name: judge.coverage, endpoint: mock}       # every key point in reference.facts is present
+
+gates:
+  - {metric: length_limit, min: 1.0, level: block}
+  - {metric: judge.faithfulness, min: 0.95, level: block}
+  - {metric: judge.coverage, min: 0.80, level: warn}
+
+frameworks: [promptfoo, mlflow, deepeval]

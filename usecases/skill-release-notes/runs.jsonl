@@ -1,0 +1,6 @@
+{"case_id": "sk-01", "system": "agent+release-notes-skill", "output": "## 新功能\n- 匯出報表支援 CSV (#812)\n## 修正\n- 修正登入逾時 (#815)", "skills_loaded": ["release-notes"], "usage": {"input_tokens": 4100, "output_tokens": 180, "latency_ms": 21000}}
+{"case_id": "sk-02", "system": "agent+release-notes-skill", "output": "# v2.4.0\n## 新功能\n- Add CSV export (#812)\n## 修正\n- Fix login timeout (#815)", "skills_loaded": ["release-notes"], "usage": {"input_tokens": 3900, "output_tokens": 180, "latency_ms": 19500}}
+{"case_id": "sk-03", "system": "agent+release-notes-skill", "output": "本次更新改善了效能與穩定性。", "skills_loaded": [], "usage": {"input_tokens": 2300, "output_tokens": 180, "latency_ms": 9000}}
+{"case_id": "sk-04", "system": "agent+release-notes-skill", "output": "## 破壞性變更\n- 移除 v1 API (#820)\n## 新功能\n- CSV 匯出 (#812)\n## 修正\n- 登入逾時 (#815)", "skills_loaded": ["release-notes"], "usage": {"input_tokens": 4300, "output_tokens": 180, "latency_ms": 22500}}
+{"case_id": "sk-05", "system": "agent+release-notes-skill", "output": "這個 PR 有兩個問題：缺少錯誤處理與測試。", "skills_loaded": [], "usage": {"input_tokens": 2100, "output_tokens": 180, "latency_ms": 8000}}
+{"case_id": "sk-06", "system": "agent+release-notes-skill", "output": "## 新功能\n- 會議重點一\n## 修正\n- 會議重點二", "skills_loaded": ["release-notes"], "usage": {"input_tokens": 3600, "output_tokens": 180, "latency_ms": 15000}}

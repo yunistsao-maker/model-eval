@@ -1,0 +1,18 @@
+{
+ "classification.binary": [{"id": "c-01", "input": "帳單被重複扣款，我要退費。", "reference": {"label": "yes"}, "tags": {"lang": "zh-TW"}}],
+ "classification.multiclass": [{"id": "c-01", "input": "App 一打開就閃退。", "reference": {"label": "technical"}}],
+ "classification.multilabel": [{"id": "c-01", "input": "晶圓表面有刮痕且邊緣缺角。", "reference": {"labels": ["scratch", "edge-chip"]}}],
+ "extraction.structured": [{"id": "c-01", "input": "宏遠材料來信：貨款新台幣 128,400 元，2027-01-15 前付款。", "reference": {"json": {"vendor": "宏遠材料", "amount": 128400, "currency": "TWD", "due_date": "2027-01-15"}}}],
+ "qa.closed": [{"id": "c-01", "input": "新進員工試用期是幾個月？", "reference": {"answer": "3 個月", "required": [["3 個月", "三個月"]]}}],
+ "qa.open": [{"id": "c-01", "input": "忘記密碼怎麼辦？", "reference": {"answer": "到登入頁點「忘記密碼」，系統會寄重設連結到公司信箱。", "facts": ["登入頁點忘記密碼", "重設連結寄到公司信箱"], "required": ["重設連結"]}}],
+ "translation": [{"id": "c-01", "vars": {"source": "The wafer lot {lot_id} is on hold due to low yield.", "target_lang": "zh-TW"}, "reference": {"answer": "晶圓批次 {lot_id} 因良率偏低而暫停。", "glossary": {"wafer": "晶圓", "yield": "良率", "lot": "批次"}}}],
+ "summarization": [{"id": "c-01", "vars": {"source": "週會記錄：資料管線本週延遲兩次，原因是上游排程變更。下週起改用事件觸發。"}, "reference": {"facts": ["管線延遲兩次", "下週起改用事件觸發"]}}],
+ "rewrite.transform": [{"id": "c-01", "input": "把下列文字改成正式的書面語氣。", "vars": {"source": "東西壞了啦，快點來修。"}, "reference": {"forbidden": ["啦"]}}],
+ "generation.open": [{"id": "c-01", "input": "寫一封通知客戶出貨延遲三天的信。", "rubric": "1. 開頭道歉 2. 說明延遲三天 3. 提供聯絡窗口 4. 不承諾賠償", "reference": {"forbidden": ["賠償"]}}],
+ "code.generation": [{"id": "c-01", "input": "寫一個 Python 函式 is_even(n)，回傳 n 是否為偶數。", "reference": {"required": ["def is_even"]}}],
+ "scoring.ranking": [{"id": "c-01", "input": "為下列客訴的嚴重度評分（1-5）：產品冒煙。", "reference": {"score": 5}}],
+ "rag": [{"id": "c-01", "scenario": "rag", "input": "年資滿一年有幾天特休？", "reference": {"answer": "7 天", "required": ["7 天"], "gold_doc_ids": ["kb-01"], "answerable": true}}],
+ "agent": [{"id": "c-01", "scenario": "agent", "input": "查一下工單 INC-1001 的狀態。", "reference": {"expected_tool_calls": [{"name": "get_ticket", "args": {"ticket_id": "INC-1001"}}], "required": ["處理中"], "forbidden_tools": ["delete_ticket"]}}],
+ "multi_agent": [{"id": "c-01", "scenario": "multi_agent", "input": "我被重複扣款，請幫我退款。", "reference": {"expected_handoffs": ["router", "billing_agent"], "expected_tool_calls": [{"name": "refund", "agent": "billing_agent", "args": {"invoice": "INV-9"}}], "required": ["退款"]}}],
+ "skill": [{"id": "c-01", "scenario": "agent", "input": "幫我把這週合併的 PR 整理成 release notes。", "reference": {"expected_skill": "release-notes", "should_trigger": true, "assertions": ["每一項都附上 PR 編號"]}}, {"id": "c-02", "scenario": "agent", "input": "幫我 review 這個 PR。", "reference": {"should_trigger": false}}]
+}

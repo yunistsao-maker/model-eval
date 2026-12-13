@@ -1,0 +1,19 @@
+id: qa-closed-policy
+title: 公司規章短答題
+task: qa.closed
+scenario: model
+dataset: cases.jsonl
+owner: hr-digital
+
+sut:
+  mode: generate
+  endpoint: mock
+  system: 你是公司規章助理。用一句話直接回答。
+  prompt: "{input}"
+
+# metrics omitted: contains_required, exact_match, token_f1 come from the taxonomy defaults
+
+gates:
+  - {metric: contains_required, min: 0.9, level: block}
+
+frameworks: [promptfoo, bedrock]

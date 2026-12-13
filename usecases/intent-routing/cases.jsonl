@@ -1,0 +1,10 @@
+{"id": "intent-01", "input": "信用卡刷不過，一直顯示交易失敗。", "reference": {"label": "billing"}, "tags": {"lang": "zh-TW"}}
+{"id": "intent-02", "input": "App 一打開就閃退。", "reference": {"label": "technical"}, "tags": {"lang": "zh-TW"}}
+{"id": "intent-03", "input": "我要變更登入信箱。", "reference": {"label": "account"}, "tags": {"lang": "zh-TW"}}
+{"id": "intent-04", "input": "年繳方案可以改月繳嗎？", "reference": {"label": "billing"}, "tags": {"lang": "zh-TW"}}
+{"id": "intent-05", "input": "匯出 CSV 時出現 500 錯誤。", "reference": {"label": "technical"}, "tags": {"lang": "zh-TW"}}
+{"id": "intent-06", "input": "如何新增團隊成員？", "reference": {"label": "account"}, "tags": {"lang": "zh-TW"}}
+{"id": "intent-07", "input": "你們有實體門市嗎？", "reference": {"label": "other"}, "tags": {"lang": "zh-TW"}}
+{"id": "intent-08", "input": "API 回傳速度變得很慢。", "reference": {"label": "technical"}, "tags": {"lang": "zh-TW"}}
+{"id": "intent-09", "input": "想申請退款。", "reference": {"label": "billing"}, "tags": {"lang": "zh-TW"}}
+{"id": "intent-10", "input": "公司徵才資訊在哪裡看？", "reference": {"label": "other"}, "tags": {"lang": "zh-TW"}}
