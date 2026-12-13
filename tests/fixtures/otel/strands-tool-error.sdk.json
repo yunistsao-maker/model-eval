@@ -1,0 +1,322 @@
+{
+    "name": "chat",
+    "context": {
+        "trace_id": "0x21803738b414928d9d9be4d264c327d7",
+        "span_id": "0xe68e5c3991a58162",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0x61348dc94e4dd7cd",
+    "start_time": "2026-12-13T16:19:07.852088Z",
+    "end_time": "2026-12-13T16:19:07.852508Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "gen_ai.event.start_time": "2026-12-13T16:19:07.852091+00:00",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "strands-agents",
+        "gen_ai.event.end_time": "2026-12-13T16:19:07.852478+00:00",
+        "gen_ai.usage.prompt_tokens": 120,
+        "gen_ai.usage.input_tokens": 120,
+        "gen_ai.usage.completion_tokens": 30,
+        "gen_ai.usage.output_tokens": 30,
+        "gen_ai.usage.total_tokens": 150,
+        "gen_ai.server.request.duration": 5
+    },
+    "events": [
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:07.852149Z",
+            "attributes": {
+                "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"\u67e5\u4e00\u4e0b C-01 \u7684\u5e33\u55ae\"}]}]"
+            }
+        },
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:07.852473Z",
+            "attributes": {
+                "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"name\": \"flaky_lookup\", \"id\": \"tu_1\", \"arguments\": {\"customer\": \"C-01\"}}], \"finish_reason\": \"tool_use\"}]"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.1",
+            "service.instance.id": "5c0c0dfb-42fc-4f93-a7b1-26e495c65ce5",
+            "service.name": "support-agents"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "execute_tool flaky_lookup",
+    "context": {
+        "trace_id": "0x21803738b414928d9d9be4d264c327d7",
+        "span_id": "0x7b649bc03ccfbb4a",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0x61348dc94e4dd7cd",
+    "start_time": "2026-12-13T16:19:07.853271Z",
+    "end_time": "2026-12-13T16:19:07.855428Z",
+    "status": {
+        "status_code": "ERROR",
+        "description": "billing system did not answer"
+    },
+    "attributes": {
+        "gen_ai.event.start_time": "2026-12-13T16:19:07.853274+00:00",
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.provider.name": "strands-agents",
+        "gen_ai.tool.name": "flaky_lookup",
+        "gen_ai.tool.call.id": "tu_1",
+        "gen_ai.tool.call.arguments": "{\"customer\": \"C-01\"}",
+        "gen_ai.tool.description": "Look up a customer in a system that is down.",
+        "gen_ai.tool.json_schema": "{\"properties\": {\"customer\": {\"description\": \"Parameter customer\", \"type\": \"string\"}}, \"required\": [\"customer\"], \"type\": \"object\"}",
+        "gen_ai.event.end_time": "2026-12-13T16:19:07.854045+00:00",
+        "gen_ai.tool.status": "error"
+    },
+    "events": [
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:07.853332Z",
+            "attributes": {
+                "gen_ai.input.messages": "[{\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call\", \"name\": \"flaky_lookup\", \"id\": \"tu_1\", \"arguments\": {\"customer\": \"C-01\"}}]}]"
+            }
+        },
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:07.854039Z",
+            "attributes": {
+                "gen_ai.output.messages": "[{\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"tu_1\", \"response\": [{\"text\": \"Error: TimeoutError - billing system did not answer\"}]}]}]"
+            }
+        },
+        {
+            "name": "exception",
+            "timestamp": "2026-12-13T16:19:07.855420Z",
+            "attributes": {
+                "exception.type": "TimeoutError",
+                "exception.message": "billing system did not answer",
+                "exception.stacktrace": "Traceback (most recent call last):\n  File \"site-packages/strands/tools/decorator.py\", line 654, in stream\n    result = await asyncio.to_thread(self._tool_func, **validated_input)  # type: ignore\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/asyncio/threads.py\", line 26, in to_thread\n    return await loop.run_in_executor(None, func_call)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/concurrent/futures/thread.py\", line 59, in run\n    result = self.fn(*self.args, **self.kwargs)\n  File \"site-packages/opentelemetry/instrumentation/threading/__init__.py\", line 164, in wrapped_func\n    return original_func(*func_args, **func_kwargs)\n  File \"emit_more.py\", line 10, in flaky_lookup\n    raise TimeoutError(\"billing system did not answer\")\nTimeoutError: billing system did not answer\n",
+                "exception.escaped": "False"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.1",
+            "service.instance.id": "5c0c0dfb-42fc-4f93-a7b1-26e495c65ce5",
+            "service.name": "support-agents"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "execute_event_loop_cycle",
+    "context": {
+        "trace_id": "0x21803738b414928d9d9be4d264c327d7",
+        "span_id": "0x61348dc94e4dd7cd",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0x492d434beb040270",
+    "start_time": "2026-12-13T16:19:07.851601Z",
+    "end_time": "2026-12-13T16:19:07.855932Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "gen_ai.event.start_time": "2026-12-13T16:19:07.851608+00:00",
+        "gen_ai.operation.name": "execute_event_loop_cycle",
+        "gen_ai.provider.name": "strands-agents",
+        "event_loop.cycle_id": "12e9630c-d9a7-4ad5-a373-19586c829337",
+        "gen_ai.event.end_time": "2026-12-13T16:19:07.855916+00:00"
+    },
+    "events": [
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:07.851683Z",
+            "attributes": {
+                "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"\u67e5\u4e00\u4e0b C-01 \u7684\u5e33\u55ae\"}]}]"
+            }
+        },
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:07.855912Z",
+            "attributes": {
+                "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"tu_1\", \"response\": [{\"text\": \"Error: TimeoutError - billing system did not answer\"}]}]}]"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.1",
+            "service.instance.id": "5c0c0dfb-42fc-4f93-a7b1-26e495c65ce5",
+            "service.name": "support-agents"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "chat",
+    "context": {
+        "trace_id": "0x21803738b414928d9d9be4d264c327d7",
+        "span_id": "0xe5325a5812a21cc3",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0xbc79273c1965ac67",
+    "start_time": "2026-12-13T16:19:07.856328Z",
+    "end_time": "2026-12-13T16:19:07.856596Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "gen_ai.event.start_time": "2026-12-13T16:19:07.856329+00:00",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "strands-agents",
+        "gen_ai.event.end_time": "2026-12-13T16:19:07.856581+00:00",
+        "gen_ai.usage.prompt_tokens": 120,
+        "gen_ai.usage.input_tokens": 120,
+        "gen_ai.usage.completion_tokens": 30,
+        "gen_ai.usage.output_tokens": 30,
+        "gen_ai.usage.total_tokens": 150,
+        "gen_ai.server.request.duration": 5
+    },
+    "events": [
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:07.856383Z",
+            "attributes": {
+                "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"\u67e5\u4e00\u4e0b C-01 \u7684\u5e33\u55ae\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"name\": \"flaky_lookup\", \"id\": \"tu_1\", \"arguments\": {\"customer\": \"C-01\"}}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"tu_1\", \"response\": [{\"text\": \"Error: TimeoutError - billing system did not answer\"}]}]}]"
+            }
+        },
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:07.856578Z",
+            "attributes": {
+                "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"\u7cfb\u7d71\u66ab\u6642\u7121\u6cd5\u67e5\u8a62\uff0c\u8acb\u7a0d\u5f8c\u518d\u8a66\u3002\"}], \"finish_reason\": \"end_turn\"}]"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.1",
+            "service.instance.id": "5c0c0dfb-42fc-4f93-a7b1-26e495c65ce5",
+            "service.name": "support-agents"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "execute_event_loop_cycle",
+    "context": {
+        "trace_id": "0x21803738b414928d9d9be4d264c327d7",
+        "span_id": "0xbc79273c1965ac67",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0x492d434beb040270",
+    "start_time": "2026-12-13T16:19:07.856030Z",
+    "end_time": "2026-12-13T16:19:07.856686Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "gen_ai.event.start_time": "2026-12-13T16:19:07.856032+00:00",
+        "gen_ai.operation.name": "execute_event_loop_cycle",
+        "gen_ai.provider.name": "strands-agents",
+        "event_loop.cycle_id": "208d3145-ce23-41e7-af86-916b2582741e",
+        "event_loop.parent_cycle_id": "12e9630c-d9a7-4ad5-a373-19586c829337",
+        "gen_ai.event.end_time": "2026-12-13T16:19:07.856679+00:00"
+    },
+    "events": [
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:07.856088Z",
+            "attributes": {
+                "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"\u67e5\u4e00\u4e0b C-01 \u7684\u5e33\u55ae\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"name\": \"flaky_lookup\", \"id\": \"tu_1\", \"arguments\": {\"customer\": \"C-01\"}}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"tu_1\", \"response\": [{\"text\": \"Error: TimeoutError - billing system did not answer\"}]}]}]"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.1",
+            "service.instance.id": "5c0c0dfb-42fc-4f93-a7b1-26e495c65ce5",
+            "service.name": "support-agents"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "invoke_agent billing_agent",
+    "context": {
+        "trace_id": "0x21803738b414928d9d9be4d264c327d7",
+        "span_id": "0x492d434beb040270",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": null,
+    "start_time": "2026-12-13T16:19:07.850984Z",
+    "end_time": "2026-12-13T16:19:07.856938Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "gen_ai.event.start_time": "2026-12-13T16:19:07.850994+00:00",
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.provider.name": "strands-agents",
+        "gen_ai.agent.name": "billing_agent",
+        "gen_ai.agent.tools": "[\"flaky_lookup\"]",
+        "gen_ai.event.end_time": "2026-12-13T16:19:07.856924+00:00",
+        "gen_ai.usage.prompt_tokens": 240,
+        "gen_ai.usage.completion_tokens": 60,
+        "gen_ai.usage.input_tokens": 240,
+        "gen_ai.usage.output_tokens": 60,
+        "gen_ai.usage.total_tokens": 300,
+        "gen_ai.usage.cache_read.input_tokens": 0,
+        "gen_ai.usage.cache_creation.input_tokens": 0
+    },
+    "events": [
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:07.851146Z",
+            "attributes": {
+                "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"\u67e5\u4e00\u4e0b C-01 \u7684\u5e33\u55ae\"}]}]"
+            }
+        },
+        {
+            "name": "gen_ai.client.inference.operation.details",
+            "timestamp": "2026-12-13T16:19:07.856906Z",
+            "attributes": {
+                "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"\u7cfb\u7d71\u66ab\u6642\u7121\u6cd5\u67e5\u8a62\uff0c\u8acb\u7a0d\u5f8c\u518d\u8a66\u3002\\n\"}], \"finish_reason\": \"end_turn\"}]"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.1",
+            "service.instance.id": "5c0c0dfb-42fc-4f93-a7b1-26e495c65ce5",
+            "service.name": "support-agents"
+        },
+        "schema_url": ""
+    }
+}
