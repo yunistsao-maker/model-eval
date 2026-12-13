@@ -1,0 +1,42 @@
+# Raw files added under inbox/ in a pull request -> draft cases committed back to the same branch.
+# The drafts are NOT the golden dataset: a person reviews them in the pull request and runs `aief approve`.
+name: ingest
+on:
+  pull_request:
+    paths: ["inbox/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draft-cases:
+    # Branches of this repository only: a fork's pull request gets no write token and no secrets.
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: ${{ github.head_ref || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -e . openpyxl
+      - name: Turn raw files into draft cases
+        env:
+          # Optional. Set the repository variable INGEST_ENDPOINT (an endpoint name from config/endpoints.yaml)
+          # and the matching secret to let a model draft cases from documents. Without it, tables are still ingested.
+          INGEST_ENDPOINT: ${{ vars.INGEST_ENDPOINT }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "$INGEST_ENDPOINT" ]; then aief ingest inbox --endpoint "$INGEST_ENDPOINT"; else aief ingest inbox; fi
+      - name: Show the reports
+        if: always()
+        run: cat usecases/*/ingest_report.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+      - name: Commit the drafts to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add usecases
+          if git diff --cached --quiet; then echo "No new drafts."; exit 0; fi
+          git commit -m "Draft cases from inbox (needs human review)"
+          git push origin "HEAD:$BRANCH"
