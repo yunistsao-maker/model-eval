@@ -189,8 +189,8 @@ def test_reads_jsonl_sdk_json_base64_ids_and_ignores_a_second_copy(tmp_path):
     spans = rag_agent_trace(trace=10)
     a = write(tmp_path, otlp(spans[:3]), "a.jsonl")
     a.write_text(a.read_text() + "\n" + json.dumps(otlp(spans[3:])) + "\n" + json.dumps(otlp(spans[3:])) + "\n")
-    got, bad = read_spans([a])
-    assert len(got) == 6 and bad == 0
+    got, bad, orphans = read_spans([a])
+    assert len(got) == 6 and bad == 0 and orphans == 0
     b64 = json.loads(json.dumps(otlp(spans)))
     for s in b64["resourceSpans"][0]["scopeSpans"][0]["spans"]:
         for k in ("traceId", "spanId", "parentSpanId"):
@@ -228,3 +228,97 @@ def test_cli_import_then_run(tmp_path, capsys):
     printed = capsys.readouterr().out
     assert code == 0 and "scoring 3 of 6 cases" in printed and "run_ok" not in printed
     assert main(["import", str(tmp_path / "missing.json")]) == 1
+
+
+# ---------- other frameworks: real spans in tests/fixtures/otel (see its README) ----------------------
+
+FX = ROOT / "tests" / "fixtures" / "otel"
+EXPECTED_TOOLS = [("lookup_invoice", "billing_agent", {"customer": "C-01"}, {"invoice": "INV-9", "charged_twice": True}),
+                  ("refund", "billing_agent", {"invoice": "INV-9"}, {"status": "refunded", "invoice": "INV-9"})]
+
+
+def one(*names, **kw):
+    rep = import_traces([FX / n for n in names], **kw)
+    assert len(rep.runs) == 1
+    return rep.runs[0], rep
+
+
+def same_story(run, tokens=(480, 120)):
+    assert run.handoffs == ["router", "billing_agent"]
+    assert [(t.name, t.agent, t.args, t.result) for t in run.tool_calls] == EXPECTED_TOOLS
+    assert run.output.startswith("已確認重複扣款") or run.output.startswith("已為您處理")
+    assert (run.usage.input_tokens, run.usage.output_tokens) == tokens and run.error is None
+
+
+def test_google_adk():
+    run, rep = one("adk.otlp.jsonl")
+    same_story(run)
+    assert run.system == "router"
+    bare, rep = one("adk-no-content.otlp.jsonl")          # ADK records no content unless asked
+    assert bare.handoffs == ["router", "billing_agent"] and [t.name for t in bare.tool_calls] == ["lookup_invoice", "refund"]
+    assert bare.output == "" and "no output: content was not recorded on the spans" in rep.notes
+    kept, _ = one("adk.otlp.jsonl", keep_control_tools=True)
+    assert kept.tool_calls[0].name == "transfer_to_agent"
+
+
+def test_langgraph_with_openinference():
+    run, rep = one("langgraph-openinference.otlp.jsonl", cases=load_cases(TRIAGE / "cases.jsonl"))
+    same_story(run)
+    assert run.case_id == "ma-01" and rep.by_input == 1    # the user's message is read out of the graph's message state
+
+
+def test_langgraph_with_openllmetry():
+    run, rep = one("langgraph-openllmetry.otlp.jsonl")
+    same_story(run)
+    assert rep.setup_traces == 2 and run.system == "support"   # create_agent traces are not runs; the graph is not a hand-off
+
+
+def test_agentcore_content_split_from_spans():
+    bare, rep = one("agentcore-split.spans.otlp.json")
+    assert bare.output == "" and [t.args for t in bare.tool_calls] == [{}, {}] and bare.handoffs == ["router", "billing_agent"]
+    run, rep = one("agentcore-split.spans.otlp.json", "agentcore-split.records.otlp.json")
+    same_story(run, tokens=(600, 150))
+    assert rep.orphan_records == 0
+    rep = import_traces([FX / "agentcore-split.records.otlp.json"])
+    assert not rep.runs and rep.orphan_records == 15 and "export the spans as well" in rep.markdown()
+
+
+def test_cloudwatch_record_layout(tmp_path):
+    """Flat records as AWS documents them, inside the two CloudWatch Logs download wrappers. Layout from the docs, not from an account."""
+    def plain(v):
+        return v.get("stringValue", v.get("boolValue", int(v["intValue"]) if "intValue" in v else v.get("doubleValue"))) if isinstance(v, dict) else v
+    spans = json.loads((FX / "agentcore-split.spans.otlp.json").read_text())["resourceSpans"][0]
+    flat = [{"traceId": s["traceId"], "spanId": s["spanId"], "parentSpanId": s.get("parentSpanId", ""), "name": s["name"], "kind": "INTERNAL",
+             "startTimeUnixNano": int(s["startTimeUnixNano"]), "endTimeUnixNano": int(s["endTimeUnixNano"]),
+             "durationNano": int(s["endTimeUnixNano"]) - int(s["startTimeUnixNano"]), "status": {"code": "OK"},
+             "attributes": {a["key"]: plain(a["value"]) for a in s.get("attributes", [])},
+             "resource": {"attributes": {"service.name": "support-agents.DEFAULT", "cloud.region": "us-east-1"}}} for s in spans["scopeSpans"][0]["spans"]]
+    from aief.importers.otel import _any_value
+    logs = json.loads((FX / "agentcore-split.records.otlp.json").read_text())["resourceLogs"][0]["scopeLogs"][0]["logRecords"]
+    records = [{"traceId": r["traceId"], "spanId": r["spanId"], "timeUnixNano": int(r["timeUnixNano"]), "severityNumber": 9,
+                "body": _any_value(r["body"]), "attributes": {"event.name": "strands.telemetry.tracer"}} for r in logs]
+    a = tmp_path / "spans.json"            # aws logs filter-log-events
+    a.write_text(json.dumps({"events": [{"logStreamName": "default", "timestamp": 1, "message": json.dumps(x, ensure_ascii=False)} for x in flat]}, ensure_ascii=False), encoding="utf-8")
+    b = tmp_path / "records.json"          # aws logs get-query-results
+    b.write_text(json.dumps({"status": "Complete", "results": [[{"field": "@timestamp", "value": "t"}, {"field": "@message", "value": json.dumps(x, ensure_ascii=False)}] for x in records]},
+                            ensure_ascii=False), encoding="utf-8")
+    rep = import_traces([a, b])
+    same_story(rep.runs[0], tokens=(600, 150))
+    assert rep.runs[0].system == "router" and rep.orphan_records == 0
+
+
+def test_strands_swarm_and_failing_tool():
+    run, rep = one("strands-swarm.sdk.json")
+    assert run.handoffs == ["router", "billing_agent"] and [t.name for t in run.tool_calls] == ["lookup_invoice"] and run.output == "退款已送出。"
+    assert any("finished last" in n for n in rep.notes)
+    run, _ = one("strands-tool-error.sdk.json")
+    assert run.tool_calls[0].error == "billing system did not answer" and run.output
+
+
+def test_handoff_tool_patterns(tmp_path):
+    spans = [span(20, 1, 0, "invoke_agent a", 0, 90, {"gen_ai.operation.name": "invoke_agent", "gen_ai.agent.name": "a"}),
+             span(20, 2, 1, "execute_tool escalate", 10, 20, {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "escalate_to_human"}),
+             span(20, 3, 1, "execute_tool transfer_to_b", 30, 40, {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "transfer_to_b"})]
+    f = write(tmp_path, otlp(spans))
+    assert [t.name for t in import_traces([f]).runs[0].tool_calls] == ["escalate_to_human"]
+    assert import_traces([f], handoff_tools=["escalate_*", "transfer_to_*"]).runs[0].tool_calls == []

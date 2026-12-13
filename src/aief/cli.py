@@ -136,7 +136,7 @@ def cmd_import(a) -> int:
     try:
         rep = IMPORTERS[a.source].import_traces(a.paths, cases=cases, case_attrs=a.case_attr or ["aief.case_id"], system=a.system, run_id=a.run_id,
                                                 keep_control_tools=a.keep_control_tools, emit_cases=bool(a.emit_cases), usecase=a.usecase,
-                                                handoff_tools=["handoff_to_agent", *(a.handoff_tool or [])])
+                                                handoff_tools=[*IMPORTERS[a.source].DEFAULT_HANDOFF_TOOLS, *(a.handoff_tool or [])])
     except ValueError as e:
         print(str(e), file=sys.stderr)
         return 1
@@ -275,7 +275,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--system", help="name to record as the system under test"); s.add_argument("--run-id", default="otel")
     s.add_argument("--emit-cases", metavar="FILE", help="write input-only draft cases for traces that match no case")
     s.add_argument("--usecase", default="otel", help="prefix for the ids of emitted draft cases")
-    s.add_argument("--handoff-tool", action="append", metavar="NAME", help="tool name that only passes control to another agent; repeatable")
+    s.add_argument("--handoff-tool", action="append", metavar="NAME", help="tool that only passes control to another agent, * as wildcard; repeatable (default: handoff_to_agent, transfer_to_*)")
     s.add_argument("--keep-control-tools", action="store_true", help="also list agent transfers and skill loads as tool calls")
 
     s = sub.add_parser("approve", help="promote reviewed drafts to the golden dataset"); s.set_defaults(fn=cmd_approve)
