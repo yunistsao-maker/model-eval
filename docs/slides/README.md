@@ -7,7 +7,7 @@ play when a slide appears.
 | Deck | Slides | What it covers |
 | --- | --- | --- |
 | [`ui-guide/`](ui-guide/index.html) | 12 | The five pages of the UI, how raw data becomes a golden dataset, where each kind of input enters, judge calibration |
-| [`walkthrough/`](walkthrough/index.html) | 16 | Three worked examples (simple, medium, complex), each from raw data to reading the metrics: where the files go, which command to run, what to review, how to approve, how to read the table |
+| [`walkthrough/`](walkthrough/index.html) | 37 | Three worked examples (simple, medium, complex), each from raw data to reading the metrics: where the files go, which command to run, what to review, how to approve, how to read the table. Then the same three examples in the UI, one step per slide, with the real screen as the background and the control or result to look at outlined |
 
 GitHub shows `index.html` as source. To view a deck, clone the repository and open the file, or serve the folder
 (`python -m http.server -d docs/slides`) and browse to it.

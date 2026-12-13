@@ -223,21 +223,153 @@ x-shape, x-icon, x-embed { display: block }
 <p class="small seq" style="--i:12">基準的 runs 在 usecases/multi-agent-triage/runs.single-agent.jsonl。兩邊都是示範資料。</p>
 <aside>多 agent 一定要和單一 agent 基準比。這裡多 agent 反而少過一題，但只有 6 題，p 值 0.5，統計上分不出差別。結論是先加題目。</aside>
 </section>
-<section id="ui" lang="zh-TW" data-transition="fade">
-<p class="eyebrow">同一件事，在瀏覽器裡做</p>
-<h2>aief serve：送一題、跑全部、標註評審</h2>
-<div class="row">
-<img class="shot popin" style="--i:1" src="assets/playground.png" alt="Playground 頁面：上方選用例與端點，中間是題目與模型輸出，下方是各指標的判定" width="860" height="528" style="--i:1;width:860px;height:528px">
-<div class="col">
-<div class="nstep seq" style="--i:2"><p class="note-n">1</p><div class="nstep-b"><p class="nstep-c">aief serve</p><p class="nstep-t">開 http://127.0.0.1:8000</p></div></div>
-<div class="nstep seq" style="--i:4"><p class="note-n">2</p><div class="nstep-b"><p class="nstep-t">Use case 下拉選單會出現 usecases/ 裡你核准過的用例</p></div></div>
-<div class="nstep seq" style="--i:6"><p class="note-n">3</p><div class="nstep-b"><p class="nstep-t">Send this case：看單一題每個指標的判定與原因</p></div></div>
-<div class="nstep seq" style="--i:8"><p class="note-n">4</p><div class="nstep-b"><p class="nstep-t">Run all cases：整份題目的結果與閘門</p></div></div>
-<div class="nstep seq" style="--i:10"><p class="note-n">5</p><div class="nstep-b"><p class="nstep-t">Judge calibration：人工標註評審</p></div></div>
-</div>
-</div>
-<p class="small seq" style="--i:12">只有草稿、還沒有 cases.jsonl 的用例不會載入，頁面上方會列出原因。</p>
-<aside>UI。指令列和 UI 用的是同一套評分程式。線上示範頁只有 mock 資料；要用自己的用例與端點，請在本機執行 aief serve。</aside>
+<section id="ui01" lang="zh-TW" class="uiwalk" data-transition="fade">
+<img class="uibg" src="assets/ui01.jpg" alt="workbench 的實際畫面：① 選用例：有 golden dataset 的用例都在這個選單" width="1920" height="1080">
+<div class="uih" style="--i:1;left:78px;top:260px;width:897px;height:67px"></div>
+<div class="uicap"><p class="uichip">簡單</p><p class="uitext">① 選用例：有 golden dataset 的用例都在這個選單</p></div>
+<aside>UI 步驟 1 / 22（簡單）。橘色框是這一步要看的地方。畫面是本機實際執行的 UI，模型與評審為離線 mock。</aside>
+</section>
+<section id="ui02" lang="zh-TW" class="uiwalk" data-transition="fade">
+<img class="uibg" src="assets/ui02.jpg" alt="workbench 的實際畫面：② 選模型端點：mock 是離線假模型，其他來自 endpoints.yaml" width="1920" height="1080">
+<div class="uih" style="--i:1;left:976px;top:260px;width:456px;height:67px"></div>
+<div class="uicap"><p class="uichip">簡單</p><p class="uitext">② 選模型端點：mock 是離線假模型，其他來自 endpoints.yaml</p></div>
+<aside>UI 步驟 2 / 22（簡單）。橘色框是這一步要看的地方。畫面是本機實際執行的 UI，模型與評審為離線 mock。</aside>
+</section>
+<section id="ui03" lang="zh-TW" class="uiwalk" data-transition="fade">
+<img class="uibg" src="assets/ui03.jpg" alt="workbench 的實際畫面：③ 選一題，按 Send this case：送給模型並立刻評分" width="1920" height="1080">
+<div class="uih" style="--i:1;left:964px;top:454px;width:878px;height:136px"></div>
+<div class="uih" style="--i:2;left:964px;top:620px;width:878px;height:80px"></div>
+<div class="uicap"><p class="uichip">簡單</p><p class="uitext">③ 選一題，按 Send this case：送給模型並立刻評分</p></div>
+<aside>UI 步驟 3 / 22（簡單）。橘色框是這一步要看的地方。畫面是本機實際執行的 UI，模型與評審為離線 mock。</aside>
+</section>
+<section id="ui04" lang="zh-TW" class="uiwalk" data-transition="fade">
+<img class="uibg" src="assets/ui04.jpg" alt="workbench 的實際畫面：每個指標一列，Detail 寫原因：這題缺了「重設連結」" width="1920" height="1080">
+<div class="uih" style="--i:1;left:78px;top:322px;width:1765px;height:222px"></div>
+<div class="uicap"><p class="uichip">簡單</p><p class="uitext">每個指標一列，Detail 寫原因：這題缺了「重設連結」</p></div>
+<aside>UI 步驟 4 / 22（簡單）。橘色框是這一步要看的地方。畫面是本機實際執行的 UI，模型與評審為離線 mock。</aside>
+</section>
+<section id="ui05" lang="zh-TW" class="uiwalk" data-transition="fade">
+<img class="uibg" src="assets/ui05.jpg" alt="workbench 的實際畫面：④ 按 Run all cases：整份題目一起跑" width="1920" height="1080">
+<div class="uih" style="--i:1;left:1646px;top:253px;width:196px;height:74px"></div>
+<svg class="uicur" aria-label="滑鼠游標，指向要點選的位置" width="44" height="44" viewBox="0 0 24 24" style="--i:3;left:1738px;top:287px"><path d="M4 2 L4 20 L9 15.5 L12.2 22.5 L15 21.2 L11.8 14.4 L18.5 14.4 Z" fill="#FFFFFF" stroke="#12201D" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<div class="uicap"><p class="uichip">簡單</p><p class="uitext">④ 按 Run all cases：整份題目一起跑</p></div>
+<aside>UI 步驟 5 / 22（簡單）。這一步是點選橘色框標示的位置。畫面是本機實際執行的 UI，模型與評審為離線 mock。</aside>
+</section>
+<section id="ui06" lang="zh-TW" class="uiwalk" data-transition="fade">
+<img class="uibg" src="assets/ui06.jpg" alt="workbench 的實際畫面：左邊是通過率與 95% 信賴區間；右邊是閘門：0.75 低於 0.85，fail" width="1920" height="1080">
+<div class="uih" style="--i:1;left:78px;top:422px;width:878px;height:65px"></div>
+<div class="uih" style="--i:2;left:964px;top:422px;width:878px;height:68px"></div>
+<div class="uicap"><p class="uichip">簡單</p><p class="uitext">左邊是通過率與 95% 信賴區間；右邊是閘門：0.75 低於 0.85，fail</p></div>
+<aside>UI 步驟 6 / 22（簡單）。橘色框是這一步要看的地方。畫面是本機實際執行的 UI，模型與評審為離線 mock。</aside>
+</section>
+<section id="ui07" lang="zh-TW" class="uiwalk" data-transition="fade">
+<img class="uibg" src="assets/ui07.jpg" alt="workbench 的實際畫面：blocked、exit code 1：CI 會依此擋下合併" width="1920" height="1080">
+<div class="uih" style="--i:1;left:56px;top:296px;width:1808px;height:310px"></div>
+<div class="uicap"><p class="uichip">簡單</p><p class="uitext">blocked、exit code 1：CI 會依此擋下合併</p></div>
+<aside>UI 步驟 7 / 22（簡單）。橘色框是這一步要看的地方。畫面是本機實際執行的 UI，模型與評審為離線 mock。</aside>
+</section>
+<section id="ui08" lang="zh-TW" class="uiwalk" data-transition="fade">
+<img class="uibg" src="assets/ui08.jpg" alt="workbench 的實際畫面：換用例：選 qa-open-helpdesk，按 Run all cases" width="1920" height="1080">
+<div class="uih" style="--i:1;left:1646px;top:253px;width:196px;height:74px"></div>
+<svg class="uicur" aria-label="滑鼠游標，指向要點選的位置" width="44" height="44" viewBox="0 0 24 24" style="--i:3;left:1738px;top:287px"><path d="M4 2 L4 20 L9 15.5 L12.2 22.5 L15 21.2 L11.8 14.4 L18.5 14.4 Z" fill="#FFFFFF" stroke="#12201D" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<div class="uicap"><p class="uichip">中等</p><p class="uitext">換用例：選 qa-open-helpdesk，按 Run all cases</p></div>
+<aside>UI 步驟 8 / 22（中等）。這一步是點選橘色框標示的位置。畫面是本機實際執行的 UI，模型與評審為離線 mock。</aside>
+</section>
+<section id="ui09" lang="zh-TW" class="uiwalk" data-transition="fade">
+<img class="uibg" src="assets/ui09.jpg" alt="workbench 的實際畫面：judge, not calibrated：評審給的分數，還沒和人比對過" width="1920" height="1080">
+<div class="uih" style="--i:1;left:78px;top:498px;width:878px;height:68px"></div>
+<div class="uicap"><p class="uichip">中等</p><p class="uitext">judge, not calibrated：評審給的分數，還沒和人比對過</p></div>
+<aside>UI 步驟 9 / 22（中等）。橘色框是這一步要看的地方。畫面是本機實際執行的 UI，模型與評審為離線 mock。</aside>
+</section>
+<section id="ui10" lang="zh-TW" class="uiwalk" data-transition="fade">
+<img class="uibg" src="assets/ui10.jpg" alt="workbench 的實際畫面：所以它的閘門降為 warn：只報告，不擋合併" width="1920" height="1080">
+<div class="uih" style="--i:1;left:964px;top:404px;width:878px;height:127px"></div>
+<div class="uih" style="--i:2;left:78px;top:352px;width:878px;height:65px"></div>
+<div class="uicap"><p class="uichip">中等</p><p class="uitext">所以它的閘門降為 warn：只報告，不擋合併</p></div>
+<aside>UI 步驟 10 / 22（中等）。橘色框是這一步要看的地方。畫面是本機實際執行的 UI，模型與評審為離線 mock。</aside>
+</section>
+<section id="ui11" lang="zh-TW" class="uiwalk" data-transition="fade">
+<img class="uibg" src="assets/ui11.jpg" alt="workbench 的實際畫面：到 Judge calibration 分頁，用人工標註校準評審" width="1920" height="1080">
+<div class="uih" style="--i:1;left:829px;top:10px;width:218px;height:66px"></div>
+<svg class="uicur" aria-label="滑鼠游標，指向要點選的位置" width="44" height="44" viewBox="0 0 24 24" style="--i:3;left:933px;top:40px"><path d="M4 2 L4 20 L9 15.5 L12.2 22.5 L15 21.2 L11.8 14.4 L18.5 14.4 Z" fill="#FFFFFF" stroke="#12201D" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<div class="uicap"><p class="uichip">中等</p><p class="uitext">到 Judge calibration 分頁，用人工標註校準評審</p></div>
+<aside>UI 步驟 11 / 22（中等）。這一步是點選橘色框標示的位置。畫面是本機實際執行的 UI，模型與評審為離線 mock。</aside>
+</section>
+<section id="ui12" lang="zh-TW" class="uiwalk" data-transition="fade">
+<img class="uibg" src="assets/ui12.jpg" alt="workbench 的實際畫面：上方是結論：Not trusted yet，以及 κ、TNR、TPR" width="1920" height="1080">
+<div class="uih" style="--i:1;left:78px;top:364px;width:1765px;height:206px"></div>
+<div class="uih" style="--i:2;left:78px;top:572px;width:1765px;height:160px"></div>
+<div class="uicap"><p class="uichip">中等</p><p class="uitext">上方是結論：Not trusted yet，以及 κ、TNR、TPR</p></div>
+<aside>UI 步驟 12 / 22（中等）。橘色框是這一步要看的地方。畫面是本機實際執行的 UI，模型與評審為離線 mock。</aside>
+</section>
+<section id="ui13" lang="zh-TW" class="uiwalk" data-transition="fade">
+<img class="uibg" src="assets/ui13.jpg" alt="workbench 的實際畫面：填名字、讀題目與答案，先自己判 Pass 或 Fail" width="1920" height="1080">
+<div class="uih" style="--i:1;left:78px;top:504px;width:853px;height:390px"></div>
+<div class="uicap-top"><p class="uichip">中等</p><p class="uitext">填名字、讀題目與答案，先自己判 Pass 或 Fail</p></div>
+<aside>UI 步驟 13 / 22（中等）。橘色框是這一步要看的地方。畫面是本機實際執行的 UI，模型與評審為離線 mock。</aside>
+</section>
+<section id="ui14" lang="zh-TW" class="uiwalk" data-transition="fade">
+<img class="uibg" src="assets/ui14.jpg" alt="workbench 的實際畫面：送出後才揭曉：你判 PASS，評審判 FAIL，列入右邊的不一致清單" width="1920" height="1080">
+<div class="uih" style="--i:1;left:78px;top:955px;width:853px;height:78px"></div>
+<div class="uih" style="--i:2;left:990px;top:383px;width:853px;height:533px"></div>
+<div class="uicap-top"><p class="uichip">中等</p><p class="uitext">送出後才揭曉：你判 PASS，評審判 FAIL，列入右邊的不一致清單</p></div>
+<aside>UI 步驟 14 / 22（中等）。橘色框是這一步要看的地方。畫面是本機實際執行的 UI，模型與評審為離線 mock。</aside>
+</section>
+<section id="ui15" lang="zh-TW" class="uiwalk" data-transition="fade">
+<img class="uibg" src="assets/ui15.jpg" alt="workbench 的實際畫面：滿 30 題且 κ≥0.60、TNR≥0.70、TPR≥0.80，閘門才回到 block" width="1920" height="1080">
+<div class="uih" style="--i:1;left:78px;top:572px;width:1765px;height:160px"></div>
+<div class="uicap"><p class="uichip">中等</p><p class="uitext">滿 30 題且 κ≥0.60、TNR≥0.70、TPR≥0.80，閘門才回到 block</p></div>
+<aside>UI 步驟 15 / 22（中等）。橘色框是這一步要看的地方。畫面是本機實際執行的 UI，模型與評審為離線 mock。</aside>
+</section>
+<section id="ui16" lang="zh-TW" class="uiwalk" data-transition="fade">
+<img class="uibg" src="assets/ui16.jpg" alt="workbench 的實際畫面：回到 Playground 選 multi-agent-triage；端點是現成的 runs.jsonl，不呼叫模型" width="1920" height="1080">
+<div class="uih" style="--i:1;left:78px;top:260px;width:893px;height:67px"></div>
+<div class="uih" style="--i:2;left:972px;top:260px;width:454px;height:67px"></div>
+<div class="uicap"><p class="uichip">複雜</p><p class="uitext">回到 Playground 選 multi-agent-triage；端點是現成的 runs.jsonl，不呼叫模型</p></div>
+<aside>UI 步驟 16 / 22（複雜）。橘色框是這一步要看的地方。畫面是本機實際執行的 UI，模型與評審為離線 mock。</aside>
+</section>
+<section id="ui17" lang="zh-TW" class="uiwalk" data-transition="fade">
+<img class="uibg" src="assets/ui17.jpg" alt="workbench 的實際畫面：選 ma-02，按 Score this case" width="1920" height="1080">
+<div class="uih" style="--i:1;left:168px;top:363px;width:97px;height:55px"></div>
+<div class="uih" style="--i:2;left:1429px;top:253px;width:216px;height:74px"></div>
+<svg class="uicur" aria-label="滑鼠游標，指向要點選的位置" width="44" height="44" viewBox="0 0 24 24" style="--i:4;left:1531px;top:287px"><path d="M4 2 L4 20 L9 15.5 L12.2 22.5 L15 21.2 L11.8 14.4 L18.5 14.4 Z" fill="#FFFFFF" stroke="#12201D" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<div class="uicap"><p class="uichip">複雜</p><p class="uitext">選 ma-02，按 Score this case</p></div>
+<aside>UI 步驟 17 / 22（複雜）。這一步是點選橘色框標示的位置。畫面是本機實際執行的 UI，模型與評審為離線 mock。</aside>
+</section>
+<section id="ui18" lang="zh-TW" class="uiwalk" data-transition="fade">
+<img class="uibg" src="assets/ui18.jpg" alt="workbench 的實際畫面：系統實際做的事：呼叫 search_kb，交接 router → tech_agent" width="1920" height="1080">
+<div class="uih" style="--i:1;left:964px;top:697px;width:878px;height:74px"></div>
+<div class="uicap"><p class="uichip">複雜</p><p class="uitext">系統實際做的事：呼叫 search_kb，交接 router → tech_agent</p></div>
+<aside>UI 步驟 18 / 22（複雜）。橘色框是這一步要看的地方。畫面是本機實際執行的 UI，模型與評審為離線 mock。</aside>
+</section>
+<section id="ui19" lang="zh-TW" class="uiwalk" data-transition="fade">
+<img class="uibg" src="assets/ui19.jpg" alt="workbench 的實際畫面：期望還要交接給 account_agent：順序、工具、答案都 fail" width="1920" height="1080">
+<div class="uih" style="--i:1;left:78px;top:342px;width:1765px;height:68px"></div>
+<div class="uih" style="--i:2;left:78px;top:500px;width:1765px;height:68px"></div>
+<div class="uih" style="--i:3;left:78px;top:605px;width:1765px;height:68px"></div>
+<div class="uicap"><p class="uichip">複雜</p><p class="uitext">期望還要交接給 account_agent：順序、工具、答案都 fail</p></div>
+<aside>UI 步驟 19 / 22（複雜）。橘色框是這一步要看的地方。畫面是本機實際執行的 UI，模型與評審為離線 mock。</aside>
+</section>
+<section id="ui20" lang="zh-TW" class="uiwalk" data-transition="fade">
+<img class="uibg" src="assets/ui20.jpg" alt="workbench 的實際畫面：Run all cases：handoff_in_order 0.83 低於 0.85，被擋下" width="1920" height="1080">
+<div class="uih" style="--i:1;left:78px;top:322px;width:878px;height:65px"></div>
+<div class="uih" style="--i:2;left:78px;top:370px;width:878px;height:65px"></div>
+<div class="uicap"><p class="uichip">複雜</p><p class="uitext">Run all cases：handoff_in_order 0.83 低於 0.85，被擋下</p></div>
+<aside>UI 步驟 20 / 22（複雜）。橘色框是這一步要看的地方。畫面是本機實際執行的 UI，模型與評審為離線 mock。</aside>
+</section>
+<section id="ui21" lang="zh-TW" class="uiwalk" data-transition="fade">
+<img class="uibg" src="assets/ui21.jpg" alt="workbench 的實際畫面：Golden datasets：Case 是期望、Run 是實際、Result 是分數" width="1920" height="1080">
+<div class="uih" style="--i:1;left:78px;top:247px;width:587px;height:646px"></div>
+<div class="uih" style="--i:2;left:666px;top:247px;width:587px;height:646px"></div>
+<div class="uih" style="--i:3;left:1255px;top:247px;width:587px;height:530px"></div>
+<div class="uicap"><p class="uichip">複雜</p><p class="uitext">Golden datasets：Case 是期望、Run 是實際、Result 是分數</p></div>
+<aside>UI 步驟 21 / 22（複雜）。橘色框是這一步要看的地方。畫面是本機實際執行的 UI，模型與評審為離線 mock。</aside>
+</section>
+<section id="ui22" lang="zh-TW" class="uiwalk" data-transition="fade">
+<img class="uibg" src="assets/ui22.jpg" alt="workbench 的實際畫面：Frameworks：同一份題目可匯出到九種評估工具" width="1920" height="1080">
+<div class="uih" style="--i:1;left:82px;top:121px;width:1816px;height:768px"></div>
+<div class="uicap"><p class="uichip">複雜</p><p class="uitext">Frameworks：同一份題目可匯出到九種評估工具</p></div>
+<aside>UI 步驟 22 / 22（複雜）。橘色框是這一步要看的地方。畫面是本機實際執行的 UI，模型與評審為離線 mock。</aside>
 </section>
 <section id="cheat" lang="zh-TW" data-transition="fade">
 <p class="eyebrow">帶著走</p>
