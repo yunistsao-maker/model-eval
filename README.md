@@ -32,6 +32,13 @@ API keys never go in a file or in the UI. An endpoint names the environment vari
 
 For a shared instance, CI and the static demo, see [Deployment](#deployment).
 
+## Slides and a video walkthrough
+
+[`docs/slides/`](docs/slides/) holds two slide decks in Traditional Chinese and a 2.5-minute screen recording of
+the UI ([`ui-walkthrough.mp4`](docs/slides/ui-walkthrough.mp4)). They follow three examples, simple to complex,
+from raw data to reading the metrics. GitHub plays the video in the browser; the decks need a clone, see
+[`docs/slides/README.md`](docs/slides/README.md).
+
 ## The three-layer format
 
 | Layer | File | Written by | Holds |
@@ -253,6 +260,7 @@ no server at all. Start every command from the repository root: the CLI and the 
    | AWS | any boto3 credential source: `aws sso login`, a profile, or a role | `bedrock:InvokeModel` on the model or inference profile, and on the foundation models the profile routes to |
    | Azure | `export AZURE_OPENAI_API_KEY=...`, or set `auth: entra` on the endpoint and run `az login` | access to the deployment named in `model` |
    | Google Cloud | `gcloud auth application-default login` | the project set in `project`, with the model enabled |
+| Anthropic API | `export ANTHROPIC_API_KEY=...` in the shell that starts `aief`; no extra to install | the `claude-haiku` and `claude-sonnet` endpoints; check the model ids against your account |
 
 3. Edit `config/endpoints.yaml`. Confirm each model id, deployment name, base URL and project in your own account;
    the shipped values are examples.
@@ -325,6 +333,47 @@ python -m http.server 8080 --directory dist
 The two files can be hosted on any static web server. The demo shows stored mock results only: it cannot call a
 model, and labels entered there stay in the visitor's browser.
 
+### Updating an existing install
+
+The steps are the same for every later version. Run them in the folder you cloned, with the server stopped.
+
+1. Pull. `git status --short` first shows your own edits, usually `config/endpoints.yaml`.
+
+   ```bash
+   git status --short
+   git pull
+   ```
+
+   If git refuses because `config/endpoints.yaml` has local changes, set yours aside, pull, and put them back:
+
+   ```bash
+   git stash
+   git pull
+   git stash pop                        # on a conflict, edit the file and keep the endpoints you need
+   ```
+
+   To avoid this next time, keep your endpoints in a copy that git ignores or that lives outside the repository,
+   and name it in `AIEF_ENDPOINTS`.
+
+2. Reinstall into the same virtual environment. A plain `pip install .` copies the code, so the old version keeps
+   running until you do. An editable install (`pip install -e .`) follows the folder, and needs repeating only
+   when `pyproject.toml` changes.
+
+   ```bash
+   source .venv/bin/activate
+   pip install ".[server,aws]"          # the same extras as the first time
+   ```
+
+3. Export the API key variables again if this is a new shell, then start the server and reload the page.
+
+   ```bash
+   aief serve
+   ```
+
+Nothing under `out/` is touched: the label store `out/hitl.sqlite` keeps every human label. Your own folders in
+`usecases/` and `inbox/` stay as they are. For a container, rebuild the image from the new checkout and start it
+on the same volume.
+
 ### Settings
 
 | Setting | Default | Purpose |
@@ -354,6 +403,7 @@ model, and labels entered there stay in the visitor's browser.
 ## Layout
 
 ```
+docs/slides/       two slide decks, the UI walkthrough video, build.py
 src/aief/
   schema.py        Case / Run / Result
   data/            taxonomy.yaml, judges.yaml
