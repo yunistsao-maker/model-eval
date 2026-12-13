@@ -192,7 +192,9 @@ class Record:
 
 
 def _record(d: dict[str, Any]) -> Record | None:
-    body = _any_value(d.get("body")) if isinstance(d.get("body"), dict) else None
+    body = d.get("body")
+    if isinstance(body, dict) and set(body) & {"kvlistValue", "stringValue", "arrayValue"}:      # OTLP AnyValue; CloudWatch records hold plain JSON
+        body = _any_value(body)
     trace_id, span_id = _hex_id(d.get("traceId") or d.get("trace_id"), 16), _hex_id(d.get("spanId") or d.get("span_id"), 8)
     return Record(trace_id, span_id, body) if isinstance(body, dict) and trace_id and span_id else None
 
