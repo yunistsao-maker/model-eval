@@ -118,6 +118,57 @@ commits the drafts to that branch, so the review happens in the pull request. Se
 publishes the drafts as a job artifact instead. Neither pipeline has been exercised on a hosted runner yet: try
 each on a test branch first.
 
+## From OpenTelemetry traces to runs
+
+A trace records what the system did, so it becomes a **Run**: the answer, tool calls with the agent that made them,
+hand-offs in order, retrieved documents, token usage. It never records what was expected, so the **Case** still
+comes from the golden dataset. `aief import` converts the traces and works out which case each one answers.
+
+```bash
+aief import traces/ --cases usecases/multi-agent-triage/cases.jsonl          # -> out/otel/runs.jsonl, import_report.md
+aief run usecases/multi-agent-triage/taskspec.yaml --runs out/otel/runs.jsonl --only-with-runs
+```
+
+Try it with the samples, which are real Strands Agents spans produced with a scripted model:
+`aief import examples/otel --cases usecases/multi-agent-triage/cases.jsonl`.
+
+| It reads | Details |
+| --- | --- |
+| Files | OTLP/JSON (`{"resourceSpans": ...}`, one document or one per line, as the Collector's file exporter writes) and span JSON as the OpenTelemetry SDKs print it; `.json`, `.jsonl`, `.ndjson`, or a folder of them |
+| OpenTelemetry GenAI conventions | `gen_ai.operation.name` = `invoke_agent`, `execute_tool`, `retrieval`, `chat` and the other model calls; content on span attributes or on `gen_ai.client.inference.operation.details` events; `gen_ai.transfer.*` and `gen_ai.skill.name` |
+| Older message events | `gen_ai.user.message`, `gen_ai.choice` and the like, which Strands Agents emits unless `OTEL_SEMCONV_STABILITY_OPT_IN=gen_ai_latest_experimental` is set |
+| OpenInference | `openinference.span.kind`, `input.value`, `output.value`, `tool.name`, `retrieval.documents.N.document.*`, `llm.token_count.*` |
+
+One trace becomes one run. How a trace finds its case, in this order:
+
+1. **A span attribute**, `aief.case_id` by default (`--case-attr` names another). Set it when you replay golden cases
+   through your system; in Strands that is `Agent(..., trace_attributes={"aief.case_id": case.id})`.
+2. **Identical input text**, when `--cases` is given: the user's message in the trace equals exactly one case's `input`.
+3. **Otherwise the trace is unmatched.** `--emit-cases FILE` writes an input-only draft case for it. A draft has no
+   expectation: a reviewer adds what a correct answer must contain, then `aief approve`. Nothing a trace says is
+   treated as the right answer.
+
+Several traces for one case are scored as trials, in the order they happened.
+
+What to know before trusting the result:
+
+- **Content is opt-in.** Both conventions leave messages, tool arguments and documents off unless the
+  instrumentation is told to record them (`OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT`, or the option your
+  instrumentation documents). A trace without content still gives tool names, hand-offs and usage, but no answer
+  to grade; `import_report.md` counts those.
+- **Hand-offs are not tool calls.** A tool span with `gen_ai.transfer.target.name`, a tool that wraps another
+  agent's run, a Strands swarm's `handoff_to_agent`, and a skill load are left out of `tool_calls` and show up in
+  `handoffs` or `skills_loaded`. Name other transfer tools with `--handoff-tool NAME`, or keep them all with
+  `--keep-control-tools`.
+- **The final answer** is the root span's, else that of the agent that finished last, else the last model call. The
+  report says when it had to fall back.
+- **Verified against** Strands Agents 1.69 (agents as tools, a swarm, a failing tool, both convention modes) and
+  hand-built spans that follow the GenAI conventions as of December 2026 and OpenInference. The GenAI conventions
+  are still marked Development and will move. ADK, LangGraph, the OpenAI Agents SDK and Bedrock AgentCore exports
+  have not been tried: run one trace and read the report before relying on it.
+- **Traces are production data.** `out/` is git-ignored; keep `runs.jsonl` and draft cases made from traces out of a
+  public repository.
+
 ## Commands
 
 | Command | Does |
@@ -126,7 +177,8 @@ each on a test branch first.
 | `aief ingest [PATH] [--usecase N] [--endpoint E]` | turn raw files in `inbox/` (or one file) into draft cases |
 | `aief approve USECASE_DIR --all \| --ids a,b --reviewer NAME` | promote reviewed drafts to `cases.jsonl`, the golden dataset |
 | `aief validate TASKSPEC` | check every case carries the fields its task needs |
-| `aief run TASKSPEC [--endpoint E] [--runs FILE] [--cases FILE] [--hitl DB]` | run, score, write `out/<id>/` (summary, results, runs, JUnit, Markdown) |
+| `aief import PATH... [--cases FILE] [--emit-cases FILE] [--case-attr KEY]` | turn OpenTelemetry traces into `runs.jsonl` |
+| `aief run TASKSPEC [--endpoint E] [--runs FILE] [--cases FILE] [--only-with-runs] [--hitl DB]` | run, score, write `out/<id>/` (summary, results, runs, JUnit, Markdown) |
 | `aief export TASKSPEC --to promptfoo,bedrock [--runs FILE]` | write native config and dataset for other tools |
 | `aief compare BASE CAND --metric M` | paired comparison with McNemar mid-p: model A vs B, with skill vs without, multi-agent vs single agent |
 | `aief calibrate [--metric M]` | kappa, TPR, TNR of each judge against human labels, and whether it may block |
@@ -292,13 +344,14 @@ src/aief/
   judge.py         LLM-as-a-judge with regex-parsed binary verdicts
   providers/       bedrock, azure_openai / openai_compat, vertex, mock
   adapters/        exporters for nine evaluation tools
+  importers/       OpenTelemetry traces -> runs
   hitl/            kappa, label store, review queue, trust decision
   ingest.py        raw files -> draft cases -> approved golden dataset
   runner.py report.py stats.py cli.py
   server/          FastAPI app and the single-page UI
 usecases/          eleven worked examples: taskspec + golden dataset (+ sample runs)
 inbox/             drop raw data here, one folder per use case
-examples/          plain SDK -> regex -> metrics script, the same through aief, and raw/ sample files
+examples/          plain SDK -> regex -> metrics script, the same through aief, raw/ sample files, otel/ sample traces
 ci/gitlab-ci.yml   .github/workflows/eval.yml
 ```
 

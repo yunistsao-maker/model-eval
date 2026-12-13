@@ -45,6 +45,13 @@ def cmd_run(a) -> int:
         from .schema import load_cases
 
         cases = load_cases(a.cases)
+    if a.only_with_runs and runs is not None:   # a sample of imported traces: do not fail the cases nobody ran
+        from .schema import load_cases
+
+        cases = cases if cases is not None else load_cases(spec.resolve(spec.dataset))
+        have = {r.case_id for r in runs}
+        print(f"scoring {sum(c.id in have for c in cases)} of {len(cases)} cases: the rest have no run")
+        cases = [c for c in cases if c.id in have]
     store, lookup = _calibration_lookup(a.hitl)
     out = execute(spec, cases=cases, runs=runs, endpoints=load_endpoints(a.endpoints), with_judges=not a.no_judges, calibration=lookup, limit=a.limit)
     d = write_outputs(out, a.out or f"out/{spec.id}")
@@ -115,6 +122,40 @@ def cmd_ingest(a) -> int:
         for n in r.notes:
             print(f"   note: {n}")
     return 0
+
+
+def cmd_import(a) -> int:
+    from .importers import IMPORTERS
+    from .schema import load_cases
+
+    missing = [p for p in a.paths if not Path(p).exists()]
+    if missing:
+        print(f"{missing[0]} does not exist", file=sys.stderr)
+        return 1
+    cases = load_cases(a.cases) if a.cases else None
+    try:
+        rep = IMPORTERS[a.source].import_traces(a.paths, cases=cases, case_attrs=a.case_attr or ["aief.case_id"], system=a.system, run_id=a.run_id,
+                                                keep_control_tools=a.keep_control_tools, emit_cases=bool(a.emit_cases), usecase=a.usecase,
+                                                handoff_tools=["handoff_to_agent", *(a.handoff_tool or [])])
+    except ValueError as e:
+        print(str(e), file=sys.stderr)
+        return 1
+    out = Path(a.out)
+    write_jsonl(out, rep.runs)
+    (out.parent / "import_report.md").write_text(rep.markdown(), encoding="utf-8")
+    if a.emit_cases and rep.draft_cases:
+        dest = Path(a.emit_cases)
+        have = {c["id"] for c in read_jsonl(dest)} if dest.exists() else set()
+        write_jsonl(dest, [*(read_jsonl(dest) if dest.exists() else []), *[c for c in rep.draft_cases if c["id"] not in have]])
+    graded = sum(1 for r in rep.runs if r.output)
+    print(f"{rep.traces} traces -> {len(rep.runs)} runs in {out} ({rep.by_attribute} matched by attribute, {rep.by_input} by input, "
+          f"{len(rep.unmatched)} unmatched; {graded} with an output to grade)")
+    if a.emit_cases:
+        print(f"   {len(rep.draft_cases)} draft case(s) -> {a.emit_cases}: inputs only, add expectations before approving")
+    for k, v in rep.notes.items():
+        print(f"   note: {k} ({v} trace(s))")
+    print(f"   report: {out.parent / 'import_report.md'}")
+    return 0 if rep.runs else 1
 
 
 def cmd_approve(a) -> int:
@@ -215,6 +256,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--endpoints", default=None); s.add_argument("--no-judges", action="store_true")
     s.add_argument("--limit", type=int); s.add_argument("--hitl", help="SQLite label store: queue judged results and enforce judge gates only when calibrated")
     s.add_argument("--cases", help="score this case file instead of the taskspec's dataset, e.g. cases.draft.jsonl")
+    s.add_argument("--only-with-runs", action="store_true", help="with --runs: score only the cases that have a run (a sample of imported traces)")
 
     s = sub.add_parser("ingest", help="turn raw files into draft cases"); s.set_defaults(fn=cmd_ingest)
     s.add_argument("paths", nargs="*", help="inbox folder (default: inbox), a folder of raw files, or one file")
@@ -224,6 +266,17 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--endpoints", default=None); s.add_argument("--out", default="usecases"); s.add_argument("--target-lang")
     s.add_argument("--per-passage", type=int, default=2); s.add_argument("--max-cases", type=int, default=200)
     s.add_argument("--refresh", action="store_true", help="regenerate drafts that already exist (hand edits to them are lost)")
+
+    s = sub.add_parser("import", help="turn outside records of what a system did into runs.jsonl"); s.set_defaults(fn=cmd_import)
+    s.add_argument("paths", nargs="+", help="trace files or folders: OTLP/JSON or SDK span JSON (.json, .jsonl, .ndjson)")
+    s.add_argument("--from", dest="source", default="otel", choices=["otel"])
+    s.add_argument("--out", default="out/otel/runs.jsonl"); s.add_argument("--cases", help="golden dataset to match traces against")
+    s.add_argument("--case-attr", action="append", help="span attribute that holds the case id (default: aief.case_id); repeatable")
+    s.add_argument("--system", help="name to record as the system under test"); s.add_argument("--run-id", default="otel")
+    s.add_argument("--emit-cases", metavar="FILE", help="write input-only draft cases for traces that match no case")
+    s.add_argument("--usecase", default="otel", help="prefix for the ids of emitted draft cases")
+    s.add_argument("--handoff-tool", action="append", metavar="NAME", help="tool name that only passes control to another agent; repeatable")
+    s.add_argument("--keep-control-tools", action="store_true", help="also list agent transfers and skill loads as tool calls")
 
     s = sub.add_parser("approve", help="promote reviewed drafts to the golden dataset"); s.set_defaults(fn=cmd_approve)
     s.add_argument("usecase_dir"); s.add_argument("--reviewer", required=True); s.add_argument("--all", action="store_true")
