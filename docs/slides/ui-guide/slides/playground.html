@@ -1,0 +1,15 @@
+<section id="playground" data-transition="fade">
+<p class="eyebrow">PLAYGROUND</p>
+<h2>四個動作：選用例、選端點、送一題、跑全部</h2>
+<div class="row">
+<div class="col">
+<div class="step a1"><p class="step-n">1</p><p class="step-t">選 <b>Use case</b>：每個用例是一份 taskspec 加一份 golden dataset</p></div>
+<div class="step a2"><p class="step-n">2</p><p class="step-t">選 <b>Model endpoint</b>：mock，或 endpoints.yaml 裡設定的端點</p></div>
+<div class="step a3"><p class="step-n">3</p><p class="step-t">按 <b>Send this case</b>：送出一題，逐項看每個指標的 pass／fail 與原因</p></div>
+<div class="step a4"><p class="step-n">4</p><p class="step-t">按 <b>Run all cases</b>：整份題目跑完，看閘門是否通過</p></div>
+<p class="small a5">線上示範頁只有 mock 資料。要呼叫真實模型，請在本機執行 aief serve。</p>
+</div>
+<img class="shot p1" src="assets/playground.png" alt="Playground 頁面：上方選用例與端點，中間是題目與模型輸出，下方是各指標的判定" width="900" height="553">
+</div>
+<aside>現場操作時照這四步示範。題目 JSON 可以直接改了再送。</aside>
+</section>

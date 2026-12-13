@@ -1,0 +1,18 @@
+<section id="m-calibrate" lang="zh-TW" data-transition="fade">
+<div class="steps"><p class="lvl">中等</p><p class="st-on">人工校準評審</p></div>
+<h2>在 Judge calibration 頁標註，評審才能擋合併</h2>
+<div class="row">
+<div class="col">
+<div class="nstep seq" style="--i:1"><p class="note-n">1</p><div class="nstep-b"><p class="nstep-c">aief run … --hitl out/hitl.sqlite</p><p class="nstep-t">把評審判過的結果放進待審佇列</p></div></div>
+<div class="nstep seq" style="--i:3"><p class="note-n">2</p><div class="nstep-b"><p class="nstep-c">aief serve</p><p class="nstep-t">開 http://127.0.0.1:8000，進 Judge calibration 頁</p></div></div>
+<div class="nstep seq" style="--i:5"><p class="note-n">3</p><div class="nstep-b"><p class="nstep-t">先自己按 Pass 或 Fail，送出後才看到評審怎麼判</p></div></div>
+<div class="nstep seq" style="--i:7"><p class="note-n">4</p><div class="nstep-b"><p class="nstep-c">aief calibrate</p><p class="nstep-t">κ ≥ 0.60、TNR ≥ 0.70、TPR ≥ 0.80，至少 30 題，Pass 與 Fail 各 10 題</p></div></div>
+<div class="note seq" style="--i:11"><p class="note-n">✓</p><p class="note-t">通過之後，評審的閘門才會從 warn 回到 block。</p></div>
+</div>
+<div class="col" style="flex:none;width:796px">
+<img class="shot popin" style="--i:9" src="assets/calibration.png" alt="Judge calibration 頁面：上方是可信判定與 kappa、TNR、TPR，下方是混淆矩陣" width="790" height="486" style="--i:9;width:790px;height:486px">
+<p class="small seq" style="--i:10">畫面上的數字來自離線 mock 評審，只示範流程。</p>
+</div>
+</div>
+<aside>評審的人工校準。κ 是評審和人的一致程度；TNR 是壞答案被評審抓到的比例，寬鬆的評審這個數字會很低。先自己判再看評審，是為了不被評審的答案影響。</aside>
+</section>

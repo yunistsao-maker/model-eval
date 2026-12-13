@@ -1,0 +1,16 @@
+<section id="s-ingest" lang="zh-TW" data-transition="fade">
+<div class="steps"><p class="lvl">簡單</p><p class="st">1 放資料</p><p class="st-on">2 起草</p><p class="st">3 審核</p><p class="st">4 核准</p><p class="st">5 讀指標</p></div>
+<h2>執行 aief ingest，產生草稿與審核報告</h2>
+<div class="row">
+<div class="col">
+<div class="term"><div class="cmd"><p class="tok prompt" style="--i:0">$</p><p class="tok" style="--i:1">aief</p><p class="tok" style="--i:2">ingest</p></div><p class="out seq" style="--i:3">my-faq: task=qa.closed new=5 … dropped=1 flagged=1</p><p class="out seq" style="--i:4">-> usecases/my-faq/ingest_report.md</p></div>
+<div class="note seq" style="--i:10"><p class="note-n">1</p><p class="note-t">7 列資料變成 5 題草稿：1 列重複，1 列答案是空的被丟棄。</p></div>
+<div class="note seq" style="--i:11"><p class="note-n">2</p><p class="note-t">任務類別 qa.closed 是從欄位自動判斷的。</p></div>
+</div>
+<div class="col" style="flex:none;width:720px">
+<div class="tree"><div class="node seq" style="--i:5"><p class="fdir">usecases/</p></div><div class="node d1 seq" style="--i:5"><p class="fdir">my-faq/</p></div><div class="node d2 new" style="--i:6"><p class="fname">cases.draft.jsonl</p><p class="pill-draft">草稿，待審核</p></div><div class="node d2 new" style="--i:7"><p class="fname">ingest_report.md</p><p class="pill-info">先讀這份</p></div><div class="node d2 new" style="--i:8"><p class="fname">taskspec.yaml</p><p class="pill-info">評估設定</p></div></div>
+<p class="small seq" style="--i:9">重跑 aief ingest 只會新增，不會覆蓋你改過的草稿。</p>
+</div>
+</div>
+<aside>第 2 步。不帶參數時，aief ingest 會處理 inbox/ 底下每個資料夾。終端機的輸出是實際執行結果，中間省略了幾個計數。</aside>
+</section>

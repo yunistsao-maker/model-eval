@@ -1,0 +1,19 @@
+<section id="sources" data-transition="fade">
+<p class="eyebrow">資料來源的設計</p>
+<h2>兩種來源都先轉成共用格式，再評分或匯出</h2>
+<div class="hub">
+<div class="hub-col">
+<div class="hub-box hub-planned s1"><p class="card-title">各框架自己的格式</p><p class="card-text">promptfoo、DeepEval、Ragas、Bedrock…</p><p class="tag">匯入器：規劃中，尚未實作</p></div>
+<div class="hub-box hub-planned s2"><p class="card-title">OpenTelemetry trace</p><p class="card-text">工具呼叫、檢索段落、agent 交接</p><p class="tag">匯入器：規劃中，尚未實作</p></div>
+</div>
+<p class="arrow s3">→</p>
+<div class="hub-core p1"><p class="hub-core-t">共用格式</p><p class="hub-core-s">Case · Run · Result</p></div>
+<p class="arrow s4">→</p>
+<div class="hub-col">
+<div class="hub-box s5"><p class="card-title">aief 評分與閘門</p><p class="tag-ok">已完成</p></div>
+<div class="hub-box s6"><p class="card-title">匯出到九種框架評分</p><p class="tag-ok">已完成</p></div>
+</div>
+</div>
+<p class="body a6">不做「OTel → 各框架格式」的直接轉換：N 種來源配 M 種工具要 N×M 個轉換器，經過共用格式只要 N＋M 個。</p>
+<aside>OTel trace 只有「系統做了什麼」，對應 Run；期望（Case）仍要另外提供。虛線框是還沒做的部分，目前 RAG 與 agent 的 runs.jsonl 要自行從 trace 轉出。</aside>
+</section>

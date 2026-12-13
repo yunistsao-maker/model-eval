@@ -1,0 +1,13 @@
+<section id="results" data-transition="fade">
+<p class="eyebrow">讀懂結果</p>
+<h2>規則判定可以擋合併，評審判定先只告警</h2>
+<div class="row">
+<img class="shot p1" src="assets/summary.png" alt="整份題目的結果：左邊是各指標的平均與信賴區間，右邊是閘門的判定" width="900" height="553">
+<div class="col">
+<div class="card a1"><p class="card-title">deterministic</p><p class="card-text">規則算出來的分數：regex、必要字串、JSON 欄位、工具軌跡。可重現，可直接設成阻擋。</p></div>
+<div class="card a2"><p class="card-title">LLM judge</p><p class="card-text">模型當評審給的分數。未通過人工校準前，閘門自動降為警告。</p></div>
+<div class="card a3"><p class="card-title">exit code</p><p class="card-text">0 通過 · 1 被阻擋 · 3 只有警告。CI 依這個數字決定能不能合併。</p></div>
+</div>
+</div>
+<aside>常見誤解：評審分數高不代表可以擋合併，要先校準。</aside>
+</section>

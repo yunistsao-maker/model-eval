@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI app eval workbench 使用說明</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+* { margin: 0 }
+html, body { height: 100%; background: #0b1412; overflow: hidden; font: 32px/1.2 sans-serif }
+#fit { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center; }
+#fit > section { width: 1920px !important; height: 1080px !important; overflow: hidden !important; box-sizing: border-box !important; position: absolute; left: 0; top: 0; isolation: isolate; display: none }
+#fit > section.on { display: flex }
+aside { display: none }
+h1 { font-size: 96px; font-weight: 600 } h2 { font-size: 64px; font-weight: 600 } h3 { font-size: 44px; font-weight: 600 }
+x-shape, x-icon, x-embed { display: block }
+#bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 8px 16px; font: 14px/1.4 system-ui, sans-serif; color: #9fb5af; display: flex; gap: 16px; justify-content: space-between; opacity: .85 }
+#notes { position: fixed; left: 5%; right: 5%; bottom: 40px; padding: 14px 18px; background: #12201dee; color: #eef3f0; font: 18px/1.6 system-ui, sans-serif; border-radius: 10px; display: none }
+</style>
+<link rel="stylesheet" href="deck.css">
+</head><body>
+<div id="fit">
+<section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow a1">MODEL-EVAL · 使用說明</p>
+<h1 class="a2">AI app eval workbench<br>怎麼用</h1>
+<p class="lead a3">從一份粗略資料，到可以擋住合併的評估閘門</p>
+<div class="spacer"></div>
+<p class="small a4">內容以 repo model-eval 為準 · 畫面中的資料皆為虛構範例</p>
+<aside>開場：這份簡報說明 workbench 的五個頁面怎麼用，重點放在「粗略資料怎麼變成 golden dataset」。</aside>
+</section>
+<section id="flow" data-transition="fade">
+<p class="eyebrow">整體流程</p>
+<h2>一張圖看完從資料到閘門的六個步驟</h2>
+<div class="flow"><div class="node  s1"><p class="node-t">粗略資料</p><p class="node-s">inbox/</p></div><p class="arrow s2">→</p><div class="node  s2"><p class="node-t">草稿</p><p class="node-s">aief ingest</p></div><p class="arrow s3">→</p><div class="node node-human s3"><p class="node-t">人工審核</p><p class="node-s">aief approve</p></div><p class="arrow s4">→</p><div class="node  s4"><p class="node-t">Golden dataset</p><p class="node-s">cases.jsonl</p></div><p class="arrow s5">→</p><div class="node  s5"><p class="node-t">評分與閘門</p><p class="node-s">aief run</p></div><p class="arrow s6">→</p><div class="node node-human s6"><p class="node-t">評審校準</p><p class="node-s">Judge calibration</p></div></div>
+<p class="lead a6">機器負責起草與評分；綠色的兩步由人負責，「golden」這個字是人簽的。</p>
+<div class="spacer"></div>
+<p class="small">每一步底下是對應的指令或頁面。前四步產生題目，後兩步使用題目。</p>
+<aside>先給全貌。強調兩個人工步驟：審核草稿、校準評審。其餘都是自動的。</aside>
+</section>
+<section id="playground" data-transition="fade">
+<p class="eyebrow">PLAYGROUND</p>
+<h2>四個動作：選用例、選端點、送一題、跑全部</h2>
+<div class="row">
+<div class="col">
+<div class="step a1"><p class="step-n">1</p><p class="step-t">選 <b>Use case</b>：每個用例是一份 taskspec 加一份 golden dataset</p></div>
+<div class="step a2"><p class="step-n">2</p><p class="step-t">選 <b>Model endpoint</b>：mock，或 endpoints.yaml 裡設定的端點</p></div>
+<div class="step a3"><p class="step-n">3</p><p class="step-t">按 <b>Send this case</b>：送出一題，逐項看每個指標的 pass／fail 與原因</p></div>
+<div class="step a4"><p class="step-n">4</p><p class="step-t">按 <b>Run all cases</b>：整份題目跑完，看閘門是否通過</p></div>
+<p class="small a5">線上示範頁只有 mock 資料。要呼叫真實模型，請在本機執行 aief serve。</p>
+</div>
+<img class="shot p1" src="assets/playground.png" alt="Playground 頁面：上方選用例與端點，中間是題目與模型輸出，下方是各指標的判定" width="900" height="553">
+</div>
+<aside>現場操作時照這四步示範。題目 JSON 可以直接改了再送。</aside>
+</section>
+<section id="results" data-transition="fade">
+<p class="eyebrow">讀懂結果</p>
+<h2>規則判定可以擋合併，評審判定先只告警</h2>
+<div class="row">
+<img class="shot p1" src="assets/summary.png" alt="整份題目的結果：左邊是各指標的平均與信賴區間，右邊是閘門的判定" width="900" height="553">
+<div class="col">
+<div class="card a1"><p class="card-title">deterministic</p><p class="card-text">規則算出來的分數：regex、必要字串、JSON 欄位、工具軌跡。可重現，可直接設成阻擋。</p></div>
+<div class="card a2"><p class="card-title">LLM judge</p><p class="card-text">模型當評審給的分數。未通過人工校準前，閘門自動降為警告。</p></div>
+<div class="card a3"><p class="card-title">exit code</p><p class="card-text">0 通過 · 1 被阻擋 · 3 只有警告。CI 依這個數字決定能不能合併。</p></div>
+</div>
+</div>
+<aside>常見誤解：評審分數高不代表可以擋合併，要先校準。</aside>
+</section>
+<section id="question" class="accent" data-transition="fade">
+<p class="eyebrow a1">最常被問的問題</p>
+<h2 class="a2">把粗略資料丟進資料夾，<br>就會自動有 golden dataset 嗎？</h2>
+<p class="lead fragment">會自動產生「草稿」。<br>有人讀過、修正過、署名核准之後，才是 golden dataset。</p>
+<aside>先停在問題上，按一下再出現答案。重點：自動的是起草，不是認證。</aside>
+</section>
+<section id="ingest" data-transition="fade">
+<p class="eyebrow">從 INBOX 到 CASES.JSONL</p>
+<h2>放檔案、產生草稿、人工審核、核准</h2>
+<div class="row">
+<div class="col">
+<div class="step a1"><p class="step-n">1</p><p class="step-t">把檔案放進 <b>inbox/用例名稱/</b>：csv、tsv、jsonl、json、xlsx、txt、md</p></div>
+<div class="step a2"><p class="step-n">2</p><p class="step-t">執行 <b>aief ingest</b>：產生 cases.draft.jsonl、ingest_report.md、taskspec.yaml</p></div>
+<div class="step a3"><p class="step-n">3</p><p class="step-t"><b>讀報告、改草稿</b>：修正答案，刪掉不適合的題目</p></div>
+<div class="step a4"><p class="step-n">4</p><p class="step-t">執行 <b>aief approve</b>：核准的題目寫入 cases.jsonl，記下審核者與時間</p></div>
+</div>
+<div class="col">
+<p class="code p1">inbox/my-faq/faq.xlsx<br><br>$ aief ingest<br>$ aief approve usecases/my-faq \<br>&nbsp;&nbsp;&nbsp;&nbsp;--all --reviewer your-name<br>$ aief run usecases/my-faq/taskspec.yaml</p>
+<p class="small a5">在 GitHub 上：把檔案加進 inbox/ 開 PR，CI 會把草稿 commit 回同一個分支，審核就在 PR 裡進行。</p>
+</div>
+</div>
+<aside>可以現場用 examples/raw/faq.csv 示範：aief ingest examples/raw/faq.csv --usecase my-faq。GitHub 的自動化流程尚未在 runner 上實跑過。</aside>
+</section>
+<section id="auto" data-transition="fade">
+<p class="eyebrow">什麼能自動，什麼不能</p>
+<h2>表格已有答案就不需要模型；文件與只有問題的表格需要</h2>
+<table class="a1">
+<tr><th>你丟進來的資料</th><th>aief ingest 做的事</th><th>需要模型嗎</th></tr>
+<tr><td>表格，已有答案、標籤、譯文或預期 JSON</td><td>依欄位名稱對應成題目，自動判斷任務類別</td><td>不需要</td></tr>
+<tr><td>表格，只有問題</td><td>規則無法產生期望答案；可請模型起草參考答案，交給人修正</td><td>需要 --endpoint</td></tr>
+<tr><td>文件（txt、md）</td><td>切成段落；模型依每段起草問答，並標記出處段落</td><td>需要 --endpoint</td></tr>
+</table>
+<p class="small a3">欄位名稱中英文都認得：問題、答案、標籤、原文、譯文、question、answer、label…。認不得的在 ingest.yaml 指定。</p>
+<aside>一題 golden case 一定要有「期望」。只有輸入沒有期望，規則做不出來，只能請模型起草再由人確認。</aside>
+</section>
+<section id="guards" data-transition="fade">
+<p class="eyebrow">四道保護</p>
+<h2>避免把沒驗證過的答案當成標準答案</h2>
+<div class="grid2">
+<div class="card a1"><p class="card-title">草稿與 golden 分開存放</p><p class="card-text">ingest 只寫 cases.draft.jsonl；閘門只讀 cases.jsonl，而它只有 approve 會寫。</p></div>
+<div class="card a2"><p class="card-title">模型起草必須引用原文</p><p class="card-text">它給的證據句子，要在段落裡找得到一字不差的原文，否則整題丟棄。</p></div>
+<div class="card a3"><p class="card-title">疑似敏感資料先擋下</p><p class="card-text">含 email、電話、身分證字號、卡號或金鑰樣式的草稿會被標記，不能直接核准。</p></div>
+<div class="card a4"><p class="card-title">審核過的不會被覆蓋</p><p class="card-text">題目 ID 由內容算出，重跑只會新增；手動改過的草稿與已核准的題目都會保留。</p></div>
+</div>
+<p class="caution a5">注意：inbox/ 裡的原始資料會跟著 repo 一起 commit。公開的 repo 等於公開這些資料。</p>
+<aside>第二點只能擋掉捏造的答案，不能保證題目出得好，所以仍然需要人審。公開 repo 只放可公開的資料。</aside>
+</section>
+<section id="datasets" data-transition="fade">
+<p class="eyebrow">GOLDEN DATASETS</p>
+<h2>看格式、查欄位、檢查自己的題目</h2>
+<div class="row">
+<img class="shot p1" src="assets/datasets.png" alt="Golden datasets 頁面：Case、Run、Result 三層格式的範例並排顯示" width="900" height="553">
+<div class="col">
+<div class="step a1"><p class="step-n">1</p><p class="step-t">看三層範例：<b>Case</b> 是期望，<b>Run</b> 是系統實際做的，<b>Result</b> 是分數</p></div>
+<div class="step a2"><p class="step-n">2</p><p class="step-t">查表：哪個欄位解鎖哪些指標</p></div>
+<div class="step a3"><p class="step-n">3</p><p class="step-t">貼上自己的 JSONL，檢查每題是否帶齊該任務需要的欄位</p></div>
+<div class="step a4"><p class="step-n">4</p><p class="step-t">對照同一份題目在各框架的原生格式</p></div>
+</div>
+</div>
+<aside>手寫或修改 cases.jsonl 時，用第三步檢查。欄位缺了，對應的指標會被跳過。</aside>
+</section>
+<section id="sources" data-transition="fade">
+<p class="eyebrow">資料來源的設計</p>
+<h2>兩種來源都先轉成共用格式，再評分或匯出</h2>
+<div class="hub">
+<div class="hub-col">
+<div class="hub-box hub-planned s1"><p class="card-title">各框架自己的格式</p><p class="card-text">promptfoo、DeepEval、Ragas、Bedrock…</p><p class="tag">匯入器：規劃中，尚未實作</p></div>
+<div class="hub-box hub-planned s2"><p class="card-title">OpenTelemetry trace</p><p class="card-text">工具呼叫、檢索段落、agent 交接</p><p class="tag">匯入器：規劃中，尚未實作</p></div>
+</div>
+<p class="arrow s3">→</p>
+<div class="hub-core p1"><p class="hub-core-t">共用格式</p><p class="hub-core-s">Case · Run · Result</p></div>
+<p class="arrow s4">→</p>
+<div class="hub-col">
+<div class="hub-box s5"><p class="card-title">aief 評分與閘門</p><p class="tag-ok">已完成</p></div>
+<div class="hub-box s6"><p class="card-title">匯出到九種框架評分</p><p class="tag-ok">已完成</p></div>
+</div>
+</div>
+<p class="body a6">不做「OTel → 各框架格式」的直接轉換：N 種來源配 M 種工具要 N×M 個轉換器，經過共用格式只要 N＋M 個。</p>
+<aside>OTel trace 只有「系統做了什麼」，對應 Run；期望（Case）仍要另外提供。虛線框是還沒做的部分，目前 RAG 與 agent 的 runs.jsonl 要自行從 trace 轉出。</aside>
+</section>
+<section id="calibration" data-transition="fade" style="background:#d6dcd7">
+<p class="eyebrow">JUDGE CALIBRATION</p>
+<h2>先自己判，再看評審怎麼判</h2>
+<div class="row">
+<div class="col">
+<div class="step a1"><p class="step-n">1</p><p class="step-t">選要校準的 <b>Judge</b>，填上審核者名字</p></div>
+<div class="step a2"><p class="step-n">2</p><p class="step-t">讀題目與答案，按 <b>Pass</b> 或 <b>Fail</b>；送出後才會看到評審的判定</p></div>
+<div class="step a3"><p class="step-n">3</p><p class="step-t">看 <b>κ、TPR、TNR</b> 與「是否可信」，以及還缺什麼</p></div>
+<div class="step a4"><p class="step-n">4</p><p class="step-t">讀 <b>Disagreements</b>，修評審提示、升版、對同一批題目重評</p></div>
+<p class="small a5">預設門檻：κ ≥ 0.60、TNR ≥ 0.70、TPR ≥ 0.80，至少 30 題且 Pass、Fail 各 10 題。</p>
+</div>
+<img class="shot p1" src="assets/calibration.png" alt="Judge calibration 頁面：上方是可信判定與 kappa、TNR、TPR 數字，下方是混淆矩陣" width="900" height="553">
+</div>
+<aside>畫面上的數字來自離線 mock 評審，只用來示範流程。TNR 是「壞答案被抓到的比例」，寬鬆的評審這個數字會很低。</aside>
+</section>
+<section id="next" class="dark" data-transition="fade">
+<p class="eyebrow">分工與下一步</p>
+<h2>三個角色各做一件事</h2>
+<div class="row">
+<div class="card a1"><p class="card-title">用例團隊</p><p class="card-text">把資料放進 inbox、調整 taskspec 的提示與閘門、修正草稿。</p></div>
+<div class="card a2"><p class="card-title">領域專家</p><p class="card-text">審核草稿並署名核准；在校準頁標註評審的判定。</p></div>
+<div class="card a3"><p class="card-title">平台團隊</p><p class="card-text">維護模型端點、CI 流程與可信門檻。</p></div>
+</div>
+<div class="spacer"></div>
+<p class="lead a4">從一個用例、一份表格開始：</p>
+<p class="code a5">$ aief ingest examples/raw/faq.csv --usecase my-faq</p>
+<aside>收尾：請每個團隊先挑一個用例試跑。ingest 功能目前在 feat/ingest 分支，合併後才會出現在 main。</aside>
+</section>
+</div>
+<div id="notes"></div>
+<div id="bar"><span id="pos"></span><span>← → 換頁　N 講者備註　F 全螢幕</span></div>
+<script>
+const slides = [...document.querySelectorAll('#fit > section')], fit = document.getElementById('fit');
+let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1)), notes = false;
+const frags = s => [...s.querySelectorAll('.fragment')];
+function show(back) {
+  slides.forEach((s, k) => s.classList.toggle('on', k === i));
+  frags(slides[i]).forEach(f => f.classList.toggle('visible', !!back));
+  history.replaceState(null, '', '#' + (i + 1));
+  document.getElementById('pos').textContent = (i + 1) + ' / ' + slides.length;
+  const a = slides[i].querySelector('aside'), n = document.getElementById('notes');
+  n.textContent = a ? a.textContent : ''; n.style.display = notes && a ? 'block' : 'none';
+}
+function next() { const f = frags(slides[i]).find(x => !x.classList.contains('visible')); if (f) f.classList.add('visible'); else if (i < slides.length - 1) { i++; show(false); } }
+function prev() { const f = frags(slides[i]).filter(x => x.classList.contains('visible')).pop(); if (f) f.classList.remove('visible'); else if (i > 0) { i--; show(true); } }
+function size() { const k = Math.min(innerWidth / 1920, (innerHeight - 34) / 1080); fit.style.transform = `translate(-50%, -50%) scale(${k})`; }
+addEventListener('resize', size); size(); show(false);
+addEventListener('keydown', e => {
+  if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+  else if (e.key.toLowerCase() === 'n') { notes = !notes; show(true); }
+  else if (e.key.toLowerCase() === 'f') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+});
+fit.addEventListener('click', next);
+</script>
+</body></html>

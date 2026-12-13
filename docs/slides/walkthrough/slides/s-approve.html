@@ -1,0 +1,12 @@
+<section id="s-approve" lang="zh-TW" data-transition="fade">
+<div class="steps"><p class="lvl">簡單</p><p class="st">1 放資料</p><p class="st">2 起草</p><p class="st">3 審核</p><p class="st-on">4 核准</p><p class="st">5 讀指標</p></div>
+<h2>署名核准，草稿才變成 golden dataset</h2>
+<div class="term"><div class="cmd"><p class="tok prompt" style="--i:0">$</p><p class="tok" style="--i:1">aief</p><p class="tok" style="--i:2">approve</p><p class="tok" style="--i:3">usecases/my-faq</p><p class="tok" style="--i:4">--all</p><p class="tok" style="--i:5">--reviewer</p><p class="tok" style="--i:6">your-name</p></div><p class="out seq" style="--i:4">approved 4 (golden dataset now 4 cases), 1 draft(s) left</p><p class="out-warn seq" style="--i:5">not approved my-faq-45b44ec7: looks sensitive (email, phone)</p></div>
+<div class="row" style="align-items:stretch">
+<div class="card-draft seq" style="--i:7"><p class="card-m">cases.draft.jsonl</p><div class="row-c"><p class="pill-draft">status: draft</p><p class="card-x">剩 1 題</p></div><p class="card-x">含 email 與電話，被擋下，等你處理。</p></div>
+<p class="bigarrow seq" style="--i:8">→</p>
+<div class="card-gold popin" style="--i:9"><p class="card-m">cases.jsonl</p><div class="row-c"><p class="pill-gold">status: approved</p><p class="card-x">4 題</p></div><div class="kv"><p class="k">reviewed_by</p><p class="v">your-name</p></div><div class="kv"><p class="k">reviewed_at</p><p class="v">核准的時間</p></div></div>
+</div>
+<p class="small seq" style="--i:11">閘門只讀 cases.jsonl。只核准部分題目用 --ids id1,id2；確認後仍要保留被標記的題目用 --allow-flagged。</p>
+<aside>第 4 步。--reviewer 是必填：每一題 golden case 都記錄誰審過、什麼時候審的。</aside>
+</section>

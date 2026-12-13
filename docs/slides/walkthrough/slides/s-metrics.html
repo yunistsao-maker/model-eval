@@ -1,0 +1,14 @@
+<section id="s-metrics" lang="zh-TW" data-transition="fade">
+<div class="steps"><p class="lvl">簡單</p><p class="st">1 放資料</p><p class="st">2 起草</p><p class="st">3 審核</p><p class="st">4 核准</p><p class="st-on">5 讀指標</p></div>
+<h2>執行 aief run，讀三個數字和一個閘門</h2>
+<div class="term"><div class="cmd"><p class="tok prompt" style="--i:0">$</p><p class="tok" style="--i:1">aief</p><p class="tok" style="--i:2">run</p><p class="tok" style="--i:3">usecases/my-faq/taskspec.yaml</p></div></div>
+<div class="mt"><div class="mr seq" style="--i:3"><p class="mh w-name">Metric</p><p class="mh w-n">n</p><p class="mh w-num">Mean</p><p class="mh w-num">Pass rate</p><p class="mh w-ci">95% CI</p><p class="mh w-fill">Kind</p></div><div class="mr seq" style="--i:4"><p class="mc w-name">contains_required</p><p class="mc w-n">4</p><p class="mc w-num">0.750</p><p class="mc w-num">0.750</p><p class="mc w-ci">0.30-0.95</p><p class="mc w-fill">deterministic</p></div><div class="mr seq" style="--i:5"><p class="mc w-name">exact_match</p><p class="mc w-n">4</p><p class="mc w-num">0.750</p><p class="mc w-num">0.750</p><p class="mc w-ci">0.30-0.95</p><p class="mc w-fill">deterministic</p></div><div class="mr-last seq" style="--i:6"><p class="mc w-name">token_f1</p><p class="mc w-n">4</p><p class="mc w-num">0.824</p><p class="mc w-num">0.750</p><p class="mc w-ci">0.30-0.95</p><p class="mc w-fill">deterministic</p></div></div>
+<div class="gate seq" style="--i:8"><p class="gate-l">Gate</p><p class="mc">contains_required</p><p class="gate-x">0.750，門檻 ≥ 0.85，等級 block</p><p class="pill-fail">FAIL</p><p class="gate-x">exit code 1</p></div>
+<div class="row">
+<div class="note seq" style="--i:10"><p class="note-n">1</p><p class="note-t">Pass rate 0.750：4 題過 3 題。沒過的那題缺「重設連結」。</p></div>
+<div class="note seq" style="--i:12"><p class="note-n">2</p><p class="note-t">95% CI 0.30–0.95：只有 4 題，區間很寬，要再加題目。</p></div>
+<div class="note seq" style="--i:14"><p class="note-n">3</p><p class="note-t">block 等級沒過：exit code 1，CI 會擋下合併。</p></div>
+</div>
+<p class="small seq" style="--i:15">逐題結果在 out/my-faq/results.jsonl。這裡的模型是離線 mock；把 taskspec.yaml 的 endpoint 換成你的端點再跑。</p>
+<aside>第 5 步，讀指標。n 是題數；Pass rate 是通過比例；95% CI 是這個比例的可信範圍，題目越少越寬；Gate 決定 exit code：0 通過、1 被擋、3 只有警告。數字是實際執行結果，模型是刻意不完美的離線 mock。</aside>
+</section>

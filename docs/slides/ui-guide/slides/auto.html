@@ -1,0 +1,12 @@
+<section id="auto" data-transition="fade">
+<p class="eyebrow">什麼能自動，什麼不能</p>
+<h2>表格已有答案就不需要模型；文件與只有問題的表格需要</h2>
+<table class="a1">
+<tr><th>你丟進來的資料</th><th>aief ingest 做的事</th><th>需要模型嗎</th></tr>
+<tr><td>表格，已有答案、標籤、譯文或預期 JSON</td><td>依欄位名稱對應成題目，自動判斷任務類別</td><td>不需要</td></tr>
+<tr><td>表格，只有問題</td><td>規則無法產生期望答案；可請模型起草參考答案，交給人修正</td><td>需要 --endpoint</td></tr>
+<tr><td>文件（txt、md）</td><td>切成段落；模型依每段起草問答，並標記出處段落</td><td>需要 --endpoint</td></tr>
+</table>
+<p class="small a3">欄位名稱中英文都認得：問題、答案、標籤、原文、譯文、question、answer、label…。認不得的在 ingest.yaml 指定。</p>
+<aside>一題 golden case 一定要有「期望」。只有輸入沒有期望，規則做不出來，只能請模型起草再由人確認。</aside>
+</section>

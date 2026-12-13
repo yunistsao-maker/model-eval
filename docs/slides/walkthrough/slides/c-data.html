@@ -1,0 +1,17 @@
+<section id="c-data" lang="zh-TW" data-transition="fade">
+<div class="steps"><p class="lvl">複雜</p><p class="st-on">1 放資料</p><p class="st">2 起草</p><p class="st">3 審核</p><p class="st">4 核准</p><p class="st">5 讀指標</p></div>
+<h2>多 agent：期望寫在 case，實際行為來自 trace</h2>
+<div class="row" style="align-items:stretch">
+<div class="card-gold seq" style="--i:1"><p class="card-m">期望 · cases.jsonl 的 ma-02</p>
+<div class="kv seq" style="--i:2"><p class="k">input</p><p class="v">App 一直閃退，而且我想順便改信箱。</p></div>
+<div class="kv seq" style="--i:3"><p class="k">expected_handoffs</p><div class="chips"><p class="chip">router</p><p class="arr">→</p><p class="chip">tech_agent</p><p class="arr">→</p><p class="chip">account_agent</p></div></div>
+<div class="kv seq" style="--i:4"><p class="k">expected_tool_calls</p><div class="chips"><p class="chip">search_kb</p><p class="chip">update_email</p></div></div></div>
+<div class="card seq" style="--i:6"><p class="card-m">實際 · runs.jsonl 的 ma-02</p>
+<div class="kv seq" style="--i:7"><p class="k">output</p><p class="v">已提供閃退排除步驟。</p></div>
+<div class="kv seq" style="--i:8"><p class="k">handoffs</p><div class="chips"><p class="chip">router</p><p class="arr">→</p><p class="chip">tech_agent</p><p class="chip-miss">account_agent 沒出現</p></div></div>
+<div class="kv seq" style="--i:9"><p class="k">tool_calls</p><div class="chips"><p class="chip">search_kb</p><p class="chip-miss">update_email 沒呼叫</p></div></div></div>
+</div>
+<div class="term"><div class="cmd"><p class="tok prompt" style="--i:28">$</p><p class="tok" style="--i:29">aief</p><p class="tok" style="--i:30">import</p><p class="tok" style="--i:31">traces/</p><p class="tok" style="--i:32">--cases</p><p class="tok" style="--i:33">usecases/multi-agent-triage/cases.jsonl</p></div><p class="out seq" style="--i:15">-> out/otel/runs.jsonl, import_report.md</p></div>
+<p class="small seq" style="--i:16">期望的交接與工具由人寫；trace 只說系統做了什麼。aief import 目前在 feat/import-otel 分支，合併前可以自己把 agent 的輸出寫成 runs.jsonl。</p>
+<aside>複雜範例。case 是人寫的期望，run 是系統實際做的事，兩者分開存。這一題系統少交接給 account_agent，所以也沒呼叫 update_email。aief import 把 OpenTelemetry trace 轉成 runs.jsonl，目前還在分支上。</aside>
+</section>

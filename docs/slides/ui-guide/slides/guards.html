@@ -1,0 +1,12 @@
+<section id="guards" data-transition="fade">
+<p class="eyebrow">四道保護</p>
+<h2>避免把沒驗證過的答案當成標準答案</h2>
+<div class="grid2">
+<div class="card a1"><p class="card-title">草稿與 golden 分開存放</p><p class="card-text">ingest 只寫 cases.draft.jsonl；閘門只讀 cases.jsonl，而它只有 approve 會寫。</p></div>
+<div class="card a2"><p class="card-title">模型起草必須引用原文</p><p class="card-text">它給的證據句子，要在段落裡找得到一字不差的原文，否則整題丟棄。</p></div>
+<div class="card a3"><p class="card-title">疑似敏感資料先擋下</p><p class="card-text">含 email、電話、身分證字號、卡號或金鑰樣式的草稿會被標記，不能直接核准。</p></div>
+<div class="card a4"><p class="card-title">審核過的不會被覆蓋</p><p class="card-text">題目 ID 由內容算出，重跑只會新增；手動改過的草稿與已核准的題目都會保留。</p></div>
+</div>
+<p class="caution a5">注意：inbox/ 裡的原始資料會跟著 repo 一起 commit。公開的 repo 等於公開這些資料。</p>
+<aside>第二點只能擋掉捏造的答案，不能保證題目出得好，所以仍然需要人審。公開 repo 只放可公開的資料。</aside>
+</section>

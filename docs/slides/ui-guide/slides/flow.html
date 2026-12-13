@@ -1,0 +1,9 @@
+<section id="flow" data-transition="fade">
+<p class="eyebrow">整體流程</p>
+<h2>一張圖看完從資料到閘門的六個步驟</h2>
+<div class="flow"><div class="node  s1"><p class="node-t">粗略資料</p><p class="node-s">inbox/</p></div><p class="arrow s2">→</p><div class="node  s2"><p class="node-t">草稿</p><p class="node-s">aief ingest</p></div><p class="arrow s3">→</p><div class="node node-human s3"><p class="node-t">人工審核</p><p class="node-s">aief approve</p></div><p class="arrow s4">→</p><div class="node  s4"><p class="node-t">Golden dataset</p><p class="node-s">cases.jsonl</p></div><p class="arrow s5">→</p><div class="node  s5"><p class="node-t">評分與閘門</p><p class="node-s">aief run</p></div><p class="arrow s6">→</p><div class="node node-human s6"><p class="node-t">評審校準</p><p class="node-s">Judge calibration</p></div></div>
+<p class="lead a6">機器負責起草與評分；綠色的兩步由人負責，「golden」這個字是人簽的。</p>
+<div class="spacer"></div>
+<p class="small">每一步底下是對應的指令或頁面。前四步產生題目，後兩步使用題目。</p>
+<aside>先給全貌。強調兩個人工步驟：審核草稿、校準評審。其餘都是自動的。</aside>
+</section>

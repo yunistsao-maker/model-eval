@@ -1,0 +1,12 @@
+<section id="c-metrics" lang="zh-TW" data-transition="fade">
+<div class="steps"><p class="lvl">複雜</p><p class="st">1 放資料</p><p class="st">2 起草</p><p class="st">3 審核</p><p class="st">4 核准</p><p class="st-on">5 讀指標</p></div>
+<h2>軌跡指標：誰先接手、順序對不對、有沒有繞圈</h2>
+<div class="term"><div class="cmd"><p class="tok prompt" style="--i:0">$</p><p class="tok" style="--i:1">aief</p><p class="tok" style="--i:2">run</p><p class="tok" style="--i:3">usecases/multi-agent-triage/taskspec.yaml</p></div></div>
+<div class="mt"><div class="mr seq" style="--i:3"><p class="mh w-name">Metric</p><p class="mh w-n">n</p><p class="mh w-num">Pass rate</p><p class="mh w-ci">95% CI</p><p class="mh w-fill">Gate</p></div><div class="mr seq" style="--i:4"><p class="mc w-name">routing_accuracy</p><p class="mc w-n">6</p><p class="mc w-num">1.000</p><p class="mc w-ci">0.61-1.00</p><div class="row-c w-fill"><p class="pill-pass">pass</p><p class="gate-x">≥ 0.90，block</p></div></div><div class="mr seq" style="--i:5"><p class="mc w-name">handoff_in_order</p><p class="mc w-n">6</p><p class="mc w-num">0.833</p><p class="mc w-ci">0.44-0.97</p><div class="row-c w-fill"><p class="pill-fail">FAIL</p><p class="gate-x">≥ 0.85，block</p></div></div><div class="mr seq" style="--i:6"><p class="mc w-name">tool_selection</p><p class="mc w-n">6</p><p class="mc w-num">0.833</p><p class="mc w-ci">0.44-0.97</p><div class="row-c w-fill"><p class="gate-x">沒有設閘門</p></div></div><div class="mr seq" style="--i:7"><p class="mc w-name">contains_required</p><p class="mc w-n">6</p><p class="mc w-num">0.833</p><p class="mc w-ci">0.44-0.97</p><div class="row-c w-fill"><p class="pill-fail">FAIL</p><p class="gate-x">≥ 0.85，block</p></div></div><div class="mr-last seq" style="--i:8"><p class="mc w-name">no_loops</p><p class="mc w-n">6</p><p class="mc w-num">0.833</p><p class="mc w-ci">0.44-0.97</p><div class="row-c w-fill"><p class="pill-fail">FAIL</p><p class="gate-x">≥ 1.00，warn：只提醒</p></div></div></div>
+<div class="row">
+<div class="note seq" style="--i:10"><p class="note-n">1</p><p class="note-t">routing_accuracy 1.000：第一個接手的 agent 每題都對。</p></div>
+<div class="note seq" style="--i:12"><p class="note-n">2</p><p class="note-t">ma-02 少一次交接，於是交接、工具、答案三個指標各掉一題。</p></div>
+<div class="note seq" style="--i:14"><p class="note-n">3</p><p class="note-t">no_loops：ma-05 同一步重複 3 次。warn 等級不擋合併。</p></div>
+</div>
+<aside>讀軌跡指標。一個根本原因常常同時拉低好幾個指標，所以先看逐題結果（out/multi-agent-triage/results.jsonl）找共同的題號，再決定修哪裡。數字是 repo 內建示範資料的實際執行結果。</aside>
+</section>

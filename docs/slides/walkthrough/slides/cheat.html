@@ -1,0 +1,20 @@
+<section id="cheat" lang="zh-TW" data-transition="fade">
+<p class="eyebrow">帶著走</p>
+<h2>對照表：每一步的指令與產出位置</h2>
+<table class="seq" style="--i:1">
+<tr><th style="width:15%">步驟</th><th style="width:47%">指令</th><th>產出在哪裡</th></tr>
+<tr><td>放資料</td><td>把檔案複製進去</td><td>inbox/&lt;用例&gt;/</td></tr>
+<tr><td>起草</td><td>aief ingest [--endpoint 端點]</td><td>usecases/&lt;用例&gt;/cases.draft.jsonl、ingest_report.md</td></tr>
+<tr><td>審核</td><td>用編輯器改草稿</td><td>usecases/&lt;用例&gt;/cases.draft.jsonl</td></tr>
+<tr><td>核准</td><td>aief approve usecases/&lt;用例&gt; --all --reviewer 名字</td><td>usecases/&lt;用例&gt;/cases.jsonl</td></tr>
+<tr><td>評分</td><td>aief run usecases/&lt;用例&gt;/taskspec.yaml</td><td>out/&lt;用例&gt;/report.md、results.jsonl</td></tr>
+<tr><td>校準評審</td><td>aief run … --hitl out/hitl.sqlite，再 aief serve、aief calibrate</td><td>out/hitl.sqlite</td></tr>
+<tr><td>匯入 trace</td><td>aief import traces/ --cases cases.jsonl</td><td>out/otel/runs.jsonl、import_report.md</td></tr>
+</table>
+<div class="row">
+<div class="note seq" style="--i:4"><p class="note-n">0</p><p class="note-t">exit code 0：全部通過</p></div>
+<div class="note seq" style="--i:5"><p class="note-n">1</p><p class="note-t">exit code 1：有 block 等級的閘門沒過</p></div>
+<div class="note seq" style="--i:6"><p class="note-n">3</p><p class="note-t">exit code 3：只有警告</p></div>
+</div>
+<aside>收尾。這張可以單獨截圖發給團隊。aief import 還在 feat/import-otel 分支，其餘指令都在 main。</aside>
+</section>

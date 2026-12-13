@@ -1,0 +1,16 @@
+<section id="s-review" lang="zh-TW" data-transition="fade">
+<div class="steps"><p class="lvl">簡單</p><p class="st">1 放資料</p><p class="st">2 起草</p><p class="st-on">3 審核</p><p class="st">4 核准</p><p class="st">5 讀指標</p></div>
+<h2>先讀報告，再逐題改草稿</h2>
+<div class="row">
+<div class="card seq" style="--i:1"><p class="card-m">usecases/my-faq/ingest_report.md</p>
+<div class="kv seq" style="--i:2"><p class="k">New drafts</p><p class="v">5</p></div><div class="kv seq" style="--i:3"><p class="k">Duplicates</p><p class="v">1</p></div><div class="kv seq" style="--i:4"><p class="k">Dropped</p><p class="v">1：faq.csv row 7: empty answer</p></div><div class="kv seq" style="--i:5"><p class="k">Flagged</p><p class="v">1：my-faq-45b44ec7: email, phone</p></div></div>
+<div class="card-draft seq" style="--i:6"><p class="card-m">usecases/my-faq/cases.draft.jsonl 的一題</p>
+<div class="kv seq" style="--i:7"><p class="k">input</p><p class="v">忘記密碼怎麼辦？</p></div><div class="kv seq" style="--i:8"><p class="k">reference.answer</p><p class="v">到登入頁點「忘記密碼」，系統會寄重設連結到公司信箱。</p></div><div class="kv seq" style="--i:9"><p class="k">reference.required</p><p class="v">重設連結</p></div><div class="kv seq" style="--i:10"><p class="k">meta.status</p><p class="pill-draft">draft</p></div></div>
+</div>
+<div class="row">
+<div class="note seq" style="--i:12"><p class="note-n">1</p><p class="note-t">答案對不對，現在還適用嗎？</p></div>
+<div class="note seq" style="--i:13"><p class="note-n">2</p><p class="note-t">必要字串是不是「答對就一定會出現」的字？</p></div>
+<div class="note seq" style="--i:14"><p class="note-n">3</p><p class="note-t">被標記的題目：拿掉個資，或確認可以保留。</p></div>
+</div>
+<aside>第 3 步，人工審核。用任何編輯器打開 cases.draft.jsonl，直接改或刪掉整行。報告裡的 Flagged 是疑似含個資的題目，預設不能核准。</aside>
+</section>

@@ -1,0 +1,13 @@
+<section id="c-compare" lang="zh-TW" data-transition="fade">
+<div class="steps"><p class="lvl">複雜</p><p class="st-on">和基準比較</p></div>
+<h2>多 agent 值得嗎：同一批題目和單一 agent 比</h2>
+<div class="term"><div class="cmd"><p class="tok prompt" style="--i:0">$</p><p class="tok" style="--i:1">aief</p><p class="tok" style="--i:2">compare</p><p class="tok" style="--i:3">out/single/results.jsonl</p><p class="tok" style="--i:4">out/multi-agent-triage/results.jsonl</p><p class="tok" style="--i:5">--metric</p><p class="tok" style="--i:6">contains_required</p></div></div>
+<div class="row" style="align-items:stretch">
+<div class="card popin" style="--i:5"><p class="card-x">單一 agent</p><p class="big-teal">1.000</p><p class="card-x">6 題全過</p></div>
+<div class="card popin" style="--i:7"><p class="card-x">多 agent</p><p class="big-warn">0.833</p><p class="card-x">退步 1 題：ma-02</p></div>
+<div class="card popin" style="--i:9"><p class="card-x">McNemar mid-p</p><p class="big">0.50</p><p class="card-x">6 題不足以下結論</p></div>
+</div>
+<div class="note seq" style="--i:11"><p class="note-n">!</p><p class="note-t">比的是「同一題誰過、誰沒過」，不是只比兩個平均。題目太少時，先加題目再決定。</p></div>
+<p class="small seq" style="--i:12">基準的 runs 在 usecases/multi-agent-triage/runs.single-agent.jsonl。兩邊都是示範資料。</p>
+<aside>多 agent 一定要和單一 agent 基準比。這裡多 agent 反而少過一題，但只有 6 題，p 值 0.5，統計上分不出差別。結論是先加題目。</aside>
+</section>
