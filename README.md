@@ -176,9 +176,9 @@ What to know before trusting the result:
   | Google ADK 2.16 | built in | content needs `OTEL_SEMCONV_STABILITY_OPT_IN=gen_ai_latest_experimental` and `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=SPAN_ONLY`; without them only the trajectory comes through |
   | LangGraph 1.3 | OpenInference (`openinference-instrumentation-langchain` 0.1.93) | agent names come from the graph, not from span attributes |
   | LangGraph 1.3 | OpenLLMetry (`opentelemetry-instrumentation-langchain` 0.64) | works; agent spans sit beside the work, not around it |
-  | Bedrock AgentCore SDK 1.30 | Strands, LangGraph and ADK spans after the AWS distro's content split (`aws-opentelemetry-distro` 0.24) | spans plus event records give the same run as unsplit spans |
+  | Bedrock AgentCore | Strands behind `BedrockAgentCoreApp` (SDK 1.30), then Strands, LangGraph and ADK spans after the AWS distro's content split (`aws-opentelemetry-distro` 0.24) | spans plus event records give the same run as unsplit spans |
 
-  All twelve variants produce the same hand-offs, tool calls with arguments and results, answer and token counts.
+  All twelve variants give the same hand-offs and the same tool calls with their arguments and results.
 - **Not verified:** spans downloaded from a deployed AgentCore runtime. The split was run locally with the
   distro's own code, and the CloudWatch record layout follows the AWS documentation; neither has been compared
   with an export from an AWS account. The OpenAI Agents SDK, CrewAI and AutoGen have not been tried. The GenAI
