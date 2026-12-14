@@ -82,3 +82,15 @@ endpoints:
     model: us.anthropic.claude-opus-5-5
     temperature: null
     max_tokens: 4096
+
+  # --- Gemini as a judge (direct calls, aief's own rubric; not Google's managed metrics) ---
+  # In a gcp-ai-sandb-* sandbox only gemini-3.5-flash on `global` answers. It thinks before
+  # answering, so keep max_tokens well above the verdict length. Put the project id in an
+  # untracked copy (AIEF_ENDPOINTS or --endpoints) rather than committing it.
+  vertex-gemini-judge:
+    provider: vertex
+    project: YOUR-GCP-PROJECT
+    region: global
+    model: gemini-3.5-flash
+    temperature: 0
+    max_tokens: 4096
