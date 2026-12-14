@@ -1,0 +1,28 @@
+id: qa-open-helpdesk-gemini-judge
+title: IT 服務台開放式問答（評審校準用範例集）
+task: qa.open
+scenario: model
+dataset: cases.jsonl
+owner: it-service-desk
+
+sut:
+  mode: generate
+  endpoint: bedrock-haiku
+  system: 你是公司 IT 服務台助理。用繁體中文、兩句話以內回答。
+  prompt: "{input}"
+
+metrics:
+  - {name: contains_required}          # deterministic anchor: the one fact every right answer must contain
+  - {name: script_check, params: {expect: zh-Hant}}
+  - {name: length_limit, params: {max_chars: 200}}
+
+judges:                                # prefer a judge from a different model family than the generator
+  - {name: judge.correctness, endpoint: vertex-gemini-judge}
+  - {name: judge.completeness, endpoint: vertex-gemini-judge}
+
+gates:
+  - {metric: contains_required, min: 0.80, level: block}
+  - {metric: judge.correctness, min: 0.85, level: block}   # enforced only after `aief calibrate` says the judge is trusted
+  - {metric: script_check, min: 1.0, level: warn}
+
+frameworks: [promptfoo, deepeval, mlflow, bedrock, azure, vertex]

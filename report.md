@@ -1,7 +1,8 @@
 # Bedrock model comparison: Claude Haiku 4.5 vs GPT-5.5 vs Claude Opus 5.5
 
-Run on 2026-12-14 against Amazon Bedrock in `us-east-1`, using `aief` from this repository. The datasets are the
-fictional sample use cases shipped in `usecases/`; these results say nothing about any real system.
+Run on 2026-12-14 against Amazon Bedrock in `us-east-1`, using `aief` from this repository. The same answers were
+then re-graded by Gemini on Google Cloud as a second, non-Claude judge (partly complete, see below). The datasets
+are the fictional sample use cases shipped in `usecases/`; these results say nothing about any real system.
 
 ## Bottom line
 
@@ -61,10 +62,16 @@ indistinguishable from chance.
 3. **Opus 5.5 breaks the latency gate.** Its p95 of 3.3 s on binary-escalation failed the 3 s warn-level gate
    (exit code 3), and it produced about twice as many output tokens as Haiku 4.5.
 4. **Possible judge bias.** The judge is a Claude model grading two Claude models and one GPT model. GPT-5.5 still
-   tied Opus 5.5 on both judge metrics, so the bias does not look large, but it has not been measured.
+   tied Opus 5.5 on both judge metrics, so the bias does not look large. A Gemini judge agreed with it closely but
+   passed 3 GPT-5.5 answers that Sonnet failed, and never the reverse: a hint that Sonnet is stricter on GPT, too
+   small to conclude (see [Gemini as a second judge](#gemini-as-a-second-judge-partial)).
 5. **Model settings.** The Claude 5.x and GPT models on Bedrock reject `temperature: 0`, so these endpoints set
    `temperature: null`. Reasoning-style models (Fable 5.2, Kimi K3.1, Grok 4.7) returned empty text with a
    20-token limit, so give them `max_tokens` of 4096 or more.
+6. **aief does not count failed judge calls as errors.** During the Gemini run 104 of 216 judge calls failed. The
+   summary still reported `run errors 0` and the command exited 0; the failed cases were silently dropped, which
+   shows only as a smaller `n` (22 or 18 instead of 36) or as `metric did not run`. Check `n` in every judge row
+   until this is fixed: judge failures should be counted and should give a non-zero exit code.
 
 ## Bedrock Evaluations (BYOI) cross-check
 
@@ -86,12 +93,49 @@ not in the reference. Scores from different tools are not comparable; compare mo
 Note: the export writes every case in the dataset. Cases without a run get the placeholder "(empty answer)" and
 were removed before submitting the job.
 
+## Gemini as a second judge (partial)
+
+The saved qa-open answers of all three models were re-graded with `gemini-3.5-flash` as the judge
+(`taskspec.gemini.yaml`, endpoint `vertex-gemini-judge`), without regenerating them (`--runs`). This is a
+non-Claude cross-check of the Sonnet 4.6 judge.
+
+**How it was called.** Gemini on Vertex AI through Google's `google-genai` SDK (`genai.Client(vertexai=True)` and
+`models.generate_content`), signed in with Application Default Credentials as a sandbox user (not a service
+account). Gemini judges with aief's own rubric (`src/aief/data/judges.yaml`), the same prompt Sonnet received.
+
+**What it is not.** This is not Google's managed Gen AI evaluation service (`client.evals.evaluate`,
+`RubricMetric.GENERAL_QUALITY` / `FINAL_RESPONSE_MATCH`), and no Agents CLI or ADK metrics ran
+(`final_response_quality`, `tool_use_quality`, `hallucination`, `tool_trajectory_avg_score`). Those need a Google
+Cloud project without the sandbox's organisation policies; they would not apply to these question-and-answer use
+cases anyway.
+
+**Sandbox constraints.** In a `gcp-ai-sandb-*` sandbox only `gemini-3.5-flash` answered, and only on the `global`
+endpoint; every other Gemini model and region returned 404 or was blocked by `constraints/vertexai.allowedModels`.
+The `global` endpoint gives no data-residency guarantee. The sandbox expired during the run (`403`, then `401`, then
+`invalid_grant: Account has been deleted`), so the grading is incomplete:
+
+| Answers from | Metric | Graded | Agreement with Sonnet | Cohen's kappa | Disagreements |
+| --- | --- | --- | --- | --- | --- |
+| Haiku 4.5 | judge.correctness | 36 / 36 | 100% | 1.00 | none |
+| Haiku 4.5 | judge.completeness | 36 / 36 | 97% | 0.65 | 1, Gemini passed |
+| GPT-5.5 | judge.correctness | 22 / 36 | 86% | 0.68 | 3, Gemini passed |
+| GPT-5.5 | judge.completeness | 18 / 36 | 100% | 1.00 | none |
+| Opus 5.5 | both | 0 / 36 | - | - | - |
+
+- **The two judges largely agree**, and every disagreement goes the same way: Gemini passing what Sonnet failed.
+  With so few passes the kappa values are unstable; read them as "close", not as calibration.
+- **No model comparison under Gemini yet.** The GPT-5.5 and Opus 5.5 gradings are incomplete, so a paired
+  comparison against Haiku would compare different subsets of cases. Neither judge is calibrated against human labels.
+
 ## Next steps
 
+- Finish the Gemini grading of GPT-5.5 and Opus 5.5 in a fresh sandbox, then compare the three models under both judges.
+- Make failed judge calls count as errors in `aief run` (finding 6).
 - Add an explicit escalation rule to the binary-escalation prompt and rerun all three models.
 - Compare the models on `rag-kb-qa`, where the documents are provided.
-- Re-grade qa-open with `bedrock-gpt-5-5` as the judge to measure judge bias, and calibrate the judges with human
-  labels (`--hitl`, then `aief calibrate`).
+- Calibrate the judges with human labels (`--hitl`, then `aief calibrate`).
+- For Google's managed metrics (and Agents CLI hosted metrics), get a persistent Google Cloud project with billing and
+  without the sandbox organisation policies, then use `aief export --to vertex`.
 - Fill in `price_in_per_mtok` and `price_out_per_mtok` so the reports include cost.
 
 ## Reproduce
@@ -103,6 +147,13 @@ for ep in bedrock-haiku bedrock-gpt-5-5 bedrock-opus-5-5; do
   aief run usecases/qa-open-helpdesk/taskspec.bedrock.yaml --endpoint $ep --out out/cmp/qa-$ep
 done
 aief compare out/cmp/qa-bedrock-haiku/results.jsonl out/cmp/qa-bedrock-opus-5-5/results.jsonl --metric judge.correctness
+
+# Gemini as the judge: copy config/endpoints.yaml outside git, set `project` on vertex-gemini-judge, then
+gcloud auth application-default login
+for ep in bedrock-haiku bedrock-gpt-5-5 bedrock-opus-5-5; do
+  aief run usecases/qa-open-helpdesk/taskspec.gemini.yaml --endpoints out/endpoints.gcp.yaml \
+    --runs out/cmp/qa-$ep/runs.jsonl --out out/cmp/qa-gemini-$ep
+done
 ```
 
 Language models are not deterministic, so a rerun will give slightly different numbers.
