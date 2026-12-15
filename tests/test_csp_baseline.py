@@ -56,6 +56,8 @@ def test_cloud_files_have_the_documented_keys():
     agent = _jsonl(d / "10-agent/azure/byoi.jsonl")[0]
     assert agent["response"][0]["content"][0]["type"] == "tool_call" and agent["response"][-1]["role"] == "assistant"
     assert agent["expected_actions"] == ["get_ticket"] and len(agent["tool_definitions"]) == 6
+    assert agent["actions"][0]["content"][0] == agent["tool_calls"][0] == {"type": "tool_call", "tool_call_id": "call_1", "name": "get_ticket",
+                                                                            "arguments": {"ticket_id": "INC-2041"}}
     g = _jsonl(d / "10-agent/gcp/byoi.jsonl")[0]
     assert g["reference_trajectory"] == [{"tool_name": "get_ticket", "tool_input": {"ticket_id": "INC-2041"}}]
     assert "function_call" in g["intermediate_events"][0]["content"]["parts"][0]
@@ -77,3 +79,21 @@ def test_local_metrics_agree_with_the_answer_key_on_the_closed_tasks():
                 passed[r.case_id] = passed.get(r.case_id, True) and bool(r.passed)
         key = {k["id"]: k["expected_verdict"] == "pass" for k in _jsonl(d / "answer_key.jsonl")}
         assert passed == key, name
+
+
+def test_agentcore_sessions_replay_the_controlled_runs():
+    build = _build()
+    rows = build.records_agent()
+    sessions = _jsonl(ROOT / "datasets/10-agent/aws/byoi_sessions.jsonl")
+    assert [x["scenario_id"] for x in sessions] == [r["id"] for r in rows]
+    for r, x in zip(rows, sessions):
+        spans = [d for d in x["sessionSpans"] if "body" not in d]
+        assert {d["traceId"] for d in x["sessionSpans"]} == {x["traceId"]}, r["id"]
+        assert all(d["attributes"].get("session.id") == x["sessionId"] for d in spans), r["id"]
+        called = [d["attributes"]["gen_ai.tool.name"] for d in sorted(spans, key=lambda d: d["startTimeUnixNano"])
+                  if d["attributes"].get("gen_ai.operation.name") == "execute_tool"]
+        assert called == [c["name"] for c in r["calls"]], f"{r['id']}: run tools/make_agentcore_sessions.py"
+        assert json.dumps(r["response"], ensure_ascii=False)[1:-1] in json.dumps(x["sessionSpans"], ensure_ascii=False).replace("\\\\", "\\"), r["id"]
+        trace_ref, session_ref = x["evaluationReferenceInputs"]
+        assert trace_ref["expectedResponse"]["text"] == r["reference"]
+        assert session_ref["expectedTrajectory"]["toolNames"] == [c["name"] for c in r["expected_calls"]]

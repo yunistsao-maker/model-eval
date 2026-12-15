@@ -75,21 +75,50 @@ Formats follow the vendors' documentation as read in December 2026:
 | Expected passages | `referenceContexts` (omitted for the four unanswerable questions) | not carried | not carried |
 | Response | `output.text`, with `knowledgeBaseIdentifier` = `csp-baseline-kb` | `response` | `response` |
 
-For the `prompts` form the service has to retrieve by itself, so load the 12 files in `kb/` into the retrieval system
-under test first (a Bedrock Knowledge Base, an Azure AI Search index, a Vertex AI Search data store). For the four
-unanswerable questions the reference answer is the refusal sentence the system prompt asks for.
+Use the `byoi` file when you cannot load documents into a cloud knowledge base: it already carries the retrieved
+passages and a response for every question, so nothing has to be ingested. Only the `prompts` form needs the 12 files
+in `kb/` loaded into the retrieval system under test (a Bedrock Knowledge Base, an Azure AI Search index, a Vertex AI
+Search data store). For the four unanswerable questions the reference answer is the refusal sentence the system
+prompt asks for.
 
 ### Agent (`10-agent`)
 
 | | AWS | Foundry | Google Cloud |
 | --- | --- | --- | --- |
 | Without responses | `aws/agentcore_dataset.json`: one AgentCore Evaluations dataset with 30 scenarios (`turns[].input`, `turns[].expected_response`, `expected_trajectory`, `assertions`) | `prompts.jsonl`: `query` (system and user messages), `ground_truth`, `tool_definitions`, `expected_actions` | `prompts.jsonl`: `prompt`, `reference`, `reference_trajectory` |
-| With responses | `aws/final_answer_byoi.jsonl`: Bedrock model-evaluation format, **final answers only** | `byoi.jsonl`: adds `response` (assistant tool calls, tool results, final message) and `actions` | `byoi.jsonl`: adds `response`, `intermediate_events`, `predicted_trajectory` |
+| With responses | `aws/byoi_sessions.jsonl`: per case, the `sessionSpans` and `evaluationReferenceInputs` of one AgentCore `Evaluate` call. Also `aws/final_answer_byoi.jsonl`: Bedrock model-evaluation format, final answers only | `byoi.jsonl`: adds `response` (assistant tool calls, tool results, final message), `tool_calls` and `actions` | `byoi.jsonl`: adds `response`, `intermediate_events`, `predicted_trajectory` |
 
-AgentCore Evaluations scores OpenTelemetry traces of a running agent, not a file of responses, so there is no AWS
-file that carries the controlled tool calls. To use the AWS agent dataset, deploy an agent with the six tools in
-`tools.json` (return the results recorded in `runs.controlled.jsonl` so answers are reproducible) and let AgentCore
-invoke it. `gcp_agent_info.json` holds the agent description and tool declarations for Google Cloud.
+The files with responses need no deployed agent and no tools: the tool calls and tool results are recorded in them.
+
+**AWS.** AgentCore Evaluations scores OpenTelemetry spans of an agent session, so the controlled runs are stored as
+spans. `tools/make_agentcore_sessions.py` replays each controlled run through a real Strands agent whose model is a
+script, lets the Strands SDK emit the spans, and converts them with `convert_strands_to_adot` from the AgentCore
+SDK: the call that SDK itself makes before sending in-memory spans to the Evaluate API. No model or cloud service
+is involved. The spans therefore show a model id of `controlled-responses-v1`, zero token counts and millisecond
+durations. One line of `byoi_sessions.jsonl` becomes one call per evaluator:
+
+```python
+import json, boto3
+
+client = boto3.client("bedrock-agentcore", region_name="us-west-2")
+for line in open("benchmarks/csp-baseline/datasets/10-agent/aws/byoi_sessions.jsonl", encoding="utf-8"):
+    s = json.loads(line)
+    for evaluator in ("Builtin.Correctness", "Builtin.TrajectoryExactOrderMatch", "Builtin.GoalSuccessRate"):
+        out = client.evaluate(evaluatorId=evaluator, evaluationInput={"sessionSpans": s["sessionSpans"]},
+                              evaluationReferenceInputs=s["evaluationReferenceInputs"])
+        for r in out["evaluationResults"]:
+            print(s["scenario_id"], evaluator, r.get("value"), r.get("label"), r.get("errorMessage"))
+```
+
+This loop has not been run against AWS. Each result carries an `ignoredReferenceInputFields` list, which shows the
+reference fields that evaluator did not use.
+
+**Foundry.** `actions` and `tool_calls` use the shapes in the SDK's own samples
+([task navigation efficiency](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/evaluations/agentic_evaluators/sample_task_navigation_efficiency.py),
+[tool call accuracy](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/evaluations/agentic_evaluators/sample_tool_call_accuracy.py)).
+Map them with `{{item.actions}}`, `{{item.expected_actions}}`, `{{item.tool_calls}}` and `{{item.tool_definitions}}`.
+
+**Google Cloud.** `gcp_agent_info.json` holds the agent description and tool declarations.
 
 ## How to use the answer key
 
@@ -131,23 +160,38 @@ The rows live in `source/*.py`. After editing them:
 
 ```bash
 python benchmarks/csp-baseline/build.py     # rewrites datasets/, kb/, tools.json, gcp_agent_info.json
+python benchmarks/csp-baseline/tools/make_agentcore_sessions.py     # only after changing the agent rows; needs strands-agents and bedrock-agentcore
 pytest tests/test_csp_baseline.py
 ```
 
 ## What has and has not been checked
 
-- Checked: every file parses, has 30 records in the same order, and `aief validate` passes for all ten datasets.
-  The files were generated from the documented field names; the Bedrock RAG, AgentCore and Foundry rows follow the
-  examples on the pages linked above.
-- Checked offline against the vendors' Python packages, without calling any service: `azure-ai-evaluation` 1.18
-  ran `evaluate()` with its F1 evaluator over all 30 lines of `04-qa-closed/azure/byoi.jsonl`; with
-  `google-cloud-aiplatform` 2.12 the agent `byoi` file loads as an `EvaluationDataset`, the `intermediate_events`
-  entries validate as `types.evals.Event`, and `gcp_agent_info.json` validates as `types.evals.AgentInfo`.
-- **Not checked: no file has been submitted to any of the three services.** Expect to adjust details on first use.
-  The least certain parts are whether Foundry's Task Navigation Efficiency evaluator reads `expected_actions` from a
-  dataset column as a plain list of tool names (it is not in the local package), whether Google Cloud's grounding
-  metric reads the `context` column or only the passages inside `prompt` (the RAG `byoi` file provides both), and
-  the AgentCore dataset, which was written from the schema page alone.
+Checked without calling any service:
+
+- Every file parses, has 30 records in the same order, and `aief validate` passes for all ten datasets.
+- **Foundry.** `azure-ai-evaluation` 1.18 ran `evaluate()` with its F1 evaluator over all 30 lines of
+  `04-qa-closed/azure/byoi.jsonl`. The agent columns match the official `azure-ai-projects` samples (read at commit
+  `874a009`, 15 December 2026): `expected_actions` is a plain list of tool names in the dataset item, `actions` is a
+  list of assistant messages with `tool_call` content, `tool_calls`, `tool_definitions`, `query`, `response` and
+  `context` are item fields mapped with `{{item.<name>}}`. The agent-evaluators documentation page shows `actions`
+  with `function_call` entries instead; these files follow the SDK sample. If the evaluator rejects `actions`, map
+  `response` to it: it holds the same tool calls.
+- **Google Cloud.** With `google-cloud-aiplatform` 2.12: the agent `byoi` file loads as an `EvaluationDataset`, the
+  `intermediate_events` entries validate as `types.evals.Event`, `gcp_agent_info.json` validates as
+  `types.evals.AgentInfo`. The SDK source states that `RubricMetric.GROUNDING` scores `response` against a `context`
+  field and that scores collapse to 0 without one (the older `GROUNDEDNESS` read the prompt), and the SDK was traced
+  carrying the `context` column of `09-rag/gcp/byoi.jsonl` into the request it builds.
+- **AWS.** `agentcore_dataset.json` loads with `FileDatasetProvider` from `bedrock-agentcore` 1.30 as 30 predefined
+  scenarios. All 30 lines of `byoi_sessions.jsonl` pass request validation for the `Evaluate` operation against the
+  API model in `boto3` 1.44, with the reference inputs, and the spans come out of AWS's own serializer.
+
+Not checked:
+
+- **No file has been submitted to any of the three services.** Request validation proves the shape of a request, not
+  that an evaluator produces a sensible score from it. Expect to adjust details on first use.
+- How the AgentCore built-in evaluators treat spans from a scripted model (zero token counts, no latency).
+- Whether Foundry's Task Navigation Efficiency accepts `actions` in the SDK-sample shape or the documentation-page
+  shape. `expected_actions` is the same in both.
 - The reference answers and the answer key were written and reviewed by one author and have not been reviewed by a
   second person. Treat disagreements between an evaluator and the key as worth a look in both directions.
 - Google Cloud documents its dataset as a DataFrame with `prompt`, `response` and `reference` columns, or Gemini and
