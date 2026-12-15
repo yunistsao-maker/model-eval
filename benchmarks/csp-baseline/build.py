@@ -12,6 +12,9 @@ Ten datasets, 30 cases each (rows 1-20 Traditional Chinese, 21-30 English). Each
     taskspec.yaml             lets `aief run` score the same files locally
     aws/  azure/  gcp/        the same cases in each cloud's input format, without and with responses
 
+datasets/10-agent/aws/byoi_sessions.jsonl is written by tools/make_agentcore_sessions.py, which needs the Strands and
+AgentCore SDKs; this script keeps that file as it is. Run the tool again after changing the agent rows.
+
 Nothing here calls a model or a cloud service.
 """
 from __future__ import annotations
@@ -289,15 +292,17 @@ def _azure_query(r: dict) -> list[dict]:
 def azure_agent(r: dict, response: str | None) -> dict:
     row = {"id": r["id"], "category": r["lang"], "query": _azure_query(r)}
     if response is not None:
-        msgs, actions = [], []
+        msgs, actions, tool_calls = [], [], []
         for n, c in enumerate(r["calls"], 1):
-            cid = f"call_{n}"
-            msgs.append({"role": "assistant", "content": [{"type": "tool_call", "tool_call_id": cid, "name": c["name"], "arguments": c["args"]}]})
-            msgs.append({"role": "tool", "tool_call_id": cid, "content": [{"type": "tool_result", "tool_result": c["result"]}]})
-            actions.append({"role": "assistant", "content": [{"type": "function_call", "name": c["name"], "arguments": dumps(c["args"])}]})
+            call = {"type": "tool_call", "tool_call_id": f"call_{n}", "name": c["name"], "arguments": c["args"]}
+            msgs.append({"role": "assistant", "content": [call]})
+            msgs.append({"role": "tool", "tool_call_id": call["tool_call_id"], "content": [{"type": "tool_result", "tool_result": c["result"]}]})
+            actions.append({"role": "assistant", "content": [call]})      # the shape of the SDK's task-navigation-efficiency sample
+            tool_calls.append(call)
         msgs.append({"role": "assistant", "content": response})
-        row["response"], row["actions"] = msgs, actions
-    row.update(ground_truth=r["reference"], tool_definitions=systems.TOOLS, expected_actions=[c["name"] for c in r["expected_calls"]])
+        row.update(response=msgs, tool_calls=tool_calls, actions=actions)
+    row.update(ground_truth=r["reference"], tool_definitions=[{"type": "function", **t} for t in systems.TOOLS],
+               expected_actions=[c["name"] for c in r["expected_calls"]])
     return row
 
 
@@ -355,7 +360,7 @@ def cloud_files(d: Path, rs: list[dict], responses: dict[str, str] | None, ident
         if responses is None:
             (d / "aws").mkdir(parents=True, exist_ok=True)
             (d / "aws" / "agentcore_dataset.json").write_text(json.dumps(aws_agentcore(rs), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        else:       # AgentCore Evaluations scores traces, not a response file: this covers the final answers only
+        else:       # final answers in Bedrock model-evaluation format; the tool calls are in byoi_sessions.jsonl (AgentCore Evaluations)
             write_jsonl(d / "aws" / f"final_answer_byoi{suffix}.jsonl", [aws_model(r, resp(r), ident) for r in rs])
         write_jsonl(d / "azure" / name, [azure_agent(r, resp(r)) for r in rs])
         write_jsonl(d / "gcp" / name, [gcp_agent(r, resp(r)) for r in rs])
@@ -363,6 +368,8 @@ def cloud_files(d: Path, rs: list[dict], responses: dict[str, str] | None, ident
 
 def build_all() -> None:
     out = HERE / "datasets"
+    sessions = out / "10-agent" / "aws" / "byoi_sessions.jsonl"        # written by tools/make_agentcore_sessions.py
+    kept = sessions.read_bytes() if sessions.exists() else None
     if out.exists():
         shutil.rmtree(out)
     for name, title, make in DATASETS:
@@ -377,6 +384,8 @@ def build_all() -> None:
         cloud_files(d, rs, {r["id"]: r["response"] for r in rs}, CONTROLLED, "")
         bad = sum(bool(r["defect"]) for r in rs)
         print(f"{name:30} 30 cases, {bad} controlled responses with a defect")
+    if kept is not None:
+        sessions.write_bytes(kept)
     kb = HERE / "kb"
     if kb.exists():
         shutil.rmtree(kb)
