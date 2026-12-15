@@ -1,0 +1,15 @@
+id: csp-baseline-09-rag
+title: "RAG: questions over a 12-document company handbook, four of them unanswerable"
+task: qa.closed
+scenario: rag
+dataset: cases.jsonl
+owner: evaluation-baseline
+
+sut:
+  mode: precomputed            # a plain model endpoint cannot retrieve or call tools: bring runs from your own system
+  runs: runs.controlled.jsonl
+
+metrics:
+  - {name: contains_required}
+  - {name: hit_at_k, params: {k: 2}}
+  - {name: refusal_correct}

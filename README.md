@@ -32,6 +32,14 @@ API keys never go in a file or in the UI. An endpoint names the environment vari
 
 For a shared instance, CI and the static demo, see [Deployment](#deployment).
 
+## Three-cloud evaluation baseline
+
+[`benchmarks/csp-baseline/`](benchmarks/csp-baseline/) holds ten datasets of 30 cases each (eight task categories,
+RAG and agent; 20 Traditional Chinese and 10 English cases per dataset), stored in the common format and in the
+input formats of Amazon Bedrock Evaluations, Microsoft Foundry and the Google Cloud Gen AI evaluation service. Each
+comes with hand-written responses that carry known defects and an answer key, so the three services can be compared
+on identical inputs. See its [README](benchmarks/csp-baseline/README.md).
+
 ## The three-layer format
 
 | Layer | File | Written by | Holds |
@@ -354,6 +362,7 @@ model, and labels entered there stay in the visitor's browser.
 ## Layout
 
 ```
+benchmarks/        csp-baseline: ten datasets in the three clouds' input formats, with an answer key
 src/aief/
   schema.py        Case / Run / Result
   data/            taxonomy.yaml, judges.yaml

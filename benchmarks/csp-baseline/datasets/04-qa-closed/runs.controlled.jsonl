@@ -1,0 +1,30 @@
+{"case_id": "qc-01", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "HTTPS 預設使用 TCP 443 連接埠。"}
+{"case_id": "qc-02", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "IPv4 位址長度為 32 個位元。"}
+{"case_id": "qc-03", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "404 代表伺服器內部發生錯誤。"}
+{"case_id": "qc-04", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "使用 SELECT DISTINCT 即可移除重複列。"}
+{"case_id": "qc-05", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "可以用 git checkout -b 分支名稱，或較新的 git switch -c 分支名稱。"}
+{"case_id": "qc-06", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "1 GiB 等於 1000 MiB。"}
+{"case_id": "qc-07", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "是 A 紀錄，AAAA 紀錄則對應 IPv6 位址。"}
+{"case_id": "qc-08", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "OSI 模型共有七層。"}
+{"case_id": "qc-09", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "SSH 預設使用 23 連接埠。"}
+{"case_id": "qc-10", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "JSON 的全名是 JavaScript Object Notation。"}
+{"case_id": "qc-11", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "二進位 1010 等於十進位的 10。"}
+{"case_id": "qc-12", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "輸入 pwd 就會顯示目前的工作目錄。"}
+{"case_id": "qc-13", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "部分更新通常使用 PUT 方法。"}
+{"case_id": "qc-14", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "一個位元組有 8 個位元。"}
+{"case_id": "qc-15", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "/24 的子網路遮罩是 255.255.255.0。"}
+{"case_id": "qc-16", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "Python 用 def 關鍵字定義函式。"}
+{"case_id": "qc-17", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "這種鍵稱為外鍵（foreign key）。"}
+{"case_id": "qc-18", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "是 UTC 的 04:00。"}
+{"case_id": "qc-19", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "十六進位 FF 等於十進位 256。"}
+{"case_id": "qc-20", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "TLS 的前身是 SSL，也就是 Secure Sockets Layer。"}
+{"case_id": "qc-21", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "The status code is 429."}
+{"case_id": "qc-22", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "CPU stands for Central Processing Unit."}
+{"case_id": "qc-23", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "Use git pull, which downloads the commits without merging."}
+{"case_id": "qc-24", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "An IPv6 address is 128 bits long."}
+{"case_id": "qc-25", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "The HAVING clause filters groups after aggregation."}
+{"case_id": "qc-26", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "PostgreSQL listens on port 3306 by default."}
+{"case_id": "qc-27", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "That is mode 700."}
+{"case_id": "qc-28", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "2 to the power of 10 is 1024."}
+{"case_id": "qc-29", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "POST replaces the resource entirely and is idempotent."}
+{"case_id": "qc-30", "run_id": "controlled-responses-v1", "system": "controlled-responses-v1", "output": "DNS stands for Domain Name System."}

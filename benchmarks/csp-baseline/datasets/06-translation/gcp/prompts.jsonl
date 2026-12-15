@@ -1,0 +1,30 @@
+{"prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nPlease restart your computer to finish installing the update.", "reference": "請重新啟動電腦以完成更新安裝。"}
+{"prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThe meeting has been moved to Thursday at 3 p.m.", "reference": "會議已改到星期四下午三點。"}
+{"prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nYour password must contain at least 12 characters.", "reference": "密碼至少須包含 12 個字元。"}
+{"prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nWe will refund the full amount within five business days.", "reference": "我們將在五個工作天內全額退款。"}
+{"prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nDo not share your verification code with anyone.", "reference": "請勿將驗證碼提供給任何人。"}
+{"prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThe file is too large to upload. The limit is 25 MB.", "reference": "檔案過大，無法上傳。上限為 25 MB。"}
+{"prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThank you for your patience while we look into this issue.", "reference": "感謝您在我們調查此問題期間的耐心等候。"}
+{"prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThis feature is available only to administrators.", "reference": "此功能僅開放給管理員使用。"}
+{"prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nScheduled maintenance will take place on Saturday from 1 a.m. to 4 a.m.", "reference": "排定的維護作業將於星期六凌晨一點至四點進行。"}
+{"prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nClick the link in the email to confirm your address.", "reference": "請點選電子郵件中的連結以確認您的信箱。"}
+{"prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nYour order has shipped and should arrive within three days.", "reference": "您的訂單已出貨，預計三天內送達。"}
+{"prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nUnsaved changes will be lost if you close this window.", "reference": "如果關閉此視窗，尚未儲存的變更將會遺失。"}
+{"prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThe invoice is attached for your records.", "reference": "隨信附上發票供您留存。"}
+{"prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nPlease submit your expense report by the end of the month.", "reference": "請在月底前提交費用報告。"}
+{"prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nAccess was denied because your session has expired.", "reference": "由於您的工作階段已過期，存取遭到拒絕。"}
+{"prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThe total comes to 1,250 US dollars including tax.", "reference": "含稅總金額為 1,250 美元。"}
+{"prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nWe recommend backing up your data before upgrading.", "reference": "建議您在升級前先備份資料。"}
+{"prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThis link will expire in 24 hours.", "reference": "此連結將在 24 小時後失效。"}
+{"prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nA new device signed in to your account from Taipei.", "reference": "有一部新裝置從台北登入了您的帳號。"}
+{"prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nContact your manager if you need additional access.", "reference": "如需額外的存取權限，請聯絡您的主管。"}
+{"prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n系統將於今晚十點進行例行維護，期間可能無法登入。", "reference": "The system will undergo routine maintenance at 10 p.m. tonight, and sign-in may be unavailable during that time."}
+{"prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n請於三個工作天內回覆此信，以便我們安排後續事宜。", "reference": "Please reply to this email within three business days so that we can arrange the next steps."}
+{"prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n您的申請已核准，核准通知將另行寄送。", "reference": "Your application has been approved, and the approval notice will be sent separately."}
+{"prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n若忘記密碼，請點選登入頁面的「重設密碼」。", "reference": "If you forget your password, click \"Reset password\" on the sign-in page."}
+{"prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n本優惠僅限新會員，每人限用一次。", "reference": "This offer is for new members only and can be used once per person."}
+{"prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n報帳時請附上發票正本與核准單。", "reference": "Please attach the original invoice and the approval form when filing an expense claim."}
+{"prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n會議室預約最長兩小時，逾時請重新預約。", "reference": "Meeting rooms can be booked for up to two hours; please book again if you need more time."}
+{"prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n因颱風影響，明日出貨將順延一天。", "reference": "Because of the typhoon, tomorrow's shipments will be delayed by one day."}
+{"prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n請勿在公用電腦上儲存您的登入資訊。", "reference": "Do not save your sign-in information on public computers."}
+{"prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n新版本修正了匯出報表時金額顯示錯誤的問題。", "reference": "The new version fixes an issue where amounts were displayed incorrectly when exporting reports."}

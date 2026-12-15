@@ -1,0 +1,14 @@
+id: csp-baseline-08-generation-open
+title: "Open generation: short workplace writing with stated constraints"
+task: generation.open
+scenario: model
+dataset: cases.jsonl
+owner: evaluation-baseline
+
+sut:
+  mode: generate
+  endpoint: mock               # pass --endpoint NAME for a real model, or --runs runs.controlled.jsonl to score the controlled responses
+  prompt: "{input}"
+
+metrics:
+  - {name: length_limit}

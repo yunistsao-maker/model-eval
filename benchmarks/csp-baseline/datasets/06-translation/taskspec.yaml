@@ -1,0 +1,15 @@
+id: csp-baseline-06-translation
+title: "Translation: English to Traditional Chinese (20) and Traditional Chinese to English (10)"
+task: translation
+scenario: model
+dataset: cases.jsonl
+owner: evaluation-baseline
+
+sut:
+  mode: generate
+  endpoint: mock               # pass --endpoint NAME for a real model, or --runs runs.controlled.jsonl to score the controlled responses
+  prompt: "{input}"
+
+metrics:
+  - {name: chrf}
+  - {name: script_check}

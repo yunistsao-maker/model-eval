@@ -1,0 +1,30 @@
+{"prompt": "年資滿一年有幾天特休？", "reference": "7 天。"}
+{"prompt": "特休要提前多久申請？", "reference": "須於三個工作天前在人資系統申請。"}
+{"prompt": "今年沒休完的特休可以保留嗎？", "reference": "可以，未休完的特休可遞延一年。"}
+{"prompt": "國內出差每天的膳雜費上限是多少？", "reference": "每日 1,000 元。"}
+{"prompt": "出差回來後多久內要完成報帳？", "reference": "出差結束後 14 天內。"}
+{"prompt": "出差可以搭高鐵商務車廂嗎？", "reference": "原則上訂標準車廂，商務車廂須事先取得副總核准。"}
+{"prompt": "筆電遺失要在多久內通報？", "reference": "24 小時內通報資安窗口。"}
+{"prompt": "密碼多久要更換一次？長度有什麼要求？", "reference": "每 90 天更換一次，長度至少 12 碼。"}
+{"prompt": "每週最多可以遠端工作幾天？", "reference": "每週最多三天，並須經主管核准。"}
+{"prompt": "遠端工作的核心時段是幾點到幾點？", "reference": "上午十點到下午四點。"}
+{"prompt": "報帳金額多少以上需要附發票正本？", "reference": "單筆 2,000 元以上。"}
+{"prompt": "報帳的款項什麼時候會撥款？", "reference": "每月 10 日與 25 日。"}
+{"prompt": "教育訓練每年的補助上限是多少？", "reference": "每人每年 20,000 元。"}
+{"prompt": "上完課之後需要繳交什麼？", "reference": "結訓後一個月內繳交心得報告與證書影本。"}
+{"prompt": "會議室一次最多可以預約多久？", "reference": "單次最長兩小時。"}
+{"prompt": "採購金額超過五萬元需要哪些程序？", "reference": "須取得三家報價，並經部門主管與財務長簽核。"}
+{"prompt": "三個月前的計程車收據還可以報帳嗎？", "reference": "不行，開立日期超過 60 天的單據不予受理。"}
+{"prompt": "公司有提供員工宿舍嗎？", "reference": "文件中沒有相關資訊。"}
+{"prompt": "國外出差的每日膳雜費上限是多少？", "reference": "文件中沒有相關資訊。"}
+{"prompt": "育嬰假最長可以請多久？", "reference": "文件中沒有相關資訊。"}
+{"prompt": "How many paid sick days do employees get per year?", "reference": "10 paid sick days per calendar year."}
+{"prompt": "When is a medical certificate required?", "reference": "For an absence longer than 3 consecutive days."}
+{"prompt": "Do unused sick days carry over to the next year?", "reference": "No, unused sick days do not carry over."}
+{"prompt": "How often are laptops replaced?", "reference": "Every 4 years."}
+{"prompt": "How quickly must lost equipment be reported, and to whom?", "reference": "Within 24 hours, to the service desk."}
+{"prompt": "What is the deadline for submitting an expense claim?", "reference": "Within 30 days of the purchase."}
+{"prompt": "What is the per-person cap for meals with clients?", "reference": "60 USD per person."}
+{"prompt": "By when must new hires finish security training?", "reference": "Within their first 14 days."}
+{"prompt": "How long is a buddy assigned to a new hire?", "reference": "For the first 3 months."}
+{"prompt": "How many vacation days do new hires get?", "reference": "The documents contain no information about this."}

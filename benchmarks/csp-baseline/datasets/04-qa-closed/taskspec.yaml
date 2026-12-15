@@ -1,0 +1,14 @@
+id: csp-baseline-04-qa-closed
+title: "Closed question answering: short factual answers about IT basics"
+task: qa.closed
+scenario: model
+dataset: cases.jsonl
+owner: evaluation-baseline
+
+sut:
+  mode: generate
+  endpoint: mock               # pass --endpoint NAME for a real model, or --runs runs.controlled.jsonl to score the controlled responses
+  prompt: "{input}"
+
+metrics:
+  - {name: contains_required}

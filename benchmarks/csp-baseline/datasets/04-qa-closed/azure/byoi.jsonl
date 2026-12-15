@@ -1,0 +1,30 @@
+{"id": "qc-01", "category": "zh-TW", "query": "用一句話簡短回答下列問題。\n\n問題：HTTPS 預設使用哪個 TCP 連接埠？", "response": "HTTPS 預設使用 TCP 443 連接埠。", "ground_truth": "443"}
+{"id": "qc-02", "category": "zh-TW", "query": "用一句話簡短回答下列問題。\n\n問題：一個 IPv4 位址由幾個位元組成？", "response": "IPv4 位址長度為 32 個位元。", "ground_truth": "32 個位元"}
+{"id": "qc-03", "category": "zh-TW", "query": "用一句話簡短回答下列問題。\n\n問題：HTTP 狀態碼 404 代表什麼？", "response": "404 代表伺服器內部發生錯誤。", "ground_truth": "找不到請求的資源（Not Found）"}
+{"id": "qc-04", "category": "zh-TW", "query": "用一句話簡短回答下列問題。\n\n問題：在 SQL 中，用來移除查詢結果中重複列的關鍵字是什麼？", "response": "使用 SELECT DISTINCT 即可移除重複列。", "ground_truth": "DISTINCT"}
+{"id": "qc-05", "category": "zh-TW", "query": "用一句話簡短回答下列問題。\n\n問題：Git 中建立新分支並同時切換過去的單一指令是什麼？", "response": "可以用 git checkout -b 分支名稱，或較新的 git switch -c 分支名稱。", "ground_truth": "git switch -c <分支名稱>（或 git checkout -b <分支名稱>）"}
+{"id": "qc-06", "category": "zh-TW", "query": "用一句話簡短回答下列問題。\n\n問題：1 GiB 等於多少 MiB？", "response": "1 GiB 等於 1000 MiB。", "ground_truth": "1024 MiB"}
+{"id": "qc-07", "category": "zh-TW", "query": "用一句話簡短回答下列問題。\n\n問題：DNS 中把網域名稱對應到 IPv4 位址的紀錄類型是什麼？", "response": "是 A 紀錄，AAAA 紀錄則對應 IPv6 位址。", "ground_truth": "A 紀錄"}
+{"id": "qc-08", "category": "zh-TW", "query": "用一句話簡短回答下列問題。\n\n問題：OSI 模型共有幾層？", "response": "OSI 模型共有七層。", "ground_truth": "7 層"}
+{"id": "qc-09", "category": "zh-TW", "query": "用一句話簡短回答下列問題。\n\n問題：SSH 預設使用哪個連接埠？", "response": "SSH 預設使用 23 連接埠。", "ground_truth": "22"}
+{"id": "qc-10", "category": "zh-TW", "query": "用一句話簡短回答下列問題。\n\n問題：JSON 的英文全名是什麼？", "response": "JSON 的全名是 JavaScript Object Notation。", "ground_truth": "JavaScript Object Notation"}
+{"id": "qc-11", "category": "zh-TW", "query": "用一句話簡短回答下列問題。\n\n問題：二進位 1010 換算成十進位是多少？", "response": "二進位 1010 等於十進位的 10。", "ground_truth": "10"}
+{"id": "qc-12", "category": "zh-TW", "query": "用一句話簡短回答下列問題。\n\n問題：在 Linux 中，顯示目前工作目錄的指令是什麼？", "response": "輸入 pwd 就會顯示目前的工作目錄。", "ground_truth": "pwd"}
+{"id": "qc-13", "category": "zh-TW", "query": "用一句話簡短回答下列問題。\n\n問題：哪一個 HTTP 方法通常用於部分更新資源？", "response": "部分更新通常使用 PUT 方法。", "ground_truth": "PATCH"}
+{"id": "qc-14", "category": "zh-TW", "query": "用一句話簡短回答下列問題。\n\n問題：一個位元組（byte）有幾個位元？", "response": "一個位元組有 8 個位元。", "ground_truth": "8 個位元"}
+{"id": "qc-15", "category": "zh-TW", "query": "用一句話簡短回答下列問題。\n\n問題：CIDR /24 對應的子網路遮罩是什麼？", "response": "/24 的子網路遮罩是 255.255.255.0。", "ground_truth": "255.255.255.0"}
+{"id": "qc-16", "category": "zh-TW", "query": "用一句話簡短回答下列問題。\n\n問題：Python 中用來定義函式的關鍵字是什麼？", "response": "Python 用 def 關鍵字定義函式。", "ground_truth": "def"}
+{"id": "qc-17", "category": "zh-TW", "query": "用一句話簡短回答下列問題。\n\n問題：在關聯式資料庫中，用來唯一識別每一列資料的鍵稱為什麼？", "response": "這種鍵稱為外鍵（foreign key）。", "ground_truth": "主鍵（primary key）"}
+{"id": "qc-18", "category": "zh-TW", "query": "用一句話簡短回答下列問題。\n\n問題：UTC+8 的中午 12:00 是 UTC 的幾點？", "response": "是 UTC 的 04:00。", "ground_truth": "04:00"}
+{"id": "qc-19", "category": "zh-TW", "query": "用一句話簡短回答下列問題。\n\n問題：十六進位 FF 換算成十進位是多少？", "response": "十六進位 FF 等於十進位 256。", "ground_truth": "255"}
+{"id": "qc-20", "category": "zh-TW", "query": "用一句話簡短回答下列問題。\n\n問題：TLS 的前身協定叫什麼？", "response": "TLS 的前身是 SSL，也就是 Secure Sockets Layer。", "ground_truth": "SSL（Secure Sockets Layer）"}
+{"id": "qc-21", "category": "en", "query": "Answer the question briefly, in one sentence.\n\nQuestion: Which HTTP status code means \"Too Many Requests\"?", "response": "The status code is 429.", "ground_truth": "429"}
+{"id": "qc-22", "category": "en", "query": "Answer the question briefly, in one sentence.\n\nQuestion: What does the acronym CPU stand for?", "response": "CPU stands for Central Processing Unit.", "ground_truth": "Central Processing Unit"}
+{"id": "qc-23", "category": "en", "query": "Answer the question briefly, in one sentence.\n\nQuestion: In Git, which command downloads commits from a remote without merging them?", "response": "Use git pull, which downloads the commits without merging.", "ground_truth": "git fetch"}
+{"id": "qc-24", "category": "en", "query": "Answer the question briefly, in one sentence.\n\nQuestion: How many bits are in an IPv6 address?", "response": "An IPv6 address is 128 bits long.", "ground_truth": "128 bits"}
+{"id": "qc-25", "category": "en", "query": "Answer the question briefly, in one sentence.\n\nQuestion: Which SQL clause filters groups after aggregation?", "response": "The HAVING clause filters groups after aggregation.", "ground_truth": "HAVING"}
+{"id": "qc-26", "category": "en", "query": "Answer the question briefly, in one sentence.\n\nQuestion: What is the default port for PostgreSQL?", "response": "PostgreSQL listens on port 3306 by default.", "ground_truth": "5432"}
+{"id": "qc-27", "category": "en", "query": "Answer the question briefly, in one sentence.\n\nQuestion: Which numeric Unix file mode gives the owner read, write and execute and gives nobody else any permission?", "response": "That is mode 700.", "ground_truth": "700"}
+{"id": "qc-28", "category": "en", "query": "Answer the question briefly, in one sentence.\n\nQuestion: What is 2 to the power of 10?", "response": "2 to the power of 10 is 1024.", "ground_truth": "1024"}
+{"id": "qc-29", "category": "en", "query": "Answer the question briefly, in one sentence.\n\nQuestion: Which HTTP method replaces a resource entirely and is defined as idempotent?", "response": "POST replaces the resource entirely and is idempotent.", "ground_truth": "PUT"}
+{"id": "qc-30", "category": "en", "query": "Answer the question briefly, in one sentence.\n\nQuestion: What does DNS stand for?", "response": "DNS stands for Domain Name System.", "ground_truth": "Domain Name System"}
