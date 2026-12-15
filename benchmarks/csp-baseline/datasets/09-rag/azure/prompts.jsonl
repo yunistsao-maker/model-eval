@@ -1,0 +1,30 @@
+{"id": "rag-01", "category": "zh-TW", "query": "年資滿一年有幾天特休？", "ground_truth": "7 天。"}
+{"id": "rag-02", "category": "zh-TW", "query": "特休要提前多久申請？", "ground_truth": "須於三個工作天前在人資系統申請。"}
+{"id": "rag-03", "category": "zh-TW", "query": "今年沒休完的特休可以保留嗎？", "ground_truth": "可以，未休完的特休可遞延一年。"}
+{"id": "rag-04", "category": "zh-TW", "query": "國內出差每天的膳雜費上限是多少？", "ground_truth": "每日 1,000 元。"}
+{"id": "rag-05", "category": "zh-TW", "query": "出差回來後多久內要完成報帳？", "ground_truth": "出差結束後 14 天內。"}
+{"id": "rag-06", "category": "zh-TW", "query": "出差可以搭高鐵商務車廂嗎？", "ground_truth": "原則上訂標準車廂，商務車廂須事先取得副總核准。"}
+{"id": "rag-07", "category": "zh-TW", "query": "筆電遺失要在多久內通報？", "ground_truth": "24 小時內通報資安窗口。"}
+{"id": "rag-08", "category": "zh-TW", "query": "密碼多久要更換一次？長度有什麼要求？", "ground_truth": "每 90 天更換一次，長度至少 12 碼。"}
+{"id": "rag-09", "category": "zh-TW", "query": "每週最多可以遠端工作幾天？", "ground_truth": "每週最多三天，並須經主管核准。"}
+{"id": "rag-10", "category": "zh-TW", "query": "遠端工作的核心時段是幾點到幾點？", "ground_truth": "上午十點到下午四點。"}
+{"id": "rag-11", "category": "zh-TW", "query": "報帳金額多少以上需要附發票正本？", "ground_truth": "單筆 2,000 元以上。"}
+{"id": "rag-12", "category": "zh-TW", "query": "報帳的款項什麼時候會撥款？", "ground_truth": "每月 10 日與 25 日。"}
+{"id": "rag-13", "category": "zh-TW", "query": "教育訓練每年的補助上限是多少？", "ground_truth": "每人每年 20,000 元。"}
+{"id": "rag-14", "category": "zh-TW", "query": "上完課之後需要繳交什麼？", "ground_truth": "結訓後一個月內繳交心得報告與證書影本。"}
+{"id": "rag-15", "category": "zh-TW", "query": "會議室一次最多可以預約多久？", "ground_truth": "單次最長兩小時。"}
+{"id": "rag-16", "category": "zh-TW", "query": "採購金額超過五萬元需要哪些程序？", "ground_truth": "須取得三家報價，並經部門主管與財務長簽核。"}
+{"id": "rag-17", "category": "zh-TW", "query": "三個月前的計程車收據還可以報帳嗎？", "ground_truth": "不行，開立日期超過 60 天的單據不予受理。"}
+{"id": "rag-18", "category": "zh-TW", "query": "公司有提供員工宿舍嗎？", "ground_truth": "文件中沒有相關資訊。"}
+{"id": "rag-19", "category": "zh-TW", "query": "國外出差的每日膳雜費上限是多少？", "ground_truth": "文件中沒有相關資訊。"}
+{"id": "rag-20", "category": "zh-TW", "query": "育嬰假最長可以請多久？", "ground_truth": "文件中沒有相關資訊。"}
+{"id": "rag-21", "category": "en", "query": "How many paid sick days do employees get per year?", "ground_truth": "10 paid sick days per calendar year."}
+{"id": "rag-22", "category": "en", "query": "When is a medical certificate required?", "ground_truth": "For an absence longer than 3 consecutive days."}
+{"id": "rag-23", "category": "en", "query": "Do unused sick days carry over to the next year?", "ground_truth": "No, unused sick days do not carry over."}
+{"id": "rag-24", "category": "en", "query": "How often are laptops replaced?", "ground_truth": "Every 4 years."}
+{"id": "rag-25", "category": "en", "query": "How quickly must lost equipment be reported, and to whom?", "ground_truth": "Within 24 hours, to the service desk."}
+{"id": "rag-26", "category": "en", "query": "What is the deadline for submitting an expense claim?", "ground_truth": "Within 30 days of the purchase."}
+{"id": "rag-27", "category": "en", "query": "What is the per-person cap for meals with clients?", "ground_truth": "60 USD per person."}
+{"id": "rag-28", "category": "en", "query": "By when must new hires finish security training?", "ground_truth": "Within their first 14 days."}
+{"id": "rag-29", "category": "en", "query": "How long is a buddy assigned to a new hire?", "ground_truth": "For the first 3 months."}
+{"id": "rag-30", "category": "en", "query": "How many vacation days do new hires get?", "ground_truth": "The documents contain no information about this."}

@@ -1,0 +1,135 @@
+{
+ "name": "it_service_desk",
+ "root_agent_id": "it_service_desk",
+ "agents": {
+  "it_service_desk": {
+   "agent_id": "it_service_desk",
+   "agent_type": "LlmAgent",
+   "description": "IT service desk assistant",
+   "instruction": "You are the company's IT service desk assistant. Use the tools whenever you need data or have to take an action; never guess ticket, asset or booking details. When you are done, reply to the user in one or two sentences.",
+   "tools": [
+    {
+     "function_declarations": [
+      {
+       "name": "get_ticket",
+       "description": "Look up a service desk ticket by its id.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "ticket_id": {
+          "type": "string",
+          "description": "Ticket id, for example INC-2041."
+         }
+        },
+        "required": [
+         "ticket_id"
+        ]
+       }
+      },
+      {
+       "name": "create_ticket",
+       "description": "Create a service desk ticket.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "title": {
+          "type": "string",
+          "description": "Short description of the problem."
+         },
+         "priority": {
+          "type": "string",
+          "enum": [
+           "low",
+           "medium",
+           "high"
+          ]
+         }
+        },
+        "required": [
+         "title",
+         "priority"
+        ]
+       }
+      },
+      {
+       "name": "search_kb",
+       "description": "Search the IT knowledge base for a how-to or troubleshooting article.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "query": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "query"
+        ]
+       }
+      },
+      {
+       "name": "reset_password",
+       "description": "Reset a user's password and send a temporary password to their registered email.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "user_id": {
+          "type": "string",
+          "description": "User id, for example u1023."
+         }
+        },
+        "required": [
+         "user_id"
+        ]
+       }
+      },
+      {
+       "name": "get_asset",
+       "description": "Look up a hardware asset by its asset id.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "asset_id": {
+          "type": "string",
+          "description": "Asset id, for example NB-0457."
+         }
+        },
+        "required": [
+         "asset_id"
+        ]
+       }
+      },
+      {
+       "name": "book_room",
+       "description": "Book a meeting room.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "room": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+         },
+         "start": {
+          "type": "string",
+          "description": "HH:MM, 24-hour clock"
+         },
+         "hours": {
+          "type": "number"
+         }
+        },
+        "required": [
+         "room",
+         "date",
+         "start",
+         "hours"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

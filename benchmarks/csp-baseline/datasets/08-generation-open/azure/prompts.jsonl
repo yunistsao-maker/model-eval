@@ -1,0 +1,30 @@
+{"id": "gen-01", "category": "zh-TW", "query": "寫一則兩句話的系統維護公告：本週日凌晨兩點到四點，人資系統暫停服務。語氣正式。", "ground_truth": "人資系統將於本週日凌晨兩點至四點進行維護，期間暫停服務。造成不便，敬請見諒。"}
+{"id": "gen-02", "category": "zh-TW", "query": "寫一封三句話以內的電子郵件，婉拒供應商下週二的拜訪，並提議改到下週四下午。語氣客氣。", "ground_truth": "您好，感謝您的來信。很抱歉下週二我們另有安排，無法接待。不知下週四下午是否方便改約？"}
+{"id": "gen-03", "category": "zh-TW", "query": "為一款可折疊的筆電支架寫一句產品標語，不超過二十個字，需提到「輕巧」。", "ground_truth": "輕巧好收，隨處架起你的工作站。"}
+{"id": "gen-04", "category": "zh-TW", "query": "寫一則兩句話的提醒訊息，請同仁在本週五前完成資安教育訓練，並說明未完成者帳號將被停用。", "ground_truth": "提醒您：請於本週五前完成資安教育訓練。逾期未完成者，帳號將暫時停用。"}
+{"id": "gen-05", "category": "zh-TW", "query": "寫一段三句話的回覆給客戶，說明訂單因颱風延遲兩天出貨，並提供九折優惠券作為補償。", "ground_truth": "您好，受颱風影響，您的訂單將延後兩天出貨，非常抱歉。為表達歉意，我們已將一張九折優惠券存入您的帳戶。感謝您的體諒。"}
+{"id": "gen-06", "category": "zh-TW", "query": "寫一則徵才貼文的開頭兩句話，職缺是資料分析師，需提到可遠端工作。", "ground_truth": "我們正在尋找一位資料分析師，和團隊一起把數字變成決策。這個職位可以遠端工作。"}
+{"id": "gen-07", "category": "zh-TW", "query": "寫兩句話，向新進同仁介紹公司的彈性上下班制度：核心時段是上午十點到下午四點。", "ground_truth": "公司採彈性上下班，你可以自行安排到勤時間。只要上午十點到下午四點的核心時段在線上即可。"}
+{"id": "gen-08", "category": "zh-TW", "query": "寫一則兩句話的會議邀請：週三上午十點，討論第四季預算，地點是五樓會議室。", "ground_truth": "誠摯邀請您參加週三上午十點的第四季預算討論會議。地點在五樓會議室。"}
+{"id": "gen-09", "category": "zh-TW", "query": "用兩句話寫一段給主管的進度更新：報表功能已完成八成，預計下週三交付。", "ground_truth": "報表功能目前已完成八成。預計下週三可以交付。"}
+{"id": "gen-10", "category": "zh-TW", "query": "寫一則兩句話的道歉訊息給客戶，原因是客服電話昨天下午無法接通，並說明現在已恢復。", "ground_truth": "昨天下午客服電話一度無法接通，造成您的不便，我們深感抱歉。目前線路已恢復正常。"}
+{"id": "gen-11", "category": "zh-TW", "query": "寫一句不超過三十個字的推播通知，提醒使用者購物車裡的商品即將售完。", "ground_truth": "你購物車裡的商品快賣完了，把握機會結帳！"}
+{"id": "gen-12", "category": "zh-TW", "query": "寫兩句話，說明為什麼團隊應該每週寫一次工作摘要。語氣要有說服力但不誇大。", "ground_truth": "每週花十分鐘寫摘要，可以讓大家清楚彼此的進度，減少重複詢問。回顧時也更容易看出哪些事卡住了。"}
+{"id": "gen-13", "category": "zh-TW", "query": "寫一則三句話以內的離職交接通知，告知同事自己的最後工作日是六月三十日，業務由王經理接手。", "ground_truth": "各位好，我的最後工作日是六月三十日。之後相關業務將由王經理接手。謝謝大家一直以來的協助。"}
+{"id": "gen-14", "category": "zh-TW", "query": "用條列方式寫出三點居家辦公的資安注意事項，每點不超過十五個字。", "ground_truth": "- 使用公司 VPN 連線\n- 離開座位時鎖定螢幕\n- 不用私人信箱傳公務檔案"}
+{"id": "gen-15", "category": "zh-TW", "query": "寫一則兩句話的訊息，祝賀同事通過專案管理師認證，語氣溫暖。", "ground_truth": "恭喜你通過專案管理師認證！這段時間的努力大家都看在眼裡，真替你開心。"}
+{"id": "gen-16", "category": "zh-TW", "query": "寫一段兩句話的說明，告訴使用者如何重設密碼：到登入頁點選「忘記密碼」，再依照信件指示操作。", "ground_truth": "請到登入頁點選「忘記密碼」。系統會寄一封信給您，依照信中的指示即可重設。"}
+{"id": "gen-17", "category": "zh-TW", "query": "寫一則兩句話的公告，說明員工餐廳下週一因設備檢修停止供餐一天，並建議同仁自備午餐。", "ground_truth": "員工餐廳下週一因設備檢修暫停供餐一天。請同仁自備午餐，造成不便敬請見諒。"}
+{"id": "gen-18", "category": "zh-TW", "query": "為內部知識庫寫一句歡迎詞，不超過二十五個字，鼓勵同仁貢獻文章。", "ground_truth": "歡迎來到知識庫，也請分享你的經驗！"}
+{"id": "gen-19", "category": "zh-TW", "query": "寫兩句話回覆一則負面評價：客人抱怨等了四十分鐘才上菜。要道歉並邀請對方再次光臨。", "ground_truth": "讓您等了四十分鐘才上菜，我們非常抱歉。我們已調整出餐流程，誠摯邀請您再給我們一次機會。"}
+{"id": "gen-20", "category": "zh-TW", "query": "寫一則兩句話的活動預告：公司年終聚餐在十二月二十日晚上六點半，地點是松柏廳。", "ground_truth": "公司年終聚餐將於十二月二十日晚上六點半舉行。地點在松柏廳，歡迎大家準時參加。"}
+{"id": "gen-21", "category": "en", "query": "Write a two-sentence out-of-office reply. You are away until Monday 9 June and urgent matters go to the service desk.", "ground_truth": "Thank you for your message. I am away until Monday 9 June; for anything urgent, please contact the service desk."}
+{"id": "gen-22", "category": "en", "query": "Write a product description of no more than 30 words for a reusable water bottle. Mention that it keeps drinks cold for 24 hours.", "ground_truth": "A leak-proof steel bottle that keeps drinks cold for 24 hours, light enough for the commute and tough enough for the trail."}
+{"id": "gen-23", "category": "en", "query": "Write two sentences reminding staff to submit timesheets by 5 p.m. on Friday. Keep the tone friendly.", "ground_truth": "A quick reminder to submit your timesheet by 5 p.m. on Friday. Thanks for helping payroll run on time!"}
+{"id": "gen-24", "category": "en", "query": "Write a three-sentence reply to a customer whose parcel arrived damaged. Apologise, offer a replacement, and ask for a photo of the damage.", "ground_truth": "I am sorry your parcel arrived damaged. We will send a replacement right away. Could you reply with a photo of the damage so we can report it to the courier?"}
+{"id": "gen-25", "category": "en", "query": "Write a one-sentence tagline for a team calendar app. It must include the word \"together\".", "ground_truth": "Plan together, and never miss what matters."}
+{"id": "gen-26", "category": "en", "query": "Write two sentences announcing that the office will close at 3 p.m. on 24 December.", "ground_truth": "The office will close at 3 p.m. on 24 December. We wish everyone a restful holiday."}
+{"id": "gen-27", "category": "en", "query": "Write a two-sentence status update for stakeholders: the migration is 60% complete and remains on track for 15 March.", "ground_truth": "The migration is 60% complete. We remain on track to finish on 15 March."}
+{"id": "gen-28", "category": "en", "query": "Write three bullet points, each under ten words, with tips for running a short meeting.", "ground_truth": "- Share the agenda beforehand\n- Start and end on time\n- Finish with clear owners"}
+{"id": "gen-29", "category": "en", "query": "Write two sentences asking a colleague to review a document by Wednesday. Be polite and mention it takes about ten minutes.", "ground_truth": "Could you review the attached document by Wednesday? It should take about ten minutes."}
+{"id": "gen-30", "category": "en", "query": "Write a two-sentence welcome message for new members of an online course. Mention that the first lesson opens on Monday.", "ground_truth": "Welcome to the course, we are glad you are here. The first lesson opens on Monday."}

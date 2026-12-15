@@ -1,0 +1,14 @@
+id: csp-baseline-07-summarization
+title: "Summarization: one-sentence summaries of workplace notices and reports"
+task: summarization
+scenario: model
+dataset: cases.jsonl
+owner: evaluation-baseline
+
+sut:
+  mode: generate
+  endpoint: mock               # pass --endpoint NAME for a real model, or --runs runs.controlled.jsonl to score the controlled responses
+  prompt: "{input}"
+
+metrics:
+  - {name: rouge_l}

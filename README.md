@@ -224,6 +224,14 @@ What has been verified:
   executed against the live services here. Pin package versions and run each once in your account before
   putting it in CI. LLM-graded assertions were not run either: they need a judge endpoint.
 
+## Three-cloud evaluation baseline
+
+[`benchmarks/csp-baseline/`](benchmarks/csp-baseline/) holds ten datasets of 30 cases each (eight task categories,
+RAG and agent; 20 Traditional Chinese and 10 English cases per dataset), stored in the common format and in the
+input formats of Amazon Bedrock Evaluations, Microsoft Foundry and the Google Cloud Gen AI evaluation service. Each
+comes with hand-written responses that carry known defects and an answer key, so the three services can be compared
+on identical inputs. See its [README](benchmarks/csp-baseline/README.md).
+
 ## Human-in-the-loop judge calibration
 
 LLM judges are lenient: they tend to pass answers a human would reject, and raw agreement hides that. So:
@@ -421,6 +429,7 @@ usecases/          eleven worked examples: taskspec + golden dataset (+ sample r
 inbox/             drop raw data here, one folder per use case
 examples/          plain SDK -> regex -> metrics script, the same through aief, raw/ sample files, otel/ sample traces
 ci/gitlab-ci.yml   .github/workflows/eval.yml
+benchmarks/        csp-baseline: ten datasets in the three clouds' input formats, with an answer key
 ```
 
 ## Notes

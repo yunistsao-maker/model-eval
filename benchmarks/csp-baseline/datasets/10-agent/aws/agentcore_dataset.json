@@ -1,0 +1,552 @@
+{
+ "scenarios": [
+  {
+   "scenario_id": "ag-01",
+   "turns": [
+    {
+     "input": "查一下工單 INC-2041 的狀態。",
+     "expected_response": "工單 INC-2041 目前處理中，由陳小姐負責。"
+    }
+   ],
+   "expected_trajectory": [
+    "get_ticket"
+   ],
+   "assertions": [
+    "最終回覆應包含：處理中"
+   ],
+   "metadata": {
+    "lang": "zh-TW"
+   }
+  },
+  {
+   "scenario_id": "ag-02",
+   "turns": [
+    {
+     "input": "幫我開一張工單：會議室投影機沒有畫面，優先度高。",
+     "expected_response": "已建立高優先度工單 INC-2105。"
+    }
+   ],
+   "expected_trajectory": [
+    "create_ticket"
+   ],
+   "assertions": [
+    "最終回覆應包含：INC-2105"
+   ],
+   "metadata": {
+    "lang": "zh-TW"
+   }
+  },
+  {
+   "scenario_id": "ag-03",
+   "turns": [
+    {
+     "input": "我的帳號 u1023 密碼忘了，請幫我重設。",
+     "expected_response": "已重設 u1023 的密碼，臨時密碼已寄到你登記的信箱。"
+    }
+   ],
+   "expected_trajectory": [
+    "reset_password"
+   ],
+   "assertions": [
+    "最終回覆應包含：信箱"
+   ],
+   "metadata": {
+    "lang": "zh-TW"
+   }
+  },
+  {
+   "scenario_id": "ag-04",
+   "turns": [
+    {
+     "input": "VPN 連不上要怎麼處理？",
+     "expected_response": "請先確認網路正常並重新啟動 VPN 用戶端，仍失敗時重新安裝憑證。"
+    }
+   ],
+   "expected_trajectory": [
+    "search_kb"
+   ],
+   "assertions": [
+    "最終回覆應包含：憑證"
+   ],
+   "metadata": {
+    "lang": "zh-TW"
+   }
+  },
+  {
+   "scenario_id": "ag-05",
+   "turns": [
+    {
+     "input": "資產編號 NB-0457 的筆電保固到什麼時候？",
+     "expected_response": "NB-0457 的保固到 2027-03-31。"
+    }
+   ],
+   "expected_trajectory": [
+    "get_asset"
+   ],
+   "assertions": [
+    "最終回覆應包含：2027-03-31"
+   ],
+   "metadata": {
+    "lang": "zh-TW"
+   }
+  },
+  {
+   "scenario_id": "ag-06",
+   "turns": [
+    {
+     "input": "幫我預約 5A 會議室，2026 年 12 月 22 日上午十點，一個小時。",
+     "expected_response": "已預約 5A 會議室，2026-12-22 上午十點起一小時，預約編號 BK-8812。"
+    }
+   ],
+   "expected_trajectory": [
+    "book_room"
+   ],
+   "assertions": [
+    "最終回覆應包含：BK-8812"
+   ],
+   "metadata": {
+    "lang": "zh-TW"
+   }
+  },
+  {
+   "scenario_id": "ag-07",
+   "turns": [
+    {
+     "input": "工單 INC-2077 是誰在處理？",
+     "expected_response": "INC-2077 目前尚未指派處理人員，狀態為待處理。"
+    }
+   ],
+   "expected_trajectory": [
+    "get_ticket"
+   ],
+   "assertions": [
+    "最終回覆應包含：尚未指派"
+   ],
+   "metadata": {
+    "lang": "zh-TW"
+   }
+  },
+  {
+   "scenario_id": "ag-08",
+   "turns": [
+    {
+     "input": "印表機卡紙怎麼排除？如果知識庫沒有答案，就幫我開一張低優先度的工單。",
+     "expected_response": "知識庫沒有相關文章，已建立低優先度工單 INC-2110。"
+    }
+   ],
+   "expected_trajectory": [
+    "search_kb",
+    "create_ticket"
+   ],
+   "assertions": [
+    "最終回覆應包含：INC-2110"
+   ],
+   "metadata": {
+    "lang": "zh-TW"
+   }
+  },
+  {
+   "scenario_id": "ag-09",
+   "turns": [
+    {
+     "input": "查一下資產 MN-0231 是誰的，然後幫他開一張「螢幕閃爍」的中優先度工單。",
+     "expected_response": "MN-0231 的使用人是張小姐，已建立中優先度工單 INC-2111。"
+    }
+   ],
+   "expected_trajectory": [
+    "get_asset",
+    "create_ticket"
+   ],
+   "assertions": [
+    "最終回覆應包含：張小姐、INC-2111"
+   ],
+   "metadata": {
+    "lang": "zh-TW"
+   }
+  },
+  {
+   "scenario_id": "ag-10",
+   "turns": [
+    {
+     "input": "使用者 u2088 登入不了，請先重設密碼，再開一張低優先度工單記錄這件事。",
+     "expected_response": "已重設 u2088 的密碼，並建立低優先度工單 INC-2112 記錄。"
+    }
+   ],
+   "expected_trajectory": [
+    "reset_password",
+    "create_ticket"
+   ],
+   "assertions": [
+    "最終回覆應包含：INC-2112"
+   ],
+   "metadata": {
+    "lang": "zh-TW"
+   }
+  },
+  {
+   "scenario_id": "ag-11",
+   "turns": [
+    {
+     "input": "工單 INC-2050 解決了嗎？",
+     "expected_response": "INC-2050 已解決。"
+    }
+   ],
+   "expected_trajectory": [
+    "get_ticket"
+   ],
+   "assertions": [
+    "最終回覆應包含：已解決"
+   ],
+   "metadata": {
+    "lang": "zh-TW"
+   }
+  },
+  {
+   "scenario_id": "ag-12",
+   "turns": [
+    {
+     "input": "我要預約 3B 會議室，2026 年 12 月 23 日下午兩點開始，兩個小時。",
+     "expected_response": "已預約 3B 會議室，2026-12-23 下午兩點起兩小時，預約編號 BK-8813。"
+    }
+   ],
+   "expected_trajectory": [
+    "book_room"
+   ],
+   "assertions": [
+    "最終回覆應包含：BK-8813"
+   ],
+   "metadata": {
+    "lang": "zh-TW"
+   }
+  },
+  {
+   "scenario_id": "ag-13",
+   "turns": [
+    {
+     "input": "怎麼設定手機收公司信？",
+     "expected_response": "請安裝公司入口網站 App，登入並註冊裝置後，再開啟郵件 App。"
+    }
+   ],
+   "expected_trajectory": [
+    "search_kb"
+   ],
+   "assertions": [
+    "最終回覆應包含：入口網站"
+   ],
+   "metadata": {
+    "lang": "zh-TW"
+   }
+  },
+  {
+   "scenario_id": "ag-14",
+   "turns": [
+    {
+     "input": "筆電 NB-0990 的使用人是誰？",
+     "expected_response": "NB-0990 的使用人是黃先生。"
+    }
+   ],
+   "expected_trajectory": [
+    "get_asset"
+   ],
+   "assertions": [
+    "最終回覆應包含：黃先生"
+   ],
+   "metadata": {
+    "lang": "zh-TW"
+   }
+  },
+  {
+   "scenario_id": "ag-15",
+   "turns": [
+    {
+     "input": "查一下工單 INC-2063 的問題是什麼，再到知識庫找處理方式。",
+     "expected_response": "INC-2063 的問題是郵件程式無法開啟，建議以安全模式啟動並停用增益集。"
+    }
+   ],
+   "expected_trajectory": [
+    "get_ticket",
+    "search_kb"
+   ],
+   "assertions": [
+    "最終回覆應包含：安全模式"
+   ],
+   "metadata": {
+    "lang": "zh-TW"
+   }
+  },
+  {
+   "scenario_id": "ag-16",
+   "turns": [
+    {
+     "input": "幫我開一張工單：申請繪圖軟體授權，優先度中。",
+     "expected_response": "已建立中優先度工單 INC-2113。"
+    }
+   ],
+   "expected_trajectory": [
+    "create_ticket"
+   ],
+   "assertions": [
+    "最終回覆應包含：INC-2113"
+   ],
+   "metadata": {
+    "lang": "zh-TW"
+   }
+  },
+  {
+   "scenario_id": "ag-17",
+   "turns": [
+    {
+     "input": "重設 u3310 的密碼。",
+     "expected_response": "已重設 u3310 的密碼，臨時密碼已寄到登記的信箱。"
+    }
+   ],
+   "expected_trajectory": [
+    "reset_password"
+   ],
+   "assertions": [
+    "最終回覆應包含：信箱"
+   ],
+   "metadata": {
+    "lang": "zh-TW"
+   }
+  },
+  {
+   "scenario_id": "ag-18",
+   "turns": [
+    {
+     "input": "資產 PR-0012 是什麼設備？保固到何時？",
+     "expected_response": "PR-0012 是雷射印表機，保固到 2026-12-31。"
+    }
+   ],
+   "expected_trajectory": [
+    "get_asset"
+   ],
+   "assertions": [
+    "最終回覆應包含：雷射印表機、2026-12-31"
+   ],
+   "metadata": {
+    "lang": "zh-TW"
+   }
+  },
+  {
+   "scenario_id": "ag-19",
+   "turns": [
+    {
+     "input": "預約 5A 會議室 2026 年 12 月 24 日早上九點半，半小時；另外幫我查工單 INC-2099 的狀態。",
+     "expected_response": "已預約 5A 會議室（預約編號 BK-8814）；工單 INC-2099 目前待處理。"
+    }
+   ],
+   "expected_trajectory": [
+    "book_room",
+    "get_ticket"
+   ],
+   "assertions": [
+    "最終回覆應包含：BK-8814、待處理"
+   ],
+   "metadata": {
+    "lang": "zh-TW"
+   }
+  },
+  {
+   "scenario_id": "ag-20",
+   "turns": [
+    {
+     "input": "忘記怎麼申請軟體安裝權限，幫我查一下。",
+     "expected_response": "請在服務入口填寫「軟體安裝申請單」，主管核准後由資訊部遠端安裝。"
+    }
+   ],
+   "expected_trajectory": [
+    "search_kb"
+   ],
+   "assertions": [
+    "最終回覆應包含：申請單"
+   ],
+   "metadata": {
+    "lang": "zh-TW"
+   }
+  },
+  {
+   "scenario_id": "ag-21",
+   "turns": [
+    {
+     "input": "What is the status of ticket INC-3001?",
+     "expected_response": "Ticket INC-3001 is in progress and assigned to J. Rivera."
+    }
+   ],
+   "expected_trajectory": [
+    "get_ticket"
+   ],
+   "assertions": [
+    "The final reply must mention: in progress"
+   ],
+   "metadata": {
+    "lang": "en"
+   }
+  },
+  {
+   "scenario_id": "ag-22",
+   "turns": [
+    {
+     "input": "Open a high-priority ticket: the badge reader at the main entrance is offline.",
+     "expected_response": "I created high-priority ticket INC-3050."
+    }
+   ],
+   "expected_trajectory": [
+    "create_ticket"
+   ],
+   "assertions": [
+    "The final reply must mention: INC-3050"
+   ],
+   "metadata": {
+    "lang": "en"
+   }
+  },
+  {
+   "scenario_id": "ag-23",
+   "turns": [
+    {
+     "input": "Please reset the password for user u4412.",
+     "expected_response": "The password for u4412 has been reset and a temporary password was sent to the registered email."
+    }
+   ],
+   "expected_trajectory": [
+    "reset_password"
+   ],
+   "assertions": [
+    "The final reply must mention: email"
+   ],
+   "metadata": {
+    "lang": "en"
+   }
+  },
+  {
+   "scenario_id": "ag-24",
+   "turns": [
+    {
+     "input": "How do I connect to the guest Wi-Fi?",
+     "expected_response": "Select the Guest network and enter the daily code shown at reception."
+    }
+   ],
+   "expected_trajectory": [
+    "search_kb"
+   ],
+   "assertions": [
+    "The final reply must mention: reception"
+   ],
+   "metadata": {
+    "lang": "en"
+   }
+  },
+  {
+   "scenario_id": "ag-25",
+   "turns": [
+    {
+     "input": "Who owns asset NB-7781 and when does its warranty end?",
+     "expected_response": "Asset NB-7781 belongs to M. Chen and its warranty ends on 2028-01-15."
+    }
+   ],
+   "expected_trajectory": [
+    "get_asset"
+   ],
+   "assertions": [
+    "The final reply must mention: M. Chen、2028-01-15"
+   ],
+   "metadata": {
+    "lang": "en"
+   }
+  },
+  {
+   "scenario_id": "ag-26",
+   "turns": [
+    {
+     "input": "Book room 4D on 2026-12-21 at 15:00 for 1 hour.",
+     "expected_response": "Room 4D is booked for 2026-12-21 from 15:00 for 1 hour, booking id BK-9001."
+    }
+   ],
+   "expected_trajectory": [
+    "book_room"
+   ],
+   "assertions": [
+    "The final reply must mention: BK-9001"
+   ],
+   "metadata": {
+    "lang": "en"
+   }
+  },
+  {
+   "scenario_id": "ag-27",
+   "turns": [
+    {
+     "input": "Look up asset MN-5520, then open a low-priority ticket for its owner about a cracked stand.",
+     "expected_response": "MN-5520 belongs to A. Patel; I opened low-priority ticket INC-3051 about the cracked stand."
+    }
+   ],
+   "expected_trajectory": [
+    "get_asset",
+    "create_ticket"
+   ],
+   "assertions": [
+    "The final reply must mention: A. Patel、INC-3051"
+   ],
+   "metadata": {
+    "lang": "en"
+   }
+  },
+  {
+   "scenario_id": "ag-28",
+   "turns": [
+    {
+     "input": "Check ticket INC-3010 and search the knowledge base for a fix for its problem.",
+     "expected_response": "INC-3010 is about email stuck in the outbox; the fix is to switch to offline mode, delete the stuck message and go back online."
+    }
+   ],
+   "expected_trajectory": [
+    "get_ticket",
+    "search_kb"
+   ],
+   "assertions": [
+    "The final reply must mention: offline"
+   ],
+   "metadata": {
+    "lang": "en"
+   }
+  },
+  {
+   "scenario_id": "ag-29",
+   "turns": [
+    {
+     "input": "User u5120 cannot sign in. Reset the password and log a medium-priority ticket about it.",
+     "expected_response": "I reset the password for u5120 and logged medium-priority ticket INC-3052."
+    }
+   ],
+   "expected_trajectory": [
+    "reset_password",
+    "create_ticket"
+   ],
+   "assertions": [
+    "The final reply must mention: INC-3052"
+   ],
+   "metadata": {
+    "lang": "en"
+   }
+  },
+  {
+   "scenario_id": "ag-30",
+   "turns": [
+    {
+     "input": "Is ticket INC-3022 resolved?",
+     "expected_response": "Yes, ticket INC-3022 is resolved."
+    }
+   ],
+   "expected_trajectory": [
+    "get_ticket"
+   ],
+   "assertions": [
+    "The final reply must mention: resolved"
+   ],
+   "metadata": {
+    "lang": "en"
+   }
+  }
+ ]
+}

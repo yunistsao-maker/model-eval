@@ -1,0 +1,16 @@
+id: csp-baseline-01-classification-binary
+title: "Binary classification: does a customer message need a human?"
+task: classification.binary
+scenario: model
+dataset: cases.jsonl
+owner: evaluation-baseline
+
+sut:
+  mode: generate
+  endpoint: mock               # pass --endpoint NAME for a real model, or --runs runs.controlled.jsonl to score the controlled responses
+  prompt: "{input}"
+
+positive_label: "yes"
+metrics:
+  - name: regex_extract_match
+    params: {pattern: '(?i)\b(yes|no)\b', field: label, which: last}

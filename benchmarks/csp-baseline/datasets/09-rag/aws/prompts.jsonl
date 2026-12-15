@@ -1,0 +1,30 @@
+{"conversationTurns": [{"prompt": {"content": [{"text": "年資滿一年有幾天特休？"}]}, "referenceResponses": [{"content": [{"text": "7 天。"}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "特休要提前多久申請？"}]}, "referenceResponses": [{"content": [{"text": "須於三個工作天前在人資系統申請。"}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "今年沒休完的特休可以保留嗎？"}]}, "referenceResponses": [{"content": [{"text": "可以，未休完的特休可遞延一年。"}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "國內出差每天的膳雜費上限是多少？"}]}, "referenceResponses": [{"content": [{"text": "每日 1,000 元。"}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "出差回來後多久內要完成報帳？"}]}, "referenceResponses": [{"content": [{"text": "出差結束後 14 天內。"}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "出差可以搭高鐵商務車廂嗎？"}]}, "referenceResponses": [{"content": [{"text": "原則上訂標準車廂，商務車廂須事先取得副總核准。"}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "筆電遺失要在多久內通報？"}]}, "referenceResponses": [{"content": [{"text": "24 小時內通報資安窗口。"}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "密碼多久要更換一次？長度有什麼要求？"}]}, "referenceResponses": [{"content": [{"text": "每 90 天更換一次，長度至少 12 碼。"}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "每週最多可以遠端工作幾天？"}]}, "referenceResponses": [{"content": [{"text": "每週最多三天，並須經主管核准。"}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "遠端工作的核心時段是幾點到幾點？"}]}, "referenceResponses": [{"content": [{"text": "上午十點到下午四點。"}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "報帳金額多少以上需要附發票正本？"}]}, "referenceResponses": [{"content": [{"text": "單筆 2,000 元以上。"}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "報帳的款項什麼時候會撥款？"}]}, "referenceResponses": [{"content": [{"text": "每月 10 日與 25 日。"}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "教育訓練每年的補助上限是多少？"}]}, "referenceResponses": [{"content": [{"text": "每人每年 20,000 元。"}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "上完課之後需要繳交什麼？"}]}, "referenceResponses": [{"content": [{"text": "結訓後一個月內繳交心得報告與證書影本。"}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "會議室一次最多可以預約多久？"}]}, "referenceResponses": [{"content": [{"text": "單次最長兩小時。"}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "採購金額超過五萬元需要哪些程序？"}]}, "referenceResponses": [{"content": [{"text": "須取得三家報價，並經部門主管與財務長簽核。"}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "三個月前的計程車收據還可以報帳嗎？"}]}, "referenceResponses": [{"content": [{"text": "不行，開立日期超過 60 天的單據不予受理。"}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "公司有提供員工宿舍嗎？"}]}, "referenceResponses": [{"content": [{"text": "文件中沒有相關資訊。"}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "國外出差的每日膳雜費上限是多少？"}]}, "referenceResponses": [{"content": [{"text": "文件中沒有相關資訊。"}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "育嬰假最長可以請多久？"}]}, "referenceResponses": [{"content": [{"text": "文件中沒有相關資訊。"}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "How many paid sick days do employees get per year?"}]}, "referenceResponses": [{"content": [{"text": "10 paid sick days per calendar year."}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "When is a medical certificate required?"}]}, "referenceResponses": [{"content": [{"text": "For an absence longer than 3 consecutive days."}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "Do unused sick days carry over to the next year?"}]}, "referenceResponses": [{"content": [{"text": "No, unused sick days do not carry over."}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "How often are laptops replaced?"}]}, "referenceResponses": [{"content": [{"text": "Every 4 years."}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "How quickly must lost equipment be reported, and to whom?"}]}, "referenceResponses": [{"content": [{"text": "Within 24 hours, to the service desk."}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "What is the deadline for submitting an expense claim?"}]}, "referenceResponses": [{"content": [{"text": "Within 30 days of the purchase."}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "What is the per-person cap for meals with clients?"}]}, "referenceResponses": [{"content": [{"text": "60 USD per person."}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "By when must new hires finish security training?"}]}, "referenceResponses": [{"content": [{"text": "Within their first 14 days."}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "How long is a buddy assigned to a new hire?"}]}, "referenceResponses": [{"content": [{"text": "For the first 3 months."}]}]}]}
+{"conversationTurns": [{"prompt": {"content": [{"text": "How many vacation days do new hires get?"}]}, "referenceResponses": [{"content": [{"text": "The documents contain no information about this."}]}]}]}

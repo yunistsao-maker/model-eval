@@ -1,0 +1,15 @@
+id: csp-baseline-03-extraction-structured
+title: "Structured extraction: expense text to a JSON object"
+task: extraction.structured
+scenario: model
+dataset: cases.jsonl
+owner: evaluation-baseline
+
+sut:
+  mode: generate
+  endpoint: mock               # pass --endpoint NAME for a real model, or --runs runs.controlled.jsonl to score the controlled responses
+  prompt: "{input}"
+
+metrics:
+  - {name: json_valid}
+  - {name: json_field_f1, threshold: 1.0}

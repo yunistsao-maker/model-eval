@@ -1,0 +1,17 @@
+id: csp-baseline-10-agent
+title: "Agent: an IT service desk assistant with six tools"
+task: qa.closed
+scenario: agent
+dataset: cases.jsonl
+owner: evaluation-baseline
+
+sut:
+  mode: precomputed            # a plain model endpoint cannot retrieve or call tools: bring runs from your own system
+  runs: runs.controlled.jsonl
+
+metrics:
+  - {name: contains_required}
+  - {name: tool_selection}
+  - {name: tool_args_match}
+  - {name: trajectory_in_order}
+  - {name: trajectory_exact}

@@ -1,0 +1,14 @@
+id: csp-baseline-02-classification-multiclass
+title: "Multiclass classification: route an internal request to one of six teams"
+task: classification.multiclass
+scenario: model
+dataset: cases.jsonl
+owner: evaluation-baseline
+
+sut:
+  mode: generate
+  endpoint: mock               # pass --endpoint NAME for a real model, or --runs runs.controlled.jsonl to score the controlled responses
+  prompt: "{input}"
+
+metrics:
+  - {name: label_match}
