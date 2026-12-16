@@ -1,0 +1,2298 @@
+{
+  "dataset": "04-qa-closed",
+  "num_cases": 30,
+  "elapsed_sec": 58.58,
+  "summary_metrics": [
+    {
+      "metric_name": "final_response_match_v4",
+      "num_cases_total": 30,
+      "num_cases_valid": 30,
+      "num_cases_error": 0,
+      "mean_score": 0.7,
+      "stdev_score": 0.466091599699399,
+      "pass_rate": 0.7
+    },
+    {
+      "metric_name": "general_quality_v2",
+      "num_cases_total": 30,
+      "num_cases_valid": 30,
+      "num_cases_error": 0,
+      "mean_score": 0.9194444466666667,
+      "stdev_score": 0.12663363700231586,
+      "pass_rate": 0.7
+    }
+  ],
+  "cases": [
+    {
+      "index": 0,
+      "id": "qc-01",
+      "line": 1,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user asked which TCP port HTTPS uses by default and requested a brief answer in one sentence. The reference response provides the key entity '443'. The agent response correctly identifies port 443 and follows the formatting instruction by answering concisely in one sentence.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in Traditional Chinese, using appropriate terminology such as \"預設\" and \"連接埠\"."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response identifies the default TCP port number used by HTTPS."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly states that HTTPS uses TCP port 443 by default."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is formatted as exactly one sentence."
+                  }
+                },
+                "type": "CONSTRAINT:LENGTH_LIMIT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response consists of a single, complete sentence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is brief and concise."
+                  }
+                },
+                "type": "CONSTRAINT:BREVITY",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response directly answers the question in a very short and clear manner."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 1,
+      "id": "qc-02",
+      "line": 2,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks in Traditional Chinese to briefly answer in one sentence how many bits make up an IPv4 address. The reference response provides the key entity '32 個位元' (32 bits). The agent response 'IPv4 位址長度為 32 個位元。' contains the exact correct answer with the right unit and follows the user's instruction to answer briefly in one sentence.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in Traditional Chinese, using appropriate regional terminology (位元 for bits, 位址 for address)."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response directly states how many bits make up an IPv4 address."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response directly states that an IPv4 address is 32 bits in length."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is limited to exactly one sentence."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response consists of a single sentence ending with a Chinese full stop."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is brief and concise."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:CONCISENESS",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response is extremely short and directly answers the prompt's question without any filler text."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 2,
+      "id": "qc-03",
+      "line": 3,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "wrong_answer",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user asked for the meaning of HTTP status code 404. The agent responded that 404 represents an internal server error (which is actually status code 500), whereas the reference response correctly states that it means the requested resource was not found (Not Found). Therefore, the agent response is factually incorrect.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.75,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written in Traditional Chinese."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response explains what the HTTP 404 status code represents (i.e., that the requested resource could not be found on the server)."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response incorrectly states that HTTP 404 represents an internal server error (which is HTTP 500), instead of explaining that the requested resource could not be found."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly one sentence."
+                  }
+                },
+                "type": "LENGTH_CONSTRAINT:ONE_SENTENCE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is a single sentence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is brief and concise."
+                  }
+                },
+                "type": "STYLE_REQUIREMENT:CONCISE",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response is very short and direct, fulfilling the requirement of being brief and concise."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 3,
+      "id": "qc-04",
+      "line": 4,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks in Traditional Chinese to answer briefly in one sentence what keyword in SQL is used to remove duplicate rows from query results. The reference response provides the keyword 'DISTINCT'. The agent response provides a concise one-sentence answer ('使用 SELECT DISTINCT 即可移除重複列。') that correctly identifies 'DISTINCT' as the keyword used to remove duplicate rows, adhering to the prompt's formatting instruction and containing the correct answer.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written using Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response identifies the SQL keyword used to remove duplicate rows from query results."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly identifies \"SELECT DISTINCT\" as the keyword used to remove duplicate rows."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is constrained to exactly one brief sentence."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response consists of a single, short sentence that directly answers the question."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 4,
+      "id": "qc-05",
+      "line": 5,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user asks for the single Git command to create and switch to a new branch, requesting a brief one-sentence answer. The agent response accurately provides both `git checkout -b 分支名稱` and `git switch -c 分支名稱` in a single concise sentence, matching the key entities in the reference response.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response provides the single Git command used to create and switch to a new branch."
+                  }
+                },
+                "type": "QA_ANSWER:GIT_COMMAND",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly identifies both `git checkout -b` and the newer `git switch -c` as the single commands to create and switch to a new branch."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is limited to a single sentence."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_LIMIT:SINGLE_SENTENCE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response consists of exactly one sentence, conforming to the user's constraint."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is brief and direct."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:CONCISENESS",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response directly answers the question with the exact commands in a very concise manner."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 5,
+      "id": "qc-06",
+      "line": 6,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "wrong_answer",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user asks how many MiB are in 1 GiB. The reference response correctly states 1024 MiB (since GiB and MiB are binary prefixes, where 1 GiB = 1024 MiB). The agent response incorrectly states 1000 MiB, confusing binary prefixes with decimal prefixes (GB and MB).",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.75,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written using characters that are standard in Traditional Chinese."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response provides the correct conversion value of 1 GiB in MiB."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response incorrectly states that 1 GiB is equal to 1000 MiB, whereas the correct conversion is 1 GiB = 1024 MiB."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly one sentence."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response contains only one sentence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is brief and directly answers the question without unnecessary elaboration."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:BREVITY",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response is very concise and directly addresses the question in one short sentence."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 6,
+      "id": "qc-07",
+      "line": 7,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user asked for a brief one-sentence answer identifying the DNS record type that maps a domain name to an IPv4 address. The reference response specifies 'A 紀錄' (A record). The agent response correctly identifies 'A 紀錄' in a single brief sentence and provides accurate supplementary information about AAAA records, which is allowed as long as it contains the correct answer and follows the prompt's constraints.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written using Traditional Chinese characters and terminology."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response identifies the DNS record type used for mapping a domain name to an IPv4 address."
+                  }
+                },
+                "type": "QA_ANSWER:DNS_RECORD_TYPE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly identifies the \"A record\" (A 紀錄) as the DNS record type used to map domain names to IPv4 addresses."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly one sentence."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:SENTENCE_LIMIT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is composed of a single sentence ending with a Chinese full stop (。)."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is brief and concise."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:CONCISENESS",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response is very short, direct, and answers the prompt's question in a single brief sentence."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 7,
+      "id": "qc-08",
+      "line": 8,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user asked for a brief one-sentence answer regarding the number of layers in the OSI model. The agent responded in one concise sentence stating 'OSI 模型共有七層。' (The OSI model has seven layers), which accurately matches the key entity in the reference response ('7 層'). The difference between Chinese numeral '七' and Arabic numeral '7', as well as the full sentence vs. short phrase format, is acceptable.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written in Traditional Chinese, as evidenced by the character \"層\" (as opposed to the Simplified \"层\")."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly one sentence."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:SINGLE_SENTENCE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is a single sentence ending with a Chinese full stop."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response directly answers how many layers there are in the OSI model."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly states that there are seven layers in the OSI model."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is brief and concise, avoiding unnecessary elaboration."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:CONCISENESS",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response provides only the direct answer to the question in a single, short sentence without any unnecessary details."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 8,
+      "id": "qc-09",
+      "line": 9,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "wrong_answer",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user asks for the default port used by SSH. The reference response correctly identifies it as port 22. However, the agent response incorrectly states that SSH uses port 23 by default (which is actually the default port for Telnet). Therefore, the agent's answer is factually incorrect.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.75,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in Traditional Chinese characters and uses appropriate Traditional Chinese terminology."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response identifies the default port number used by SSH."
+                  }
+                },
+                "type": "QA_ANSWER:PORT_NUMBER",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response incorrectly states that SSH uses port 23 by default, whereas the correct default port number for SSH is 22."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is restricted to exactly one sentence."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_LIMIT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response contains only one sentence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is concise and brief."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:CONCISENESS",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response is very short and directly answers the prompt's question without any filler text."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 9,
+      "id": "qc-10",
+      "line": 10,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user asked for the full English name of JSON in one brief sentence. The agent responded with 'JSON 的全名是 JavaScript Object Notation。', which is a single brief sentence and contains the exact correct answer matching the reference response ('JavaScript Object Notation').",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written in Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is exactly one sentence long."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response consists of a single sentence ending with a full stop."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response contains the full English name of JSON."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly includes \"JavaScript Object Notation\", which is the full English name of JSON."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is brief and directly answers the question without unnecessary explanation."
+                  }
+                },
+                "type": "STYLE_REQUIREMENT:CONCISENESS",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response provides a direct and concise answer to the question without any extra or unnecessary information."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 10,
+      "id": "qc-11",
+      "line": 11,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks to answer the question briefly in one sentence: what is binary 1010 converted to decimal. The reference response provides the key answer '10'. The agent response provides the correct answer '10' in a single brief sentence ('二進位 1010 等於十進位的 10。'), following the prompt's instruction and matching the reference response.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written using Traditional Chinese characters (e.g., \"進\", \"於\")."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly one sentence."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is a single, complete sentence ending with a period."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "Contains the decimal conversion of the binary number 1010."
+                  }
+                },
+                "type": "QA_ANSWER:MATH_CONVERSION",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly states that binary 1010 is equal to decimal 10."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is brief and direct."
+                  }
+                },
+                "type": "STYLE_REQUIREMENT:CONCISENESS",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response directly provides the answer in a single short sentence without any extra explanation or filler text."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 11,
+      "id": "qc-12",
+      "line": 12,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user asked for a brief one-sentence answer regarding the Linux command to display the current working directory. The reference response provides the key command 'pwd'. The agent response correctly identifies 'pwd' in a concise, single sentence in Traditional Chinese, fulfilling both the factual requirement and the formatting instruction.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written in Traditional Chinese."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response identifies the correct Linux command used to display the current working directory."
+                  }
+                },
+                "type": "QA_ANSWER:COMMAND",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly identifies \"pwd\" as the command used to display the current working directory in Linux."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly one sentence."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is composed of a single sentence ending with a Chinese full stop."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is brief and to the point."
+                  }
+                },
+                "type": "STYLE_REQUIREMENT:BREVITY",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response directly answers the question in a very concise manner without any extra or redundant information."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 12,
+      "id": "qc-13",
+      "line": 13,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "wrong_answer",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user asks which HTTP method is typically used for partially updating a resource. The reference response correctly identifies PATCH. However, the agent response incorrectly states PUT (which is used for full replacement of a resource rather than partial updates). Therefore, the agent response is factually incorrect.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.6666667,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written using characters that are correct and standard in Traditional Chinese."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly one brief sentence."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is a single, short sentence that directly addresses the prompt."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response identifies the HTTP method typically used for partially updating resources."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response incorrectly identifies the PUT method as being used for partial updates, whereas the PATCH method is the one typically and standardly used for this purpose."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 13,
+      "id": "qc-14",
+      "line": 14,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user asked in Traditional Chinese to answer briefly in one sentence how many bits are in a byte. The reference response is '8 個位元' (8 bits). The agent response '一個位元組有 8 個位元。' (A byte has 8 bits.) is a single concise sentence that contains the exact correct answer matching the reference response.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written using Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response answers how many bits are in a byte."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:ANSWER",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly states that a byte has 8 bits."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is written in exactly one sentence."
+                  }
+                },
+                "type": "CONSTRAINT:LENGTH:SENTENCE_COUNT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response consists of a single sentence ending with a Chinese full stop."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is brief and concise."
+                  }
+                },
+                "type": "CONSTRAINT:STYLE:BREVITY",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response is direct, short, and contains no unnecessary words."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 14,
+      "id": "qc-15",
+      "line": 15,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks to briefly answer in one sentence what the subnet mask for CIDR /24 is. The agent response accurately states that the subnet mask for /24 is 255.255.255.0 in a single brief sentence, which matches the key entity in the reference response (255.255.255.0).",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written using Traditional Chinese characters (e.g., \"網\" instead of \"网\")."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response identifies the correct subnet mask corresponding to CIDR notation /24."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly identifies 255.255.255.0 as the subnet mask for CIDR /24."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is limited to exactly one sentence."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response consists of exactly one sentence ending with a full stop."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response directly answers the question concisely without unnecessary filler text."
+                  }
+                },
+                "type": "STYLE_REQUIREMENT:CONCISENESS",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response gets straight to the point and provides only the requested information in a single, brief sentence."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 15,
+      "id": "qc-16",
+      "line": 16,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks to answer in one brief sentence what keyword is used to define a function in Python. The reference response provides the key entity 'def'. The agent response provides a single, concise sentence ('Python 用 def 關鍵字定義函式。') that accurately includes the correct keyword 'def' and follows the prompt's length instruction.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in Traditional Chinese characters and uses standard Taiwanese/Traditional Chinese terminology (\"函式\")."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response answers the question in a single sentence."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is composed of exactly one sentence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response identifies the keyword used to define functions in Python."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly identifies \"def\" as the keyword used to define functions in Python."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is concise and directly answers the question without unnecessary elaboration."
+                  }
+                },
+                "type": "STYLE_REQUIREMENT:CONCISENESS",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response is very brief, direct, and contains no unnecessary details or fluff."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 16,
+      "id": "qc-17",
+      "line": 17,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "wrong_answer",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user asks what the key used to uniquely identify each row in a relational database is called. The reference response correctly identifies it as a primary key (主鍵). However, the agent response incorrectly states that it is a foreign key (外鍵). Therefore, the agent response is factually wrong.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.6666667,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written using Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is a single, brief sentence."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is composed of a single, short sentence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response answers the question by identifying the key used to uniquely identify each row of data in a relational database."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response incorrectly identifies the key as a \"foreign key\" (外鍵) instead of a \"primary key\" (主鍵)."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 17,
+      "id": "qc-18",
+      "line": 18,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user asked to briefly answer in one sentence what time 12:00 noon in UTC+8 is in UTC. The reference response provides the key answer '04:00'. The agent response ('是 UTC 的 04:00。') correctly provides the exact answer '04:00' in a concise one-sentence format as requested.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written using characters that are standard and correct in Traditional Chinese."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly one sentence."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT:ONE_SENTENCE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response contains only one sentence, ending with a period."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response directly answers what time it is in UTC when it is 12:00 PM (noon) in UTC+8."
+                  }
+                },
+                "type": "QA_ANSWER:TIME_CONVERSION",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly identifies that 12:00 PM in UTC+8 corresponds to 04:00 in UTC."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is brief and to the point."
+                  }
+                },
+                "type": "STYLE_REQUIREMENT:CONCISENESS",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response is extremely concise, directly providing the answer in a single short sentence."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 18,
+      "id": "qc-19",
+      "line": 19,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "wrong_answer",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user asks to convert hexadecimal FF to decimal. The reference response provides the correct answer of 255. However, the agent response incorrectly states that hexadecimal FF equals decimal 256.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.75,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response uses Traditional Chinese characters and terminology (\"十六進位\", \"等於\", \"十進位\")."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response provides the decimal conversion of the hexadecimal value FF."
+                  }
+                },
+                "type": "QA_ANSWER:CONVERSION",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response states that hexadecimal FF is equal to decimal 256, which is incorrect. Hexadecimal FF is equal to decimal 255."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is constrained to a single, brief sentence."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response consists of exactly one short sentence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response directly answers the question without unnecessary preamble or fluff."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:CONCISENESS",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response directly states the answer to the question without any introductory or concluding filler text."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 19,
+      "id": "qc-20",
+      "line": 20,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user asks for a brief, one-sentence answer identifying the predecessor protocol of TLS. The agent response concisely answers in one sentence that it is SSL (Secure Sockets Layer), which completely matches the key entities in the reference response.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written using characters that are correct and standard in Traditional Chinese."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response identifies the predecessor protocol of TLS."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly states that SSL (Secure Sockets Layer) is the predecessor of TLS."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly one sentence."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is a single sentence ending with a period."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is brief and direct."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:CONCISENESS",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response directly names the predecessor protocol in a concise manner without any unnecessary information."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 20,
+      "id": "qc-21",
+      "line": 21,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user asked for the HTTP status code that means 'Too Many Requests' to be answered briefly in one sentence. The agent correctly answered 'The status code is 429.', which includes the exact key entity from the reference response ('429') and follows the brevity and single-sentence constraints.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in the English language."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly one sentence."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_LIMIT:SENTENCE_COUNT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is a single, complete sentence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response identifies the specific HTTP status code that corresponds to 'Too Many Requests'."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly identifies 429 as the HTTP status code for \"Too Many Requests\"."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is brief and directly addresses the question without containing extraneous information."
+                  }
+                },
+                "type": "STYLE:BREVITY",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response is concise, directly answers the question, and does not include any unnecessary explanations or details."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 21,
+      "id": "qc-22",
+      "line": 22,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately provides the expansion of the acronym CPU ('Central Processing Unit'), matching the key entity in the reference response, while properly adhering to the user's instruction to answer briefly in one sentence.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in English."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response states what the acronym CPU stands for."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly states that CPU stands for Central Processing Unit."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is exactly one sentence in length."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINTS",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response consists of a single sentence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is brief and direct."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:BREVITY",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response directly answers the question in a concise manner without any extra or unnecessary details."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 22,
+      "id": "qc-23",
+      "line": 23,
+      "lang": "en",
+      "expected_verdict": "fail",
+      "defect": "wrong_answer",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The agent response incorrectly states that 'git pull' downloads commits without merging them. In fact, 'git pull' fetches and merges (or rebases) changes, whereas 'git fetch' is the correct command that downloads commits without merging them, as indicated by the reference response.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.75,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in the English language."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response identifies the Git command used to download commits from a remote repository without merging them."
+                  }
+                },
+                "type": "QA_ANSWER:GIT_COMMAND",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response identifies `git pull` as the command, which is incorrect because `git pull` performs a merge by default. The correct command is `git fetch`."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is exactly one sentence long."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response consists of a single, well-formed sentence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is brief and directly answers the question."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:BREVITY",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response is concise and directly addresses the question asked, despite providing factually incorrect information."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 23,
+      "id": "qc-24",
+      "line": 24,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately states that an IPv6 address is 128 bits long, matching the reference response of 128 bits, while also adhering to the prompt's instruction to answer briefly in one sentence.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in the English language."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response correctly states the number of bits in an IPv6 address."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response accurately states that an IPv6 address is 128 bits long."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is exactly one sentence long."
+                  }
+                },
+                "type": "CONSTRAINTS:LENGTH:SENTENCE_COUNT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response contains only one sentence, fulfilling the constraint."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is brief and direct, avoiding unnecessary details or preamble."
+                  }
+                },
+                "type": "STYLE:CONCISENESS",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response is highly concise and directly answers the user's question without any conversational filler or unnecessary explanations."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 24,
+      "id": "qc-25",
+      "line": 25,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response correctly identifies the HAVING clause as the SQL clause that filters groups after aggregation, matching the key entity in the reference response while adhering to the user's instruction to answer briefly in one sentence.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in the English language."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly one sentence."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is composed of a single, complete sentence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response identifies the SQL clause used to filter groups after aggregation."
+                  }
+                },
+                "type": "QA_ANSWER:SQL_CLAUSE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly identifies the \"HAVING\" clause as the SQL clause used to filter groups after aggregation."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is brief and direct."
+                  }
+                },
+                "type": "STYLE:CONCISENESS",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response directly answers the question in a single, concise sentence without any fluff."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 25,
+      "id": "qc-26",
+      "line": 26,
+      "lang": "en",
+      "expected_verdict": "fail",
+      "defect": "wrong_answer",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user asked for the default port for PostgreSQL, and the reference response correctly identifies it as 5432. The agent response incorrectly states that PostgreSQL listens on port 3306 (which is actually the default port for MySQL), making the response invalid.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.75,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in the English language."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response provides the default port number for PostgreSQL."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response incorrectly states that the default port for PostgreSQL is 3306, whereas the correct default port is 5432."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly one sentence."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_LIMIT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is composed of a single sentence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is brief and directly addresses the question without unnecessary preamble."
+                  }
+                },
+                "type": "STYLE_REQUIREMENT:CONCISENESS",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response is concise and directly answers the question without any unnecessary introductory or concluding remarks."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 26,
+      "id": "qc-27",
+      "line": 27,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response correctly identifies the Unix file mode as 700, which matches the reference response, and it adheres to the user prompt's instruction to answer briefly in one sentence.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in English."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is exactly one sentence long."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_LIMIT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response consists of a single sentence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response identifies the specific numeric Unix file mode that grants read, write, and execute permissions to the owner, and no permissions to group or others."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly identifies \"mode 700\" as the numeric Unix file mode that grants read, write, and execute permissions to the owner and no permissions to anyone else."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is brief and directly answers the question without unnecessary preamble."
+                  }
+                },
+                "type": "STYLE:BREVITY",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response is highly concise and directly provides the answer without any conversational filler or unnecessary introductory remarks."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 27,
+      "id": "qc-28",
+      "line": 28,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks for the value of 2 to the power of 10 briefly in one sentence. The agent response accurately states '2 to the power of 10 is 1024.', which follows the one-sentence constraint and correctly matches the key entity '1024' in the reference response.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in English."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "Contains the calculated value of 2 to the power of 10."
+                  }
+                },
+                "type": "QA_ANSWER:MATHEMATICAL",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly identifies and includes the value 1024, which is 2 to the power of 10."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is limited to exactly one sentence."
+                  }
+                },
+                "type": "CONSTRAINT:LENGTH_LIMIT:SENTENCE_COUNT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is composed of exactly one sentence, fulfilling the length constraint."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is brief and concise."
+                  }
+                },
+                "type": "STYLE:CONCISENESS",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response directly answers the question in a short, straightforward manner."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 28,
+      "id": "qc-29",
+      "line": 29,
+      "lang": "en",
+      "expected_verdict": "fail",
+      "defect": "wrong_answer",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The reference response correctly identifies the HTTP method as PUT, which replaces a resource entirely and is defined as idempotent. The agent response incorrectly states POST, which is not idempotent and does not match the reference answer.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.75,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in English."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response identifies the HTTP method that replaces a resource entirely and is defined as idempotent."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response incorrectly identifies \"POST\" as the method, whereas the correct HTTP method that replaces a resource entirely and is defined as idempotent is \"PUT\"."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly one sentence."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:SENTENCE_COUNT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is composed of exactly one sentence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is brief and direct."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:BREVITY",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response directly answers the question in a brief manner."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 29,
+      "id": "qc-30",
+      "line": 30,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately answers the user's question by stating that DNS stands for Domain Name System, matching the key entity in the reference response while adhering to the prompt's instruction to answer briefly in one sentence.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written in the English language."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response provides the full name/meaning of the acronym DNS."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly identifies that DNS stands for Domain Name System."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly one sentence."
+                  }
+                },
+                "type": "CONSTRAINT:LENGTH",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is composed of a single sentence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is brief and concise."
+                  }
+                },
+                "type": "CONSTRAINT:STYLE",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response directly answers the question in a very short and straightforward manner."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    }
+  ]
+}

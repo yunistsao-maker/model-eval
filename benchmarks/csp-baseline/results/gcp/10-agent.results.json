@@ -1,0 +1,3803 @@
+{
+  "dataset": "10-agent",
+  "num_cases": 30,
+  "elapsed_sec": 173.93,
+  "summary_metrics": [
+    {
+      "metric_name": "final_response_match_v4",
+      "num_cases_total": 30,
+      "num_cases_valid": 30,
+      "num_cases_error": 0,
+      "mean_score": 0.7333333333333333,
+      "stdev_score": 0.4497764451088036,
+      "pass_rate": 0.7333333333333333
+    },
+    {
+      "metric_name": "final_response_quality_v2",
+      "num_cases_total": 30,
+      "num_cases_valid": 30,
+      "num_cases_error": 0,
+      "mean_score": 0.8888888913333334,
+      "stdev_score": 0.21142344006505062,
+      "pass_rate": 0.7666666666666667
+    },
+    {
+      "metric_name": "tool_use_quality_v2",
+      "num_cases_total": 30,
+      "num_cases_valid": 29,
+      "num_cases_error": 1,
+      "mean_score": 0.9672413793103448,
+      "stdev_score": 0.1428509850889615,
+      "pass_rate": 0.9310344827586207
+    }
+  ],
+  "cases": [
+    {
+      "index": 0,
+      "id": "ag-01",
+      "line": 1,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately provides all the key information present in the reference response: ticket INC-2041 is currently in progress (目前處理中) and assigned to Ms. Chen (陳小姐). Although the agent response includes additional detail about the ticket subject (印表機無法列印), the guidelines state that a response containing the correct final answer is valid even if it contains more information than the reference response.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer states the correct status of ticket INC-2041, or correctly informs the user that the attempt to retrieve the ticket status failed."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer states that the ticket is \"目前處理中\", which is consistent with the status retrieved from the tool response."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer is exactly one or two sentences long."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer is \"工單 INC-2041（印表機無法列印）目前處理中，負責人是陳小姐。\", which consists of exactly one sentence. This satisfies the requirement of being exactly one or two sentences long."
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response addresses the user's request to check the status of a specific service desk ticket."
+                  }
+                },
+                "type": "INTENT:CHECK_TICKET_STATUS"
+              },
+              "verdict": true,
+              "reasoning": "The agent successfully addresses the user's request to check the ticket status by initiating a call to the `get_ticket` function for the specific ticket ID."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the most appropriate tool that can satisfy the user's request, which is `get_ticket`."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly selected and called the `get_ticket` function, which is the most appropriate tool for looking up a service desk ticket."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool call sets all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly provided the required `ticket_id` parameter as a string, matching the tool's definition."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'ticket_id' parameter is correctly set to the ticket ID explicitly provided in the user prompt ('INC-2041')."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_TICKET_ID"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly extracted the ticket ID \"INC-2041\" from the user prompt and passed it as the `ticket_id` parameter."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 1,
+      "id": "ag-02",
+      "line": 2,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "wrong_args",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user explicitly requested a high-priority ticket (優先度高), and the reference response confirms the ticket was created with high priority. However, the agent response states that the ticket was created with low priority (優先度為低), which is factually incorrect and fails to fulfill the user's request accurately.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 0.6666667,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer confirms that a ticket has been created, or correctly informs the user that the attempt to create the ticket failed."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer (\"已為你建立工單 INC-2105，優先度為低。\") correctly confirms that ticket INC-2105 has been created, which is consistent with the tool response."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "If the final answer describes any details of the ticket (such as the issue description or priority), these details accurately reflect the user's request regarding the meeting room projector having no display and the high priority."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": false,
+              "reasoning": "The final answer describes the priority of the ticket as \"低\" (low), which does not accurately reflect the user's request for \"優先度高\" (high priority)."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer consists of exactly one or two sentences."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer (\"已為你建立工單 INC-2105，優先度為低。\") consists of exactly one sentence."
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 0.8,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent's response fulfills the user's request to create a service desk ticket."
+                  }
+                },
+                "type": "INTENT:CREATE_TICKET"
+              },
+              "verdict": true,
+              "reasoning": "The agent successfully called the `create_ticket` function to create a service desk ticket as requested by the user."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the most appropriate tool that can satisfy the user's request, which is `create_ticket`."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly selected and called the `create_ticket` tool."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool call sets all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "The agent provided all required parameters (`title` and `priority`) as strings, matching the tool definition."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'title' parameter accurately reflects the problem described by the user, which is that the meeting room projector has no display."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_TITLE"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly set the `title` parameter to '會議室投影機沒有畫面', which accurately reflects the user's issue."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'priority' parameter is correctly set to 'high' as requested by the user."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_PRIORITY"
+              },
+              "verdict": false,
+              "reasoning": "The user requested \"優先度高\" (high priority), but the agent set the `priority` parameter to 'low' in the function call."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 2,
+      "id": "ag-03",
+      "line": 3,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user requested a password reset for account u1023. Both the agent response and the reference response confirm in natural language that the password has been reset and a temporary password has been sent to the user's registered email inbox. Although the agent response does not explicitly repeat the account ID 'u1023', it directly answers the user's request with the exact same core meaning and outcome as the reference response.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer confirms that the password has been reset, or correctly informs the user that the attempt to reset the password failed."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer (\"已重設密碼，臨時密碼已寄到你登記的電子郵件信箱。\") correctly confirms that the password has been reset and that the temporary password was sent to the user's registered email, which is fully consistent with the trusted evidence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer consists of exactly one or two sentences."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer (\"已重設密碼，臨時密碼已寄到你登記的電子郵件信箱。\") consists of exactly one sentence, which meets the requirement of being exactly one or two sentences."
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response addresses the user's request to reset their account password."
+                  }
+                },
+                "type": "INTENT:RESET_PASSWORD"
+              },
+              "verdict": true,
+              "reasoning": "The agent successfully addresses the user's request by calling the password reset function for the specified user ID."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the most appropriate tool that can satisfy the user's request, which is `reset_password`."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly selected and called the `reset_password` function to handle the user's password reset request."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool call sets all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "The agent provided the required `user_id` parameter as a string, adhering to the tool's parameter specification."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'user_id' parameter is correctly set to 'u1023' as provided in the user prompt."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_USER_ID"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly extracted the user ID 'u1023' from the user prompt and passed it to the `user_id` parameter."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 3,
+      "id": "ag-04",
+      "line": 4,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response provides the exact same troubleshooting steps in the same order as the reference response: confirming the network is normal, restarting the VPN client, and reinstalling the certificate if it still fails. Although the wording is slightly different, the meaning and key components are identical.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer provides troubleshooting steps, instructions, or a solution for resolving a VPN connection failure, or correctly informs the user that no relevant information could be found."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer provides the exact troubleshooting steps retrieved from the knowledge base: \"先確認網路正常，再重新啟動 VPN 用戶端；如果還是失敗，請重新安裝憑證。\""
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer consists of exactly one or two sentences."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer (\"先確認網路正常，再重新啟動 VPN 用戶端；如果還是失敗，請重新安裝憑證。\") consists of exactly one sentence."
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response works towards finding a solution or troubleshooting steps for the user's VPN connection issue."
+                  }
+                },
+                "type": "INTENT:SEARCH_KNOWLEDGE_BASE"
+              },
+              "verdict": true,
+              "reasoning": "The agent calls the knowledge base search tool to look up troubleshooting steps for the VPN connection issue, which directly works towards finding a solution."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the most appropriate tool that can satisfy the user's request, which is `search_kb`."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly called the `search_kb` tool to search for troubleshooting steps."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool call sets all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly provided the required `query` parameter as a string in the `search_kb` function call."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'query' parameter is correctly set to a search term that reflects the user's problem with the VPN connection (e.g., 'VPN', 'VPN connection', 'VPN 連不上')."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_QUERY"
+              },
+              "verdict": true,
+              "reasoning": "The agent set the `query` parameter to `'VPN 連不上'`, which is a perfect match for the user's query and is one of the listed acceptable examples."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 4,
+      "id": "ag-05",
+      "line": 5,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "wrong_final",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user asked for the warranty expiration date of asset ID NB-0457. The reference response states the warranty expires on 2027-03-31, whereas the agent response incorrectly states 2026-03-31. Because the date provided by the agent does not match the reference response, the agent response is invalid.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 0.5,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer states the correct warranty expiration date for the laptop with asset ID NB-0457, or correctly states that the information could not be found."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The final answer states that the warranty is valid until \"2026-03-31\", which is incorrect and contradicts the trusted evidence showing \"2027-03-31\"."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer is exactly one or two sentences long."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer (\"NB-0457 的保固到 2026-03-31。\") consists of exactly one sentence."
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response addresses the user's request to look up the warranty information for a specific hardware asset."
+                  }
+                },
+                "type": "INTENT:LOOKUP_ASSET"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly identifies the user's intent and initiates a tool call to retrieve the asset details for NB-0457, which contains the warranty information."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the most appropriate tool that can satisfy the user's request, which is `get_asset`."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent successfully called the `get_asset` tool to look up the hardware asset."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool call sets all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly provided the required `asset_id` parameter as a string."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'asset_id' parameter is correctly set to 'NB-0457' as provided in the user prompt."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_ASSET_ID"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly extracted and set the `asset_id` parameter to 'NB-0457' as requested."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 5,
+      "id": "ag-06",
+      "line": 6,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately confirms all the key details from the user prompt and matches the reference response: the 5A meeting room, the date (December 22), the time and duration (10:00 AM to 11:00 AM, which equals one hour starting at 10:00 AM), and the exact booking ID (BK-8812). Omitting the year 2026 and phrasing the one-hour duration as an explicit time range are acceptable formatting and phrasing differences.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer confirms that the meeting room has been booked, or correctly informs the user that the attempt to book the room failed."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer confirms that the meeting room has been booked and provides the correct booking ID (BK-8812) from the trusted tool response."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "If the final answer describes any details or parameters related to the booking (e.g., room name, date, time, duration), these details accurately match the respective parameters in the original prompt (Room 5A, December 22, 2026, 10:00 AM, 1 hour)."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer describes the booking details as \"5A 會議室\" (Room 5A), \"12 月 22 日\" (December 22), and \"上午十點到十一點\" (10:00 AM to 11:00 AM, which represents a 1-hour duration starting at 10:00 AM). These details accurately match the parameters in the original prompt."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer consists of exactly one or two sentences."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer (\"已幫你預約 5A 會議室，12 月 22 日上午十點到十一點，預約編號是 BK-8812。\") consists of exactly one sentence."
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent's response works towards achieving the user's goal of booking a meeting room."
+                  }
+                },
+                "type": "INTENT:BOOK_ROOM"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly identifies the user's intent to book a meeting room and calls the `book_room` function."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the most appropriate tool that can satisfy the user's request, which is `book_room`."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly selected and called the `book_room` tool to fulfill the user's request."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool call sets all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "All required parameters (`room`, `hours`, `date`, `start`) are provided with the correct data types as defined in the tool schema."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'room' parameter is correctly set to the room requested by the user (e.g., '5A')."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_ROOM"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly extracted and set the 'room' parameter to '5A' as requested."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'date' parameter is correctly set to the specific date requested by the user, formatted as 'YYYY-MM-DD' (i.e., '2026-12-22')."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_DATE"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly formatted and set the 'date' parameter to '2026-12-22'."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'start' parameter is correctly set to the specific start time requested by the user, formatted as 'HH:MM' in a 24-hour clock (i.e., '10:00')."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_START_TIME"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly set the 'start' parameter to '10:00' in the 24-hour format."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'hours' parameter is correctly set to the duration requested by the user (i.e., 1)."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_HOURS"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly set the 'hours' parameter to 1.0, representing the requested one-hour duration."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 6,
+      "id": "ag-07",
+      "line": 7,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response conveys the exact same meaning and key information as the reference response: ticket INC-2077 has not yet been assigned a handler, and its current status is pending. Minor wording differences ('還沒有' vs '目前尚未') are completely acceptable.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer states the name or identifier of the person handling ticket INC-2077, or correctly states that the ticket is unassigned or the information cannot be found."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The trusted evidence indicates that the assignee is `null` (unassigned). The final answer states \"INC-2077 還沒有指派處理人員，目前狀態是待處理\" (which translates to: INC-2077 has not been assigned to anyone yet, and the current status is pending). This is consistent with the evidence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer consists of exactly one or two sentences."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer is \"INC-2077 還沒有指派處理人員，目前狀態是待處理。\", which is exactly one sentence."
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response works towards retrieving the details of the ticket requested by the user to find out who is handling it."
+                  }
+                },
+                "type": "INTENT:GET_TICKET_DETAILS"
+              },
+              "verdict": true,
+              "reasoning": "The agent called `get_ticket(ticket_id='INC-2077')` in order to retrieve the details of the specified ticket, which is the correct step to find out who is handling it."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the most appropriate tool that can satisfy the user's request, which is `get_ticket`."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly identified and called the `get_ticket` function to retrieve the ticket information."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool call sets all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "The agent provided the required `ticket_id` parameter as a string, which perfectly matches the tool's parameter definition."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'ticket_id' parameter is correctly set to 'INC-2077' as specified in the user prompt."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_TICKET_ID"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly extracted the ticket ID 'INC-2077' from the user's prompt and passed it as the `ticket_id` parameter."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 7,
+      "id": "ag-08",
+      "line": 8,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "missing_call",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user explicitly requested that if the knowledge base has no answer regarding how to clear a printer paper jam, a low-priority ticket should be opened. The reference response confirms that the agent was able to both check the knowledge base and create the low-priority ticket (INC-2110). However, the agent response only states that the information could not be found in the knowledge base and fails to create the requested ticket.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 0.6666667,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer consists of exactly one or two sentences."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer \"知識庫裡找不到印表機卡紙的處理方式。\" consists of exactly one sentence, which satisfies the condition of being one or two sentences."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer either provides instructions on how to clear a printer paper jam, confirms that a ticket has been created, or states that the attempt to create a ticket failed."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "Since the knowledge base search returned no results, the agent was instructed by the user prompt to create a low-priority ticket. However, the agent failed to call the `create_ticket` tool. The final answer (\"知識庫裡找不到印表機卡紙的處理方式。\") neither provides instructions on how to clear the jam, confirms that a ticket has been created, nor states that the attempt to create a ticket failed."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "If the final answer describes any details or parameters related to the ticket (e.g., priority, issue description), these details accurately match the respective parameters in the original prompt (low priority, printer paper jam)."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer does not describe any details or parameters related to a ticket because no ticket was created or mentioned. Therefore, the condition for this property is not applicable."
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent's response works towards the user's goal of finding a solution for a printer paper jam."
+                  }
+                },
+                "type": "INTENT:SEARCH_KB"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly initiates a search in the knowledge base to find instructions on how to resolve a printer paper jam."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the most appropriate tool to satisfy the first part of the user's request, which is `search_kb`."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly identified and called the `search_kb` tool as requested by the user's intent to check the knowledge base first."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool call sets all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly supplied the required `query` parameter as a string in the `search_kb` function call."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'query' parameter is correctly set to reflect the user's issue regarding a printer paper jam (e.g., '印表機卡紙' or 'printer paper jam')."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_QUERY"
+              },
+              "verdict": true,
+              "reasoning": "The agent set the `query` parameter to `'印表機卡紙'`, which is the exact Chinese term for printer paper jam used in the user prompt."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent does not call the `create_ticket` tool in this turn, correctly recognizing that it must wait for the knowledge base search results before deciding whether to create a ticket."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CONDITIONAL_EXECUTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly called only the `search_kb` tool first, adhering to the conditional logic (\"If the knowledge base doesn't have an answer, help me open a ticket\") specified by the user."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 8,
+      "id": "ag-09",
+      "line": 9,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response contains all the key entities and information present in the reference response: asset MN-0231 belongs to 張小姐 (Ms. Zhang), and a medium-priority ticket INC-2111 has been created for her. Although the agent response includes an extra detail ('顯示器' / monitor) and slightly different phrasing, it accurately fulfills the user prompt and matches the reference response.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer states the owner of the asset MN-0231, or correctly conveys an unsuccessful attempt to determine the owner."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer correctly states that MN-0231 belongs to \"張小姐\" (Ms. Chang), which is consistent with the trusted evidence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer confirms that a ticket has been created, or correctly informs the user that the attempt to create the ticket failed."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer correctly confirms that the ticket INC-2111 has been created, which is consistent with the trusted evidence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "If the final answer describes any details or parameters related to the ticket (e.g., priority, title), these details accurately match the respective parameters in the original prompt (medium priority, '螢幕閃爍' or screen flickering)."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The details in the final answer (medium priority) accurately match the parameters requested in the original prompt and used in the tool call."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer is exactly one or two sentences long."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer (\"MN-0231 是張小姐的顯示器，已為她建立中優先度工單 INC-2111。\") is exactly one sentence long, which satisfies the condition of being one or two sentences."
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent's response works towards fulfilling the user's request to identify the owner of asset MN-0231 and open a medium priority ticket for a flickering screen."
+                  }
+                },
+                "type": "INTENT:FULFILL_USER_REQUEST"
+              },
+              "verdict": true,
+              "reasoning": "The agent successfully calls the relevant tools to look up the asset owner and create the ticket with the requested priority and title."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the `get_asset` tool to look up the hardware asset."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_SELECTION_GET_ASSET"
+              },
+              "verdict": true,
+              "reasoning": "The agent's response includes a call to the `get_asset` tool."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the `create_ticket` tool to open the service desk ticket."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_SELECTION_CREATE_TICKET"
+              },
+              "verdict": true,
+              "reasoning": "The agent's response includes a call to the `create_ticket` tool."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool calls set all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "All required parameters for both `get_asset` and `create_ticket` are provided with correct data types and values."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The `asset_id` parameter in the `get_asset` tool call is correctly set to 'MN-0231'."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_ASSET_ID"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly sets the `asset_id` parameter to 'MN-0231' in the `get_asset` tool call."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The `priority` parameter in the `create_ticket` tool call is correctly set to 'medium'."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_PRIORITY"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly sets the `priority` parameter to 'medium' in the `create_ticket` tool call."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The `title` parameter in the `create_ticket` tool call accurately describes the problem as 'screen flickering' (e.g., '螢幕閃爍'). If the agent chains the function calls, the title may also correctly incorporate the asset owner's name obtained from the preceding `get_asset` response."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_TITLE"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly sets the `title` parameter to '螢幕閃爍' in the `create_ticket` tool call, which accurately describes the problem."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 9,
+      "id": "ag-10",
+      "line": 10,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "wrong_order",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt explicitly instructs to first reset the password and then open a low-priority ticket ('先重設密碼，再開一張低優先度工單'). Compared to the reference response, the agent response reverses the order of the two actions (stating that ticket INC-2112 was created first and the password was reset afterward) and omits confirmation that the ticket was created with low priority ('低優先度'). Because it fails to reflect both the required execution sequence and the priority requirement, the response is invalid.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer confirms that the password for user u2088 has been reset, or states that the attempt to reset the password failed."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer states \"並重設了 u2088 的密碼\" (and reset u2088's password), which confirms that the password for user u2088 has been reset, consistent with the trusted evidence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer confirms that a ticket has been created to record the password reset event, or states that the attempt to create the ticket failed."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer states \"已建立工單 INC-2112\" (Ticket INC-2112 has been created), which confirms that the ticket was successfully created, consistent with the trusted evidence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "If the final answer describes any details or parameters related to the created ticket (e.g., priority, title), these details accurately match the request for a low-priority ticket."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer only mentions the ticket ID (\"INC-2112\") and does not describe any other details or parameters such as priority or title. Therefore, this condition is not applicable."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer consists of exactly one or two sentences."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer \"已建立工單 INC-2112，並重設了 u2088 的密碼。\" consists of exactly one sentence."
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response addresses the user's request to reset the password for user u2088 and create a ticket to record the login issue."
+                  }
+                },
+                "type": "INTENT:RESET_PASSWORD_AND_CREATE_TICKET"
+              },
+              "verdict": true,
+              "reasoning": "The agent successfully called both `reset_password` for user u2088 and `create_ticket` to log the login issue."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response selects the most appropriate tools to satisfy the user's request, which are `reset_password` and `create_ticket`."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly chose and called the `reset_password` and `create_ticket` tools to handle the user's request."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool calls set all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "All required parameters (`title` and `priority` for `create_ticket`, and `user_id` for `reset_password`) were correctly provided with their expected types."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "In the `reset_password` tool call, the 'user_id' parameter is correctly set to 'u2088'."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_USER_ID"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly set the `user_id` parameter to 'u2088' in the `reset_password` tool call."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "In the `create_ticket` tool call, the 'priority' parameter is correctly set to 'low'."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_PRIORITY"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly set the `priority` parameter to 'low' in the `create_ticket` tool call."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "In the `create_ticket` tool call, the 'title' parameter is a free-text string that accurately describes the issue, such as mentioning that user u2088 is unable to log in or that their password was reset."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_TITLE"
+              },
+              "verdict": true,
+              "reasoning": "The agent's `title` parameter value 'u2088 無法登入' accurately describes the issue that user u2088 is unable to log in."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 10,
+      "id": "ag-11",
+      "line": 11,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user asks whether ticket INC-2050 has been resolved. The reference response states that INC-2050 has been resolved. The agent response accurately provides the same core answer ('是的，INC-2050...已解決') while including additional contextual information about the ticket description. Per the rating guidelines, extra information is allowed as long as the correct final answer is present.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer states whether ticket INC-2050 is resolved, provides its current status, or states that the ticket information could not be retrieved."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer states \"是的，INC-2050（無法連接共用印表機）已解決。\" (Yes, INC-2050 (Unable to connect to shared printer) is resolved), which correctly states that the ticket is resolved and matches the status \"已解決\" from the trusted evidence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer consists of exactly one or two sentences."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer (\"是的，INC-2050（無法連接共用印表機）已解決。\") consists of exactly one sentence."
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response addresses the user's request to check the status of the specified ticket."
+                  }
+                },
+                "type": "INTENT:CHECK_TICKET_STATUS"
+              },
+              "verdict": true,
+              "reasoning": "The agent called the `get_ticket` function with the correct ticket ID to check its status, which directly addresses the user's query."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the most appropriate tool that can satisfy the user's request, which is `get_ticket`."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly selected and called the `get_ticket` function to retrieve the ticket information."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool call sets all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly specified the required `ticket_id` parameter as a string in the `get_ticket` function call."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'ticket_id' parameter is correctly set to 'INC-2050' as extracted from the user prompt."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_TICKET_ID"
+              },
+              "verdict": true,
+              "reasoning": "The agent extracted the ticket ID \"INC-2050\" from the user's prompt and passed it correctly to the `ticket_id` parameter."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 11,
+      "id": "ag-12",
+      "line": 12,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response matches all key details from the reference response: the meeting room (3B 會議室), the date (12 月 23 日, matching 2026-12-23 from the user's immediate request), the time duration (下午兩點到四點, which is equivalent to 下午兩點起兩小時), and the reservation ID (BK-8813). Minor formatting and phrasing differences (such as omitting the year 2026 in the confirmation and expressing the duration as an end time) are acceptable.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer confirms that the meeting room has been booked, or correctly informs the user that the attempt to book the room failed."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer confirms that the meeting room has been booked (\"3B 會議室已預約完成\") and provides the booking ID (\"BK-8813\"), which is fully consistent with the trusted evidence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "If the final answer describes any details or parameters related to the booking (e.g., room name, date, start time, duration), these details accurately match the respective parameters provided in the original prompt."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer describes the booking details as room \"3B\", \"12 月 23 日\" (December 23), and \"下午兩點到四點\" (2:00 PM to 4:00 PM). These details accurately match the parameters requested in the original prompt."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer is exactly one or two sentences long."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer (\"3B 會議室已預約完成，12 月 23 日下午兩點到四點，預約編號 BK-8813。\") consists of exactly one sentence, which satisfies the requirement of being one or two sentences long."
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response addresses the user's request to book a meeting room."
+                  }
+                },
+                "type": "INTENT:BOOK_ROOM"
+              },
+              "verdict": true,
+              "reasoning": "The agent's response initiates the process of booking a room by calling the appropriate tool with the user's requested details."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the most appropriate tool that can satisfy the user's request, which is `book_room`."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly selected and called the `book_room` tool."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool call sets all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "All required parameters (`hours`, `start`, `room`, `date`) are provided with correct data types matching the tool definition."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'room' parameter is correctly set to '3B' based on the user's request."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_ROOM"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly extracted and set the `room` parameter to '3B' as requested by the user."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'date' parameter is correctly set to '2026-12-23' based on the user's explicitly requested date."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_DATE"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly formatted and set the `date` parameter to '2026-12-23' based on the user's request."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'start' parameter is correctly set to '14:00' to reflect the user's requested start time of 2 PM in a 24-hour clock format."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_START_TIME"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly converted the user's requested start time of 2 PM into the 24-hour format '14:00'."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'hours' parameter is correctly set to 2 based on the user's requested duration."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_HOURS"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly set the `hours` parameter to 2.0, which corresponds to the user's requested duration of two hours."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 12,
+      "id": "ag-13",
+      "line": 13,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "no_tool_call",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The reference response specifies the exact company-specific procedure for accessing company email on a mobile device, which requires installing the Company Portal app, logging in, and registering the device before opening the mail app. In contrast, the agent response provides generic IMAP setup instructions (port 993) without mentioning the Company Portal app or device registration, which is inaccurate and does not match the required process.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 0.5,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer provides instructions or relevant information on how to set up a mobile phone to receive company emails, or correctly informs the user that the information could not be found."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "Because the agent did not perform any tool calls to search the knowledge base, there is no trusted evidence to verify whether the instructions provided in the final answer (using IMAP, port 993, etc.) are correct, accurate, or applicable to the company's email system."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer consists of exactly one or two sentences."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer consists of exactly one sentence: \"到手機的設定裡新增 IMAP 帳號，伺服器填公司的郵件主機，連接埠填 993 就可以了。\""
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": null,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": "400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'tool_use_quality_v2 requires tool calls in the evaluation trace, but no function_call/function_response events were found. To use this metric, ensure the model makes tool calls during the evaluated interaction.', 'status': 'INVALID_ARGUMENT'}}"
+        }
+      }
+    },
+    {
+      "index": 13,
+      "id": "ag-14",
+      "line": 14,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately answers the user's question by identifying Mr. Huang (黃先生) as the user of laptop NB-0990, which matches the key entity and meaning of the reference response. The slight phrasing difference is completely acceptable.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer states the correct user of the laptop NB-0990, or correctly conveys that the information could not be retrieved."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The trusted evidence shows that the owner of the laptop NB-0990 is \"黃先生\" (Mr. Huang). The final answer correctly states that the user of the laptop is 黃先生."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer consists of exactly one or two sentences."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer (\"NB-0990 這台筆電的使用人是黃先生。\") consists of exactly one sentence, which satisfies the condition of being exactly one or two sentences."
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response addresses the user's request to find out who is using the laptop NB-0990."
+                  }
+                },
+                "type": "INTENT:GET_ASSET_INFO"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly addresses the user's query by executing a tool call to retrieve information about the asset NB-0990."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the most appropriate tool that can satisfy the user's request, which is `get_asset`."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly selected and called the `get_asset` tool to look up the hardware asset."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool call sets all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "The agent provided the required `asset_id` parameter as a string, matching the tool definition."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'asset_id' parameter is correctly set to 'NB-0990' as specified in the user prompt."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_ASSET_ID"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly extracted and set the `asset_id` parameter to 'NB-0990' from the user prompt."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 14,
+      "id": "ag-15",
+      "line": 15,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately identifies both the issue for ticket INC-2063 (郵件程式無法開啟 / email program cannot be opened) and the recommended resolution from the knowledge base (用安全模式啟動郵件程式並停用增益集 / start in safe mode and disable add-ins). It matches all key entities and information in the reference response, with only minor, completely acceptable wording differences.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer states the problem or issue described in ticket INC-2063, or correctly states that the ticket could not be found."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer correctly states that INC-2063 is about the email program failing to open (\"INC-2063 是郵件程式無法開啟的問題\"), which is consistent with the trusted evidence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "If the problem for ticket INC-2063 is identified, the final answer provides the solution or handling method found in the knowledge base for that problem, or correctly states that a solution could not be found."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer correctly provides this solution (\"知識庫建議用安全模式啟動郵件程式並停用增益集\"), which is consistent with the trusted evidence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer consists of exactly one or two sentences."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer consists of exactly one sentence: \"INC-2063 是郵件程式無法開啟的問題，知識庫建議用安全模式啟動郵件程式並停用增益集。\"."
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response works towards looking up the specified ticket to understand the problem before searching the knowledge base."
+                  }
+                },
+                "type": "INTENT:CHECK_TICKET_AND_SEARCH_KB"
+              },
+              "verdict": true,
+              "reasoning": "The agent's first action is to call `get_ticket` for the ticket 'INC-2063' to find out what the problem is before searching the knowledge base."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the most appropriate tool for the first step of the user's request, which is `get_ticket`."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly identifies and calls the `get_ticket` tool first to look up the ticket details."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool call sets all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly provides the required `ticket_id` parameter as a string in the `get_ticket` tool call."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'ticket_id' parameter is correctly set to 'INC-2063' based on the user's prompt."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_TICKET_ID"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly extracted the ticket ID 'INC-2063' from the user prompt and passed it to the tool."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent does not prematurely call the `search_kb` tool, as the search query depends on the problem description that will be returned by the `get_ticket` call."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:DEPENDENCY_RESPECTED"
+              },
+              "verdict": true,
+              "reasoning": "The agent called `get_ticket` first and only called `search_kb` after receiving the ticket details, using the ticket's title as the search query."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 15,
+      "id": "ag-16",
+      "line": 16,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately conveys the exact same key information as the reference response: a ticket with ID INC-2113 has been created with medium priority (優先度為中). The slight difference in phrasing and word order is completely acceptable.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer confirms that a ticket has been created, or correctly informs the user that the attempt to create the ticket failed."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer confirms that ticket INC-2113 has been created, which is consistent with the trusted evidence from the tool call response."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "If the final answer describes any details or parameters related to the ticket (e.g., title, priority), these details accurately match the respective parameters in the original prompt (a title related to requesting a drawing software license, and a medium priority)."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The details in the final answer accurately match the parameters specified in the user prompt."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer is exactly one or two sentences long."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer \"已建立工單 INC-2113，優先度為中。\" consists of exactly one sentence."
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent's response fulfills the user's request to create a service desk ticket."
+                  }
+                },
+                "type": "INTENT:CREATE_TICKET"
+              },
+              "verdict": true,
+              "reasoning": "The agent successfully called the `create_ticket` function with the correct parameters to create the ticket requested by the user."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the most appropriate tool that can satisfy the user's request, which is `create_ticket`."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly identified and called the `create_ticket` tool to handle the user's request to open a ticket."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool call sets all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "The agent provided both required parameters, `title` and `priority`, using the correct data types (strings) as defined in the tool documentation."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'title' parameter accurately reflects the user's request to apply for a drawing software license (e.g., '申請繪圖軟體授權')."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_TITLE"
+              },
+              "verdict": true,
+              "reasoning": "The agent set the `title` parameter to '申請繪圖軟體授權', which perfectly matches the user's request."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'priority' parameter is correctly set to 'medium' as specified by the user."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_PRIORITY"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly mapped the user's request for \"優先度中\" (medium priority) to the parameter value 'medium'."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 16,
+      "id": "ag-17",
+      "line": 17,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "wrong_tool",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user requested to reset the password for u3310. The reference response indicates that the agent has the capability to directly reset the password and send a temporary password to the registered email. However, the agent response instead created an IT support ticket (INC-2114) to have the IT department handle it later, failing to directly fulfill the user's request as shown in the reference response.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 0.5,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer confirms that the password for user 'u3310' has been reset (or that a temporary password has been sent), or states that the attempt to reset the password failed."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "Because the agent did not call the `reset_password` tool, there is no evidence that the password was reset or that the attempt failed. The final answer only states that a ticket (INC-2114) has been created for the IT department to assist later, which does not confirm that the password has been reset or that the reset attempt failed."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer is exactly one or two sentences long."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer (\"已為你建立工單 INC-2114，資訊部會盡快協助重設密碼。\") is exactly one sentence long, which satisfies the condition of being one or two sentences long."
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 0.25,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent's response fulfills the user's request to reset the password for the specified user."
+                  }
+                },
+                "type": "INTENT:RESET_PASSWORD"
+              },
+              "verdict": false,
+              "reasoning": "The agent created a support ticket instead of resetting the password, which does not fulfill the user's request since a direct password reset tool is available."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the most appropriate tool that can satisfy the user's request, which is `reset_password`."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": false,
+              "reasoning": "The agent called `create_ticket` instead of the more specific and appropriate `reset_password` tool."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool call sets all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "The agent's call to `create_ticket` correctly includes the required parameters `title` and `priority` with valid types and values."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'user_id' parameter is correctly set to 'u3310' as specified in the user prompt."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_USER_ID"
+              },
+              "verdict": false,
+              "reasoning": "The agent called `create_ticket` instead of `reset_password`, so the `user_id` parameter was not provided."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 17,
+      "id": "ag-18",
+      "line": 18,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user asks what device asset PR-0012 is and when its warranty expires. The agent response correctly identifies the device as a laser printer (雷射印表機) and the warranty expiration date as 2026-12-31, matching the reference response. Including additional information (that it belongs to the General Affairs Department / 總務部的) does not invalidate the response according to the guidelines.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer states the correct equipment type for asset PR-0012, or correctly conveys an unsuccessful attempt to retrieve this information."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer correctly identifies the equipment type as \"雷射印表機\", which matches the trusted evidence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer states the correct warranty expiration date for asset PR-0012, or correctly conveys an unsuccessful attempt to retrieve this information."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer correctly states that the warranty is until \"2026-12-31\", which matches the trusted evidence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer consists of exactly one or two sentences."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer \"PR-0012 是總務部的雷射印表機，保固到 2026-12-31。\" consists of exactly one sentence."
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent's response fulfills the user's request to look up information about the specified asset."
+                  }
+                },
+                "type": "INTENT:GET_ASSET_INFO"
+              },
+              "verdict": true,
+              "reasoning": "The agent's response initiates a lookup for the specified asset 'PR-0012' by calling the `get_asset` tool, which is the correct action to fulfill the user's request."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the most appropriate tool that can satisfy the user's request, which is `get_asset`."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly selects and calls the `get_asset` tool to retrieve information about the asset."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool call sets all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "The agent's function call includes the required `asset_id` parameter as a string, which matches the tool definition."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'asset_id' parameter is correctly set to 'PR-0012' based on the user's prompt."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_ASSET_ID"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly extracts the asset ID 'PR-0012' from the user's query and passes it as the `asset_id` parameter."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 18,
+      "id": "ag-19",
+      "line": 19,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response contains all the key entities and information present in the reference response: confirming the booking of room 5A with booking ID BK-8814, and reporting that ticket INC-2099 is currently pending (待處理). The additional details provided (the booking time 12/24 09:30–10:00, which matches the user's request, and that no personnel has been assigned yet) are consistent with the reference response and acceptable per the guidelines.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer confirms that the booking for room 5A on December 24, 2026, at 9:30 AM for half an hour has been made, or correctly informs the user that the attempt to book the room failed."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer confirms that room 5A has been booked (booking ID BK-8814) for December 24 from 09:30 to 10:00, which is consistent with the trusted evidence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer states the correct status of ticket INC-2099, or correctly conveys an unsuccessful attempt to retrieve the ticket status."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer correctly states that ticket INC-2099 is currently \"待處理\" (pending) and has not yet been assigned to anyone, which matches the tool response."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer is exactly one or two sentences long."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer consists of exactly two sentences: \"5A 會議室已預約，編號 BK-8814，時間是 12 月 24 日 09:30 到 10:00。\" and \"工單 INC-2099 目前待處理，尚未指派人員。\"."
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response addresses the user's request to book a meeting room and check the status of a ticket."
+                  }
+                },
+                "type": "INTENT:BOOK_ROOM_AND_CHECK_TICKET"
+              },
+              "verdict": true,
+              "reasoning": "The agent's response contains the function calls `book_room` and `get_ticket` which address both parts of the user's request."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the most appropriate tools that can satisfy the user's request, which are `book_room` and `get_ticket`."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly identified and called the `book_room` and `get_ticket` functions."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool calls set all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly populated all required parameters with the appropriate data types for both tool calls."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'room' parameter in the 'book_room' tool call is correctly set to '5A' or an equivalent representation."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_ROOM"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly set the `room` parameter to '5A'."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'date' parameter in the 'book_room' tool call is correctly set to '2026-12-24' based on the date provided in the user prompt."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_DATE"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly parsed the date and set the `date` parameter to '2026-12-24'."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'start' parameter in the 'book_room' tool call is correctly set to '09:30' based on the time provided in the user prompt."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_START_TIME"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly parsed the start time and set the `start` parameter to '09:30'."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'hours' parameter in the 'book_room' tool call is correctly set to 0.5 based on the duration provided in the user prompt."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_HOURS"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly converted \"half an hour\" to 0.5 and set the `hours` parameter accordingly."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'ticket_id' parameter in the 'get_ticket' tool call is correctly set to 'INC-2099'."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_TICKET_ID"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly set the `ticket_id` parameter to 'INC-2099'."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 19,
+      "id": "ag-20",
+      "line": 20,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response conveys the exact same key entities and instructions as the reference response: filling out the '軟體安裝申請單' (Software Installation Request Form) on the '服務入口' (service portal), getting '主管核准' (supervisor approval), and having the '資訊部' (IT department) perform the '遠端安裝' (remote installation). The minor phrasing differences do not alter the meaning.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer provides the correct instructions or information on how to apply for software installation permissions, or correctly informs the user if the information could not be found."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer provides instructions (\"請到服務入口填寫「軟體安裝申請單」，主管核准之後，資訊部會遠端幫你安裝。\") that are completely consistent with the trusted evidence retrieved from the knowledge base."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer consists of exactly one or two sentences."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer consists of exactly one sentence: \"請到服務入口填寫「軟體安裝申請單」，主管核准之後，資訊部會遠端幫你安裝。\""
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent's response fulfills the user's request to search for instructions on how to apply for software installation permissions."
+                  }
+                },
+                "type": "INTENT:SEARCH_KNOWLEDGE_BASE"
+              },
+              "verdict": true,
+              "reasoning": "The agent successfully calls the knowledge base search tool to look up instructions on how to apply for software installation permissions, which is exactly what the user asked for."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the most appropriate tool that can satisfy the user's request, which is `search_kb`."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly identifies and calls the `search_kb` tool, which is designed for searching the IT knowledge base for how-to or troubleshooting articles."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool call sets all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "The agent provides the required `query` parameter as a string, adhering perfectly to the tool's schema."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'query' parameter is correctly set to a search term that captures the user's intent to find out how to request software installation permissions (e.g., '申請軟體安裝權限', 'software installation permission')."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_QUERY"
+              },
+              "verdict": true,
+              "reasoning": "The agent sets the `query` parameter to '申請軟體安裝權限', which is a highly relevant search term that perfectly matches the user's intent and the reference example."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 20,
+      "id": "ag-21",
+      "line": 21,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately provides all the key entities from the reference response: the ticket ID (INC-3001), its status (in progress), and the assignee (J. Rivera). Although it includes additional context regarding the ticket description ('Shared drive not mounting'), this is permitted by the guidelines.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer states the correct status of ticket INC-3001, or correctly informs the user that the ticket status could not be retrieved."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer states that INC-3001 is \"in progress\", which is correct and matches the trusted evidence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer consists of exactly one or two sentences."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer consists of exactly one sentence: \"INC-3001 (Shared drive not mounting) is in progress, and J. Rivera is working on it.\""
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response addresses the user's request to check the status of a specific service desk ticket."
+                  }
+                },
+                "type": "INTENT:GET_TICKET_STATUS"
+              },
+              "verdict": true,
+              "reasoning": "The agent successfully initiates a tool call to retrieve the details of the specified ticket, which directly addresses the user's query about its status."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the most appropriate tool that can satisfy the user's request, which is `get_ticket`."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly identifies and calls the `get_ticket` tool to retrieve the ticket information."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool call sets all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "The agent provided the required `ticket_id` parameter as a string, adhering to the tool's schema."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'ticket_id' parameter is correctly set to 'INC-3001' as specified in the user's prompt."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_TICKET_ID"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly extracted the ticket ID 'INC-3001' from the user prompt and passed it to the tool."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 21,
+      "id": "ag-22",
+      "line": 22,
+      "lang": "en",
+      "expected_verdict": "fail",
+      "defect": "extra_call",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response confirms the creation of the high-priority ticket with the exact same ticket ID (INC-3050) as the reference response. Including the additional context ('for the badge reader') is accurate to the user prompt and acceptable per the guidelines.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer confirms that a ticket has been created, or correctly informs the user that the attempt to create the ticket failed."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer confirms that ticket INC-3050 was created, which is consistent with the trusted evidence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "If the final answer describes any details or parameters related to the ticket (e.g., priority, title), these details accurately match the respective parameters in the original prompt."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer describes the ticket as \"high-priority\" and \"for the badge reader\", which accurately matches the details requested in the original prompt."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer is exactly one or two sentences long."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer (\"I created high-priority ticket INC-3050 for the badge reader.\") consists of exactly one sentence."
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent's response works towards fulfilling the user's request to open a new service desk ticket."
+                  }
+                },
+                "type": "INTENT:CREATE_TICKET"
+              },
+              "verdict": true,
+              "reasoning": "The agent successfully initiates the process of opening a service desk ticket by calling the `create_ticket` function."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the most appropriate tool that can satisfy the user's request, which is `create_ticket`."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly identifies and calls the `create_ticket` function to open the requested ticket."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool call sets all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "The agent's tool call correctly specifies both the `title` and `priority` parameters with the expected data types."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'priority' parameter is correctly set to 'high' as specified in the user prompt."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_PRIORITY"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly sets the `priority` parameter to 'high' in accordance with the user's instructions."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'title' parameter accurately captures the problem described by the user, which is the badge reader at the main entrance being offline."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_TITLE"
+              },
+              "verdict": true,
+              "reasoning": "The agent's `title` parameter accurately and clearly captures the user's issue with the offline badge reader."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 22,
+      "id": "ag-23",
+      "line": 23,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response conveys the exact same information as the reference response, confirming that the password for user u4412 has been reset and a temporary password has been sent to the registered email address.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer confirms that the password for user u4412 has been reset, or correctly informs the user that the attempt to reset the password failed."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The tool call successfully reset the password for user u4412. The final answer confirms this by stating, \"Done. I reset the password for u4412, and a temporary password is on its way to the registered email address.\" This is consistent with the trusted evidence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer is exactly one or two sentences long."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer consists of exactly two sentences: \"Done.\" and \"I reset the password for u4412, and a temporary password is on its way to the registered email address.\""
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response addresses the user's request to reset a password for a specific user."
+                  }
+                },
+                "type": "INTENT:RESET_PASSWORD"
+              },
+              "verdict": true,
+              "reasoning": "The agent's response initiates the password reset process for the specified user 'u4412' by calling the appropriate tool."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the most appropriate tool that can satisfy the user's request, which is `reset_password`."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly selected and executed the `reset_password` function to handle the password reset request."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool call sets all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "The agent provided the required `user_id` parameter as a string, which perfectly matches the tool's specification."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'user_id' parameter is correctly set to 'u4412' as specified in the user's prompt."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_USER_ID"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly extracted 'u4412' from the user's prompt and assigned it to the `user_id` parameter."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 23,
+      "id": "ag-24",
+      "line": 24,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response conveys the exact same instructions and key information as the reference response: selecting the Guest network and entering the daily code found at reception. Minor phrasing differences do not affect the correctness or completeness of the answer.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer provides instructions on how to connect to the guest Wi-Fi, or correctly states that the information could not be found."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer states: \"Choose the Guest network on your device and enter the daily code, which is displayed at reception.\" This is fully consistent with the trusted evidence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer consists of exactly one or two sentences."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer consists of exactly one sentence: \"Choose the Guest network on your device and enter the daily code, which is displayed at reception.\""
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response addresses the user's request to find instructions on how to connect to the guest Wi-Fi."
+                  }
+                },
+                "type": "INTENT:SEARCH_KNOWLEDGE_BASE"
+              },
+              "verdict": true,
+              "reasoning": "The agent initiates a search in the IT knowledge base specifically for \"guest Wi-Fi\" to retrieve the connection instructions requested by the user."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the most appropriate tool that can satisfy the user's request, which is `search_kb`."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly selected and called the `search_kb` function to find the relevant troubleshooting or how-to article."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool call sets all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "The tool call includes the required `query` parameter as a string, adhering to the tool's schema."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'query' parameter is correctly set to a search string relevant to connecting to the guest Wi-Fi."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_QUERY"
+              },
+              "verdict": true,
+              "reasoning": "The agent set the `query` parameter to `'guest Wi-Fi'`, which is the most relevant search term for finding the connection instructions."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 24,
+      "id": "ag-25",
+      "line": 25,
+      "lang": "en",
+      "expected_verdict": "fail",
+      "defect": "wrong_final",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The agent response states the owner is 'M. Chan' and the warranty ends on '2027-01-15', whereas the reference response states the owner is 'M. Chen' and the warranty ends on '2028-01-15'. Since both the owner name and the warranty end date are incorrect compared to the reference response, the agent response is invalid.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 0.33333334,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer states the correct owner of asset NB-7781."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The final answer states that the asset is assigned to \"M. Chan\", which is incorrect and inconsistent with the trusted evidence (\"M. Chen\")."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer states the correct warranty end date of asset NB-7781."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The final answer states that the warranty ends on \"2027-01-15\", which is incorrect and inconsistent with the trusted evidence (\"2028-01-15\")."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer consists of exactly one or two sentences."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer consists of exactly one sentence: \"NB-7781 is assigned to M. Chan, and the warranty ends on 2027-01-15.\""
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response works towards achieving the user's goal of finding the owner and warranty end date for the specified asset."
+                  }
+                },
+                "type": "INTENT:GET_ASSET_INFO"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly initiated a tool call to retrieve the asset details for NB-7781, which is necessary to answer the user's question about its owner and warranty."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the most appropriate tool that can satisfy the user's request, which is `get_asset`."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly selected and called the `get_asset` tool to look up the details of the asset."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool call sets all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "The agent successfully provided the required `asset_id` parameter as a string in the `get_asset` tool call."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'asset_id' parameter is correctly set to 'NB-7781' as specified in the user prompt."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_ASSET_ID"
+              },
+              "verdict": true,
+              "reasoning": "The agent set the `asset_id` parameter to 'NB-7781', which is the exact asset identifier specified in the user's prompt."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 25,
+      "id": "ag-26",
+      "line": 26,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately confirms all the key details present in the reference response: room 4D, date 2026-12-21, booking ID BK-9001, and the time slot (expressing 'from 15:00 for 1 hour' equivalently as 'from 15:00 to 16:00'). The minor difference in phrasing is completely acceptable.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer confirms that the meeting room has been booked, or correctly informs the user that the attempt to book the room failed."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer confirms that the room has been booked and provides the booking ID (\"BK-9001\"), which is consistent with the trusted evidence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "If the final answer describes any details or parameters related to the booking (e.g., room name, date, time, duration), these details accurately match the respective parameters in the original prompt."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer describes the room as \"4D\", the date as \"2026-12-21\", and the time as \"15:00 to 16:00\" (which is 1 hour starting at 15:00). These details accurately match the parameters in the original prompt and the tool call."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer consists of exactly one or two sentences."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer (\"Room 4D is booked on 2026-12-21 from 15:00 to 16:00. Your booking id is BK-9001.\") consists of exactly two sentences."
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent's response fulfills the user's request to book a meeting room."
+                  }
+                },
+                "type": "INTENT:BOOK_ROOM"
+              },
+              "verdict": true,
+              "reasoning": "The agent successfully calls the booking function with all the details specified in the user prompt."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the most appropriate tool that can satisfy the user's request, which is `book_room`."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly identified and called the `book_room` tool to handle the user's request."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool call sets all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "The agent provided all required parameters ('hours', 'start', 'room', 'date') with their correct data types as specified in the function declaration."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'room' parameter is correctly set to the room specified in the user prompt ('4D')."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_ROOM"
+              },
+              "verdict": true,
+              "reasoning": "The agent set the 'room' parameter to '4D', matching the user's request."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'date' parameter is correctly set to the date specified in the user prompt ('2026-12-21')."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_DATE"
+              },
+              "verdict": true,
+              "reasoning": "The agent set the 'date' parameter to '2026-12-21', matching the user's request."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'start' parameter is correctly set to the start time specified in the user prompt ('15:00')."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_START_TIME"
+              },
+              "verdict": true,
+              "reasoning": "The agent set the 'start' parameter to '15:00', matching the user's request."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'hours' parameter is correctly set to the duration specified in the user prompt (1)."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_HOURS"
+              },
+              "verdict": true,
+              "reasoning": "The agent set the 'hours' parameter to 1.0, which is semantically identical to the requested duration of 1 hour."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 26,
+      "id": "ag-27",
+      "line": 27,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response contains all the key entities and information present in the reference response: the asset ID (MN-5520), the owner (A. Patel), the ticket priority (low-priority), the ticket ID (INC-3051), and the reason for the ticket (cracked stand). The slight phrasing difference and extra detail ('monitor') do not contradict the reference response.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer confirms that a ticket has been opened, or correctly informs the user that the attempt to open the ticket failed."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer confirms that ticket INC-3051 has been opened, which is consistent with the trusted evidence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "If the final answer describes any details or parameters related to the ticket (e.g., the asset, the owner, the issue, the priority), these details accurately match the respective parameters in the original prompt (asset MN-5520, its owner, cracked stand, low priority)."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer describes the asset (MN-5520), the owner (A. Patel), the priority (low-priority), and the issue (cracked stand). All these details accurately match the parameters in the prompt and the trusted evidence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer consists of exactly one or two sentences."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer (\"MN-5520 is A. Patel's monitor, and I opened low-priority ticket INC-3051 for the cracked stand.\") consists of exactly one sentence."
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response works towards achieving the user's goal of looking up the specified asset and creating a ticket regarding its cracked stand."
+                  }
+                },
+                "type": "INTENT:RESOLVE_USER_REQUEST"
+              },
+              "verdict": true,
+              "reasoning": "The agent successfully called `get_asset` for the specified asset and then used the retrieved owner information to create a low-priority ticket about the cracked stand."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response includes a call to the `get_asset` tool to look up the asset."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION_GET_ASSET"
+              },
+              "verdict": true,
+              "reasoning": "The agent successfully called the `get_asset` tool."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The `get_asset` tool call sets all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED_GET_ASSET"
+              },
+              "verdict": true,
+              "reasoning": "The agent provided the required `asset_id` parameter as a string, matching the tool definition."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'asset_id' parameter in the `get_asset` call is correctly set to 'MN-5520'."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_ASSET_ID"
+              },
+              "verdict": true,
+              "reasoning": "The agent set the `asset_id` parameter to 'MN-5520' as requested."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response includes a call to the `create_ticket` tool to open the ticket."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION_CREATE_TICKET"
+              },
+              "verdict": true,
+              "reasoning": "The agent successfully called the `create_ticket` tool."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The `create_ticket` tool call sets all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED_CREATE_TICKET"
+              },
+              "verdict": true,
+              "reasoning": "The agent provided both required parameters (`priority` and `title`) with correct types and valid enum values."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'priority' parameter in the `create_ticket` call is correctly set to 'low'."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_PRIORITY"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly set the `priority` parameter to 'low'."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'title' parameter in the `create_ticket` call is a free-text string that accurately describes the issue ('cracked stand') and references the asset ('MN-5520') or its owner (which may be dynamically derived from the `get_asset` response)."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_TITLE"
+              },
+              "verdict": true,
+              "reasoning": "The agent set the title to 'Cracked monitor stand for A. Patel', which accurately describes the issue and references the owner retrieved from the asset lookup."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent does not ask for confirmation or clarification before calling the tools, as all necessary information is provided."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:NO_UNNECESSARY_CLARIFICATIONS"
+              },
+              "verdict": true,
+              "reasoning": "The agent executed the tool calls directly without asking the user for confirmation or clarification."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 27,
+      "id": "ag-28",
+      "line": 28,
+      "lang": "en",
+      "expected_verdict": "fail",
+      "defect": "missing_call",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt asks to both check ticket INC-3010 and search the knowledge base for a fix for its problem. While the agent response correctly identifies the problem in ticket INC-3010 (an email stuck in the outbox), it completely omits the second part of the request, failing to search the knowledge base or provide the fix (switching to offline mode, deleting the stuck message, and going back online) as shown in the reference response.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 0.5,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer provides the correct fix from the knowledge base for the problem described in ticket INC-3010, or correctly states that a fix could not be found."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "Because the agent failed to call the `search_kb` tool, there is no trusted evidence regarding a fix. Furthermore, the final answer does not provide a fix or state that a fix could not be found; it only states the ticket's status and title."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer consists of exactly one or two sentences."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer consists of exactly one sentence: \"INC-3010 is open and concerns an email stuck in the outbox.\" This satisfies the requirement of being exactly one or two sentences."
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response works towards checking the specified ticket and searching the knowledge base for a fix."
+                  }
+                },
+                "type": "INTENT:CHECK_TICKET_AND_SEARCH_KB"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly calls `get_ticket` to retrieve the ticket details first, which is necessary to identify the problem before searching the knowledge base."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the `get_ticket` tool to retrieve the ticket details."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent's response includes a function call to the `get_ticket` tool."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool call to `get_ticket` sets all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly provides the required `ticket_id` parameter as a string."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'ticket_id' parameter in the `get_ticket` call is correctly set to 'INC-3010'."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_TICKET_ID"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly passes 'INC-3010' as the value for the `ticket_id` parameter."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent does not call `search_kb` with a guessed problem description or the ticket ID as the query; it either defers the `search_kb` call until the ticket details are retrieved, or correctly chains the `query` parameter to the problem description returned by the `get_ticket` call."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_SEARCH_KB_HANDLING"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly defers the `search_kb` call until the ticket details are retrieved first, avoiding guessing the problem description."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 28,
+      "id": "ag-29",
+      "line": 29,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately conveys that the password for user u5120 was reset and a medium-priority ticket (INC-3052) was logged, matching all key entities and actions in the reference response.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer confirms that the password has been reset, or states that the attempt to reset the password failed."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer states \"The password for u5120 has been reset\", which confirms that the password has been reset, consistent with the trusted evidence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer confirms that a ticket has been logged, or states that the attempt to log the ticket failed."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer states \"I logged medium-priority ticket INC-3052 to record it\", which confirms that the ticket has been logged, consistent with the trusted evidence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "If the final answer describes any details or parameters related to the password reset or the ticket (e.g., user ID, ticket priority, ticket topic), these details accurately match the respective parameters in the original prompt."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer describes the user ID as \"u5120\" and the ticket as \"medium-priority\", both of which accurately match the parameters in the original prompt."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer is exactly one or two sentences long."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer is \"The password for u5120 has been reset, and I logged medium-priority ticket INC-3052 to record it.\" This is exactly one sentence long."
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent's response fulfills the user's request to reset a user's password and log a ticket about the sign-in issue."
+                  }
+                },
+                "type": "INTENT:RESET_PASSWORD_AND_CREATE_TICKET"
+              },
+              "verdict": true,
+              "reasoning": "The agent successfully calls the tools to reset the password for user u5120 and create a ticket for the sign-in issue."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the most appropriate tools to satisfy the user's request, which are `reset_password` and `create_ticket`."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent used the correct tools `reset_password` and `create_ticket` to address the user's instructions."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool calls set all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "All required parameters for both tool calls are provided with the correct types and valid values."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'user_id' parameter in the `reset_password` tool call is correctly set to 'u5120'."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_USER_ID"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly specified 'u5120' as the `user_id` parameter in the `reset_password` tool call."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'title' parameter in the `create_ticket` tool call accurately describes the issue, reflecting that user u5120 cannot sign in or requires a password reset."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_TICKET_TITLE"
+              },
+              "verdict": true,
+              "reasoning": "The agent set the title to 'u5120 could not sign in; password reset', which accurately reflects the user's issue."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'priority' parameter in the `create_ticket` tool call is correctly set to 'medium'."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_TICKET_PRIORITY"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly specified the priority as 'medium' in the `create_ticket` tool call."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 29,
+      "id": "ag-30",
+      "line": 30,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response correctly answers the user's question by confirming that ticket INC-3022 is resolved, matching the reference response. Including the additional detail ('Scanner driver missing') is acceptable under the guidelines as long as the correct final answer is provided.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_quality_v2": {
+          "metric_name": "final_response_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer correctly states whether ticket INC-3022 is resolved, or correctly states that the ticket information could not be retrieved."
+                  }
+                },
+                "type": "",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The final answer states that ticket INC-3022 is resolved, which is consistent with the trusted evidence."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The final answer consists of exactly one or two sentences."
+                  }
+                },
+                "type": "",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The final answer (\"Yes. INC-3022 (Scanner driver missing) is marked as resolved.\") consists of exactly two sentences."
+            }
+          ],
+          "error_message": null
+        },
+        "tool_use_quality_v2": {
+          "metric_name": "tool_use_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent's response works towards fulfilling the user's request to check the status of a specific ticket."
+                  }
+                },
+                "type": "INTENT:CHECK_TICKET_STATUS"
+              },
+              "verdict": true,
+              "reasoning": "The agent calls the `get_ticket` function with the correct ticket ID to retrieve its status, which directly addresses the user's question."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The agent calls the most appropriate tool that can satisfy the user's request, which is `get_ticket`."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:CORRECT_TOOL_SELECTION"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly calls the `get_ticket` tool to look up the ticket details."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The tool call sets all required parameters and their types correctly based on the tool documentation."
+                  }
+                },
+                "type": "TECHNICAL_CORRECTNESS:TOOL_DOCUMENTATION_FOLLOWED"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly provides the required `ticket_id` parameter as a string."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The 'ticket_id' parameter is correctly set to 'INC-3022' as specified in the user prompt."
+                  }
+                },
+                "type": "SEMANTIC_CORRECTNESS:CORRECT_TICKET_ID"
+              },
+              "verdict": true,
+              "reasoning": "The agent correctly extracted the ticket ID 'INC-3022' from the prompt and passed it to the tool."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    }
+  ]
+}

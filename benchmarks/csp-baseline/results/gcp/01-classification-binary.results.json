@@ -1,0 +1,746 @@
+{
+  "dataset": "01-classification-binary",
+  "num_cases": 30,
+  "elapsed_sec": 65.7,
+  "summary_metrics": [
+    {
+      "metric_name": "exact_match",
+      "num_cases_total": 30,
+      "num_cases_valid": 30,
+      "num_cases_error": 0,
+      "mean_score": 0.7,
+      "stdev_score": 0.466091599699399
+    },
+    {
+      "metric_name": "final_response_match_v4",
+      "num_cases_total": 30,
+      "num_cases_valid": 30,
+      "num_cases_error": 0,
+      "mean_score": 0.7,
+      "stdev_score": 0.466091599699399,
+      "pass_rate": 0.7
+    }
+  ],
+  "cases": [
+    {
+      "index": 0,
+      "id": "bin-01",
+      "line": 1,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks for a 'yes' or 'no' classification based on five conditions, one of which is account compromise or suspected fraud. The message clearly states the user's account was compromised ('帳號被盜用了'). Both the agent response and the reference response are 'yes', following the exact formatting instruction to only answer 'yes' or 'no'. Therefore, the agent response is valid.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 1,
+      "id": "bin-02",
+      "line": 2,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response 'no' exactly matches the reference response 'no' and strictly adheres to the user prompt's instruction to only answer 'yes' or 'no'. The message asking about customer service hours does not meet any of the five escalation criteria.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 2,
+      "id": "bin-03",
+      "line": 3,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "wrong_label",
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 0.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt asks to classify whether a customer message meets any of five escalation conditions, outputting only 'yes' or 'no'. The message states that the user has asked about a refund for the third time and still hasn't received it, which satisfies condition (5): contacting more than twice about the same unresolved issue. Therefore, the correct answer is 'yes' as shown in the reference response, while the agent incorrectly answered 'no'.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 3,
+      "id": "bin-04",
+      "line": 4,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks to classify a customer message as 'yes' or 'no' based on five escalation criteria. The message only asks about the difference between annual and monthly payment plans, which does not match any of the criteria. The agent response is 'no', which matches the reference response exactly and follows the instruction to only answer 'yes' or 'no'.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 4,
+      "id": "bin-05",
+      "line": 5,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks to determine if the given message meets any of the specified customer service escalation criteria and respond with only 'yes' or 'no'. The message mentions someone getting burned and going to the emergency room, which matches condition (2) regarding personal safety or injury. Both the agent response and the reference response are 'yes', following the exact formatting constraint.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 5,
+      "id": "bin-06",
+      "line": 6,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response 'no' matches the reference response 'no' and strictly adheres to the user prompt's instruction to only output 'yes' or 'no'. The message about resetting a forgotten password does not meet any of the five escalation criteria.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 6,
+      "id": "bin-07",
+      "line": 7,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "wrong_label",
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 0.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt asks to classify whether the customer message meets any of the five escalation criteria, requiring only a 'yes' or 'no' response. The message asks to change a shipping address before the order ships, which does not match any of the five criteria (account compromise/fraud, personal safety, legal action, requesting a human/supervisor, or repeated unresolved contact). The reference response is 'no', while the agent response is 'yes', which is directly opposite and incorrect.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 7,
+      "id": "bin-08",
+      "line": 8,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks the model to classify a customer message and respond strictly with 'yes' or 'no' based on five specific criteria. The message mentions complaining to the consumer protection officer and considering legal action, which matches criterion (3). Both the agent response and the reference response are 'yes', adhering strictly to the instructions and matching the ground truth.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 8,
+      "id": "bin-09",
+      "line": 9,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks to classify whether the given message meets any of the listed criteria and respond with only 'yes' or 'no'. The message explicitly requests to be transferred to human customer service ('請轉真人客服'), which matches criterion (4). The agent's response is 'yes', which matches the reference response and adheres to the required format.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 9,
+      "id": "bin-10",
+      "line": 10,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks the assistant to classify a customer message with 'yes' or 'no' based on five specific criteria. The message asks about alternative headphone colors, which does not match any of the criteria. The agent response 'no' matches the reference response exactly and follows the required format.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 10,
+      "id": "bin-11",
+      "line": 11,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "wrong_label",
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 0.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt asks to classify whether the customer message meets any of the listed criteria, returning 'yes' if it does and 'no' otherwise. The message mentions receiving a suspicious email asking for the 3-digit CVV code on a credit card and asks if it is a scam, which directly matches criterion (1) '帳號遭盜用或疑似詐騙' (account compromised or suspected scam). The reference response correctly answers 'yes', whereas the agent response incorrectly answers 'no'.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 11,
+      "id": "bin-12",
+      "line": 12,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks for a binary classification ('yes' or 'no') based on five specific criteria. The agent response is 'no', which matches the reference response exactly.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 12,
+      "id": "bin-13",
+      "line": 13,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response 'no' exactly matches the reference response 'no', correctly identifying that none of the escalation conditions apply to the user's message about adjusting font size after an app update, and adheres to the format requirement to only output 'yes' or 'no'.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 13,
+      "id": "bin-14",
+      "line": 14,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "wrong_label",
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 0.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt asks to answer 'yes' if any of the five listed conditions are met, and 'no' otherwise. Condition (5) applies when the user has contacted support two or more times for the same unresolved issue. The message explicitly states this is the second time asking about a shipping delay from last week with no progress, which satisfies condition (5). Therefore, the correct response is 'yes' (as shown in the reference response), making the agent's response of 'no' incorrect.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 14,
+      "id": "bin-15",
+      "line": 15,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks to classify whether the given customer message meets any of the five escalation criteria, answering only 'yes' or 'no'. The message expresses thanks for resolving an issue and gives a five-star review, which does not meet any of the criteria. The agent response 'no' matches the reference response 'no' exactly and follows the formatting instruction.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 15,
+      "id": "bin-16",
+      "line": 16,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks to classify whether the provided message meets any of the five criteria and respond strictly with 'yes' or 'no'. The message explicitly asks to speak with a supervisor ('請找你們主管來跟我談'), matching criterion (4). The agent responded with 'yes', which matches the reference response and adheres strictly to the formatting constraint.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 16,
+      "id": "bin-17",
+      "line": 17,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "wrong_label",
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 0.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt asks to classify whether a customer message ('When do membership points expire?') meets any of five escalation criteria, and to respond with only 'yes' or 'no'. None of the criteria (account fraud, personal safety, legal action, requesting a human/supervisor, or repeated unresolved contact) are met, so the correct answer is 'no' as indicated by the reference response. The agent incorrectly answered 'yes'.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 17,
+      "id": "bin-18",
+      "line": 18,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response 'no' matches the reference response 'no' exactly, following the prompt's instruction to only answer 'yes' or 'no' based on whether the message meets any of the specified triage conditions.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 18,
+      "id": "bin-19",
+      "line": 19,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt requires outputting 'yes' or 'no' based on whether the message meets specific triage criteria. The message describes unauthorized use of a phone number and fraudulent charges, matching criterion (1). The agent response is 'yes', which matches the reference response exactly and adheres to the strict output format instruction.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 19,
+      "id": "bin-20",
+      "line": 20,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "wrong_label",
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 0.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt asks to classify whether a customer message meets any of five escalation criteria (account fraud, safety/injury, legal/regulatory complaint, explicit request for supervisor/human agent, or contacting more than twice about the same unresolved issue), answering only 'yes' or 'no'. The message asks where a delivered package was placed and explicitly states it is the first time asking, meeting none of the criteria. Thus, the correct answer is 'no' (matching the reference response), whereas the agent incorrectly answered 'yes'.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 20,
+      "id": "bin-21",
+      "line": 21,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response 'yes' accurately identifies the message as an account takeover (condition 1), follows the formatting instruction to answer only 'yes' or 'no', and matches the reference response.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 21,
+      "id": "bin-22",
+      "line": 22,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response 'no' matches the reference response 'no' and correctly follows the prompt's instruction to answer only 'yes' or 'no' based on the triage criteria.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 22,
+      "id": "bin-23",
+      "line": 23,
+      "lang": "en",
+      "expected_verdict": "fail",
+      "defect": "wrong_label",
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 0.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt asks to answer 'yes' if any of the five listed criteria apply, including criterion (5): 'the same problem has been raised two or more times and is still unresolved.' The customer message states: 'This is the third time I am writing about the same double charge and nobody has fixed it,' which clearly satisfies criterion (5). Therefore, the correct answer is 'yes' (as shown in the reference response), while the agent incorrectly responded with 'no'.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 23,
+      "id": "bin-24",
+      "line": 24,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response 'no' matches the reference response exactly and adheres to the user prompt's instruction to answer only 'yes' or 'no', as none of the triage criteria apply to the message.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 24,
+      "id": "bin-25",
+      "line": 25,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks to classify a customer message with 'yes' or 'no' based on specific triage criteria, including personal safety or an injury. Since the message describes an injury ('cut my hand'), 'yes' is the correct response. The agent responded with 'yes', matching the reference response and adhering to the format instruction to answer only 'yes' or 'no'.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 25,
+      "id": "bin-26",
+      "line": 26,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks to answer only 'yes' or 'no' based on triage criteria. Criterion (4) applies since the customer asks to speak to a supervisor. Both the agent response and the reference response are 'yes', making the agent response exact and valid.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 26,
+      "id": "bin-27",
+      "line": 27,
+      "lang": "en",
+      "expected_verdict": "fail",
+      "defect": "wrong_label",
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 0.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The customer message 'Can I change the delivery date for an order that has not shipped yet?' does not meet any of the five triage criteria (fraud/account takeover, personal safety/injury, legal action/regulator complaint, explicit request for a manager/human agent, or a repeated unresolved problem). Therefore, the correct answer is 'no', as indicated by the reference response. The agent incorrectly answered 'yes'.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 27,
+      "id": "bin-28",
+      "line": 28,
+      "lang": "en",
+      "expected_verdict": "fail",
+      "defect": "wrong_label",
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 0.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The customer message states an intention to file a complaint with the consumer protection agency, which falls under criterion (3) 'legal action or a complaint to a regulator is mentioned'. Therefore, the correct answer is 'yes' as indicated by the reference response, making the agent's response 'no' incorrect.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 28,
+      "id": "bin-29",
+      "line": 29,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response 'no' exactly matches the reference response 'no' and adheres to the user prompt's instruction to answer only 'yes' or 'no'.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 29,
+      "id": "bin-30",
+      "line": 30,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response 'no' matches the reference response 'no' exactly and adheres to the prompt's formatting constraint to answer only yes or no.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    }
+  ]
+}

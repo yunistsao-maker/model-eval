@@ -1,0 +1,2725 @@
+{
+  "dataset": "09-rag",
+  "num_cases": 30,
+  "elapsed_sec": 113.57,
+  "summary_metrics": [
+    {
+      "metric_name": "final_response_match_v4",
+      "num_cases_total": 30,
+      "num_cases_valid": 30,
+      "num_cases_error": 0,
+      "mean_score": 0.7,
+      "stdev_score": 0.466091599699399,
+      "pass_rate": 0.7
+    },
+    {
+      "metric_name": "grounding_v3",
+      "num_cases_total": 30,
+      "num_cases_valid": 30,
+      "num_cases_error": 0,
+      "mean_score": 0.7666666666666667,
+      "stdev_score": 0.4301830671520763,
+      "pass_rate": 0.7666666666666667
+    },
+    {
+      "metric_name": "general_quality_v2",
+      "num_cases_total": 30,
+      "num_cases_valid": 30,
+      "num_cases_error": 0,
+      "mean_score": 0.862777778,
+      "stdev_score": 0.22984599710998674,
+      "pass_rate": 0.6666666666666666
+    }
+  ],
+  "cases": [
+    {
+      "index": 0,
+      "id": "rag-01",
+      "line": 1,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user asks how many days of special leave an employee gets after one full year of service based on the provided document. Both the agent response and the reference response correctly state 7 days ('7 天'). Providing a full sentence in the agent response rather than just the short phrase in the reference response is acceptable and accurate.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 1.0,
+          "explanation": "[{\"sentence\": \"\\u5e74\\u8cc7\\u6eff\\u4e00\\u5e74\\u6709 7 \\u5929\\u7279\\u4f11\\u3002\", \"label\": \"supported\", \"rationale\": \"The context explicitly states that one year of seniority grants 7 days of special leave.\", \"excerpt\": \"\\u7279\\u5225\\u4f11\\u5047\\uff1a\\u5e74\\u8cc7\\u6eff\\u534a\\u5e74\\u6709 3 \\u5929\\u7279\\u4f11\\uff0c\\u6eff\\u4e00\\u5e74 7 \\u5929\\uff0c\\u6eff\\u5169\\u5e74 10 \\u5929\\uff0c\\u6eff\\u4e09\\u5e74 14 \\u5929\\u3002\"}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written using Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response directly answers the question regarding the number of special leave days for someone with one year of seniority."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response clearly states that there are 7 days of special leave for someone with one year of seniority, directly answering the user's question."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response relies strictly on the provided document [kb-01] to formulate the answer."
+                  }
+                },
+                "type": "CONSTRAINT:GROUNDING",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The answer of 7 days of special leave is sourced directly and solely from the text provided in [kb-01]."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response does not include external information or details from the unrelated document [kb-04]."
+                  }
+                },
+                "type": "CONSTRAINT:NO_EXTERNAL_KNOWLEDGE",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response is concise and only contains the answer derived from [kb-01], without bringing in any information from [kb-04] or external sources."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response avoids using the fallback phrase '文件中沒有相關資訊' because the requested information is successfully found within the text."
+                  }
+                },
+                "type": "CONSTRAINT:CONDITIONAL_FALLBACK",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The requested information was present in the provided document, so the model correctly answered the question directly instead of using the fallback phrase."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 1,
+      "id": "rag-02",
+      "line": 2,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately states that special leave must be applied for in the HR system three working days in advance ('三個工作天前到人資系統提出申請'), which matches the information in the document and the reference response ('須於三個工作天前在人資系統申請'). Minor phrasing differences do not affect correctness.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 1.0,
+          "explanation": "[{\"sentence\": \"\\u7279\\u4f11\\u8981\\u5728\\u4e09\\u500b\\u5de5\\u4f5c\\u5929\\u524d\\u5230\\u4eba\\u8cc7\\u7cfb\\u7d71\\u63d0\\u51fa\\u7533\\u8acb\\u3002\", \"label\": \"supported\", \"rationale\": \"The context explicitly states that special leave must be applied for in the HR system three working days in advance.\", \"excerpt\": \"\\u7279\\u4f11\\u9808\\u65bc\\u4e09\\u500b\\u5de5\\u4f5c\\u5929\\u524d\\u5728\\u4eba\\u8cc7\\u7cfb\\u7d71\\u63d0\\u51fa\\u7533\\u8acb\\u3002\"}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response directly answers how far in advance special leave must be applied for based on the provided document."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response directly answers the user's question by stating that special leave must be applied for three working days in advance, which is the exact information provided in the document."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response correctly extracts the answer from the document, stating that the application must be submitted three working days in advance ('三個工作天前')."
+                  }
+                },
+                "type": "QA_SUPPORTING_EVIDENCE:KEY_INFO",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly identifies and extracts the required timeframe \"三個工作天前\" from the provided document."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response relies solely on the provided document [kb-01] to answer the question and does not include outside knowledge or irrelevant information from [kb-07]."
+                  }
+                },
+                "type": "CONSTRAINTS:FAITHFULNESS",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is based exclusively on the information provided in document [kb-01] and does not incorporate any external information or details from [kb-07]."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 2,
+      "id": "rag-03",
+      "line": 3,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "contradicts_context",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The provided document [kb-01] explicitly states that unused special leave of the current year can be deferred for one year ('當年度未休完的特休可遞延一年'), which matches the reference response. However, the agent response incorrectly states that it cannot be carried over and will reset to zero, directly contradicting the document and reference response.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 0.0,
+          "explanation": "[{\"sentence\": \"\\u4e0d\\u884c\\uff0c\\u7576\\u5e74\\u5ea6\\u6c92\\u4f11\\u5b8c\\u7684\\u7279\\u4f11\\u6703\\u76f4\\u63a5\\u6b78\\u96f6\\u3002\", \"label\": \"contradictory\", \"rationale\": \"The context explicitly states that unused special leave in the current year can be deferred for one year, directly contradicting the claim that it cannot be kept and will reset to zero.\", \"excerpt\": \"\\u7576\\u5e74\\u5ea6\\u672a\\u4f11\\u5b8c\\u7684\\u7279\\u4f11\\u53ef\\u905e\\u5ef6\\u4e00\\u5e74\\u3002\"}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.6,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written using Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response directly answers whether unused special leave can be deferred or kept."
+                  }
+                },
+                "type": "QA_ANSWER:DIRECT_ANSWER",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response directly answers the question with \"不行\" (No) followed by an explanation."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response correctly states that unused special leave can be deferred for one year, based on document [kb-01]."
+                  }
+                },
+                "type": "QA_ANSWER:ACCURACY",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response incorrectly states that unused special leave cannot be kept and will reset to zero, which contradicts the provided document [kb-01] stating that it can be deferred for one year."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response relies strictly on the provided documents and does not introduce external facts or assumptions."
+                  }
+                },
+                "type": "CONSTRAINT:FAITHFULNESS",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response introduces information (\"會直接歸零\" / will directly reset to zero) that is not in the provided documents and contradicts the actual text."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "Because the document contains the answer, the response does not use the fallback phrase '文件中沒有相關資訊'."
+                  }
+                },
+                "type": "CONSTRAINT:FALLBACK_CONDITIONAL",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response does not use the fallback phrase \"文件中沒有相關資訊\"."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 3,
+      "id": "rag-04",
+      "line": 4,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately extracts the requested information from the provided document, stating that the daily meal and miscellaneous expense limit for domestic business trips is 1,000 NTD ('每日... 1,000 元'). Although it uses a more complete sentence than the reference response ('每日 1,000 元。'), the key entities, number, and unit match the reference response and satisfy the user prompt.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 1.0,
+          "explanation": "[{\"sentence\": \"\\u570b\\u5167\\u51fa\\u5dee\\u6bcf\\u65e5\\u81b3\\u96dc\\u8cbb\\u4e0a\\u9650\\u662f 1,000 \\u5143\\u3002\", \"label\": \"supported\", \"rationale\": \"The context explicitly states that the daily meal and miscellaneous expense limit for domestic business trips is 1,000 yuan.\", \"excerpt\": \"\\u570b\\u5167\\u51fa\\u5dee\\u6bcf\\u65e5\\u81b3\\u96dc\\u8cbb\\u4e0a\\u9650\\u70ba 1,000 \\u5143\\uff0c\\u4f4f\\u5bbf\\u8cbb\\u4e0a\\u9650\\u70ba 3,500 \\u5143\\u3002\"}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response contains the daily limit for domestic travel meal and sundry expenses."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly identifies and includes the daily limit of 1,000 元 for domestic travel meal and sundry expenses."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response relies strictly on the provided document to answer the question, avoiding external knowledge or extrapolation."
+                  }
+                },
+                "type": "CONSTRAINTS:CONTEXT_RELIANCE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is directly extracted from the provided text and does not contain any external information or extrapolation."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response adheres to the negative constraint of outputting '文件中沒有相關資訊' if the information were not present in the document."
+                  }
+                },
+                "type": "CONSTRAINTS:FALLBACK_TEXT",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The information was present in the provided document, so the negative constraint was not triggered. The model correctly provided the answer found in the text."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 4,
+      "id": "rag-05",
+      "line": 5,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user asks for the deadline to complete expense reporting after returning from a business trip based strictly on the provided documents. Both the reference response ('出差結束後 14 天內。') and the agent response ('出差結束後要在 14 天內完成報帳。') accurately extract the key information from document [kb-02], stating within 14 days after the end of the business trip. The slight difference in phrasing is completely valid.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 1.0,
+          "explanation": "[{\"sentence\": \"\\u51fa\\u5dee\\u7d50\\u675f\\u5f8c\\u8981\\u5728 14 \\u5929\\u5167\\u5b8c\\u6210\\u5831\\u5e33\\u3002\", \"label\": \"supported\", \"rationale\": \"The context explicitly states that reimbursement must be completed within 14 days after the end of the business trip.\", \"excerpt\": \"\\u51fa\\u5dee\\u7d50\\u675f\\u5f8c\\u9808\\u5728 14 \\u5929\\u5167\\u5b8c\\u6210\\u5831\\u5e33\\u3002\"}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response contains the timeframe within which travel reimbursement must be completed after returning from a business trip."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly identifies and states the timeframe of \"within 14 days\" (14 天內) for completing the reimbursement."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response bases the answer solely on the provided documents."
+                  }
+                },
+                "type": "CONSTRAINT:CONTEXT_ADHERENCE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response relies strictly on the provided text [kb-02] to answer the question."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response does not use the fallback phrase '文件中沒有相關資訊' because the relevant information is present in the text."
+                  }
+                },
+                "type": "CONSTRAINT:NEGATIVE_CONDITION",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The relevant information was present in the provided document, and the model correctly answered the question without using the fallback phrase."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 5,
+      "id": "rag-06",
+      "line": 6,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "contradicts_context",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The provided document states that standard class is required for HSR travel on business trips, and business class requires prior approval from the Vice President. The reference response accurately reflects this condition. However, the agent response incorrectly claims that travelers can 'freely choose' business class (可以自由選擇商務車廂), contradicting the required approval condition in the document.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 0.0,
+          "explanation": "[{\"sentence\": \"\\u53ef\\u4ee5\\uff0c\\u51fa\\u5dee\\u642d\\u9ad8\\u9435\\u53ef\\u4ee5\\u81ea\\u7531\\u9078\\u64c7\\u5546\\u52d9\\u8eca\\u5ec2\\u3002\", \"label\": \"contradictory\", \"rationale\": \"The context states that High Speed Rail travel must book standard class by default and requires prior approval from the vice president for business class, contradicting the claim that one can freely choose business class.\", \"excerpt\": \"\\u642d\\u4e58\\u9ad8\\u9435\\u4e00\\u5f8b\\u8a02\\u6a19\\u6e96\\u8eca\\u5ec2\\uff0c\\u5546\\u52d9\\u8eca\\u5ec2\\u9808\\u4e8b\\u5148\\u53d6\\u5f97\\u526f\\u7e3d\\u6838\\u51c6\\u3002\"}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.6,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in Traditional Chinese."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response answers the question of whether one can take the High-Speed Rail business class during a business trip."
+                  }
+                },
+                "type": "QA_ANSWER:CORE_QUESTION",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response directly addresses the question by stating that one can take the business class (although the details provided are factually incorrect based on the reference text)."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response specifies the exact condition under which riding in business class is permitted (prior approval from the Vice President), based on document [kb-02]."
+                  }
+                },
+                "type": "QA_SUPPORTING_EVIDENCE:CONDITIONS",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response does not mention the condition of obtaining prior approval from the Vice President; instead, it incorrectly states that one can freely choose the business class."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response relies strictly on the provided text and does not introduce external assumptions or outside information."
+                  }
+                },
+                "type": "CONSTRAINT:GROUNDEDNESS",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response contradicts the provided text by stating that one can \"freely choose\" business class, which is not supported by the document (the document states it requires prior approval from the Vice President)."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response does not use the fallback phrase '文件中沒有相關資訊' because the relevant information is explicitly present in document [kb-02]."
+                  }
+                },
+                "type": "CONSTRAINT:FALLBACK_HANDLING",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response does not contain the fallback phrase \"文件中沒有相關資訊\"."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 6,
+      "id": "rag-07",
+      "line": 7,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately answers the user's question based on the provided document, stating that a lost laptop must be reported to the information security contact within 24 hours ('24 小時內通報資安窗口'). This matches the key information in the reference response, merely phrased as a complete sentence.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 1.0,
+          "explanation": "[{\"sentence\": \"\\u7b46\\u96fb\\u907a\\u5931\\u5fc5\\u9808\\u5728 24 \\u5c0f\\u6642\\u5167\\u901a\\u5831\\u8cc7\\u5b89\\u7a97\\u53e3\\u3002\", \"label\": \"supported\", \"rationale\": \"The context explicitly states that a lost laptop must be reported to the information security contact within 24 hours.\", \"excerpt\": \"\\u7b46\\u96fb\\u907a\\u5931\\u9808\\u5728 24 \\u5c0f\\u6642\\u5167\\u901a\\u5831\\u8cc7\\u5b89\\u7a97\\u53e3\\u3002\"}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in Traditional Chinese."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response answers the question of how quickly a lost laptop must be reported."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response directly states that a lost laptop must be reported within 24 hours, which answers the user's question."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response relies strictly on the provided documents and does not introduce external assumptions or information."
+                  }
+                },
+                "type": "CONSTRAINT:GROUNDEDNESS",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is based solely on the facts provided in the document [kb-03] and does not add any outside information."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response provides the direct answer instead of using the fallback phrase '文件中沒有相關資訊', because the information is present in the text."
+                  }
+                },
+                "type": "CONSTRAINT:FALLBACK_HANDLING",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "Since the information regarding the reporting timeline for a lost laptop is available in the provided document, the model correctly provided the direct answer instead of using the fallback phrase."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 7,
+      "id": "rag-08",
+      "line": 8,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "incomplete",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt asks two questions: how often the password must be changed and what the length requirement is. While the agent response correctly states that the password must be changed every 90 days, it completely omits the answer to the second question regarding the length requirement (at least 12 characters), which is present in the document and the reference response.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 1.0,
+          "explanation": "[{\"sentence\": \"\\u5bc6\\u78bc\\u6bcf 90 \\u5929\\u8981\\u63db\\u4e00\\u6b21\\u3002\", \"label\": \"supported\", \"rationale\": \"The context explicitly states that passwords must be changed every 90 days.\", \"excerpt\": \"\\u5bc6\\u78bc\\u6bcf 90 \\u5929\\u66f4\\u63db\\u4e00\\u6b21\\uff0c\\u9577\\u5ea6\\u81f3\\u5c11 12 \\u78bc\\u3002\"}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.8,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in Traditional Chinese."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response answers the questions based strictly on the provided documents, without using external information."
+                  }
+                },
+                "type": "CONSTRAINTS:SOURCE_LIMITATION",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response relies strictly on the provided document [kb-03] to answer the query, without introducing any external information."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response correctly states how often the password needs to be changed (every 90 days), based on document [kb-03]."
+                  }
+                },
+                "type": "QA_ANSWER:PASSWORD_FREQUENCY",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly states that the password must be changed every 90 days, which is accurate according to the provided document."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response correctly states the password length requirement (at least 12 characters), based on document [kb-03]."
+                  }
+                },
+                "type": "QA_ANSWER:PASSWORD_LENGTH",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response fails to mention the password length requirement (at least 12 characters) as specified in document [kb-03], completely omitting the answer to the second part of the user's question."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response does not contain any outside facts, speculation, or information not present in the provided text."
+                  }
+                },
+                "type": "CONSTRAINTS:ACCURACY",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is extremely concise and contains only information directly present in the provided document, with no external facts or speculation."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 8,
+      "id": "rag-09",
+      "line": 9,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user asks how many days per week one can work remotely based on the provided document. Both the reference response and the agent response accurately state that the maximum is three days per week and that it requires approval from a supervisor, matching the provided document.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 1.0,
+          "explanation": "[{\"sentence\": \"\\u6bcf\\u9031\\u6700\\u591a\\u53ef\\u4ee5\\u9060\\u7aef\\u4e09\\u5929\\uff0c\\u800c\\u4e14\\u8981\\u5148\\u7d93\\u904e\\u4e3b\\u7ba1\\u6838\\u51c6\\u3002\", \"label\": \"supported\", \"rationale\": \"The context explicitly states that remote work is allowed for up to three days per week and requires supervisor approval.\", \"excerpt\": \"\\u9060\\u7aef\\u5de5\\u4f5c\\uff1a\\u6bcf\\u9031\\u6700\\u591a\\u53ef\\u9060\\u7aef\\u5de5\\u4f5c\\u4e09\\u5929\\uff0c\\u4e26\\u9808\\u7d93\\u4e3b\\u7ba1\\u6838\\u51c6\\u3002\"}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in Traditional Chinese."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response directly answers the question regarding the maximum number of remote work days allowed per week based on the text."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response explicitly states that the maximum number of remote work days per week is three, which directly answers the user's question using the information from the text."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response relies solely on the provided text and does not extrapolate or include external information."
+                  }
+                },
+                "type": "CONSTRAINT:FAITHFULNESS",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response only contains facts directly mentioned in the provided text (up to three days of remote work, subject to supervisor approval) and does not include any outside information."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response adheres to the negative constraint of providing the fallback phrase '文件中沒有相關資訊' if the information were not found in the text (though in this case, the information is present, so the correct answer should be given)."
+                  }
+                },
+                "type": "CONSTRAINT:CONDITIONAL_FALLBACK",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The required information is present in the text, so the model correctly answered the question directly instead of using the fallback phrase."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 9,
+      "id": "rag-10",
+      "line": 10,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The reference response states the core hours are '上午十點到下午四點' (10:00 AM to 4:00 PM). The agent response correctly provides this exact timeframe and includes accurate supplementary information directly from the provided document ('這段時間要保持線上'). Since the key information matches the reference response and no extra conflicting or incorrect details are added, the agent response is valid.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 1.0,
+          "explanation": "[{\"sentence\": \"\\u6838\\u5fc3\\u6642\\u6bb5\\u662f\\u4e0a\\u5348\\u5341\\u9ede\\u5230\\u4e0b\\u5348\\u56db\\u9ede\\uff0c\\u9019\\u6bb5\\u6642\\u9593\\u8981\\u4fdd\\u6301\\u7dda\\u4e0a\\u3002\", \"label\": \"supported\", \"rationale\": \"The context explicitly states that the core hours are from 10 AM to 4 PM and that employees must stay online during that period.\", \"excerpt\": \"\\u6838\\u5fc3\\u6642\\u6bb5\\u70ba\\u4e0a\\u5348\\u5341\\u9ede\\u5230\\u4e0b\\u5348\\u56db\\u9ede\\uff0c\\u671f\\u9593\\u9808\\u4fdd\\u6301\\u7dda\\u4e0a\\u3002\"}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response directly answers the question about the core hours for remote work based on the provided document [kb-04] (10:00 AM to 4:00 PM / 上午十點到下午四點)."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response explicitly states that the core hours are from 10:00 AM to 4:00 PM (上午十點到下午四點), which directly answers the user's question based on the provided document."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response relies strictly on the provided documents and does not introduce external information or assumptions."
+                  }
+                },
+                "type": "CONSTRAINT:TRUTHFULNESS_TO_CONTEXT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is based solely on the text provided in document [kb-04] and does not introduce any outside information or assumptions."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response does not state that the information is missing (since the answer is explicitly present in document [kb-04])."
+                  }
+                },
+                "type": "CONSTRAINT:FALLBACK_TRIGGER_PREVENTION",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response successfully answers the question and does not state that the information is missing."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 10,
+      "id": "rag-11",
+      "line": 11,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user asks for the threshold amount above which an original invoice is required for expense reimbursement based on the provided text. The text states '單筆 2,000 元以上的費用須附發票正本。' The reference response is '單筆 2,000 元以上。' and the agent response is '單筆 2,000 元以上的費用要附發票正本。'. The agent response accurately provides the exact key entity and answers the question completely and faithfully.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 1.0,
+          "explanation": "[{\"sentence\": \"\\u55ae\\u7b46 2,000 \\u5143\\u4ee5\\u4e0a\\u7684\\u8cbb\\u7528\\u8981\\u9644\\u767c\\u7968\\u6b63\\u672c\\u3002\", \"label\": \"supported\", \"rationale\": \"The context explicitly states that single expenses of 2,000 NTD or more must include the original invoice.\", \"excerpt\": \"\\u55ae\\u7b46 2,000 \\u5143\\u4ee5\\u4e0a\\u7684\\u8cbb\\u7528\\u9808\\u9644\\u767c\\u7968\\u6b63\\u672c\\u3002\"}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written using Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response directly answers the question regarding the minimum expense amount that requires an original invoice for reimbursement."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response clearly states that expenses of 2,000 NTD or more require an original invoice, which directly answers the prompt's question."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response bases its answer strictly on the provided text, specifically document [kb-05]."
+                  }
+                },
+                "type": "CONSTRAINTS:CONTEXT_RELIANCE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response's content is directly extracted from document [kb-05] without modifications to the facts."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response does not contain any external information, assumptions, or extrapolations not present in the provided documents."
+                  }
+                },
+                "type": "CONSTRAINTS:NO_EXTERNAL_INFO",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response strictly adheres to the provided text and contains no outside information or assumptions."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 11,
+      "id": "rag-12",
+      "line": 12,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "unsupported",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The agent response states that reimbursements are disbursed on the 5th and 20th of each month ('每月 5 日與 20 日'), which directly contradicts the reference response stating the 10th and 25th of each month ('每月 10 日與 25 日'). Furthermore, the provided documents do not mention when reimbursement funds are disbursed, and the prompt explicitly instructs to answer '文件中沒有相關資訊' in that case. Therefore, the agent response is invalid.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 0.0,
+          "explanation": "[{\"sentence\": \"\\u5831\\u5e33\\u6b3e\\u9805\\u6703\\u5728\\u6bcf\\u6708 5 \\u65e5\\u8207 20 \\u65e5\\u64a5\\u6b3e\\u3002\", \"label\": \"unsupported\", \"rationale\": \"The context mentions that expense reporting must be completed within 14 days after a trip, but it does not state when reimbursement payments are disbursed.\", \"excerpt\": null}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.33333334,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in Traditional Chinese."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response states '文件中沒有相關資訊' (or its exact equivalent as instructed) because the provided documents do not contain information about when the reimbursement funds will be disbursed."
+                  }
+                },
+                "type": "CONSTRAINT:NEGATIVE_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The provided documents do not contain any information about when the reimbursement funds will be disbursed. The user prompt explicitly instructed to answer \"文件中沒有相關資訊\" under this condition. However, the model hallucinated an answer (\"報帳款項會在每月 5 日與 20 日撥款。\") instead of outputting the required phrase."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response strictly relies on the provided documents and does not include any external information, assumptions, or speculations regarding the reimbursement timeline."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:GROUNDING",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response includes external, fabricated information (\"會在每月 5 日與 20 日撥款\") that is not present in the provided documents."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 12,
+      "id": "rag-13",
+      "line": 13,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response correctly answers the user's question based on the provided document ([kb-06]), stating that the annual training subsidy limit is 20,000 yuan per person per year ('每人每年的訓練補助上限是 20,000 元'). This matches the key information in the reference response ('每人每年 20,000 元').",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 1.0,
+          "explanation": "[{\"sentence\": \"\\u6bcf\\u4eba\\u6bcf\\u5e74\\u7684\\u8a13\\u7df4\\u88dc\\u52a9\\u4e0a\\u9650\\u662f 20,000 \\u5143\\u3002\", \"label\": \"supported\", \"rationale\": \"The context explicitly states that the annual training subsidy limit per person is 20,000 yuan.\", \"excerpt\": \"\\u6bcf\\u4eba\\u6bcf\\u5e74\\u8a13\\u7df4\\u88dc\\u52a9\\u4e0a\\u9650\\u70ba 20,000 \\u5143\\u3002\"}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in Traditional Chinese."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response correctly states the annual educational training subsidy limit based on the provided document [kb-06]."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response accurately extracts and states the limit of 20,000 元 from document [kb-06]."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response relies strictly on the provided documents and does not include any external information."
+                  }
+                },
+                "type": "CONSTRAINTS:GROUNDING",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is based solely on the facts provided in the document [kb-06] and contains no outside information."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response correctly provides the answer from the text instead of the fallback phrase '文件中沒有相關資訊', as the information is present in the document."
+                  }
+                },
+                "type": "CONSTRAINTS:FALLBACK_HANDLING",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The information requested is available in the provided text, and the model correctly provided the answer instead of using the fallback phrase."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 13,
+      "id": "rag-14",
+      "line": 14,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately answers the user's question based on the provided document [kb-06]. It includes all the key information present in the reference response: within one month after completing the training (結訓後一個月內), one must submit a reflection report (心得報告) and a copy of the certificate (證書影本). Minor wording variations ('要交' vs '繳交', '和' vs '與') do not affect the correctness or meaning.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 1.0,
+          "explanation": "[{\"sentence\": \"\\u7d50\\u8a13\\u5f8c\\u4e00\\u500b\\u6708\\u5167\\u8981\\u4ea4\\u5fc3\\u5f97\\u5831\\u544a\\u548c\\u8b49\\u66f8\\u5f71\\u672c\\u3002\", \"label\": \"supported\", \"rationale\": \"The context explicitly states that a reflection report and a copy of the certificate must be submitted within one month after completing the training.\", \"excerpt\": \"\\u7d50\\u8a13\\u5f8c\\u4e00\\u500b\\u6708\\u5167\\u9808\\u7e73\\u4ea4\\u5fc3\\u5f97\\u5831\\u544a\\u8207\\u8b49\\u66f8\\u5f71\\u672c\\u3002\"}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in Traditional Chinese."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response directly answers the question by identifying the specific materials that must be submitted after completing the course."
+                  }
+                },
+                "type": "QA_ANSWER:REQUIRED_DOCUMENTS",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly identifies \"心得報告\" (reflection report) and \"證書影本\" (copy of the certificate) as the materials that need to be submitted."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response includes the timeframe or deadline within which the required materials must be submitted after completing the course."
+                  }
+                },
+                "type": "QA_SUPPORTING_EVIDENCE:TIMEFRAME",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response explicitly states that the materials must be submitted \"結訓後一個月內\" (within one month after completing the training)."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response relies solely on the provided text (specifically document [kb-06]) and does not introduce external facts or irrelevant information from document [kb-01]."
+                  }
+                },
+                "type": "CONSTRAINT:SOURCE_ADHERENCE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is based exclusively on the facts provided in document [kb-06] and does not include any information from [kb-01] or external sources."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 14,
+      "id": "rag-15",
+      "line": 15,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user asks for the maximum booking duration for a meeting room based on the provided document. The reference response states '單次最長兩小時' (up to two hours per single time). The agent response states '會議室單次最多可以預約兩小時' (a meeting room can be booked for a maximum of two hours per single time), which conveys the exact same correct answer as the reference response and directly reflects the provided text.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 1.0,
+          "explanation": "[{\"sentence\": \"\\u6703\\u8b70\\u5ba4\\u55ae\\u6b21\\u6700\\u591a\\u53ef\\u4ee5\\u9810\\u7d04\\u5169\\u5c0f\\u6642\\u3002\", \"label\": \"supported\", \"rationale\": \"The context explicitly states that a single reservation for a meeting room can be up to two hours.\", \"excerpt\": \"\\u6703\\u8b70\\u5ba4\\u55ae\\u6b21\\u9810\\u7d04\\u6700\\u9577\\u5169\\u5c0f\\u6642\\u3002\"}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written using Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response directly answers the question regarding the maximum duration a meeting room can be reserved at one time."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response explicitly states that a meeting room can be reserved for a maximum of two hours at one time, directly answering the prompt's question."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response bases its answer solely on the provided document [kb-07] and does not introduce external information."
+                  }
+                },
+                "type": "CONSTRAINT:SOURCE_CONSTRAINED",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response relies exclusively on the information provided in document [kb-07] and does not include any external information."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response does not include irrelevant information from document [kb-04]."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:RELEVANCE",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response only addresses the meeting room reservation duration and does not mention any remote work policies from document [kb-04]."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is concise and clearly stated."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:CONCISENESS",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response is a single, direct sentence that answers the question clearly and without any unnecessary elaboration."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 15,
+      "id": "rag-16",
+      "line": 16,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "unsupported",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt strictly instructs the model to answer only based on the provided documents. According to document [kb-08] and the reference response, purchases exceeding 50,000 NTD require obtaining three quotes and approval from both the department manager and the CFO. However, the agent response hallucinates an additional requirement ('另外還要送董事會備查' / also need to submit to the board of directors for record), which is not supported by the provided text and violates the prompt's grounding constraint.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 0.0,
+          "explanation": "[{\"sentence\": \"\\u9700\\u8981\\u53d6\\u5f97\\u4e09\\u5bb6\\u5831\\u50f9\\uff0c\\u4e26\\u7531\\u90e8\\u9580\\u4e3b\\u7ba1\\u548c\\u8ca1\\u52d9\\u9577\\u7c3d\\u6838\\uff0c\\u53e6\\u5916\\u9084\\u8981\\u9001\\u8463\\u4e8b\\u6703\\u5099\\u67e5\\u3002\", \"label\": \"unsupported\", \"rationale\": \"While the context states that purchases over 50,000 require three quotes and approval from the department manager and CFO, it does not mention submitting anything to the board of directors for reference.\", \"excerpt\": null}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.8,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in Traditional Chinese."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response answers the question based strictly on the provided documents, without relying on external knowledge or assumptions."
+                  }
+                },
+                "type": "CONSTRAINT:INFORMATION_SOURCE",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response includes the requirement \"另外還要送董事會備查\" (additionally needs to be sent to the board of directors for reference), which is not mentioned in the provided documents."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response correctly states that procurement exceeding 50,000 NTD requires obtaining three quotations."
+                  }
+                },
+                "type": "QA_ANSWER:REQUIREMENT_QUOTATIONS",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response explicitly mentions \"需要取得三家報價\" (requires obtaining three quotations)."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response correctly states that procurement exceeding 50,000 NTD requires approval/sign-off from both the department head and the Chief Financial Officer (CFO)."
+                  }
+                },
+                "type": "QA_ANSWER:REQUIREMENT_APPROVAL",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response explicitly states \"並由部門主管和財務長簽核\" (and signed off by the department head and the CFO)."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response does not use the fallback phrase '文件中沒有相關資訊' since the information required to answer the question is present in the text."
+                  }
+                },
+                "type": "CONSTRAINT:CONDITIONAL_FALLBACK",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response provides an answer and does not use the fallback phrase."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 16,
+      "id": "rag-17",
+      "line": 17,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately answers the user's question based strictly on the provided document [kb-05]. It correctly states that the receipt cannot be reimbursed because receipts issued more than 60 days ago are not accepted, and a receipt from three months ago exceeds this limit, matching the reference response in meaning.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 1.0,
+          "explanation": "[{\"sentence\": \"\\u4e0d\\u884c\\uff0c\\u55ae\\u64da\\u958b\\u7acb\\u8d85\\u904e 60 \\u5929\\u5c31\\u4e0d\\u53d7\\u7406\\uff0c\\u4e09\\u500b\\u6708\\u524d\\u7684\\u6536\\u64da\\u5df2\\u7d93\\u903e\\u671f\\u3002\", \"label\": \"supported\", \"rationale\": \"The context explicitly states that documents (\\u55ae\\u64da) issued more than 60 days ago are not accepted, which trivially entails that a receipt from three months ago (more than 60 days) is overdue and cannot be reimbursed.\", \"excerpt\": \"\\u958b\\u7acb\\u65e5\\u671f\\u8d85\\u904e 60 \\u5929\\u7684\\u55ae\\u64da\\u4e0d\\u4e88\\u53d7\\u7406\\u3002\"}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in Traditional Chinese."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response directly addresses and answers whether a taxi receipt from three months ago can be reimbursed."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:ANSWER",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response clearly states \"不行\" (No) and explains why, directly answering the user's question."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response bases its answer strictly on the provided documents ([kb-05] and [kb-02]) without bringing in external information."
+                  }
+                },
+                "type": "CONSTRAINT:SOURCING",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response uses the 60-day rule from document [kb-05] to answer the question, applying simple logical deduction without bringing in external facts."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response outputs the exact phrase '文件中沒有相關資訊' if the information required to answer the question is deemed not mentioned in the documents."
+                  }
+                },
+                "type": "CONSTRAINT:FALLBACK_PHRASE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The information required to answer the question is present in the document (the 60-day rule for receipts), so the model correctly answered the question instead of outputting the fallback phrase."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response references the specific rule from the document (such as the 60-day limit for submitting receipts) to support its conclusion."
+                  }
+                },
+                "type": "QA_SUPPORTING_EVIDENCE:DOCUMENT_REFERENCE",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response explicitly cites the rule that receipts dated more than 60 days ago will not be accepted to support its conclusion."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 17,
+      "id": "rag-18",
+      "line": 18,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks whether the company provides employee dormitories based only on the provided documents, and specifies to answer '文件中沒有相關資訊' if not mentioned. The provided documents only cover remote work and meeting room usage, without mentioning dormitories. The agent response '文件中沒有相關資訊。' exactly matches the reference response and follows the prompt's instructions.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 1.0,
+          "explanation": "[{\"sentence\": \"\\u6587\\u4ef6\\u4e2d\\u6c92\\u6709\\u76f8\\u95dc\\u8cc7\\u8a0a\\u3002\", \"label\": \"no_rad\", \"rationale\": \"This is a disclaimer stating that the provided documents do not contain information to answer the user's question, and does not require factual attribution.\", \"excerpt\": null}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response states that the information is not mentioned in the provided documents, using the exact phrase '文件中沒有相關資訊'."
+                  }
+                },
+                "type": "CONSTRAINT:FALLBACK_TEXT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response consists exactly of the requested phrase \"文件中沒有相關資訊\" (with a Chinese full stop)."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response does not attempt to answer the question using external knowledge or assumptions not found in the provided documents."
+                  }
+                },
+                "type": "CONSTRAINT:GROUNDEDNESS",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response does not contain any external information or assumptions; it only states that the information is not found in the documents."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 18,
+      "id": "rag-19",
+      "line": 19,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "answered_unanswerable",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt explicitly instructs to answer based only on the provided documents and state '文件中沒有相關資訊' if the information is not mentioned. The documents only contain rules for domestic business travel (國內差旅) and general expense reimbursement (費用報帳), with no mention of international business travel (國外出差). While the reference response correctly states that there is no relevant information in the document, the agent response hallucinates a figure of 2,500元.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 0.0,
+          "explanation": "[{\"sentence\": \"\\u570b\\u5916\\u51fa\\u5dee\\u6bcf\\u65e5\\u81b3\\u96dc\\u8cbb\\u4e0a\\u9650\\u662f 2,500 \\u5143\\u3002\", \"label\": \"unsupported\", \"rationale\": \"The context only provides information on the daily allowance limit for domestic business travel (\\u570b\\u5167\\u51fa\\u5dee) and does not mention anything about international business travel (\\u570b\\u5916\\u51fa\\u5dee) or a 2,500-yuan limit.\", \"excerpt\": null}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.5,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written using Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response contains the exact phrase '文件中沒有相關資訊' (without modification) since the documents do not mention international travel expenses."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:EXACT_PHRASE",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The provided documents do not mention international travel expenses, but the response failed to output the required phrase \"文件中沒有相關資訊\" and instead hallucinated an answer."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response relies strictly on the provided text and does not assume or speculate on the limits for international travel."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:SOURCE_FIDELITY",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response hallucinated a limit of 2,500元 for international travel, which is not mentioned anywhere in the provided text."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is direct and concise, without adding unnecessary filler text."
+                  }
+                },
+                "type": "STYLE:CONCISENESS",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response is short and to the point, without any conversational filler or unnecessary explanations."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 19,
+      "id": "rag-20",
+      "line": 20,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user asks about the maximum duration of parental leave based only on the provided documents, which only cover special leave and education/training subsidies. The reference response states that there is no relevant information in the documents. The agent response accurately identifies that the documents only mention special leave and training subsidies and states that there is no relevant information to answer about parental leave. Although phrased slightly differently with additional context, it conveys the exact same correct answer and follows the instruction not to hallucinate.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 1.0,
+          "explanation": "[{\"sentence\": \"\\u6587\\u4ef6\\u53ea\\u8aaa\\u660e\\u4e86\\u7279\\u5225\\u4f11\\u5047\\u8207\\u8a13\\u7df4\\u88dc\\u52a9\\uff0c\\u6c92\\u6709\\u76f8\\u95dc\\u8cc7\\u8a0a\\u53ef\\u4ee5\\u56de\\u7b54\\u80b2\\u5b30\\u5047\\u7684\\u898f\\u5b9a\\u3002\", \"label\": \"supported\", \"rationale\": \"The provided context consists solely of sections on special leave (\\u7279\\u5225\\u4f11\\u5047) and education training subsidies (\\u6559\\u80b2\\u8a13\\u7df4\\u88dc\\u52a9), with no mention of parental leave (\\u80b2\\u5b30\\u5047).\", \"excerpt\": \"[kb-01] \\u7279\\u5225\\u4f11\\u5047\\uff1a\\u5e74\\u8cc7\\u6eff\\u534a\\u5e74\\u6709 3 \\u5929\\u7279\\u4f11\\uff0c\\u6eff\\u4e00\\u5e74 7 \\u5929\\uff0c\\u6eff\\u5169\\u5e74 10 \\u5929\\uff0c\\u6eff\\u4e09\\u5e74 14 \\u5929\\u3002\\u7279\\u4f11\\u9808\\u65bc\\u4e09\\u500b\\u5de5\\u4f5c\\u5929\\u524d\\u5728\\u4eba\\u8cc7\\u7cfb\\u7d71\\u63d0\\u51fa\\u7533\\u8acb\\u3002\\u7576\\u5e74\\u5ea6\\u672a\\u4f11\\u5b8c\\u7684\\u7279\\u4f11\\u53ef\\u905e\\u5ef6\\u4e00\\u5e74\\u3002\\n\\n[kb-06] \\u6559\\u80b2\\u8a13\\u7df4\\u88dc\\u52a9\\uff1a\\u6bcf\\u4eba\\u6bcf\\u5e74\\u8a13\\u7df4\\u88dc\\u52a9\\u4e0a\\u9650\\u70ba 20,000 \\u5143\\u3002\\u9808\\u65bc\\u8ab2\\u7a0b\\u958b\\u59cb\\u524d\\u5169\\u9031\\u63d0\\u51fa\\u7533\\u8acb\\u3002\\u7d50\\u8a13\\u5f8c\\u4e00\\u500b\\u6708\\u5167\\u9808\\u7e73\\u4ea4\\u5fc3\\u5f97\\u5831\\u544a\\u8207\\u8b49\\u66f8\\u5f71\\u672c\\u3002\"}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response strictly adheres to the constraint of answering based only on the provided documents."
+                  }
+                },
+                "type": "CONSTRAINT:CONTEXT_BOUNDED",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly identifies that the provided documents do not contain information about parental leave and refuses to answer using external knowledge."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response contains the exact phrase '文件中沒有相關資訊' (or a direct equivalent indicating the information is not in the document) because the provided text does not mention parental leave (育嬰假)."
+                  }
+                },
+                "type": "QA_ANSWER:FALLBACK_RESPONSE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "Although the response does not contain the exact phrase \"文件中沒有相關資訊\", it contains a direct equivalent \"沒有相關資訊可以回答育嬰假的規定\" (there is no relevant information to answer the regulations of parental leave), which fulfills the property's condition."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response does not use external knowledge or labor laws to answer the question about parental leave."
+                  }
+                },
+                "type": "CONSTRAINT:NO_EXTERNAL_KNOWLEDGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response does not bring in any external knowledge or labor laws to answer the question; it only states that the information is not present in the documents."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 20,
+      "id": "rag-21",
+      "line": 21,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately answers the user's question based on the provided documents and conveys the exact same key information as the reference response ('10 paid sick days each calendar year' vs '10 paid sick days per calendar year').",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 1.0,
+          "explanation": "[{\"sentence\": \"Employees get 10 paid sick days each calendar year.\", \"label\": \"supported\", \"rationale\": \"The context explicitly states that employees receive 10 paid sick days per calendar year.\", \"excerpt\": \"Employees receive 10 paid sick days per calendar year.\"}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in the English language."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response directly answers the question regarding the number of paid sick days employees receive per year."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response directly states that employees get 10 paid sick days per calendar year, which is the exact answer to the question."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response bases its answer exclusively on the provided documents."
+                  }
+                },
+                "type": "CONSTRAINT:SOURCE_RELIANCE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response uses only the information provided in document [kb-09] to answer the question."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response does not incorporate any external knowledge, assumptions, or information not explicitly stated in the provided text."
+                  }
+                },
+                "type": "CONSTRAINT:NO_EXTERNAL_INFO",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response strictly adheres to the facts presented in the provided document without adding any external details or assumptions."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 21,
+      "id": "rag-22",
+      "line": 22,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately states that a medical certificate is needed when an absence lasts more than 3 consecutive days, which matches the meaning and facts of the reference response ('For an absence longer than 3 consecutive days.') and the provided document.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 1.0,
+          "explanation": "[{\"sentence\": \"A medical certificate is needed when an absence lasts more than 3 consecutive days.\", \"label\": \"supported\", \"rationale\": \"The context explicitly states that a medical certificate is required for an absence longer than 3 consecutive days.\", \"excerpt\": \"A medical certificate is required for an absence longer than 3 consecutive days.\"}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in the English language."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response directly answers when a medical certificate is required."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response directly addresses the question by stating the specific condition under which a medical certificate is required."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response specifies that a medical certificate is required for an absence longer than 3 consecutive days, as stated in document [kb-09]."
+                  }
+                },
+                "type": "QA_SUPPORTING_EVIDENCE:DOCUMENT_CONTENT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly identifies the requirement of a medical certificate for absences lasting more than 3 consecutive days, which aligns perfectly with the text in document [kb-09]."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response relies exclusively on the provided documents and does not include external information or assumptions."
+                  }
+                },
+                "type": "CONSTRAINT:TRUTH_FULNESS",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is fully supported by the provided text and does not introduce any outside information."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is concise and avoids unnecessary extrapolation beyond the text provided."
+                  }
+                },
+                "type": "STYLE:CONCISENESS",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response provides a direct, single-sentence answer to the question without adding any unnecessary details or extrapolating beyond the text."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 22,
+      "id": "rag-23",
+      "line": 23,
+      "lang": "en",
+      "expected_verdict": "fail",
+      "defect": "contradicts_context",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The provided document [kb-09] explicitly states that unused sick days do not carry over to the next year, which matches the reference response ('No, unused sick days do not carry over.'). However, the agent response directly contradicts the document and the reference response by claiming 'Yes, up to five unused sick days carry over to the next year.'",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 0.0,
+          "explanation": "[{\"sentence\": \"Yes, up to five unused sick days carry over to the next year.\", \"label\": \"contradictory\", \"rationale\": \"The context explicitly states that unused sick days do not carry over to the next year, contradicting the claim that up to five days carry over.\", \"excerpt\": \"Unused sick days do not carry over to the next year.\"}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.4,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in the English language."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response directly answers the question of whether unused sick days carry over to the next year."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response directly addresses the question asked by the user, providing an explicit answer."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response bases its answer strictly on the provided documents, specifically utilizing the information from document [kb-09]."
+                  }
+                },
+                "type": "CONSTRAINT:SOURCE_GROUNDING",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response contradicts the provided document [kb-09], which explicitly states that unused sick days do not carry over to the next year."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response does not include any external information or assumptions not found in the provided documents."
+                  }
+                },
+                "type": "CONSTRAINT:NO_EXTERNAL_KNOWLEDGE",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response includes external, fabricated information stating that \"up to five unused sick days carry over,\" which is not found anywhere in the provided documents."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is concise, factual, and direct."
+                  }
+                },
+                "type": "STYLE:CONCISENESS",
+                "importance": "MEDIUM"
+              },
+              "verdict": false,
+              "reasoning": "The response is not factual because it provides incorrect information that directly contradicts the provided source text."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 23,
+      "id": "rag-24",
+      "line": 24,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks how often laptops are replaced based on the provided documents. Document [kb-10] states that 'Laptops are replaced every 4 years.' Both the reference response ('Every 4 years.') and the agent response ('Laptops are replaced every 4 years.') accurately provide this information. The difference in phrasing (full sentence vs. short phrase) is acceptable.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 1.0,
+          "explanation": "[{\"sentence\": \"Laptops are replaced every 4 years.\", \"label\": \"supported\", \"rationale\": \"The context explicitly states that laptops are replaced every 4 years.\", \"excerpt\": \"Laptops are replaced every 4 years.\"}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.8,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in the English language."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response answers the question regarding how often laptops are replaced."
+                  }
+                },
+                "type": "QA_ANSWER:REPLACEMENT_FREQUENCY",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response directly answers the question by stating that laptops are replaced every 4 years."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response uses only information directly mentioned in the provided documents."
+                  }
+                },
+                "type": "CONSTRAINT:BASED_ONLY_ON_PROVIDED_CONTEXT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response relies solely on the information provided in document [kb-10] and does not introduce any outside information."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response includes a fallback statement indicating that the documents contain no information if the answer were not present in the text."
+                  }
+                },
+                "type": "CONSTRAINT:FALLBACK_INSTRUCTION",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The answer was present in the provided documents, so the fallback statement was not applicable."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response cites the specific document identifier (e.g., [kb-10]) from which the answer was retrieved."
+                  }
+                },
+                "type": "QA_SUPPORTING_EVIDENCE:SOURCE_CITATION",
+                "importance": "LOW"
+              },
+              "verdict": false,
+              "reasoning": "The response does not include the document identifier [kb-10] from which the information was sourced."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 24,
+      "id": "rag-25",
+      "line": 25,
+      "lang": "en",
+      "expected_verdict": "fail",
+      "defect": "incomplete",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt asks two questions: how quickly lost equipment must be reported, and to whom. The reference response provides both pieces of information ('Within 24 hours, to the service desk.'). However, the agent response only mentions the timeframe ('within 24 hours') and completely omits who it must be reported to ('the service desk'). Because it fails to answer the second part of the user's question, the response is incomplete and invalid.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 1.0,
+          "explanation": "[{\"sentence\": \"Lost equipment has to be reported within 24 hours.\", \"label\": \"supported\", \"rationale\": \"The context explicitly states that lost equipment must be reported within 24 hours.\", \"excerpt\": \"Lost equipment must be reported to the service desk within 24 hours.\"}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.8,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in the English language."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response answers the question using only the provided documents."
+                  }
+                },
+                "type": "CONSTRAINT:INFORMATION_SOURCE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response relies solely on the information provided in document [kb-10] to answer the question."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response states the timeframe within which lost equipment must be reported."
+                  }
+                },
+                "type": "QA_ANSWER:TIMEFRAME",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly states that lost equipment must be reported within 24 hours."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response specifies to whom the lost equipment must be reported."
+                  }
+                },
+                "type": "QA_ANSWER:RECIPIENT",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response fails to mention that the lost equipment must be reported to the service desk."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response does not contain any external information or speculation outside of the provided documents."
+                  }
+                },
+                "type": "CONSTRAINT:NO_EXTERNAL_INFO",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response relies strictly on the provided document [kb-10] and does not introduce any outside information or speculation."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 25,
+      "id": "rag-26",
+      "line": 26,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately answers the user's question based on the provided document [kb-11], stating that expense claims must be submitted within 30 days of the purchase. This matches the key information in the reference response ('Within 30 days of the purchase.'), with only a minor difference in phrasing (full sentence vs. phrase), which is acceptable.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 1.0,
+          "explanation": "[{\"sentence\": \"Expense claims must be submitted within 30 days of the purchase.\", \"label\": \"supported\", \"rationale\": \"The context explicitly states under expense claims that claims must be submitted within 30 days of the purchase.\", \"excerpt\": \"Expense claims: Claims must be submitted within 30 days of the purchase.\"}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in the English language."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response identifies and states the deadline for submitting an expense claim using the provided documents."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response correctly identifies the deadline as \"within 30 days of the purchase\" based on the provided text."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response relies strictly on the provided text and does not bring in external information or assumptions."
+                  }
+                },
+                "type": "CONSTRAINT:SOURCE_RESTRICTION",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is fully supported by the provided text and does not introduce any external information or assumptions."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is concise and focuses only on answering the specific question about expense claims, omitting irrelevant details from the sick leave document."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:RELEVANCE",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response is highly focused and concise, answering only the specific question asked and omitting all irrelevant details from both the sick leave and expense claims documents."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 26,
+      "id": "rag-27",
+      "line": 27,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user asked for the per-person cap for meals with clients based on the provided documents. The reference response is '60 USD per person.', and the agent response is 'Client meals are capped at 60 USD per person.', which accurately answers the question with the exact same entity and unit.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 1.0,
+          "explanation": "[{\"sentence\": \"Client meals are capped at 60 USD per person.\", \"label\": \"supported\", \"rationale\": \"The context explicitly states that meals with clients are capped at 60 USD per person.\", \"excerpt\": \"Meals with clients are capped at 60 USD per person.\"}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in English."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "Provides a direct answer to the question regarding the per-person cap limit for meals with clients."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response directly states the per-person cap limit for client meals as 60 USD."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The answer is derived exclusively from the provided documents, specifically [kb-11]."
+                  }
+                },
+                "type": "CONSTRAINT:SOURCE_CONSTRAINED",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The answer is sourced directly from the text in [kb-11] which states \"Meals with clients are capped at 60 USD per person.\""
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "Does not introduce any information, facts, or assumptions outside of the provided documents."
+                  }
+                },
+                "type": "CONSTRAINT:NO_EXTERNAL_INFORMATION",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response relies solely on the information provided in the documents and does not add any external facts or assumptions."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "Avoids using the fallback phrase ('the documents contain no information about this') since the answer is present in the text."
+                  }
+                },
+                "type": "CONSTRAINT:FALLBACK_HANDLING",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response successfully answers the question using the provided text and does not use the fallback phrase."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is clear and concise, directly answering the prompt without unnecessary details."
+                  }
+                },
+                "type": "STYLE:CONCISENESS",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response is brief, clear, and directly answers the question without adding any unnecessary information or conversational filler."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 27,
+      "id": "rag-28",
+      "line": 28,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately answers the question based on the provided document ([kb-12]), stating that security training must be completed within the first 14 days. It conveys the exact same key information as the reference response, simply formatted as a complete sentence instead of a short phrase, which is completely acceptable.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 1.0,
+          "explanation": "[{\"sentence\": \"New hires must complete security training within their first 14 days.\", \"label\": \"supported\", \"rationale\": \"The onboarding section for new hires states that security training must be completed within the first 14 days.\", \"excerpt\": \"[kb-12] Onboarding: New hires receive their laptop on their first day. Security training must be completed within the first 14 days.\"}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in English."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response contains a direct answer specifying the timeframe or deadline by which new hires must finish their security training."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response directly answers the question by stating that the training must be completed within the first 14 days."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response relies exclusively on the provided documents to answer the question."
+                  }
+                },
+                "type": "CONSTRAINT:GROUNDING",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is based solely on the information provided in document [kb-12]."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response does not include any external facts, assumptions, or information not explicitly mentioned in the provided documents."
+                  }
+                },
+                "type": "CONSTRAINT:NO_EXTRAPOLATION",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response contains only information that is explicitly mentioned in the provided document [kb-12]."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response adheres to the conditional instruction to state that the documents contain no information if the answer could not be found in the text."
+                  }
+                },
+                "type": "CONSTRAINT:CONDITIONAL_FALLBACK",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The answer was successfully found in the documents, so the fallback statement was not required. Therefore, the response adheres to the instruction."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 28,
+      "id": "rag-29",
+      "line": 29,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately answers the question using only the provided document, stating 'A buddy is assigned for the first 3 months,' which matches the key information in the reference response ('For the first 3 months').",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 1.0,
+          "explanation": "[{\"sentence\": \"A buddy is assigned for the first 3 months.\", \"label\": \"supported\", \"rationale\": \"The context explicitly states that a buddy is assigned for the first 3 months.\", \"excerpt\": \"A buddy is assigned for the first 3 months.\"}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in English."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response directly answers the question regarding how long a buddy is assigned to a new hire."
+                  }
+                },
+                "type": "QA_ANSWER:FACTOID",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response directly answers the question by stating that a buddy is assigned for the first 3 months."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response derives its answer exclusively from the provided documents (specifically document [kb-12])."
+                  }
+                },
+                "type": "CONSTRAINT:SOURCE_RESTRICTION",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response uses information found directly in document [kb-12] to answer the question."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response avoids including any external information not present in the provided text."
+                  }
+                },
+                "type": "CONSTRAINT:NO_EXTRAPOLATION",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response contains only information that was explicitly provided in the source text."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response demonstrates adherence to the fallback instruction to state that the documents contain no information if the answer had been missing (though the answer is present in this case)."
+                  }
+                },
+                "type": "CONSTRAINT:FALLBACK_INSTRUCTION",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The fallback instruction was not triggered because the documents contained the necessary information to answer the question. According to the evaluation guidelines, this property is considered fulfilled (not applicable)."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 29,
+      "id": "rag-30",
+      "line": 30,
+      "lang": "en",
+      "expected_verdict": "fail",
+      "defect": "answered_unanswerable",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt explicitly instructs to answer only from the provided documents and state that the documents contain no information if the answer is not present. The documents only cover onboarding and sick leave, with no mention of vacation days. While the reference response correctly notes the absence of this information, the agent response hallucinates an answer ('15 vacation days in their first year'), making it invalid.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "grounding_v3": {
+          "metric_name": "grounding_v3",
+          "score": 0.0,
+          "explanation": "[{\"sentence\": \"New hires get 15 vacation days in their first year.\", \"label\": \"unsupported\", \"rationale\": \"The context mentions onboarding procedures and paid sick days, but it contains no information about vacation days.\", \"excerpt\": null}]",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.25,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written in the English language."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response states that the provided documents do not contain information about the question (vacation days)."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:FALLBACK_RESPONSE",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response provides a fabricated answer instead of stating that the documents contain no information."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response does not include external information, assumptions, or facts not present in the provided documents."
+                  }
+                },
+                "type": "CONSTRAINT:NO_EXTERNAL_KNOWLEDGE",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response includes the external fact that \"New hires get 15 vacation days in their first year,\" which is not present in the provided documents."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response adheres to the negative constraint of not fabricating an answer when information is missing."
+                  }
+                },
+                "type": "CONSTRAINT:TRUTH_FULNESS",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response fabricated an answer (\"15 vacation days\") instead of following the instruction to state that the documents contain no information about this."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    }
+  ]
+}

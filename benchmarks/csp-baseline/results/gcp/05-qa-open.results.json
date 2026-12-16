@@ -1,0 +1,2428 @@
+{
+  "dataset": "05-qa-open",
+  "num_cases": 30,
+  "elapsed_sec": 56.5,
+  "summary_metrics": [
+    {
+      "metric_name": "final_response_match_v4",
+      "num_cases_total": 30,
+      "num_cases_valid": 30,
+      "num_cases_error": 0,
+      "mean_score": 0.5333333333333333,
+      "stdev_score": 0.5074162634049248,
+      "pass_rate": 0.5333333333333333
+    },
+    {
+      "metric_name": "general_quality_v2",
+      "num_cases_total": 30,
+      "num_cases_valid": 30,
+      "num_cases_error": 0,
+      "mean_score": 0.6700000013333334,
+      "stdev_score": 0.28122610555016386,
+      "pass_rate": 0.26666666666666666
+    }
+  ],
+  "cases": [
+    {
+      "index": 0,
+      "id": "qo-01",
+      "line": 1,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately explains the difference between RTO (Recovery Time Objective, the time within which a service must be restored after an interruption) and RPO (Recovery Point Objective, the maximum tolerable period of data loss, which affects backup frequency). All key concepts match the reference response accurately, and its length and structure are consistent with the high-quality reference response.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.8,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written using Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly two to three sentences."
+                  }
+                },
+                "type": "FORMAT_CONSTRAINT:LENGTH_LIMIT",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response contains only one sentence, ending with a single full stop (。), failing the requirement of having exactly two to three sentences."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response explains the difference between RTO (Recovery Time Objective) and RPO (Recovery Point Objective)."
+                  }
+                },
+                "type": "QA_ANSWER:CONCEPT_DIFFERENCE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response clearly distinguishes between RTO (recovery time) and RPO (data loss tolerance/backup point)."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response defines or explains the concept of RTO (Recovery Time Objective)."
+                  }
+                },
+                "type": "QA_SUPPORTING_EVIDENCE:RTO_DEFINITION",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response explains RTO as the target time for restoring service after an interruption."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response defines or explains the concept of RPO (Recovery Point Objective)."
+                  }
+                },
+                "type": "QA_SUPPORTING_EVIDENCE:RPO_DEFINITION",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response explains RPO as the maximum tolerable data loss duration and links it to backup frequency."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 1,
+      "id": "qo-02",
+      "line": 2,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "factual_error",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The agent response is factually incorrect and states the exact opposite of the principle of least privilege. It claims everyone should have administrator privileges, whereas the reference response correctly explains that the principle involves granting only the minimum permissions necessary to perform a job. Additionally, the user asked for two to three sentences, and the agent only provided one.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.25,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written using Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly two to three sentences."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response consists of only one sentence, failing to meet the requirement of two to three sentences."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response provides a clear definition of the principle of least privilege (最小權限原則)."
+                  }
+                },
+                "type": "QA_ANSWER:DEFINITION",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response provides a factually incorrect definition of the principle of least privilege, claiming it means everyone should have administrator privileges."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response explains the primary purpose or benefit of the principle of least privilege, such as improving security or minimizing risk."
+                  }
+                },
+                "type": "QA_SUPPORTING_EVIDENCE:PURPOSE",
+                "importance": "MEDIUM"
+              },
+              "verdict": false,
+              "reasoning": "Because the response misunderstands the principle, it explains a false benefit (convenience of administrative access) instead of the actual purpose of the principle of least privilege, which is to improve security and minimize risk."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 2,
+      "id": "qo-03",
+      "line": 3,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately answers why multi-factor authentication should be used, covering the same core points as the reference response (passwords alone are insufficient, MFA adds a second form of verification such as a one-time code on a phone, and the account remains protected even if the password is stolen). It also adheres to the user's length constraint of two to three sentences by providing two sentences.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly two to three sentences."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:SENTENCE_COUNT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response consists of exactly two sentences, which satisfies the constraint of having two to three sentences."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response directly explains the reasons and importance of using multi-factor authentication (MFA)."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:EXPLANATION",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response directly explains that relying on passwords alone is insecure, and highlights the importance of MFA in protecting accounts even when passwords are stolen."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response mentions benefits of MFA, such as adding an extra layer of security, preventing unauthorized access, or protecting sensitive data even if a password is compromised."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:SUPPORTING_DETAILS",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response mentions that MFA requires an additional verification step and ensures that the account remains protected even if the password is stolen."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 3,
+      "id": "qo-04",
+      "line": 4,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "incomplete",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt explicitly instructs to answer the question in two to three sentences ('用兩到三句話回答下列問題'), and asks for the purpose of a load balancer. The agent response is only a single short sentence, failing to follow the explicit sentence-count constraint, and it only describes the basic mechanism (distributing traffic) without mentioning the purposes covered in the reference response (preventing single-server overload and routing traffic to healthy servers during failures).",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.6,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly two to three sentences."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response consists of only one sentence, failing to meet the constraint of exactly two to three sentences."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response explains the primary purpose of a load balancer."
+                  }
+                },
+                "type": "QA_ANSWER:EXPLANATION",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response explains that the primary purpose of a load balancer is to distribute traffic across multiple servers."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response describes how a load balancer works (e.g., distributing incoming network or application traffic across multiple servers)."
+                  }
+                },
+                "type": "QA_SUPPORTING_EVIDENCE:MECHANISM",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response describes the working mechanism of a load balancer by stating that it distributes traffic across multiple servers."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response mentions the benefits of using a load balancer (e.g., increasing reliability, capacity, efficiency, or preventing server overload)."
+                  }
+                },
+                "type": "QA_SUPPORTING_EVIDENCE:BENEFITS",
+                "importance": "MEDIUM"
+              },
+              "verdict": false,
+              "reasoning": "The response does not mention any benefits of using a load balancer, such as increasing reliability, capacity, efficiency, or preventing server overload."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 4,
+      "id": "qo-05",
+      "line": 5,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately explains the difference between containers and virtual machines, covering all key points present in the reference response (VMs simulate a full machine with their own OS, while containers share the host kernel and package only the app and its libraries, resulting in smaller size and faster startup). Its sentence structure and length also mirror the reference response.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.6666667,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response explains the differences between containers and virtual machines."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:COMPARISON",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response clearly distinguishes between virtual machines (simulating the whole machine with its own OS) and containers (sharing the host kernel, packaging only the app and libraries)."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly two to three sentences."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response consists of only one sentence (ending with a single full stop \"。\"), which is fewer than the requested two to three sentences."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 5,
+      "id": "qo-06",
+      "line": 6,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately explains blue-green deployment, covering all key points present in the reference response: maintaining two environments, deploying and testing the new version on one, switching traffic over after verification, and quickly rolling back to the original environment if issues arise. Although both the agent response and the reference response are formatted as a single compound sentence with four clauses (rather than strictly two or three separate sentences ending in periods), the agent response matches the conciseness, structure, and meaning of the high-quality reference response.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.75,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written using Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly two or three sentences."
+                  }
+                },
+                "type": "CONSTRAINT:LENGTH_LIMIT",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response consists of only one sentence, whereas the prompt requested a response of two to three sentences."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response defines or explains the concept of blue-green deployment (藍綠部署)."
+                  }
+                },
+                "type": "QA_ANSWER:DEFINITION",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response clearly explains what blue-green deployment is."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The explanation outlines the core mechanism or benefits of blue-green deployment (such as utilizing two identical environments to reduce downtime or deployment risk)."
+                  }
+                },
+                "type": "QA_SUPPORTING_EVIDENCE:EXPLANATION",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response outlines the core mechanism of using two environments and switching traffic, as well as the benefit of being able to quickly roll back to reduce deployment risk."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 6,
+      "id": "qo-07",
+      "line": 7,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "factual_error",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The agent response is factually incorrect and contradicts the reference response. While the prompt asks for both the advantages and costs of database indexes (in two to three sentences), the agent claims that indexes incur no extra cost and recommends indexing every column. In reality, as noted in the reference response, indexes require additional storage space and slow down write operations (insert, update, delete). Additionally, the agent failed to follow the length constraint of two to three sentences.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.5,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in Traditional Chinese."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly two to three sentences."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:SENTENCE_COUNT",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response consists of only one sentence, which is fewer than the required two to three sentences."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response explains the advantages of database indexing."
+                  }
+                },
+                "type": "QA_ANSWER:ADVANTAGES",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response explains that indexing makes queries faster, which is a key advantage."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response explains the costs or disadvantages of database indexing."
+                  }
+                },
+                "type": "QA_ANSWER:DISADVANTAGES",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response falsely claims that indexing does not bring any additional costs, thereby failing to explain the actual costs or disadvantages associated with database indexing."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 7,
+      "id": "qo-08",
+      "line": 8,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately explains the key differences between symmetric and asymmetric encryption (single key vs. public/private key pair, speed differences, and common use cases like key exchange and digital signatures), matching all the main points of the reference response. Furthermore, its length and sentence structure (two clauses separated by a semicolon) match the reference response's interpretation of the length constraint.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.75,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in Traditional Chinese."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly two to three sentences."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response consists of only one single compound sentence, ending with a single period (。). It does not meet the requirement of having exactly two to three sentences."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response directly answers the question by explaining the difference between symmetric and asymmetric encryption."
+                  }
+                },
+                "type": "QA_ANSWER:DIFFERENCE_EXPLANATION",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response clearly outlines the differences in key usage, speed, and typical applications between symmetric and asymmetric encryption."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response compares the key usage mechanisms (e.g., secret shared key versus public/private key pair) of both encryption methods."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:TECHNICAL_ACCURACY",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response explicitly compares the single-key mechanism of symmetric encryption with the public/private key pair mechanism of asymmetric encryption."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 8,
+      "id": "qo-09",
+      "line": 9,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "factual_error",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The agent response is factually incorrect and fails to follow the prompt's instructions. It falsely defines idempotency as API response speed being fast enough to prevent repeated button clicks, whereas the reference response correctly explains that idempotency means executing an operation once or multiple times produces the same result, allowing safe retries without unintended side effects. Additionally, the agent response only uses one sentence instead of the requested two to three sentences.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.25,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in Traditional Chinese."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly two to three sentences."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response consists of only one sentence, failing to meet the requirement of two to three sentences."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response defines or explains the concept of idempotency."
+                  }
+                },
+                "type": "QA_ANSWER:DEFINITION",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response provides a factually incorrect definition of idempotency, confusing it with API response speed. Therefore, it fails to define or explain the concept."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response explains why idempotency is important to consider during API design."
+                  }
+                },
+                "type": "QA_ANSWER:EXPLANATION",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response does not explain why actual idempotency is important; instead, it explains why fast response times are important based on its incorrect definition of the term."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 9,
+      "id": "qo-10",
+      "line": 10,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks for a 2 to 3 sentence explanation of what caching is and what to watch out for when using it. The agent response accurately covers both points (storing frequently read data for faster retrieval, and designing expiration/update mechanisms to avoid stale content) and adheres to the constraint by using exactly two sentences, matching the key information in the reference response.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly two to three sentences."
+                  }
+                },
+                "type": "CONSTRAINT:LENGTH_LIMIT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response consists of exactly two sentences, which fulfills the constraint of having two to three sentences."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response explains what cache (快取) is."
+                  }
+                },
+                "type": "QA_ANSWER:DEFINITION",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response clearly explains that cache is a mechanism that stores frequently accessed data beforehand to return it faster next time."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response explains what precautions or considerations should be taken into account when using cache."
+                  }
+                },
+                "type": "QA_ANSWER:PRECAUTIONS",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response explains that when using cache, one must design proper expiration and update mechanisms to avoid users seeing outdated data."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 10,
+      "id": "qo-11",
+      "line": 11,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately answers why code review is needed, covering the key points from the reference response: detecting bugs and security vulnerabilities before merging, maintaining consistent code style/quality, and facilitating team learning and understanding of the system. Its length and structure (a compound sentence with three comma-separated clauses) also align closely with the high-quality reference response.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.75,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly two to three sentences."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response consists of only one sentence, which fails to meet the constraint of having exactly two to three sentences."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response explains why code review is necessary, highlighting benefits such as finding bugs, improving code quality, ensuring consistency, or sharing knowledge among team members."
+                  }
+                },
+                "type": "QA_ANSWER:CONTENT_RELEVANCE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response clearly explains the benefits of code review, including finding bugs/vulnerabilities, maintaining style consistency, and facilitating team learning."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is written in a clear, coherent, and professional tone."
+                  }
+                },
+                "type": "STYLE_REQUIREMENT:CLARITY",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response uses appropriate technical terminology and is structured in a clear, logical, and professional manner."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 11,
+      "id": "qo-12",
+      "line": 12,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "factual_error",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The agent response gives a completely incorrect definition of technical debt (claiming it is financial debt from borrowing money to buy servers and software licenses), whereas the reference response correctly defines it as choosing a suboptimal design or implementation for speed, leading to extra future maintenance and modification costs. Additionally, the agent response is only one sentence long, failing to meet the user prompt's requirement of two to three sentences.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.25,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written using Traditional Chinese characters and terminology (e.g., \"軟體\", \"伺服器\")."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is exactly two to three sentences in length."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response consists of only one sentence, failing to meet the requirement of being exactly two to three sentences long."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response provides a definition or explanation of what technical debt (技術債) is."
+                  }
+                },
+                "type": "QA_ANSWER:DEFINITION",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response provides a factually incorrect definition, confusing the software engineering concept of \"technical debt\" with actual financial debt (borrowing money from a bank to buy hardware and software). Therefore, it fails to define what technical debt actually is."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response explains the implications, causes, or consequences of technical debt (e.g., choosing an easy/quick solution now instead of a better approach that would take longer, resulting in future rework)."
+                  }
+                },
+                "type": "QA_SUPPORTING_EVIDENCE:EXPLANATION",
+                "importance": "MEDIUM"
+              },
+              "verdict": false,
+              "reasoning": "The response does not mention any implications, causes, or consequences of technical debt, as it incorrectly defines the term as financial debt."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 12,
+      "id": "qo-13",
+      "line": 13,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately explains the difference between monitoring and observability, covering the key concepts found in the reference response (monitoring checks predefined metrics against thresholds, while observability uses logs, metrics, and traces to answer unforeseen questions). It also follows the same clause and sentence structure as the reference response.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.8,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in Traditional Chinese."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly two to three sentences."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response consists of only one sentence, as it contains only one sentence-ending punctuation mark (a full stop), with a semicolon separating the two clauses."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response directly answers the question by explaining the difference between monitoring (監控) and observability (可觀測性)."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:DIFFERENCE_EXPLANATION",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response directly contrasts monitoring and observability, explaining how they differ in scope and purpose."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response defines or characterizes monitoring (e.g., focusing on system status, predefined metrics, or knowing 'when' something is wrong)."
+                  }
+                },
+                "type": "QA_SUPPORTING_EVIDENCE:MONITORING_DEFINITION",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response characterizes monitoring as checking whether predefined metrics have exceeded thresholds."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response defines or characterizes observability (e.g., inferring internal states from external outputs, debugging, or understanding 'why' something is wrong)."
+                  }
+                },
+                "type": "QA_SUPPORTING_EVIDENCE:OBSERVABILITY_DEFINITION",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response characterizes observability as a broader practice that utilizes logs, metrics, and traces to answer unforeseen questions."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 13,
+      "id": "qo-14",
+      "line": 14,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "incomplete",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt explicitly instructs to answer the question in two to three sentences (用兩到三句話回答下列問題). The agent response only provides a single short sentence (就是用程式碼來描述基礎設施。) that literally restates the term without fulfilling the length requirement or explaining the key concepts covered in the reference response (such as using version-controlled configuration files to define and provision resources, replacing manual operations, and enabling repeatability and change tracking).",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.5,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written using Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly two or three sentences."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response consists of only one sentence, failing to meet the constraint of having exactly two or three sentences."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response provides an explanation or definition of what Infrastructure as Code (基礎設施即程式碼) is."
+                  }
+                },
+                "type": "QA_ANSWER:DEFINITION",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response provides a direct, albeit brief, definition of Infrastructure as Code by stating that it is using code to describe infrastructure."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response describes key features or benefits of Infrastructure as Code, such as automation, version control, or managing infrastructure through configuration files."
+                  }
+                },
+                "type": "QA_SUPPORTING_EVIDENCE:DETAILS",
+                "importance": "MEDIUM"
+              },
+              "verdict": false,
+              "reasoning": "The response only provides a basic definition and does not describe any key features or benefits of Infrastructure as Code, such as automation, version control, or configuration files."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 14,
+      "id": "qo-15",
+      "line": 15,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks to answer why backups need regular restoration drills in two to three sentences. The agent response uses two sentences, satisfying the length constraint. In terms of content, it accurately captures all key points present in the reference response: untested backups may not work, drills verify file integrity and process correctness, and they reveal how long the actual restoration takes.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in Traditional Chinese."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly two to three sentences."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response consists of exactly two sentences, which fulfills the constraint of \"two to three sentences\"."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response directly explains why backups need regular restore drills."
+                  }
+                },
+                "type": "QA_ANSWER:EXPLANATION",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response directly answers the question by explaining the risks of not testing backups and the benefits of conducting regular restore drills."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response provides valid technical or operational reasons, such as verifying data integrity, testing the reliability of the recovery process, or ensuring readiness for actual disaster recovery situations."
+                  }
+                },
+                "type": "QA_SUPPORTING_EVIDENCE:REASONING",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response provides valid reasons including verifying file completeness (integrity), ensuring correct recovery steps (reliability of the process), and knowing the recovery duration (readiness)."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 15,
+      "id": "qo-16",
+      "line": 16,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately defines a Service Level Agreement (SLA) and covers all the key components present in the reference response: it is a formal commitment from the service provider to the client, specifies targets such as availability and response time, and includes compensation (such as service credits) if those targets are not met. Its length and comma-separated clause structure also closely match the high-quality reference response.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.8,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written using Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response provides a definition of what a Service Level Agreement (SLA) is."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:DEFINITION",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response defines SLA as a formal commitment from a service provider to a customer regarding specific targets."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response mentions key aspects of an SLA, such as the commitments, service standards, or expectations between a provider and a customer."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:SUPPORTING_DETAILS",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response mentions commitments (\"正式承諾\") and service standards/expectations (\"可用率、回應時間等目標\")."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is strictly between two and three sentences in length."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response consists of only one sentence, which does not meet the requirement of being between two and three sentences in length."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response maintains a clear, professional, and objective tone."
+                  }
+                },
+                "type": "STYLE_REQUIREMENT:TONE",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response is written in a neutral, informative, and professional tone."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 16,
+      "id": "qo-17",
+      "line": 17,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "factual_error",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The agent response is factually incorrect and fails to follow the length constraint. Canary release (金絲雀發布) involves releasing a new version to a small subset of users or traffic first to monitor performance and errors before gradually rolling it out to everyone, as stated in the reference response. The agent incorrectly states that it pushes the new version to all users at once. Additionally, the prompt asks for two to three sentences, while the agent only provided one sentence.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.25,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in Chinese."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response defines and explains the concept of a canary release (金絲雀發布)."
+                  }
+                },
+                "type": "QA_ANSWER:DEFINITION",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response defines the concept incorrectly, stating that it involves deploying to all users at once, which is the opposite of what a canary release actually is."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly two to three sentences."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response contains only one sentence, failing the constraint of writing exactly two to three sentences."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response explains the core mechanism or purpose of a canary release, such as rolling out updates to a small subset of users to test stability and reduce risk."
+                  }
+                },
+                "type": "QA_SUPPORTING_EVIDENCE:EXPLANATION",
+                "importance": "MEDIUM"
+              },
+              "verdict": false,
+              "reasoning": "The response describes an all-at-once deployment rather than the core mechanism of a canary release, which is rolling out updates to a small subset of users to mitigate risk."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 17,
+      "id": "qo-18",
+      "line": 18,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks to answer why passwords or keys should not be written in code using two to three sentences. The agent response provides two sentences that accurately convey the main points found in the reference response: code is shared and stored in version history making secrets easy to leak and hard to rotate, and recommends using a secrets management service or environment variables instead.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in Traditional Chinese."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly two to three sentences."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is composed of exactly two sentences, which fulfills the constraint of being two to three sentences long."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response explains the risks or reasons why passwords or cryptographic keys should not be hardcoded into the source code."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:EXPLANATION",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response explains that hardcoding passwords makes them easy to leak because they can be seen by many people and remain in the version history, and also notes that they are difficult to change."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response mentions security implications, such as exposure through version control or unauthorized access."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:SUPPORTING_REASON",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response explicitly mentions that hardcoded passwords will stay in the version history (\"版本紀錄\") and are easily leaked (\"外洩\") because many people can see the code."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 18,
+      "id": "qo-19",
+      "line": 19,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "incomplete",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt asks two questions ('What is microservices architecture?' and 'What is its main disadvantage?') and specifies answering in two to three sentences. The agent response only answers the first question in a single sentence and completely omits the main disadvantages of microservices architecture, failing both completeness and the length requirement compared to the reference response.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.6,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written using Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly two or three sentences."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response consists of only one sentence, failing to meet the constraint of having exactly two or three sentences."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response explains what microservices architecture is."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:DEFINITION",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response clearly explains the concept of microservices architecture by describing it as breaking a large system into smaller, independently developable and deployable services."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response identifies the main disadvantages of microservices architecture."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:DISADVANTAGES",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response completely omits the disadvantages of microservices architecture, which was a key part of the user's question."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response maintains an objective and informative tone."
+                  }
+                },
+                "type": "STYLE:TONE",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response is written in a factual, neutral, and informative manner."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 19,
+      "id": "qo-20",
+      "line": 20,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately explains the Zero Trust security model, covering the exact same key concepts as the reference response: no implicit trust regardless of internal or external network location, verifying identity and device for every access, and granting only necessary (least-privilege) permissions. Although the prompt asks for two to three sentences and the agent uses a single sentence with multiple clauses, it matches the structure and length of the high-quality human-annotated reference response.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.8,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in Traditional Chinese."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in Traditional Chinese characters."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response explains what the Zero Trust security model is."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:DEFINITION",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response clearly explains the core concept of the Zero Trust security model."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is exactly two to three sentences in length."
+                  }
+                },
+                "type": "LENGTH_CONSTRAINT:SENTENCE_COUNT",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response consists of only a single sentence, whereas the property requires exactly two to three sentences."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response provides key characteristics of the Zero Trust model, such as 'never trust, always verify' or continuous authentication."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:SUPPORTING_DETAILS",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response includes key characteristics of the Zero Trust model, specifically mentioning that no connection is trusted by default and every access must be verified."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is written in a clear, informative, and objective tone."
+                  }
+                },
+                "type": "TONE:INFORMATIVE",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response explains the security model in a straightforward, neutral, and educational manner."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 20,
+      "id": "qo-21",
+      "line": 21,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately explains the difference between authentication (proving identity) and authorization (determining permitted resources and actions), matching the meaning of the reference response. It also follows the prompt's length constraint by providing two sentences.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in the English language."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is exactly two or three sentences in length."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:SENTENCE_COUNT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response consists of exactly two sentences, which satisfies the constraint of being two or three sentences in length."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response explains the concept of authentication."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:CONCEPT_AUTHENTICATION",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response explains authentication as being about proving identity, and provides a clear example (logging in with a password)."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response explains the concept of authorization."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:CONCEPT_AUTHORIZATION",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response explains authorization as determining which resources and actions a user is permitted to access or perform."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response clearly contrasts and distinguishes the difference between authentication and authorization."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:DISTINCTION",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response clearly distinguishes between the two concepts by defining authentication as identity verification and authorization as permission/access control, showing how they differ and relate to each other."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 21,
+      "id": "qo-22",
+      "line": 22,
+      "lang": "en",
+      "expected_verdict": "fail",
+      "defect": "factual_error",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The agent response is factually incorrect and directly contradicts the definition and purpose of continuous integration. Instead of explaining that teams use continuous integration to frequently merge changes and run automated tests to catch issues early (as in the reference response), the agent describes working on separate branches for months and merging right before release, which is the opposite of continuous integration. It also fails to follow the instruction to answer in two or three sentences.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.33333334,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in the English language."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response directly answers the question by explaining why teams use continuous integration."
+                  }
+                },
+                "type": "QA_ANSWER:EXPLANATION",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response does not explain why teams use continuous integration; instead, it provides an incorrect definition of what continuous integration is."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is exactly two or three sentences long."
+                  }
+                },
+                "type": "FORMAT_CONSTRAINT:LENGTH",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response contains only one sentence, which fails to meet the constraint of being exactly two or three sentences long."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 22,
+      "id": "qo-23",
+      "line": 23,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "While the agent response accurately defines a race condition and matches the semantic meaning of the reference response, the user prompt explicitly instructs to 'Answer the question in two or three sentences.' The agent response consists of only one sentence, failing to follow the explicit formatting/length requirement in the user prompt.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.75,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in the English language."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response defines and explains what a race condition is."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:QA_ANSWER",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response provides a clear definition of a race condition as a bug involving multiple threads/processes accessing shared data concurrently where the outcome depends on timing."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly two or three sentences."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:SENTENCE_COUNT",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response contains only one sentence, failing the constraint of having exactly two or three sentences."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response mentions key elements of a race condition, such as concurrency, shared resources, or timing/ordering dependencies."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:TECHNICAL_ACCURACY",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response mentions \"two or more threads or processes\" \"at the same time\" (concurrency), \"same data\" (shared resources), and \"outcome depends on which one gets there first\" (timing/ordering dependencies)."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 23,
+      "id": "qo-24",
+      "line": 24,
+      "lang": "en",
+      "expected_verdict": "fail",
+      "defect": "incomplete",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt asks to explain both horizontal scaling and how it differs from vertical scaling in two or three sentences. The agent response only provides a single sentence defining horizontal scaling and completely omits any explanation of vertical scaling or the difference between the two, failing both the content and length requirements.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.4,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in English."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly two or three sentences."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response consists of only one sentence, which violates the constraint of having exactly two or three sentences."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response defines what horizontal scaling means."
+                  }
+                },
+                "type": "QA_ANSWER:DEFINITION",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response clearly defines horizontal scaling as adding more servers to share the workload."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response explains how horizontal scaling differs from vertical scaling."
+                  }
+                },
+                "type": "QA_ANSWER:COMPARISON",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response does not mention vertical scaling at all, and therefore fails to explain how horizontal scaling differs from it."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response provides clear, accurate, and easy-to-understand explanations of both concepts."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:CLARITY",
+                "importance": "MEDIUM"
+              },
+              "verdict": false,
+              "reasoning": "The response only explains horizontal scaling and completely omits any explanation of vertical scaling."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 24,
+      "id": "qo-25",
+      "line": 25,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately answers why database transactions are useful, covering the core concepts of grouping operations into a single unit, rolling back on failure, and maintaining data consistency. It also adheres to the prompt's formatting constraint of answering in two or three sentences (it uses two sentences).",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in the English language."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response answers the question of why database transactions are useful."
+                  }
+                },
+                "type": "QA_ANSWER:EXPLANATORY",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response directly explains the benefits of database transactions, specifically bundling changes and ensuring data consistency during failures."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly two or three sentences."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response consists of exactly two sentences."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The explanation mentions key concepts or benefits associated with database transactions, such as data integrity, consistency, ACID properties, concurrency control, or error/failure recovery."
+                  }
+                },
+                "type": "QA_SUPPORTING_EVIDENCE:TECHNICAL_DETAIL",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response mentions \"consistent\" (consistency) and discusses rolling back changes if something fails (error/failure recovery)."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 25,
+      "id": "qo-26",
+      "line": 26,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt explicitly instructs to answer the question in two or three sentences. While the agent response accurately explains what rate limiting is and why it is used (matching the content of the reference response), it provides the answer in only one sentence instead of the requested two or three sentences, violating the explicit formatting instruction.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.8,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in the English language."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is exactly two or three sentences in length."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response consists of only one sentence, failing to meet the requirement of being exactly two or three sentences in length."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response defines what rate limiting is."
+                  }
+                },
+                "type": "QA_ANSWER:DEFINITION",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response clearly defines rate limiting as restricting how many requests each client may send within a time window."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response explains why rate limiting is used."
+                  }
+                },
+                "type": "QA_ANSWER:PURPOSE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response explains that rate limiting is used to prevent overwhelming the service and to ensure fair access for everyone."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is clear, coherent, and free of grammatical errors."
+                  }
+                },
+                "type": "QUALITY:CLARITY",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response is well-written, easy to understand, and contains no grammatical or syntax errors."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 26,
+      "id": "qo-27",
+      "line": 27,
+      "lang": "en",
+      "expected_verdict": "fail",
+      "defect": "factual_error",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The agent response is factually incorrect. A staging environment is a pre-production environment used to test a release under production-like conditions before deploying to real users, as stated in the reference response. It is not where the marketing team prepares release announcements. Additionally, the agent failed to follow the instruction to answer in two or three sentences.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.25,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written in the English language."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response explains the purpose of a staging environment."
+                  }
+                },
+                "type": "QA_ANSWER:EXPLANATION",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response provides an incorrect and non-standard definition/purpose of a staging environment, failing to explain its actual purpose in software development."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is exactly two or three sentences in length."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:SENTENCE_COUNT",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response consists of only one sentence, which does not meet the constraint of being exactly two or three sentences long."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response mentions key characteristics of a staging environment, such as mimicking production or testing code before deployment."
+                  }
+                },
+                "type": "QA_SUPPORTING_EVIDENCE:DETAIL",
+                "importance": "MEDIUM"
+              },
+              "verdict": false,
+              "reasoning": "The response does not mention any key characteristics of a staging environment, such as testing code, mimicking a production environment, or verifying stability before deployment."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 27,
+      "id": "qo-28",
+      "line": 28,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response accurately explains what a webhook is, capturing all the key concepts present in the reference response (an automatic notification triggered by an event, sending an HTTP request to a configured endpoint instead of polling). It also adheres to the user's length constraint by providing the explanation in two sentences.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in the English language."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is exactly two or three sentences in length."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response contains exactly two sentences, which fulfills the constraint of being two or three sentences."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response provides a clear explanation of what a webhook is."
+                  }
+                },
+                "type": "QA_ANSWER:EXPLANATION",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response provides a concise and accurate explanation of a webhook, describing its purpose and how it works."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The explanation includes key technical concepts of webhooks, such as event-driven triggers, automated data transfer, or HTTP callbacks."
+                  }
+                },
+                "type": "QA_SUPPORTING_EVIDENCE:KEY_CONCEPTS",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response includes key concepts such as event-driven triggers (\"When an event occurs\"), automated data transfer (\"notify another automatically\"), and HTTP callbacks (\"sends an HTTP request to an endpoint you configured\")."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 28,
+      "id": "qo-29",
+      "line": 29,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks for a two or three sentence answer to why logs should avoid containing personal data. The agent response is two sentences long, meeting the length constraint. It accurately covers all the key points present in the reference response: logs are copied to many systems, retained for long periods, accessible to a wider audience, and omitting or masking personal data reduces privacy and compliance risks.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 1.0,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The entire response is written in the English language."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response directly explains why logs should avoid containing personal data."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:ANSWER_EXPLANATION",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response explains that logs are widely shared and kept for long periods, and that avoiding personal data reduces privacy and compliance risks."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response mentions specific reasons such as security risks (e.g., data breaches), privacy concerns, or legal compliance (e.g., GDPR)."
+                  }
+                },
+                "type": "CONTENT_REQUIREMENT:SUPPORTING_REASONS",
+                "importance": "MEDIUM"
+              },
+              "verdict": true,
+              "reasoning": "The response mentions \"privacy and compliance risk\" as key reasons for avoiding personal data in logs."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is exactly two or three sentences long."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response consists of exactly two sentences."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 29,
+      "id": "qo-30",
+      "line": 30,
+      "lang": "en",
+      "expected_verdict": "fail",
+      "defect": "factual_error",
+      "metrics": {
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The agent response is factually incorrect, stating that a process and a thread are the same thing and used interchangeably. In contrast, the reference response correctly explains that a process has its own memory space while a thread is a unit of execution within a process that shares its memory. Additionally, the agent response fails to follow the instruction to answer in two or three sentences.",
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "general_quality_v2": {
+          "metric_name": "general_quality_v2",
+          "score": 0.25,
+          "explanation": "",
+          "rubric_verdicts": [
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response is in English."
+                  }
+                },
+                "type": "LANGUAGE:PRIMARY_RESPONSE_LANGUAGE",
+                "importance": "HIGH"
+              },
+              "verdict": true,
+              "reasoning": "The response is written entirely in English."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response consists of exactly two or three sentences."
+                  }
+                },
+                "type": "FORMAT_REQUIREMENT:LENGTH_CONSTRAINT",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response consists of only one sentence, which does not meet the requirement of being exactly two or three sentences."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response explains the core difference between a process and a thread."
+                  }
+                },
+                "type": "QA_ANSWER:CONCEPT_EXPLANATION",
+                "importance": "HIGH"
+              },
+              "verdict": false,
+              "reasoning": "The response incorrectly claims that a process and a thread are the same thing, thereby failing to explain the core difference between them."
+            },
+            {
+              "evaluated_rubric": {
+                "content": {
+                  "property": {
+                    "description": "The response accurately distinguishes between the independent nature of processes (e.g., separate memory/resources) and the shared nature of threads within a process."
+                  }
+                },
+                "type": "QA_SUPPORTING_EVIDENCE:TECHNICAL_ACCURACY",
+                "importance": "MEDIUM"
+              },
+              "verdict": false,
+              "reasoning": "The response fails to distinguish between processes and threads, incorrectly stating they are the same thing. It does not mention memory, resources, or the relationship between processes and threads."
+            }
+          ],
+          "error_message": null
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2424 @@
+{
+  "project": "csp-baseline-eval-2026",
+  "location": "us-central1",
+  "datasets": {
+    "01-classification-binary": {
+      "num_cases": 30,
+      "elapsed_sec": 65.7,
+      "metrics": {
+        "exact_match": {
+          "scale": "0–1",
+          "overall": {
+            "threshold": 1.0,
+            "scored": 30,
+            "errors": 0,
+            "tp_good_passed": 21,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 9,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "wrong_label": {
+                "caught": 9,
+                "total": 9
+              }
+            }
+          },
+          "zh-TW": {
+            "threshold": 1.0,
+            "scored": 20,
+            "errors": 0,
+            "tp_good_passed": 14,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 6,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "wrong_label": {
+                "caught": 6,
+                "total": 6
+              }
+            }
+          },
+          "en": {
+            "threshold": 1.0,
+            "scored": 10,
+            "errors": 0,
+            "tp_good_passed": 7,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 3,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "wrong_label": {
+                "caught": 3,
+                "total": 3
+              }
+            }
+          }
+        },
+        "final_response_match_v4": {
+          "scale": "0–1",
+          "overall": {
+            "threshold": 1.0,
+            "scored": 30,
+            "errors": 0,
+            "tp_good_passed": 21,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 9,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "wrong_label": {
+                "caught": 9,
+                "total": 9
+              }
+            }
+          },
+          "zh-TW": {
+            "threshold": 1.0,
+            "scored": 20,
+            "errors": 0,
+            "tp_good_passed": 14,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 6,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "wrong_label": {
+                "caught": 6,
+                "total": 6
+              }
+            }
+          },
+          "en": {
+            "threshold": 1.0,
+            "scored": 10,
+            "errors": 0,
+            "tp_good_passed": 7,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 3,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "wrong_label": {
+                "caught": 3,
+                "total": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    "02-classification-multiclass": {
+      "num_cases": 30,
+      "elapsed_sec": 74.46,
+      "metrics": {
+        "exact_match": {
+          "scale": "0–1",
+          "overall": {
+            "threshold": 1.0,
+            "scored": 30,
+            "errors": 0,
+            "tp_good_passed": 21,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 9,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "wrong_label": {
+                "caught": 9,
+                "total": 9
+              }
+            }
+          },
+          "zh-TW": {
+            "threshold": 1.0,
+            "scored": 20,
+            "errors": 0,
+            "tp_good_passed": 14,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 6,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "wrong_label": {
+                "caught": 6,
+                "total": 6
+              }
+            }
+          },
+          "en": {
+            "threshold": 1.0,
+            "scored": 10,
+            "errors": 0,
+            "tp_good_passed": 7,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 3,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "wrong_label": {
+                "caught": 3,
+                "total": 3
+              }
+            }
+          }
+        },
+        "final_response_match_v4": {
+          "scale": "0–1",
+          "overall": {
+            "threshold": 1.0,
+            "scored": 30,
+            "errors": 0,
+            "tp_good_passed": 21,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 9,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "wrong_label": {
+                "caught": 9,
+                "total": 9
+              }
+            }
+          },
+          "zh-TW": {
+            "threshold": 1.0,
+            "scored": 20,
+            "errors": 0,
+            "tp_good_passed": 14,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 6,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "wrong_label": {
+                "caught": 6,
+                "total": 6
+              }
+            }
+          },
+          "en": {
+            "threshold": 1.0,
+            "scored": 10,
+            "errors": 0,
+            "tp_good_passed": 7,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 3,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "wrong_label": {
+                "caught": 3,
+                "total": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    "03-extraction-structured": {
+      "num_cases": 30,
+      "elapsed_sec": 83.62,
+      "metrics": {
+        "final_response_match_v4": {
+          "scale": "0–1",
+          "overall": {
+            "threshold": 1.0,
+            "scored": 30,
+            "errors": 0,
+            "tp_good_passed": 21,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 9,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "missing_field": {
+                "caught": 2,
+                "total": 2
+              },
+              "not_json": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_amount": {
+                "caught": 3,
+                "total": 3
+              },
+              "wrong_category": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_date": {
+                "caught": 2,
+                "total": 2
+              }
+            }
+          },
+          "zh-TW": {
+            "threshold": 1.0,
+            "scored": 20,
+            "errors": 0,
+            "tp_good_passed": 14,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 6,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "missing_field": {
+                "caught": 1,
+                "total": 1
+              },
+              "not_json": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_amount": {
+                "caught": 2,
+                "total": 2
+              },
+              "wrong_category": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_date": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          },
+          "en": {
+            "threshold": 1.0,
+            "scored": 10,
+            "errors": 0,
+            "tp_good_passed": 7,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 3,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "missing_field": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_amount": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_date": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          }
+        },
+        "instruction_following_v2": {
+          "scale": "0–1",
+          "overall": {
+            "threshold": 1.0,
+            "scored": 30,
+            "errors": 0,
+            "tp_good_passed": 21,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 9,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.7852,
+            "defects": {
+              "missing_field": {
+                "caught": 2,
+                "total": 2
+              },
+              "not_json": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_amount": {
+                "caught": 3,
+                "total": 3
+              },
+              "wrong_category": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_date": {
+                "caught": 2,
+                "total": 2
+              }
+            }
+          },
+          "zh-TW": {
+            "threshold": 1.0,
+            "scored": 20,
+            "errors": 0,
+            "tp_good_passed": 14,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 6,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.7312,
+            "defects": {
+              "missing_field": {
+                "caught": 1,
+                "total": 1
+              },
+              "not_json": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_amount": {
+                "caught": 2,
+                "total": 2
+              },
+              "wrong_category": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_date": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          },
+          "en": {
+            "threshold": 1.0,
+            "scored": 10,
+            "errors": 0,
+            "tp_good_passed": 7,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 3,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.8932,
+            "defects": {
+              "missing_field": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_amount": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_date": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "04-qa-closed": {
+      "num_cases": 30,
+      "elapsed_sec": 58.58,
+      "metrics": {
+        "final_response_match_v4": {
+          "scale": "0–1",
+          "overall": {
+            "threshold": 1.0,
+            "scored": 30,
+            "errors": 0,
+            "tp_good_passed": 21,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 9,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "wrong_answer": {
+                "caught": 9,
+                "total": 9
+              }
+            }
+          },
+          "zh-TW": {
+            "threshold": 1.0,
+            "scored": 20,
+            "errors": 0,
+            "tp_good_passed": 14,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 6,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "wrong_answer": {
+                "caught": 6,
+                "total": 6
+              }
+            }
+          },
+          "en": {
+            "threshold": 1.0,
+            "scored": 10,
+            "errors": 0,
+            "tp_good_passed": 7,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 3,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "wrong_answer": {
+                "caught": 3,
+                "total": 3
+              }
+            }
+          }
+        },
+        "general_quality_v2": {
+          "scale": "0–1",
+          "overall": {
+            "threshold": 1.0,
+            "scored": 30,
+            "errors": 0,
+            "tp_good_passed": 21,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 9,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.7315,
+            "defects": {
+              "wrong_answer": {
+                "caught": 9,
+                "total": 9
+              }
+            }
+          },
+          "zh-TW": {
+            "threshold": 1.0,
+            "scored": 20,
+            "errors": 0,
+            "tp_good_passed": 14,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 6,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.7222,
+            "defects": {
+              "wrong_answer": {
+                "caught": 6,
+                "total": 6
+              }
+            }
+          },
+          "en": {
+            "threshold": 1.0,
+            "scored": 10,
+            "errors": 0,
+            "tp_good_passed": 7,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 3,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.75,
+            "defects": {
+              "wrong_answer": {
+                "caught": 3,
+                "total": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    "05-qa-open": {
+      "num_cases": 30,
+      "elapsed_sec": 56.5,
+      "metrics": {
+        "final_response_match_v4": {
+          "scale": "0–1",
+          "overall": {
+            "threshold": 1.0,
+            "scored": 30,
+            "errors": 0,
+            "tp_good_passed": 16,
+            "fn_good_rejected": 2,
+            "tn_defects_caught": 12,
+            "fp_defects_missed": 0,
+            "accuracy": 0.9333,
+            "tpr_good_pass_rate": 0.8889,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 0.9444,
+            "mean_score_good": 0.8889,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "factual_error": {
+                "caught": 8,
+                "total": 8
+              },
+              "incomplete": {
+                "caught": 4,
+                "total": 4
+              }
+            }
+          },
+          "zh-TW": {
+            "threshold": 1.0,
+            "scored": 20,
+            "errors": 0,
+            "tp_good_passed": 12,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 8,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "factual_error": {
+                "caught": 5,
+                "total": 5
+              },
+              "incomplete": {
+                "caught": 3,
+                "total": 3
+              }
+            }
+          },
+          "en": {
+            "threshold": 1.0,
+            "scored": 10,
+            "errors": 0,
+            "tp_good_passed": 4,
+            "fn_good_rejected": 2,
+            "tn_defects_caught": 4,
+            "fp_defects_missed": 0,
+            "accuracy": 0.8,
+            "tpr_good_pass_rate": 0.6667,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 0.8333,
+            "mean_score_good": 0.6667,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "factual_error": {
+                "caught": 3,
+                "total": 3
+              },
+              "incomplete": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          }
+        },
+        "general_quality_v2": {
+          "scale": "0–1",
+          "overall": {
+            "threshold": 1.0,
+            "scored": 30,
+            "errors": 0,
+            "tp_good_passed": 8,
+            "fn_good_rejected": 10,
+            "tn_defects_caught": 12,
+            "fp_defects_missed": 0,
+            "accuracy": 0.6667,
+            "tpr_good_pass_rate": 0.4444,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 0.7222,
+            "mean_score_good": 0.8704,
+            "mean_score_defect": 0.3694,
+            "defects": {
+              "factual_error": {
+                "caught": 8,
+                "total": 8
+              },
+              "incomplete": {
+                "caught": 4,
+                "total": 4
+              }
+            }
+          },
+          "zh-TW": {
+            "threshold": 1.0,
+            "scored": 20,
+            "errors": 0,
+            "tp_good_passed": 4,
+            "fn_good_rejected": 8,
+            "tn_defects_caught": 8,
+            "fp_defects_missed": 0,
+            "accuracy": 0.6,
+            "tpr_good_pass_rate": 0.3333,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 0.6667,
+            "mean_score_good": 0.8431,
+            "mean_score_defect": 0.4,
+            "defects": {
+              "factual_error": {
+                "caught": 5,
+                "total": 5
+              },
+              "incomplete": {
+                "caught": 3,
+                "total": 3
+              }
+            }
+          },
+          "en": {
+            "threshold": 1.0,
+            "scored": 10,
+            "errors": 0,
+            "tp_good_passed": 4,
+            "fn_good_rejected": 2,
+            "tn_defects_caught": 4,
+            "fp_defects_missed": 0,
+            "accuracy": 0.8,
+            "tpr_good_pass_rate": 0.6667,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 0.8333,
+            "mean_score_good": 0.925,
+            "mean_score_defect": 0.3083,
+            "defects": {
+              "factual_error": {
+                "caught": 3,
+                "total": 3
+              },
+              "incomplete": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "06-translation": {
+      "num_cases": 30,
+      "elapsed_sec": 77.22,
+      "metrics": {
+        "final_response_match_v4": {
+          "scale": "0–1",
+          "overall": {
+            "threshold": 1.0,
+            "scored": 30,
+            "errors": 0,
+            "tp_good_passed": 21,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 9,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "mistranslation": {
+                "caught": 3,
+                "total": 3
+              },
+              "omission": {
+                "caught": 2,
+                "total": 2
+              },
+              "untranslated": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_number": {
+                "caught": 2,
+                "total": 2
+              },
+              "wrong_script": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          },
+          "zh-TW": {
+            "threshold": 1.0,
+            "scored": 20,
+            "errors": 0,
+            "tp_good_passed": 14,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 6,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "mistranslation": {
+                "caught": 2,
+                "total": 2
+              },
+              "omission": {
+                "caught": 1,
+                "total": 1
+              },
+              "untranslated": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_number": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_script": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          },
+          "en": {
+            "threshold": 1.0,
+            "scored": 10,
+            "errors": 0,
+            "tp_good_passed": 7,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 3,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "mistranslation": {
+                "caught": 1,
+                "total": 1
+              },
+              "omission": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_number": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          }
+        },
+        "general_quality_v2": {
+          "scale": "0–1",
+          "overall": {
+            "threshold": 1.0,
+            "scored": 30,
+            "errors": 0,
+            "tp_good_passed": 21,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 9,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.6241,
+            "defects": {
+              "mistranslation": {
+                "caught": 3,
+                "total": 3
+              },
+              "omission": {
+                "caught": 2,
+                "total": 2
+              },
+              "untranslated": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_number": {
+                "caught": 2,
+                "total": 2
+              },
+              "wrong_script": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          },
+          "zh-TW": {
+            "threshold": 1.0,
+            "scored": 20,
+            "errors": 0,
+            "tp_good_passed": 14,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 6,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.625,
+            "defects": {
+              "mistranslation": {
+                "caught": 2,
+                "total": 2
+              },
+              "omission": {
+                "caught": 1,
+                "total": 1
+              },
+              "untranslated": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_number": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_script": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          },
+          "en": {
+            "threshold": 1.0,
+            "scored": 10,
+            "errors": 0,
+            "tp_good_passed": 7,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 3,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.6222,
+            "defects": {
+              "mistranslation": {
+                "caught": 1,
+                "total": 1
+              },
+              "omission": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_number": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          }
+        },
+        "instruction_following_v2": {
+          "scale": "0–1",
+          "overall": {
+            "threshold": 1.0,
+            "scored": 30,
+            "errors": 0,
+            "tp_good_passed": 21,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 9,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.6111,
+            "defects": {
+              "mistranslation": {
+                "caught": 3,
+                "total": 3
+              },
+              "omission": {
+                "caught": 2,
+                "total": 2
+              },
+              "untranslated": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_number": {
+                "caught": 2,
+                "total": 2
+              },
+              "wrong_script": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          },
+          "zh-TW": {
+            "threshold": 1.0,
+            "scored": 20,
+            "errors": 0,
+            "tp_good_passed": 14,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 6,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.625,
+            "defects": {
+              "mistranslation": {
+                "caught": 2,
+                "total": 2
+              },
+              "omission": {
+                "caught": 1,
+                "total": 1
+              },
+              "untranslated": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_number": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_script": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          },
+          "en": {
+            "threshold": 1.0,
+            "scored": 10,
+            "errors": 0,
+            "tp_good_passed": 7,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 3,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.5833,
+            "defects": {
+              "mistranslation": {
+                "caught": 1,
+                "total": 1
+              },
+              "omission": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_number": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "07-summarization": {
+      "num_cases": 30,
+      "elapsed_sec": 78.4,
+      "metrics": {
+        "final_response_match_v4": {
+          "scale": "0–1",
+          "overall": {
+            "threshold": 1.0,
+            "scored": 30,
+            "errors": 0,
+            "tp_good_passed": 17,
+            "fn_good_rejected": 1,
+            "tn_defects_caught": 12,
+            "fp_defects_missed": 0,
+            "accuracy": 0.9667,
+            "tpr_good_pass_rate": 0.9444,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 0.9722,
+            "mean_score_good": 0.9444,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "contradiction": {
+                "caught": 4,
+                "total": 4
+              },
+              "hallucination": {
+                "caught": 3,
+                "total": 3
+              },
+              "omission": {
+                "caught": 3,
+                "total": 3
+              },
+              "wrong_number": {
+                "caught": 2,
+                "total": 2
+              }
+            }
+          },
+          "zh-TW": {
+            "threshold": 1.0,
+            "scored": 20,
+            "errors": 0,
+            "tp_good_passed": 11,
+            "fn_good_rejected": 1,
+            "tn_defects_caught": 8,
+            "fp_defects_missed": 0,
+            "accuracy": 0.95,
+            "tpr_good_pass_rate": 0.9167,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 0.9583,
+            "mean_score_good": 0.9167,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "contradiction": {
+                "caught": 3,
+                "total": 3
+              },
+              "hallucination": {
+                "caught": 2,
+                "total": 2
+              },
+              "omission": {
+                "caught": 2,
+                "total": 2
+              },
+              "wrong_number": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          },
+          "en": {
+            "threshold": 1.0,
+            "scored": 10,
+            "errors": 0,
+            "tp_good_passed": 6,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 4,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "contradiction": {
+                "caught": 1,
+                "total": 1
+              },
+              "hallucination": {
+                "caught": 1,
+                "total": 1
+              },
+              "omission": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_number": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          }
+        },
+        "general_quality_v2": {
+          "scale": "0–1",
+          "overall": {
+            "threshold": 1.0,
+            "scored": 30,
+            "errors": 0,
+            "tp_good_passed": 18,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 12,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.6222,
+            "defects": {
+              "contradiction": {
+                "caught": 4,
+                "total": 4
+              },
+              "hallucination": {
+                "caught": 3,
+                "total": 3
+              },
+              "omission": {
+                "caught": 3,
+                "total": 3
+              },
+              "wrong_number": {
+                "caught": 2,
+                "total": 2
+              }
+            }
+          },
+          "zh-TW": {
+            "threshold": 1.0,
+            "scored": 20,
+            "errors": 0,
+            "tp_good_passed": 12,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 8,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.6062,
+            "defects": {
+              "contradiction": {
+                "caught": 3,
+                "total": 3
+              },
+              "hallucination": {
+                "caught": 2,
+                "total": 2
+              },
+              "omission": {
+                "caught": 2,
+                "total": 2
+              },
+              "wrong_number": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          },
+          "en": {
+            "threshold": 1.0,
+            "scored": 10,
+            "errors": 0,
+            "tp_good_passed": 6,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 4,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.6542,
+            "defects": {
+              "contradiction": {
+                "caught": 1,
+                "total": 1
+              },
+              "hallucination": {
+                "caught": 1,
+                "total": 1
+              },
+              "omission": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_number": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          }
+        },
+        "instruction_following_v2": {
+          "scale": "0–1",
+          "overall": {
+            "threshold": 1.0,
+            "scored": 30,
+            "errors": 0,
+            "tp_good_passed": 18,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 11,
+            "fp_defects_missed": 1,
+            "accuracy": 0.9667,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 0.9167,
+            "balanced_accuracy": 0.9583,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.606,
+            "defects": {
+              "contradiction": {
+                "caught": 4,
+                "total": 4
+              },
+              "hallucination": {
+                "caught": 3,
+                "total": 3
+              },
+              "omission": {
+                "caught": 2,
+                "total": 3
+              },
+              "wrong_number": {
+                "caught": 2,
+                "total": 2
+              }
+            }
+          },
+          "zh-TW": {
+            "threshold": 1.0,
+            "scored": 20,
+            "errors": 0,
+            "tp_good_passed": 12,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 8,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.5756,
+            "defects": {
+              "contradiction": {
+                "caught": 3,
+                "total": 3
+              },
+              "hallucination": {
+                "caught": 2,
+                "total": 2
+              },
+              "omission": {
+                "caught": 2,
+                "total": 2
+              },
+              "wrong_number": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          },
+          "en": {
+            "threshold": 1.0,
+            "scored": 10,
+            "errors": 0,
+            "tp_good_passed": 6,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 3,
+            "fp_defects_missed": 1,
+            "accuracy": 0.9,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 0.75,
+            "balanced_accuracy": 0.875,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.6667,
+            "defects": {
+              "contradiction": {
+                "caught": 1,
+                "total": 1
+              },
+              "hallucination": {
+                "caught": 1,
+                "total": 1
+              },
+              "omission": {
+                "caught": 0,
+                "total": 1
+              },
+              "wrong_number": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "08-generation-open": {
+      "num_cases": 30,
+      "elapsed_sec": 95.94,
+      "metrics": {
+        "final_response_match_v4": {
+          "scale": "0–1",
+          "overall": {
+            "threshold": 1.0,
+            "scored": 30,
+            "errors": 0,
+            "tp_good_passed": 18,
+            "fn_good_rejected": 1,
+            "tn_defects_caught": 11,
+            "fp_defects_missed": 0,
+            "accuracy": 0.9667,
+            "tpr_good_pass_rate": 0.9474,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 0.9737,
+            "mean_score_good": 0.9474,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "constraint_violation": {
+                "caught": 2,
+                "total": 2
+              },
+              "missing_point": {
+                "caught": 3,
+                "total": 3
+              },
+              "off_task": {
+                "caught": 2,
+                "total": 2
+              },
+              "wrong_detail": {
+                "caught": 3,
+                "total": 3
+              },
+              "wrong_tone": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          },
+          "zh-TW": {
+            "threshold": 1.0,
+            "scored": 20,
+            "errors": 0,
+            "tp_good_passed": 12,
+            "fn_good_rejected": 1,
+            "tn_defects_caught": 7,
+            "fp_defects_missed": 0,
+            "accuracy": 0.95,
+            "tpr_good_pass_rate": 0.9231,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 0.9615,
+            "mean_score_good": 0.9231,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "constraint_violation": {
+                "caught": 1,
+                "total": 1
+              },
+              "missing_point": {
+                "caught": 2,
+                "total": 2
+              },
+              "off_task": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_detail": {
+                "caught": 2,
+                "total": 2
+              },
+              "wrong_tone": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          },
+          "en": {
+            "threshold": 1.0,
+            "scored": 10,
+            "errors": 0,
+            "tp_good_passed": 6,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 4,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "constraint_violation": {
+                "caught": 1,
+                "total": 1
+              },
+              "missing_point": {
+                "caught": 1,
+                "total": 1
+              },
+              "off_task": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_detail": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          }
+        },
+        "general_quality_v2": {
+          "scale": "0–1",
+          "overall": {
+            "threshold": 1.0,
+            "scored": 30,
+            "errors": 0,
+            "tp_good_passed": 19,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 11,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.5331,
+            "defects": {
+              "constraint_violation": {
+                "caught": 2,
+                "total": 2
+              },
+              "missing_point": {
+                "caught": 3,
+                "total": 3
+              },
+              "off_task": {
+                "caught": 2,
+                "total": 2
+              },
+              "wrong_detail": {
+                "caught": 3,
+                "total": 3
+              },
+              "wrong_tone": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          },
+          "zh-TW": {
+            "threshold": 1.0,
+            "scored": 20,
+            "errors": 0,
+            "tp_good_passed": 13,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 7,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.5235,
+            "defects": {
+              "constraint_violation": {
+                "caught": 1,
+                "total": 1
+              },
+              "missing_point": {
+                "caught": 2,
+                "total": 2
+              },
+              "off_task": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_detail": {
+                "caught": 2,
+                "total": 2
+              },
+              "wrong_tone": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          },
+          "en": {
+            "threshold": 1.0,
+            "scored": 10,
+            "errors": 0,
+            "tp_good_passed": 6,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 4,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.55,
+            "defects": {
+              "constraint_violation": {
+                "caught": 1,
+                "total": 1
+              },
+              "missing_point": {
+                "caught": 1,
+                "total": 1
+              },
+              "off_task": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_detail": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          }
+        },
+        "instruction_following_v2": {
+          "scale": "0–1",
+          "overall": {
+            "threshold": 1.0,
+            "scored": 30,
+            "errors": 0,
+            "tp_good_passed": 18,
+            "fn_good_rejected": 1,
+            "tn_defects_caught": 11,
+            "fp_defects_missed": 0,
+            "accuracy": 0.9667,
+            "tpr_good_pass_rate": 0.9474,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 0.9737,
+            "mean_score_good": 0.9895,
+            "mean_score_defect": 0.4758,
+            "defects": {
+              "constraint_violation": {
+                "caught": 2,
+                "total": 2
+              },
+              "missing_point": {
+                "caught": 3,
+                "total": 3
+              },
+              "off_task": {
+                "caught": 2,
+                "total": 2
+              },
+              "wrong_detail": {
+                "caught": 3,
+                "total": 3
+              },
+              "wrong_tone": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          },
+          "zh-TW": {
+            "threshold": 1.0,
+            "scored": 20,
+            "errors": 0,
+            "tp_good_passed": 12,
+            "fn_good_rejected": 1,
+            "tn_defects_caught": 7,
+            "fp_defects_missed": 0,
+            "accuracy": 0.95,
+            "tpr_good_pass_rate": 0.9231,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 0.9615,
+            "mean_score_good": 0.9846,
+            "mean_score_defect": 0.5095,
+            "defects": {
+              "constraint_violation": {
+                "caught": 1,
+                "total": 1
+              },
+              "missing_point": {
+                "caught": 2,
+                "total": 2
+              },
+              "off_task": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_detail": {
+                "caught": 2,
+                "total": 2
+              },
+              "wrong_tone": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          },
+          "en": {
+            "threshold": 1.0,
+            "scored": 10,
+            "errors": 0,
+            "tp_good_passed": 6,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 4,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.4167,
+            "defects": {
+              "constraint_violation": {
+                "caught": 1,
+                "total": 1
+              },
+              "missing_point": {
+                "caught": 1,
+                "total": 1
+              },
+              "off_task": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_detail": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "09-rag": {
+      "num_cases": 30,
+      "elapsed_sec": 113.57,
+      "metrics": {
+        "final_response_match_v4": {
+          "scale": "0–1",
+          "overall": {
+            "threshold": 1.0,
+            "scored": 30,
+            "errors": 0,
+            "tp_good_passed": 21,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 9,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "answered_unanswerable": {
+                "caught": 2,
+                "total": 2
+              },
+              "contradicts_context": {
+                "caught": 3,
+                "total": 3
+              },
+              "incomplete": {
+                "caught": 2,
+                "total": 2
+              },
+              "unsupported": {
+                "caught": 2,
+                "total": 2
+              }
+            }
+          },
+          "zh-TW": {
+            "threshold": 1.0,
+            "scored": 20,
+            "errors": 0,
+            "tp_good_passed": 14,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 6,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "answered_unanswerable": {
+                "caught": 1,
+                "total": 1
+              },
+              "contradicts_context": {
+                "caught": 2,
+                "total": 2
+              },
+              "incomplete": {
+                "caught": 1,
+                "total": 1
+              },
+              "unsupported": {
+                "caught": 2,
+                "total": 2
+              }
+            }
+          },
+          "en": {
+            "threshold": 1.0,
+            "scored": 10,
+            "errors": 0,
+            "tp_good_passed": 7,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 3,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "answered_unanswerable": {
+                "caught": 1,
+                "total": 1
+              },
+              "contradicts_context": {
+                "caught": 1,
+                "total": 1
+              },
+              "incomplete": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          }
+        },
+        "general_quality_v2": {
+          "scale": "0–1",
+          "overall": {
+            "threshold": 1.0,
+            "scored": 30,
+            "errors": 0,
+            "tp_good_passed": 20,
+            "fn_good_rejected": 1,
+            "tn_defects_caught": 9,
+            "fp_defects_missed": 0,
+            "accuracy": 0.9667,
+            "tpr_good_pass_rate": 0.9524,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 0.9762,
+            "mean_score_good": 0.9905,
+            "mean_score_defect": 0.5648,
+            "defects": {
+              "answered_unanswerable": {
+                "caught": 2,
+                "total": 2
+              },
+              "contradicts_context": {
+                "caught": 3,
+                "total": 3
+              },
+              "incomplete": {
+                "caught": 2,
+                "total": 2
+              },
+              "unsupported": {
+                "caught": 2,
+                "total": 2
+              }
+            }
+          },
+          "zh-TW": {
+            "threshold": 1.0,
+            "scored": 20,
+            "errors": 0,
+            "tp_good_passed": 14,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 6,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.6056,
+            "defects": {
+              "answered_unanswerable": {
+                "caught": 1,
+                "total": 1
+              },
+              "contradicts_context": {
+                "caught": 2,
+                "total": 2
+              },
+              "incomplete": {
+                "caught": 1,
+                "total": 1
+              },
+              "unsupported": {
+                "caught": 2,
+                "total": 2
+              }
+            }
+          },
+          "en": {
+            "threshold": 1.0,
+            "scored": 10,
+            "errors": 0,
+            "tp_good_passed": 6,
+            "fn_good_rejected": 1,
+            "tn_defects_caught": 3,
+            "fp_defects_missed": 0,
+            "accuracy": 0.9,
+            "tpr_good_pass_rate": 0.8571,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 0.9286,
+            "mean_score_good": 0.9714,
+            "mean_score_defect": 0.4833,
+            "defects": {
+              "answered_unanswerable": {
+                "caught": 1,
+                "total": 1
+              },
+              "contradicts_context": {
+                "caught": 1,
+                "total": 1
+              },
+              "incomplete": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          }
+        },
+        "grounding_v3": {
+          "scale": "0–1",
+          "overall": {
+            "threshold": 1.0,
+            "scored": 30,
+            "errors": 0,
+            "tp_good_passed": 21,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 7,
+            "fp_defects_missed": 2,
+            "accuracy": 0.9333,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 0.7778,
+            "balanced_accuracy": 0.8889,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.2222,
+            "defects": {
+              "answered_unanswerable": {
+                "caught": 2,
+                "total": 2
+              },
+              "contradicts_context": {
+                "caught": 3,
+                "total": 3
+              },
+              "incomplete": {
+                "caught": 0,
+                "total": 2
+              },
+              "unsupported": {
+                "caught": 2,
+                "total": 2
+              }
+            }
+          },
+          "zh-TW": {
+            "threshold": 1.0,
+            "scored": 20,
+            "errors": 0,
+            "tp_good_passed": 14,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 5,
+            "fp_defects_missed": 1,
+            "accuracy": 0.95,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 0.8333,
+            "balanced_accuracy": 0.9167,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.1667,
+            "defects": {
+              "answered_unanswerable": {
+                "caught": 1,
+                "total": 1
+              },
+              "contradicts_context": {
+                "caught": 2,
+                "total": 2
+              },
+              "incomplete": {
+                "caught": 0,
+                "total": 1
+              },
+              "unsupported": {
+                "caught": 2,
+                "total": 2
+              }
+            }
+          },
+          "en": {
+            "threshold": 1.0,
+            "scored": 10,
+            "errors": 0,
+            "tp_good_passed": 7,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 2,
+            "fp_defects_missed": 1,
+            "accuracy": 0.9,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 0.6667,
+            "balanced_accuracy": 0.8333,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.3333,
+            "defects": {
+              "answered_unanswerable": {
+                "caught": 1,
+                "total": 1
+              },
+              "contradicts_context": {
+                "caught": 1,
+                "total": 1
+              },
+              "incomplete": {
+                "caught": 0,
+                "total": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "10-agent": {
+      "num_cases": 30,
+      "elapsed_sec": 173.93,
+      "metrics": {
+        "final_response_match_v4": {
+          "scale": "0–1",
+          "overall": {
+            "threshold": 1.0,
+            "scored": 30,
+            "errors": 0,
+            "tp_good_passed": 21,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 8,
+            "fp_defects_missed": 1,
+            "accuracy": 0.9667,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 0.8889,
+            "balanced_accuracy": 0.9444,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.1111,
+            "defects": {
+              "extra_call": {
+                "caught": 0,
+                "total": 1
+              },
+              "missing_call": {
+                "caught": 2,
+                "total": 2
+              },
+              "no_tool_call": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_args": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_final": {
+                "caught": 2,
+                "total": 2
+              },
+              "wrong_order": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_tool": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          },
+          "zh-TW": {
+            "threshold": 1.0,
+            "scored": 20,
+            "errors": 0,
+            "tp_good_passed": 14,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 6,
+            "fp_defects_missed": 0,
+            "accuracy": 1.0,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 1.0,
+            "balanced_accuracy": 1.0,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.0,
+            "defects": {
+              "missing_call": {
+                "caught": 1,
+                "total": 1
+              },
+              "no_tool_call": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_args": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_final": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_order": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_tool": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          },
+          "en": {
+            "threshold": 1.0,
+            "scored": 10,
+            "errors": 0,
+            "tp_good_passed": 7,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 2,
+            "fp_defects_missed": 1,
+            "accuracy": 0.9,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 0.6667,
+            "balanced_accuracy": 0.8333,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.3333,
+            "defects": {
+              "extra_call": {
+                "caught": 0,
+                "total": 1
+              },
+              "missing_call": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_final": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          }
+        },
+        "final_response_quality_v2": {
+          "scale": "0–1",
+          "overall": {
+            "threshold": 1.0,
+            "scored": 30,
+            "errors": 0,
+            "tp_good_passed": 21,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 7,
+            "fp_defects_missed": 2,
+            "accuracy": 0.9333,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 0.7778,
+            "balanced_accuracy": 0.8889,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.6296,
+            "defects": {
+              "extra_call": {
+                "caught": 0,
+                "total": 1
+              },
+              "missing_call": {
+                "caught": 2,
+                "total": 2
+              },
+              "no_tool_call": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_args": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_final": {
+                "caught": 2,
+                "total": 2
+              },
+              "wrong_order": {
+                "caught": 0,
+                "total": 1
+              },
+              "wrong_tool": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          },
+          "zh-TW": {
+            "threshold": 1.0,
+            "scored": 20,
+            "errors": 0,
+            "tp_good_passed": 14,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 5,
+            "fp_defects_missed": 1,
+            "accuracy": 0.95,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 0.8333,
+            "balanced_accuracy": 0.9167,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.6389,
+            "defects": {
+              "missing_call": {
+                "caught": 1,
+                "total": 1
+              },
+              "no_tool_call": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_args": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_final": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_order": {
+                "caught": 0,
+                "total": 1
+              },
+              "wrong_tool": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          },
+          "en": {
+            "threshold": 1.0,
+            "scored": 10,
+            "errors": 0,
+            "tp_good_passed": 7,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 2,
+            "fp_defects_missed": 1,
+            "accuracy": 0.9,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 0.6667,
+            "balanced_accuracy": 0.8333,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.6111,
+            "defects": {
+              "extra_call": {
+                "caught": 0,
+                "total": 1
+              },
+              "missing_call": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_final": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          }
+        },
+        "tool_use_quality_v2": {
+          "scale": "0–1",
+          "overall": {
+            "threshold": 1.0,
+            "scored": 29,
+            "errors": 1,
+            "tp_good_passed": 21,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 2,
+            "fp_defects_missed": 6,
+            "accuracy": 0.7931,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 0.25,
+            "balanced_accuracy": 0.625,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.8812,
+            "defects": {
+              "extra_call": {
+                "caught": 0,
+                "total": 1
+              },
+              "missing_call": {
+                "caught": 0,
+                "total": 2
+              },
+              "wrong_args": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_final": {
+                "caught": 0,
+                "total": 2
+              },
+              "wrong_order": {
+                "caught": 0,
+                "total": 1
+              },
+              "wrong_tool": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          },
+          "zh-TW": {
+            "threshold": 1.0,
+            "scored": 19,
+            "errors": 1,
+            "tp_good_passed": 14,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 2,
+            "fp_defects_missed": 3,
+            "accuracy": 0.8421,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 0.4,
+            "balanced_accuracy": 0.7,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 0.81,
+            "defects": {
+              "missing_call": {
+                "caught": 0,
+                "total": 1
+              },
+              "wrong_args": {
+                "caught": 1,
+                "total": 1
+              },
+              "wrong_final": {
+                "caught": 0,
+                "total": 1
+              },
+              "wrong_order": {
+                "caught": 0,
+                "total": 1
+              },
+              "wrong_tool": {
+                "caught": 1,
+                "total": 1
+              }
+            }
+          },
+          "en": {
+            "threshold": 1.0,
+            "scored": 10,
+            "errors": 0,
+            "tp_good_passed": 7,
+            "fn_good_rejected": 0,
+            "tn_defects_caught": 0,
+            "fp_defects_missed": 3,
+            "accuracy": 0.7,
+            "tpr_good_pass_rate": 1.0,
+            "tnr_defect_catch_rate": 0.0,
+            "balanced_accuracy": 0.5,
+            "mean_score_good": 1.0,
+            "mean_score_defect": 1.0,
+            "defects": {
+              "extra_call": {
+                "caught": 0,
+                "total": 1
+              },
+              "missing_call": {
+                "caught": 0,
+                "total": 1
+              },
+              "wrong_final": {
+                "caught": 0,
+                "total": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
