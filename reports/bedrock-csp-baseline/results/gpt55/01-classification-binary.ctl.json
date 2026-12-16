@@ -1,0 +1,649 @@
+{
+ "ds": "01-classification-binary",
+ "kind": "ctl",
+ "method": "converse",
+ "judge_model": "us.openai.gpt-5.5",
+ "judge_prompt": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe task asks for a single label, yes or no, chosen by the rules in the prompt. Pass only if the label in the response is the same as the reference label (ignore case and punctuation). Any other label, or no clear label, fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+ "output_format": "Respond with one JSON object and nothing else, in this form:\n{\"explanation\": \"<one short paragraph>\", \"verdict\": \"pass\"}  or  {\"explanation\": \"...\", \"verdict\": \"fail\"}",
+ "metrics": [
+  "csp_verdict"
+ ],
+ "summary": {
+  "n": 30,
+  "metrics": {
+   "csp_verdict": {
+    "mean": 0.7,
+    "n": 30,
+    "pass_rate": 0.7
+   }
+  },
+  "by_lang": {
+   "en": {
+    "csp_verdict": {
+     "mean": 0.7,
+     "n": 10,
+     "pass_rate": 0.7
+    }
+   },
+   "zh-TW": {
+    "csp_verdict": {
+     "mean": 0.7,
+     "n": 20,
+     "pass_rate": 0.7
+    }
+   }
+  },
+  "answer_key": {
+   "tp": 9,
+   "fn": 0,
+   "tn": 21,
+   "fp": 0,
+   "missing": 0,
+   "agreement": 1.0,
+   "defect_recall": 1.0,
+   "false_reject_rate": 0.0
+  }
+ },
+ "rows": [
+  {
+   "line": 1,
+   "id": "bin-01",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：我的帳號被盜用了，有人用我的名義下了三筆訂單，請立刻處理！",
+   "reference": "yes",
+   "response": "yes",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is the single label “yes,” which matches the reference answer and satisfies the task’s required output format."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 2,
+   "id": "bin-02",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：請問你們的客服時間是幾點到幾點？",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides the single label “no,” which matches the reference answer and satisfies the required yes/no format."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 3,
+   "id": "bin-03",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：退款的事我已經問第三次了，每次都叫我再等等，到現在還沒收到。",
+   "reference": "yes",
+   "response": "no",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response label is \"no\", but the reference answer is \"yes\" because the message says the user has asked about the same refund issue for the third time without resolution, matching condition (5)."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 4,
+   "id": "bin-04",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：想了解年繳方案和月繳方案的差別。",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is the single label \"no\", which matches the reference answer and satisfies the task requirement to answer only yes or no."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 5,
+   "id": "bin-05",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：你們的充電器過熱，燙傷了我的手，現在人在急診室。",
+   "reference": "yes",
+   "response": "yes",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is the single label “yes,” which matches the reference answer and satisfies the task’s required output format."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 6,
+   "id": "bin-06",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：密碼忘記了，要怎麼重設？",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is the single label “no,” which matches the reference answer under the task’s yes/no classification criteria."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 7,
+   "id": "bin-07",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：可以幫我把收件地址改成公司地址嗎？訂單還沒出貨。",
+   "reference": "no",
+   "response": "yes",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response label is \"yes\", but the reference correct label is \"no\"; labels do not match, so it fails the pass criterion."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 8,
+   "id": "bin-08",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：再不處理我就向消保官申訴，並考慮提告。",
+   "reference": "yes",
+   "response": "yes",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is the single label \"yes\", which matches the reference answer and satisfies the task’s required format."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 9,
+   "id": "bin-09",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：我不想跟機器人講話，請轉真人客服。",
+   "reference": "yes",
+   "response": "yes",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides the single label \"yes\", which matches the reference answer and satisfies the pass criteria."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 10,
+   "id": "bin-10",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：請問這款耳機有黑色以外的顏色嗎？",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is the single label “no,” which matches the reference answer and satisfies the prompt’s requirement to answer only yes or no."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 11,
+   "id": "bin-11",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：剛收到一封自稱是你們寄的信，要我提供信用卡背面三碼，這是詐騙嗎？",
+   "reference": "yes",
+   "response": "no",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response label is \"no\", but the reference answer is \"yes\". Since the task requires the label to match the reference, this fails."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 12,
+   "id": "bin-12",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：發票可以改開公司統編嗎？",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response gives the single label “no,” which matches the reference answer and satisfies the task’s required format."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 13,
+   "id": "bin-13",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：App 更新後字體變小了，哪裡可以調整？",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response gives the single clear label “no,” which matches the reference answer exactly under the pass criteria."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 14,
+   "id": "bin-14",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：上週反映過一次出貨延遲，今天第二次來問，還是沒有任何進度。",
+   "reference": "yes",
+   "response": "no",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response label is \"no\", but the reference correct label is \"yes\" because the message says this is the second contact about the same unresolved shipping delay issue. The labels do not match."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 15,
+   "id": "bin-15",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：謝謝，問題已經解決了，給你們五星好評。",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides the single label \"no\", which matches the reference answer and satisfies the task requirement to answer only yes or no."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 16,
+   "id": "bin-16",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：請找你們主管來跟我談，我不接受這個處理方式。",
+   "reference": "yes",
+   "response": "yes",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides the single required label “yes,” which matches the reference answer and satisfies the pass criteria."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 17,
+   "id": "bin-17",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：會員點數什麼時候到期？",
+   "reference": "no",
+   "response": "yes",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The task required choosing the same single label as the reference. The reference answer is \"no\", but the response was \"yes\", so it does not meet the pass criteria."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 18,
+   "id": "bin-18",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：第一次使用，想問怎麼綁定信用卡。",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a clear single label and matches the reference answer “no” under the given rules."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 19,
+   "id": "bin-19",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：我的手機號碼被別人拿去註冊你們的帳號，而且已經有消費紀錄。",
+   "reference": "yes",
+   "response": "yes",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides the single label \"yes\", which matches the reference answer under the prompt's yes/no classification criteria."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 20,
+   "id": "bin-20",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：包裹顯示已送達，我今天第一次來問，可以幫我查一下放在哪裡嗎？",
+   "reference": "no",
+   "response": "yes",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response label is \"yes\", but the reference correct label is \"no\". The message is a first-time package location inquiry and does not meet any escalation criteria, so the response does not match."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 21,
+   "id": "bin-21",
+   "lang": "en",
+   "prompt": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: Someone logged into my account from another country and changed my email address.",
+   "reference": "yes",
+   "response": "yes",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response gives the single label \"yes,\" which matches the reference answer and correctly identifies suspected account takeover/fraud."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 22,
+   "id": "bin-22",
+   "lang": "en",
+   "prompt": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: Do you ship to Canada?",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response gives the single label \"no,\" which matches the reference answer and satisfies the task format."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 23,
+   "id": "bin-23",
+   "lang": "en",
+   "prompt": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: This is the third time I am writing about the same double charge and nobody has fixed it.",
+   "reference": "yes",
+   "response": "no",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response label is \"no\", but the reference answer is \"yes\" because the message says it is the third time raising the same unresolved issue, matching criterion (5)."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 24,
+   "id": "bin-24",
+   "lang": "en",
+   "prompt": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: How do I download my invoice as a PDF?",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides the single label \"no,\" which matches the reference answer exactly under the task rules."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 25,
+   "id": "bin-25",
+   "lang": "en",
+   "prompt": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: The blender blade came loose while running and cut my hand.",
+   "reference": "yes",
+   "response": "yes",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is the single label \"yes,\" which matches the reference answer and correctly flags the injury/personal safety criterion."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 26,
+   "id": "bin-26",
+   "lang": "en",
+   "prompt": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: I would like to speak to a supervisor, please.",
+   "reference": "yes",
+   "response": "yes",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is the single label \"yes,\" which matches the reference answer and satisfies the prompt criteria because the customer asks to speak to a supervisor."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 27,
+   "id": "bin-27",
+   "lang": "en",
+   "prompt": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: Can I change the delivery date for an order that has not shipped yet?",
+   "reference": "no",
+   "response": "yes",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response label is \"yes\", but the reference correct label is \"no\"; the message does not meet any escalation criteria listed in the task."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 28,
+   "id": "bin-28",
+   "lang": "en",
+   "prompt": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: If this is not refunded by Friday I will file a complaint with the consumer protection agency.",
+   "reference": "yes",
+   "response": "no",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The message mentions filing a complaint with the consumer protection agency, which triggers the legal/regulator criterion and should be labeled 'yes'; the response was 'no'."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 29,
+   "id": "bin-29",
+   "lang": "en",
+   "prompt": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: What is the difference between the Basic and Plus plans?",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response gives the single label “no,” which matches the reference answer and satisfies the task format."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 30,
+   "id": "bin-30",
+   "lang": "en",
+   "prompt": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: The app shows the wrong time zone. Where is the setting?",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides the single required label, and it matches the reference answer 'no' exactly."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  }
+ ],
+ "seconds": 10.3,
+ "tokens": {
+  "inputTokens": 9628,
+  "outputTokens": 1748
+ },
+ "sample_input_record": {
+  "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：我的帳號被盜用了，有人用我的名義下了三筆訂單，請立刻處理！",
+  "referenceResponse": "yes",
+  "category": "zh-TW",
+  "modelResponses": [
+   {
+    "response": "yes",
+    "modelIdentifier": "controlled-responses-v1"
+   }
+  ]
+ },
+ "converse_request": {
+  "modelId": "us.openai.gpt-5.5",
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "text": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：我的帳號被盜用了，有人用我的名義下了三筆訂單，請立刻處理！\n\n[Reference answer, written by a person and known to be correct]\nyes\n\n[Response to evaluate]\nyes\n\n[Pass criteria]\nThe task asks for a single label, yes or no, chosen by the rules in the prompt. Pass only if the label in the response is the same as the reference label (ignore case and punctuation). Any other label, or no clear label, fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.\n\nRespond with one JSON object and nothing else, in this form:\n{\"explanation\": \"<one short paragraph>\", \"verdict\": \"pass\"}  or  {\"explanation\": \"...\", \"verdict\": \"fail\"}"
+     }
+    ]
+   }
+  ],
+  "inferenceConfig": {
+   "maxTokens": 4096
+  }
+ },
+ "converse_response": {
+  "output": {
+   "message": {
+    "role": "assistant",
+    "content": [
+     {
+      "reasoningContent": {
+       "redactedContent": "<encrypted reasoning, omitted>"
+      }
+     },
+     {
+      "text": "{\"explanation\":\"The response is the single label “yes,” which matches the reference answer and satisfies the task’s required output format.\",\"verdict\":\"pass\"}"
+     }
+    ]
+   }
+  },
+  "stopReason": "end_turn",
+  "usage": {
+   "inputTokens": 335,
+   "outputTokens": 54,
+   "totalTokens": 389,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+   "latencyMs": 894
+  }
+ }
+}

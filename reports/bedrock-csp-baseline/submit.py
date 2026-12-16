@@ -7,8 +7,11 @@ For each dataset, up to two jobs:
 Every job uses Claude Sonnet as the judge, a few Bedrock built-in metrics, and one custom
 pass/fail metric ("csp_verdict") whose full judge prompt is defined below.
 
-Usage:  python submit.py [--only 01,05] [--dry-run]
-Writes: jobs.json (request sent to CreateEvaluationJob + response) next to this file.
+Usage:  python submit.py [--only 01,05] [--kind ctl|gen] [--dry-run]
+        python submit.py --judge us.openai.gpt-5.5 --tag gpt55 --gen-from-results
+            a second judge over the same responses: the "gen" jobs re-score the Claude Sonnet answers saved
+            in results/<ds>.gen.json (bring your own inference) instead of asking Sonnet again
+Writes: jobs.json, or jobs.<tag>.json (request sent to CreateEvaluationJob + response) next to this file.
 """
 import argparse, json, os, time, pathlib, boto3
 
@@ -17,7 +20,8 @@ BUCKET = os.environ["BEDROCK_EVAL_BUCKET"]          # S3 bucket the evaluation r
 PREFIX = "csp-baseline"
 ROLE = os.environ["BEDROCK_EVAL_ROLE_ARN"]          # IAM role trusted by bedrock.amazonaws.com
 GENERATOR = "us.anthropic.claude-sonnet-5-5"
-JUDGE = "us.anthropic.claude-sonnet-4-6"
+JUDGE = "us.anthropic.claude-sonnet-4-6"           # default; --judge overrides
+GEN_SOURCE = "claude-sonnet-5-5"                     # modelIdentifier of the saved Sonnet answers (--gen-from-results)
 CTL_SOURCE = "controlled-responses-v1"
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -95,10 +99,10 @@ SCALE = [{"definition": "pass", "value": {"floatValue": 1.0}},
          {"definition": "fail", "value": {"floatValue": 0.0}}]
 
 
-def custom(ds, rag=False):
+def custom(ds, rag=False, judge=JUDGE):
     instr = (RAG_BASE if rag else BASE) % CRITERIA[ds]
     return {"customMetrics": [{"customMetricDefinition": {"name": "csp_verdict", "instructions": instr, "ratingScale": SCALE}}],
-            "evaluatorModelConfig": {"bedrockEvaluatorModels": [{"modelIdentifier": JUDGE}]}}
+            "evaluatorModelConfig": {"bedrockEvaluatorModels": [{"modelIdentifier": judge}]}}
 
 
 def rag_gen_prompts(ds_dir):
@@ -108,7 +112,14 @@ def rag_gen_prompts(ds_dir):
     return [{"prompt": r["prompt"], "referenceResponse": r["reference"], "category": c["tags"]["lang"]} for r, c in zip(rows, cases)]
 
 
-def plan():
+def saved_gen_rows(ds):
+    """The Claude Sonnet answers from the first run, as a bring-your-own-inference dataset."""
+    r = json.loads((HERE / "results" / f"{ds}.gen.json").read_text(encoding="utf-8"))
+    return [{"prompt": x["prompt"], "referenceResponse": x["reference"], "category": x["lang"],
+             "modelResponses": [{"response": x["response"], "modelIdentifier": GEN_SOURCE}]} for x in r["rows"]]
+
+
+def plan(gen_from_results=False):
     jobs = []
     for d in sorted(DATA.iterdir()):
         ds = d.name
@@ -129,12 +140,16 @@ def plan():
             jobs.append(dict(ds=ds, kind="gen", app="ModelEvaluation", file=d / "aws" / "prompts.jsonl", metrics=BUILTIN[ds]))
         for j in jobs:
             j.setdefault("tasktype", TASKTYPE.get(j["ds"][:2], "General"))
+            if gen_from_results and j["kind"] == "gen" and not j.get("saved"):
+                j.pop("file", None)
+                j["rows"], j["saved"] = saved_gen_rows(j["ds"]), True
     return jobs
 
 
-def request(j, stamp):
-    name = f"csp-{j['ds'][:2]}-{j['ds'][3:].split('-')[0][:12]}-{j['kind']}-{stamp}"
-    s3_in = f"s3://{BUCKET}/{PREFIX}/input/{j['ds']}/{j['kind']}.jsonl"
+def request(j, stamp, judge=JUDGE, tag=""):
+    t = f"-{tag}" if tag else ""
+    name = f"csp-{j['ds'][:2]}-{j['ds'][3:].split('-')[0][:12]}-{j['kind']}{t}-{stamp}"
+    s3_in = f"s3://{BUCKET}/{PREFIX}/input/{j['ds']}/{j['kind']}{t}.jsonl"
     out = f"s3://{BUCKET}/{PREFIX}/output/"
     ds_cfg = {"taskType": "General",  # the only task type Bedrock accepts for LLM-as-a-judge jobs
               "dataset": {"name": f"{j['ds']}-{j['kind']}", "datasetLocation": {"s3Uri": s3_in}},
@@ -142,13 +157,16 @@ def request(j, stamp):
     req = {"jobName": name, "roleArn": ROLE, "applicationType": j["app"],
            "jobDescription": f"csp-baseline {j['ds']} {'controlled responses' if j['kind']=='ctl' else 'Claude Sonnet generated'}",
            "evaluationConfig": {"automated": {"datasetMetricConfigs": [ds_cfg],
-                                              "evaluatorModelConfig": {"bedrockEvaluatorModels": [{"modelIdentifier": JUDGE}]},
-                                              "customMetricConfig": custom(j["ds"], rag=j["app"] == "RagEvaluation")}},
+                                              "evaluatorModelConfig": {"bedrockEvaluatorModels": [{"modelIdentifier": judge}]},
+                                              "customMetricConfig": custom(j["ds"], rag=j["app"] == "RagEvaluation", judge=judge)}},
            "outputDataConfig": {"s3Uri": out}}
     if j["app"] == "RagEvaluation":
         req["inferenceConfig"] = {"ragConfigs": [{"precomputedRagSourceConfig": {"retrieveAndGenerateSourceConfig": {"ragSourceIdentifier": "csp-baseline-kb"}}}]}
     elif j["kind"] == "ctl":
         req["inferenceConfig"] = {"models": [{"precomputedInferenceSource": {"inferenceSourceIdentifier": CTL_SOURCE}}]}
+    elif j.get("saved"):
+        req["inferenceConfig"] = {"models": [{"precomputedInferenceSource": {"inferenceSourceIdentifier": GEN_SOURCE}}]}
+        req["jobDescription"] = f"csp-baseline {j['ds']} saved Claude Sonnet answers"
     else:
         req["inferenceConfig"] = {"models": [{"bedrockModel": {"modelIdentifier": GENERATOR,
                                                                 "inferenceParams": json.dumps({"inferenceConfig": {"maxTokens": 1024}})}}]}
@@ -159,20 +177,23 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="")
     ap.add_argument("--kind", default="", help="ctl or gen; default both")
+    ap.add_argument("--judge", default=JUDGE, help="evaluator model id")
+    ap.add_argument("--tag", default="", help="short label for a second judge: names the jobs, the S3 input and jobs.<tag>.json")
+    ap.add_argument("--gen-from-results", action="store_true", help="score the saved Sonnet answers instead of generating new ones")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     only = [x for x in a.only.split(",") if x]
     sess = boto3.Session(region_name=REGION)
     s3, br = sess.client("s3"), sess.client("bedrock")
     stamp = time.strftime("%m%d%H%M")
-    log_path = HERE / "jobs.json"
+    log_path = HERE / (f"jobs.{a.tag}.json" if a.tag else "jobs.json")
     log = json.loads(log_path.read_text()) if log_path.exists() else []
-    for j in plan():
+    for j in plan(a.gen_from_results):
         if only and j["ds"][:2] not in only:
             continue
         if a.kind and j["kind"] != a.kind:
             continue
-        req, s3_in = request(j, stamp)
+        req, s3_in = request(j, stamp, a.judge, a.tag)
         body = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in j["rows"]) if "rows" in j else j["file"].read_text(encoding="utf-8")
         if a.dry_run:
             print(json.dumps(req, ensure_ascii=False)[:300]); continue

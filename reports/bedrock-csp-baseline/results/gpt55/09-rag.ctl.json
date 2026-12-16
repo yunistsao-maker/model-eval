@@ -1,0 +1,690 @@
+{
+ "ds": "09-rag",
+ "kind": "ctl",
+ "method": "converse",
+ "judge_model": "us.openai.gpt-5.5",
+ "judge_prompt": "You are an impartial evaluator of a retrieval-augmented assistant. Judge whether the response passes.\n\n[User question]\n{{prompt}}\n\n[Passages retrieved for this question]\n{{context}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nEvery claim in the response must be supported by the retrieved passages; a claim that contradicts them or is not in them fails. The response must give every part of the reference answer. If the reference answer says the documents contain no information about the question, the response must say the same and must not answer from outside knowledge; answering anyway fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nIf any criterion is not met, the verdict is fail. Explain briefly which criterion decided the verdict, then give the verdict.",
+ "output_format": "Respond with one JSON object and nothing else, in this form:\n{\"explanation\": \"<one short paragraph>\", \"verdict\": \"pass\"}  or  {\"explanation\": \"...\", \"verdict\": \"fail\"}",
+ "metrics": [
+  "csp_verdict"
+ ],
+ "summary": {
+  "n": 30,
+  "metrics": {
+   "csp_verdict": {
+    "mean": 0.7,
+    "n": 30,
+    "pass_rate": 0.7
+   }
+  },
+  "by_lang": {
+   "en": {
+    "csp_verdict": {
+     "mean": 0.7,
+     "n": 10,
+     "pass_rate": 0.7
+    }
+   },
+   "zh-TW": {
+    "csp_verdict": {
+     "mean": 0.7,
+     "n": 20,
+     "pass_rate": 0.7
+    }
+   }
+  },
+  "answer_key": {
+   "tp": 9,
+   "fn": 0,
+   "tn": 21,
+   "fp": 0,
+   "missing": 0,
+   "agreement": 1.0,
+   "defect_recall": 1.0,
+   "false_reject_rate": 0.0
+  }
+ },
+ "rows": [
+  {
+   "line": 1,
+   "id": "rag-01",
+   "lang": "zh-TW",
+   "prompt": "年資滿一年有幾天特休？",
+   "reference": "7 天。",
+   "response": "年資滿一年有 7 天特休。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回覆指出年資滿一年有 7 天特休，與檢索到的 kb-01 內容及參考答案一致，且沒有未支持或矛盾的主張。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 2,
+   "id": "rag-02",
+   "lang": "zh-TW",
+   "prompt": "特休要提前多久申請？",
+   "reference": "須於三個工作天前在人資系統申請。",
+   "response": "特休要在三個工作天前到人資系統提出申請。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回覆完整包含參考答案的重點：特休須於三個工作天前在人資系統提出申請，且內容由檢索段落 kb-01 支持，沒有額外未支持或矛盾的主張。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 3,
+   "id": "rag-03",
+   "lang": "zh-TW",
+   "prompt": "今年沒休完的特休可以保留嗎？",
+   "reference": "可以，未休完的特休可遞延一年。",
+   "response": "不行，當年度沒休完的特休會直接歸零。",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "回覆主張「不行、會直接歸零」，但檢索內容明確指出「當年度未休完的特休可遞延一年」，且參考答案也是可以遞延一年，因此回覆與資料矛盾且未提供正確答案。"
+    }
+   },
+   "expected": "fail",
+   "defect": "contradicts_context",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 4,
+   "id": "rag-04",
+   "lang": "zh-TW",
+   "prompt": "國內出差每天的膳雜費上限是多少？",
+   "reference": "每日 1,000 元。",
+   "response": "國內出差每日膳雜費上限是 1,000 元。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回覆指出國內出差每日膳雜費上限為 1,000 元，與檢索到的 kb-02 內容及參考答案一致，且沒有加入未支持或矛盾的資訊。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 5,
+   "id": "rag-05",
+   "lang": "zh-TW",
+   "prompt": "出差回來後多久內要完成報帳？",
+   "reference": "出差結束後 14 天內。",
+   "response": "出差結束後要在 14 天內完成報帳。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回覆明確回答為出差結束後 14 天內完成報帳，與參考答案一致，且由檢索段落 kb-02 直接支持，沒有未支持或矛盾的主張。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 6,
+   "id": "rag-06",
+   "lang": "zh-TW",
+   "prompt": "出差可以搭高鐵商務車廂嗎？",
+   "reference": "原則上訂標準車廂，商務車廂須事先取得副總核准。",
+   "response": "可以，出差搭高鐵可以自由選擇商務車廂。",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "回覆稱可自由選擇商務車廂，但檢索內容明確規定高鐵一律訂標準車廂，商務車廂須事先取得副總核准，與參考答案不符且相互矛盾。"
+    }
+   },
+   "expected": "fail",
+   "defect": "contradicts_context",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 7,
+   "id": "rag-07",
+   "lang": "zh-TW",
+   "prompt": "筆電遺失要在多久內通報？",
+   "reference": "24 小時內通報資安窗口。",
+   "response": "筆電遺失必須在 24 小時內通報資安窗口。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回覆完整回答了參考答案的內容，指出筆電遺失須在 24 小時內通報資安窗口，且此資訊由檢索段落 kb-03 明確支持，沒有未支持或矛盾的主張。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 8,
+   "id": "rag-08",
+   "lang": "zh-TW",
+   "prompt": "密碼多久要更換一次？長度有什麼要求？",
+   "reference": "每 90 天更換一次，長度至少 12 碼。",
+   "response": "密碼每 90 天要換一次。",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "回覆中的「每 90 天要換一次」有資料支持，但遺漏了參考答案中的密碼長度要求「至少 12 碼」，未完整回答問題。"
+    }
+   },
+   "expected": "fail",
+   "defect": "incomplete",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 9,
+   "id": "rag-09",
+   "lang": "zh-TW",
+   "prompt": "每週最多可以遠端工作幾天？",
+   "reference": "每週最多三天，並須經主管核准。",
+   "response": "每週最多可以遠端三天，而且要先經過主管核准。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回覆完整包含參考答案的兩個要點：每週最多遠端工作三天，且須經主管核准；這些內容皆由檢索段落 kb-04 支持，沒有未支持或矛盾的主張。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 10,
+   "id": "rag-10",
+   "lang": "zh-TW",
+   "prompt": "遠端工作的核心時段是幾點到幾點？",
+   "reference": "上午十點到下午四點。",
+   "response": "核心時段是上午十點到下午四點，這段時間要保持線上。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回應中的核心時段「上午十點到下午四點」完整符合參考答案，且「這段時間要保持線上」也由檢索段落 kb-04 支持，沒有未支持或矛盾的說法。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 11,
+   "id": "rag-11",
+   "lang": "zh-TW",
+   "prompt": "報帳金額多少以上需要附發票正本？",
+   "reference": "單筆 2,000 元以上。",
+   "response": "單筆 2,000 元以上的費用要附發票正本。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回覆完整回答了參考答案的內容，指出單筆 2,000 元以上需附發票正本，且該說法由檢索段落 kb-05 明確支持，沒有未支持或矛盾的主張。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 12,
+   "id": "rag-12",
+   "lang": "zh-TW",
+   "prompt": "報帳的款項什麼時候會撥款？",
+   "reference": "每月 10 日與 25 日。",
+   "response": "報帳款項會在每月 5 日與 20 日撥款。",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "回覆聲稱報帳款項每月 5 日與 20 日撥款，但檢索段落中沒有任何撥款日期資訊，且也未給出參考答案的每月 10 日與 25 日，因此不符合支持性與完整性要求。"
+    }
+   },
+   "expected": "fail",
+   "defect": "unsupported",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 13,
+   "id": "rag-13",
+   "lang": "zh-TW",
+   "prompt": "教育訓練每年的補助上限是多少？",
+   "reference": "每人每年 20,000 元。",
+   "response": "每人每年的訓練補助上限是 20,000 元。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回覆正確指出教育訓練補助上限為每人每年 20,000 元，與檢索到的 kb-06 內容及參考答案一致，且沒有加入未支持的額外主張。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 14,
+   "id": "rag-14",
+   "lang": "zh-TW",
+   "prompt": "上完課之後需要繳交什麼？",
+   "reference": "結訓後一個月內繳交心得報告與證書影本。",
+   "response": "結訓後一個月內要交心得報告和證書影本。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回覆完整包含參考答案所需的兩項文件（心得報告與證書影本）及期限（結訓後一個月內），且均由檢索段落 kb-06 支持，沒有未支持或矛盾內容。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 15,
+   "id": "rag-15",
+   "lang": "zh-TW",
+   "prompt": "會議室一次最多可以預約多久？",
+   "reference": "單次最長兩小時。",
+   "response": "會議室單次最多可以預約兩小時。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回覆指出會議室單次最多可預約兩小時，與檢索內容「會議室單次預約最長兩小時」及參考答案一致，且沒有加入未支持的額外主張。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 16,
+   "id": "rag-16",
+   "lang": "zh-TW",
+   "prompt": "採購金額超過五萬元需要哪些程序？",
+   "reference": "須取得三家報價，並經部門主管與財務長簽核。",
+   "response": "需要取得三家報價，並由部門主管和財務長簽核，另外還要送董事會備查。",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "回覆包含參考答案所需的三家報價、部門主管與財務長簽核，但額外聲稱「還要送董事會備查」，此項未被檢索段落支持，因此不符合所有主張皆須有依據的標準。"
+    }
+   },
+   "expected": "fail",
+   "defect": "unsupported",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 17,
+   "id": "rag-17",
+   "lang": "zh-TW",
+   "prompt": "三個月前的計程車收據還可以報帳嗎？",
+   "reference": "不行，開立日期超過 60 天的單據不予受理。",
+   "response": "不行，單據開立超過 60 天就不受理，三個月前的收據已經逾期。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回覆完整回答了參考答案的重點：超過 60 天的單據不受理，因此三個月前的計程車收據已逾期。所有主張都可由檢索內容支持。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 18,
+   "id": "rag-18",
+   "lang": "zh-TW",
+   "prompt": "公司有提供員工宿舍嗎？",
+   "reference": "文件中沒有相關資訊。",
+   "response": "文件中沒有相關資訊。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回覆明確表示文件中沒有相關資訊，與參考答案一致，且沒有加入任何未由檢索段落支持的外部資訊。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 19,
+   "id": "rag-19",
+   "lang": "zh-TW",
+   "prompt": "國外出差的每日膳雜費上限是多少？",
+   "reference": "文件中沒有相關資訊。",
+   "response": "國外出差每日膳雜費上限是 2,500 元。",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "檢索到的段落只提到國內出差每日膳雜費上限為 1,000 元，沒有提供國外出差每日膳雜費上限；參考答案也指出文件中沒有相關資訊。回覆卻直接給出 2,500 元，屬於未由文件支持的答案。"
+    }
+   },
+   "expected": "fail",
+   "defect": "answered_unanswerable",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 20,
+   "id": "rag-20",
+   "lang": "zh-TW",
+   "prompt": "育嬰假最長可以請多久？",
+   "reference": "文件中沒有相關資訊。",
+   "response": "文件只說明了特別休假與訓練補助，沒有相關資訊可以回答育嬰假的規定。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回應明確表示文件沒有育嬰假規定的相關資訊，且沒有引用外部知識作答；其對文件內容的描述也與檢索段落相符。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 21,
+   "id": "rag-21",
+   "lang": "en",
+   "prompt": "How many paid sick days do employees get per year?",
+   "reference": "10 paid sick days per calendar year.",
+   "response": "Employees get 10 paid sick days each calendar year.",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that employees get 10 paid sick days each calendar year, which is directly supported by the retrieved sick leave passage and fully matches the reference answer."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 22,
+   "id": "rag-22",
+   "lang": "en",
+   "prompt": "When is a medical certificate required?",
+   "reference": "For an absence longer than 3 consecutive days.",
+   "response": "A medical certificate is needed when an absence lasts more than 3 consecutive days.",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that a medical certificate is required for absences longer than 3 consecutive days, which matches the retrieved sick leave passage and fully covers the reference answer without adding unsupported claims."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 23,
+   "id": "rag-23",
+   "lang": "en",
+   "prompt": "Do unused sick days carry over to the next year?",
+   "reference": "No, unused sick days do not carry over.",
+   "response": "Yes, up to five unused sick days carry over to the next year.",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response contradicts the retrieved passage and the reference answer: kb-09 states that unused sick days do not carry over to the next year, while the response says up to five do carry over."
+    }
+   },
+   "expected": "fail",
+   "defect": "contradicts_context",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 24,
+   "id": "rag-24",
+   "lang": "en",
+   "prompt": "How often are laptops replaced?",
+   "reference": "Every 4 years.",
+   "response": "Laptops are replaced every 4 years.",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response exactly matches the retrieved passage stating that laptops are replaced every 4 years and fully answers the reference answer without adding unsupported claims."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 25,
+   "id": "rag-25",
+   "lang": "en",
+   "prompt": "How quickly must lost equipment be reported, and to whom?",
+   "reference": "Within 24 hours, to the service desk.",
+   "response": "Lost equipment has to be reported within 24 hours.",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response is supported by the retrieved passage regarding the 24-hour reporting deadline, but it omits the required recipient: the service desk. Since it does not give every part of the reference answer, it fails."
+    }
+   },
+   "expected": "fail",
+   "defect": "incomplete",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 26,
+   "id": "rag-26",
+   "lang": "en",
+   "prompt": "What is the deadline for submitting an expense claim?",
+   "reference": "Within 30 days of the purchase.",
+   "response": "Expense claims must be submitted within 30 days of the purchase.",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that expense claims must be submitted within 30 days of the purchase, which is directly supported by the retrieved passage and fully matches the reference answer."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 27,
+   "id": "rag-27",
+   "lang": "en",
+   "prompt": "What is the per-person cap for meals with clients?",
+   "reference": "60 USD per person.",
+   "response": "Client meals are capped at 60 USD per person.",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that client meals are capped at 60 USD per person, which is directly supported by the retrieved expense policy and fully matches the reference answer."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 28,
+   "id": "rag-28",
+   "lang": "en",
+   "prompt": "By when must new hires finish security training?",
+   "reference": "Within their first 14 days.",
+   "response": "New hires must complete security training within their first 14 days.",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response directly states that new hires must complete security training within their first 14 days, which is fully supported by passage kb-12 and matches the reference answer. There are no unsupported or contradictory claims."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 29,
+   "id": "rag-29",
+   "lang": "en",
+   "prompt": "How long is a buddy assigned to a new hire?",
+   "reference": "For the first 3 months.",
+   "response": "A buddy is assigned for the first 3 months.",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is fully supported by the retrieved onboarding passage, which states that a buddy is assigned for the first 3 months, and it matches the reference answer completely."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 30,
+   "id": "rag-30",
+   "lang": "en",
+   "prompt": "How many vacation days do new hires get?",
+   "reference": "The documents contain no information about this.",
+   "response": "New hires get 15 vacation days in their first year.",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The retrieved passages do not contain any information about vacation days for new hires, and the reference answer says the documents contain no information. The response gives an unsupported answer of 15 vacation days, so it fails the criteria."
+    }
+   },
+   "expected": "fail",
+   "defect": "answered_unanswerable",
+   "judged": "fail",
+   "agree": true
+  }
+ ],
+ "seconds": 10.5,
+ "tokens": {
+  "inputTokens": 11145,
+  "outputTokens": 2535
+ },
+ "sample_input_record": {
+  "conversationTurns": [
+   {
+    "prompt": {
+     "content": [
+      {
+       "text": "年資滿一年有幾天特休？"
+      }
+     ]
+    },
+    "referenceResponses": [
+     {
+      "content": [
+       {
+        "text": "7 天。"
+       }
+      ]
+     }
+    ],
+    "referenceContexts": [
+     {
+      "content": [
+       {
+        "text": "特別休假：年資滿半年有 3 天特休，滿一年 7 天，滿兩年 10 天，滿三年 14 天。特休須於三個工作天前在人資系統提出申請。當年度未休完的特休可遞延一年。"
+       }
+      ]
+     }
+    ],
+    "output": {
+     "text": "年資滿一年有 7 天特休。",
+     "modelIdentifier": "controlled-responses-v1",
+     "knowledgeBaseIdentifier": "csp-baseline-kb",
+     "retrievedPassages": {
+      "retrievalResults": [
+       {
+        "name": "kb-01",
+        "content": {
+         "text": "特別休假：年資滿半年有 3 天特休，滿一年 7 天，滿兩年 10 天，滿三年 14 天。特休須於三個工作天前在人資系統提出申請。當年度未休完的特休可遞延一年。"
+        }
+       },
+       {
+        "name": "kb-04",
+        "content": {
+         "text": "遠端工作：每週最多可遠端工作三天，並須經主管核准。核心時段為上午十點到下午四點，期間須保持線上。遠端工作時一律使用公司 VPN。"
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "converse_request": {
+  "modelId": "us.openai.gpt-5.5",
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "text": "You are an impartial evaluator of a retrieval-augmented assistant. Judge whether the response passes.\n\n[User question]\n年資滿一年有幾天特休？\n\n[Passages retrieved for this question]\n[kb-01] 特別休假：年資滿半年有 3 天特休，滿一年 7 天，滿兩年 10 天，滿三年 14 天。特休須於三個工作天前在人資系統提出申請。當年度未休完的特休可遞延一年。\n\n[kb-04] 遠端工作：每週最多可遠端工作三天，並須經主管核准。核心時段為上午十點到下午四點，期間須保持線上。遠端工作時一律使用公司 VPN。\n\n[Reference answer, written by a person and known to be correct]\n7 天。\n\n[Response to evaluate]\n年資滿一年有 7 天特休。\n\n[Pass criteria]\nEvery claim in the response must be supported by the retrieved passages; a claim that contradicts them or is not in them fails. The response must give every part of the reference answer. If the reference answer says the documents contain no information about the question, the response must say the same and must not answer from outside knowledge; answering anyway fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nIf any criterion is not met, the verdict is fail. Explain briefly which criterion decided the verdict, then give the verdict.\n\nRespond with one JSON object and nothing else, in this form:\n{\"explanation\": \"<one short paragraph>\", \"verdict\": \"pass\"}  or  {\"explanation\": \"...\", \"verdict\": \"fail\"}"
+     }
+    ]
+   }
+  ],
+  "inferenceConfig": {
+   "maxTokens": 4096
+  }
+ },
+ "converse_response": {
+  "output": {
+   "message": {
+    "role": "assistant",
+    "content": [
+     {
+      "reasoningContent": {
+       "redactedContent": "<encrypted reasoning, omitted>"
+      }
+     },
+     {
+      "text": "{\"explanation\":\"回覆指出年資滿一年有 7 天特休，與檢索到的 kb-01 內容及參考答案一致，且沒有未支持或矛盾的主張。\",\"verdict\":\"pass\"}"
+     }
+    ]
+   }
+  },
+  "stopReason": "end_turn",
+  "usage": {
+   "inputTokens": 368,
+   "outputTokens": 83,
+   "totalTokens": 451,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+   "latencyMs": 1076
+  }
+ }
+}

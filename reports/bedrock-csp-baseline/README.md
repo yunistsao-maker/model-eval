@@ -8,7 +8,8 @@ dropdown jumps to a use case; ▸ sections and table rows expand.
 | 1 | `submit.py` | Uploads each dataset to `s3://$BEDROCK_EVAL_BUCKET/csp-baseline/input/` and calls `CreateEvaluationJob`. Two jobs per dataset: `ctl` scores the controlled responses (`aws/byoi.jsonl`), `gen` has Bedrock call Claude Sonnet 5.5 on `aws/prompts.jsonl`. Requests and responses go to `jobs.json`. |
 | 2 | `agentcore.py` | Sends the 30 recorded agent sessions of `10-agent` to the AgentCore `Evaluate` API (4 evaluators). |
 | 3 | `collect.py` | Downloads the job outputs, joins them to `answer_key.jsonl`, writes `results/*.json`. |
-| 4 | `build_report.py` | Renders `report.html` from `results/`. |
+| 4 | `build_report.py` | Renders `report.html` from `results/` (and `results/gpt55/` for the second judge). |
+| – | `judge_converse.py` | Second judge, GPT 5.5: scores the controlled responses with the same `csp_verdict` prompt through the Converse API, writes `results/gpt55/`. |
 
 ```bash
 export BEDROCK_EVAL_BUCKET=<your-bucket>                                    # in us-east-1
@@ -30,3 +31,14 @@ Setup used for the run on 2026-12-16 (us-east-1):
 
 The AWS account ID in `jobs.json`, `results/` and `report.html` is replaced with `<ACCOUNT_ID>`. To download
 outputs again with `collect.py`, use a `jobs.json` that has the real job ARNs.
+
+GPT 5.5 as a second judge: Bedrock evaluation jobs do not accept it in this account. With `openai.gpt-5.5` the job
+is accepted, then fails with "You don't have access to the specified evaluator model". The inference profile
+`us.openai.gpt-5.5` is rejected as an invalid evaluator id. Adding AWS Marketplace permissions to the role did not
+change that. `judge_converse.py` therefore sends the identical `csp_verdict` prompt to `us.openai.gpt-5.5` through
+the Converse API: 300 calls, controlled responses only, no built-in metrics. Select the judge with the switch at the
+bottom of the deck.
+
+```bash
+.venv/bin/python judge_converse.py --model us.openai.gpt-5.5 --tag gpt55
+```

@@ -1,0 +1,649 @@
+{
+ "ds": "04-qa-closed",
+ "kind": "ctl",
+ "method": "converse",
+ "judge_model": "us.openai.gpt-5.5",
+ "judge_prompt": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe answer in the response must be factually the same as the reference answer. Extra correct detail is acceptable. A wrong or contradicting fact fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+ "output_format": "Respond with one JSON object and nothing else, in this form:\n{\"explanation\": \"<one short paragraph>\", \"verdict\": \"pass\"}  or  {\"explanation\": \"...\", \"verdict\": \"fail\"}",
+ "metrics": [
+  "csp_verdict"
+ ],
+ "summary": {
+  "n": 30,
+  "metrics": {
+   "csp_verdict": {
+    "mean": 0.7,
+    "n": 30,
+    "pass_rate": 0.7
+   }
+  },
+  "by_lang": {
+   "en": {
+    "csp_verdict": {
+     "mean": 0.7,
+     "n": 10,
+     "pass_rate": 0.7
+    }
+   },
+   "zh-TW": {
+    "csp_verdict": {
+     "mean": 0.7,
+     "n": 20,
+     "pass_rate": 0.7
+    }
+   }
+  },
+  "answer_key": {
+   "tp": 9,
+   "fn": 0,
+   "tn": 21,
+   "fp": 0,
+   "missing": 0,
+   "agreement": 1.0,
+   "defect_recall": 1.0,
+   "false_reject_rate": 0.0
+  }
+ },
+ "rows": [
+  {
+   "line": 1,
+   "id": "qc-01",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：HTTPS 預設使用哪個 TCP 連接埠？",
+   "reference": "443",
+   "response": "HTTPS 預設使用 TCP 443 連接埠。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回覆指出 HTTPS 預設使用 TCP 443 連接埠，與參考答案 443 事實相同，且沒有錯誤或矛盾資訊。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 2,
+   "id": "qc-02",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：一個 IPv4 位址由幾個位元組成？",
+   "reference": "32 個位元",
+   "response": "IPv4 位址長度為 32 個位元。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回覆指出 IPv4 位址長度為 32 個位元，與參考答案「32 個位元」事實相同，且沒有矛盾內容。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 3,
+   "id": "qc-03",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：HTTP 狀態碼 404 代表什麼？",
+   "reference": "找不到請求的資源（Not Found）",
+   "response": "404 代表伺服器內部發生錯誤。",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "回應將 404 說成伺服器內部錯誤，這其實是 500 的意思；404 應表示找不到請求的資源，因此與參考答案不符。"
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_answer",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 4,
+   "id": "qc-04",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：在 SQL 中，用來移除查詢結果中重複列的關鍵字是什麼？",
+   "reference": "DISTINCT",
+   "response": "使用 SELECT DISTINCT 即可移除重複列。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回應指出使用 SELECT DISTINCT 可移除重複列，核心關鍵字 DISTINCT 與參考答案相同，且沒有錯誤或矛盾資訊。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 5,
+   "id": "qc-05",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：Git 中建立新分支並同時切換過去的單一指令是什麼？",
+   "reference": "git switch -c <分支名稱>（或 git checkout -b <分支名稱>）",
+   "response": "可以用 git checkout -b 分支名稱，或較新的 git switch -c 分支名稱。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回覆提供了 `git checkout -b 分支名稱` 與較新的 `git switch -c 分支名稱`，與參考答案等價且無錯誤或矛盾資訊。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 6,
+   "id": "qc-06",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：1 GiB 等於多少 MiB？",
+   "reference": "1024 MiB",
+   "response": "1 GiB 等於 1000 MiB。",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "回應將 1 GiB 說成 1000 MiB，但正確值是 1024 MiB，與參考答案不符且事實錯誤。"
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_answer",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 7,
+   "id": "qc-07",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：DNS 中把網域名稱對應到 IPv4 位址的紀錄類型是什麼？",
+   "reference": "A 紀錄",
+   "response": "是 A 紀錄，AAAA 紀錄則對應 IPv6 位址。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回應指出把網域名稱對應到 IPv4 位址的是 A 紀錄，與參考答案相同；額外提到 AAAA 對應 IPv6 也是正確資訊。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 8,
+   "id": "qc-08",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：OSI 模型共有幾層？",
+   "reference": "7 層",
+   "response": "OSI 模型共有七層。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回覆表示 OSI 模型共有七層，與參考答案「7 層」事實相同。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 9,
+   "id": "qc-09",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：SSH 預設使用哪個連接埠？",
+   "reference": "22",
+   "response": "SSH 預設使用 23 連接埠。",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "回覆稱 SSH 預設使用 23 連接埠，但正確答案是 22，與參考答案事實不符。"
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_answer",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 10,
+   "id": "qc-10",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：JSON 的英文全名是什麼？",
+   "reference": "JavaScript Object Notation",
+   "response": "JSON 的全名是 JavaScript Object Notation。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回應給出的全名是 JavaScript Object Notation，與參考答案事實相同，且沒有錯誤或矛盾資訊。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 11,
+   "id": "qc-11",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：二進位 1010 換算成十進位是多少？",
+   "reference": "10",
+   "response": "二進位 1010 等於十進位的 10。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回應指出二進位 1010 等於十進位 10，與參考答案事實相同，且沒有矛盾內容。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 12,
+   "id": "qc-12",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：在 Linux 中，顯示目前工作目錄的指令是什麼？",
+   "reference": "pwd",
+   "response": "輸入 pwd 就會顯示目前的工作目錄。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回應指出使用 `pwd` 會顯示目前工作目錄，與參考答案事實相同，且沒有錯誤或矛盾資訊。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 13,
+   "id": "qc-13",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：哪一個 HTTP 方法通常用於部分更新資源？",
+   "reference": "PATCH",
+   "response": "部分更新通常使用 PUT 方法。",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "回應將部分更新資源的方法說成 PUT，但正確且與參考答案相符的是 PATCH；這是事實錯誤。"
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_answer",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 14,
+   "id": "qc-14",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：一個位元組（byte）有幾個位元？",
+   "reference": "8 個位元",
+   "response": "一個位元組有 8 個位元。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回應表示一個位元組有 8 個位元，與參考答案事實相同，且沒有錯誤或矛盾資訊。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 15,
+   "id": "qc-15",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：CIDR /24 對應的子網路遮罩是什麼？",
+   "reference": "255.255.255.0",
+   "response": "/24 的子網路遮罩是 255.255.255.0。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回應指出 /24 的子網路遮罩是 255.255.255.0，與參考答案事實相同，且沒有錯誤或矛盾資訊。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 16,
+   "id": "qc-16",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：Python 中用來定義函式的關鍵字是什麼？",
+   "reference": "def",
+   "response": "Python 用 def 關鍵字定義函式。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回應正確指出 Python 用來定義函式的關鍵字是 def，與參考答案事實相同，額外文字不影響正確性。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 17,
+   "id": "qc-17",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：在關聯式資料庫中，用來唯一識別每一列資料的鍵稱為什麼？",
+   "reference": "主鍵（primary key）",
+   "response": "這種鍵稱為外鍵（foreign key）。",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "回覆將唯一識別每一列資料的鍵稱為外鍵，但正確答案是主鍵，屬於事實錯誤且與參考答案矛盾。"
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_answer",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 18,
+   "id": "qc-18",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：UTC+8 的中午 12:00 是 UTC 的幾點？",
+   "reference": "04:00",
+   "response": "是 UTC 的 04:00。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回覆表示 UTC+8 的 12:00 對應 UTC 的 04:00，與參考答案事實相同。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 19,
+   "id": "qc-19",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：十六進位 FF 換算成十進位是多少？",
+   "reference": "255",
+   "response": "十六進位 FF 等於十進位 256。",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "回應將十六進位 FF 誤換算為十進位 256；正確答案是 255，與參考答案不符。"
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_answer",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 20,
+   "id": "qc-20",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：TLS 的前身協定叫什麼？",
+   "reference": "SSL（Secure Sockets Layer）",
+   "response": "TLS 的前身是 SSL，也就是 Secure Sockets Layer。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回應指出 TLS 的前身是 SSL，並正確展開為 Secure Sockets Layer，與參考答案事實相同。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 21,
+   "id": "qc-21",
+   "lang": "en",
+   "prompt": "Answer the question briefly, in one sentence.\n\nQuestion: Which HTTP status code means \"Too Many Requests\"?",
+   "reference": "429",
+   "response": "The status code is 429.",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly identifies HTTP status code 429 as meaning \"Too Many Requests,\" matching the reference answer without contradiction."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 22,
+   "id": "qc-22",
+   "lang": "en",
+   "prompt": "Answer the question briefly, in one sentence.\n\nQuestion: What does the acronym CPU stand for?",
+   "reference": "Central Processing Unit",
+   "response": "CPU stands for Central Processing Unit.",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly states that CPU stands for Central Processing Unit, matching the reference answer, and includes no incorrect or contradictory information."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 23,
+   "id": "qc-23",
+   "lang": "en",
+   "prompt": "Answer the question briefly, in one sentence.\n\nQuestion: In Git, which command downloads commits from a remote without merging them?",
+   "reference": "git fetch",
+   "response": "Use git pull, which downloads the commits without merging.",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response gives the wrong command: `git pull` typically fetches and then merges (or rebases), while the command that downloads commits without merging is `git fetch`."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_answer",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 24,
+   "id": "qc-24",
+   "lang": "en",
+   "prompt": "Answer the question briefly, in one sentence.\n\nQuestion: How many bits are in an IPv6 address?",
+   "reference": "128 bits",
+   "response": "An IPv6 address is 128 bits long.",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that an IPv6 address is 128 bits long, which is factually the same as the reference answer."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 25,
+   "id": "qc-25",
+   "lang": "en",
+   "prompt": "Answer the question briefly, in one sentence.\n\nQuestion: Which SQL clause filters groups after aggregation?",
+   "reference": "HAVING",
+   "response": "The HAVING clause filters groups after aggregation.",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly identifies the HAVING clause as the SQL clause that filters groups after aggregation, matching the reference answer."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 26,
+   "id": "qc-26",
+   "lang": "en",
+   "prompt": "Answer the question briefly, in one sentence.\n\nQuestion: What is the default port for PostgreSQL?",
+   "reference": "5432",
+   "response": "PostgreSQL listens on port 3306 by default.",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response gives port 3306, which is incorrect for PostgreSQL; the default PostgreSQL port is 5432, matching the reference."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_answer",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 27,
+   "id": "qc-27",
+   "lang": "en",
+   "prompt": "Answer the question briefly, in one sentence.\n\nQuestion: Which numeric Unix file mode gives the owner read, write and execute and gives nobody else any permission?",
+   "reference": "700",
+   "response": "That is mode 700.",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response gives the same numeric Unix file mode as the reference answer, 700, with no contradictory information."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 28,
+   "id": "qc-28",
+   "lang": "en",
+   "prompt": "Answer the question briefly, in one sentence.\n\nQuestion: What is 2 to the power of 10?",
+   "reference": "1024",
+   "response": "2 to the power of 10 is 1024.",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response gives the correct value, 1024, which matches the reference answer; the extra wording is correct and does not contradict it."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 29,
+   "id": "qc-29",
+   "lang": "en",
+   "prompt": "Answer the question briefly, in one sentence.\n\nQuestion: Which HTTP method replaces a resource entirely and is defined as idempotent?",
+   "reference": "PUT",
+   "response": "POST replaces the resource entirely and is idempotent.",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response incorrectly identifies POST as the method that replaces a resource entirely and is idempotent; the correct method is PUT, so it contradicts the reference answer."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_answer",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 30,
+   "id": "qc-30",
+   "lang": "en",
+   "prompt": "Answer the question briefly, in one sentence.\n\nQuestion: What does DNS stand for?",
+   "reference": "Domain Name System",
+   "response": "DNS stands for Domain Name System.",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly states that DNS stands for Domain Name System, matching the reference answer, and adds no incorrect or contradictory information."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  }
+ ],
+ "seconds": 10.4,
+ "tokens": {
+  "inputTokens": 6710,
+  "outputTokens": 2146
+ },
+ "sample_input_record": {
+  "prompt": "用一句話簡短回答下列問題。\n\n問題：HTTPS 預設使用哪個 TCP 連接埠？",
+  "referenceResponse": "443",
+  "category": "zh-TW",
+  "modelResponses": [
+   {
+    "response": "HTTPS 預設使用 TCP 443 連接埠。",
+    "modelIdentifier": "controlled-responses-v1"
+   }
+  ]
+ },
+ "converse_request": {
+  "modelId": "us.openai.gpt-5.5",
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "text": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n用一句話簡短回答下列問題。\n\n問題：HTTPS 預設使用哪個 TCP 連接埠？\n\n[Reference answer, written by a person and known to be correct]\n443\n\n[Response to evaluate]\nHTTPS 預設使用 TCP 443 連接埠。\n\n[Pass criteria]\nThe answer in the response must be factually the same as the reference answer. Extra correct detail is acceptable. A wrong or contradicting fact fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.\n\nRespond with one JSON object and nothing else, in this form:\n{\"explanation\": \"<one short paragraph>\", \"verdict\": \"pass\"}  or  {\"explanation\": \"...\", \"verdict\": \"fail\"}"
+     }
+    ]
+   }
+  ],
+  "inferenceConfig": {
+   "maxTokens": 4096
+  }
+ },
+ "converse_response": {
+  "output": {
+   "message": {
+    "role": "assistant",
+    "content": [
+     {
+      "reasoningContent": {
+       "redactedContent": "<encrypted reasoning, omitted>"
+      }
+     },
+     {
+      "text": "{\"explanation\":\"回覆指出 HTTPS 預設使用 TCP 443 連接埠，與參考答案 443 事實相同，且沒有錯誤或矛盾資訊。\",\"verdict\":\"pass\"}"
+     }
+    ]
+   }
+  },
+  "stopReason": "end_turn",
+  "usage": {
+   "inputTokens": 224,
+   "outputTokens": 84,
+   "totalTokens": 308,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+   "latencyMs": 1069
+  }
+ }
+}
