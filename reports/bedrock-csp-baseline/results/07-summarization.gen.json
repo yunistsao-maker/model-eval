@@ -3,7 +3,7 @@
  "kind": "gen",
  "request": {
   "jobName": "csp-07-summarizatio-gen-12161518",
-  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
   "applicationType": "ModelEvaluation",
   "jobDescription": "csp-baseline 07-summarization Claude Sonnet generated",
   "evaluationConfig": {
@@ -14,7 +14,7 @@
       "dataset": {
        "name": "07-summarization-gen",
        "datasetLocation": {
-        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/07-summarization/gen.jsonl"
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/07-summarization/gen.jsonl"
        }
       },
       "metricNames": [
@@ -66,7 +66,7 @@
    }
   },
   "outputDataConfig": {
-   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
   },
   "inferenceConfig": {
    "models": [
@@ -87,7 +87,7 @@
   "status": "Completed",
   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/nu6iqi1i98xu",
   "jobDescription": "csp-baseline 07-summarization Claude Sonnet generated",
-  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
   "jobType": "Automated",
   "applicationType": "ModelEvaluation",
   "evaluationConfig": {
@@ -98,7 +98,7 @@
       "dataset": {
        "name": "07-summarization-gen",
        "datasetLocation": {
-        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/07-summarization/gen.jsonl"
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/07-summarization/gen.jsonl"
        }
       },
       "metricNames": [
@@ -129,7 +129,7 @@
    ]
   },
   "outputDataConfig": {
-   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
   },
   "creationTime": "2026-12-16 07:18:43.784135+00:00",
   "lastModifiedTime": "2026-12-16 07:32:02.238527+00:00"

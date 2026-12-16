@@ -3,7 +3,7 @@
  "kind": "ctl",
  "request": {
   "jobName": "csp-02-classificati-ctl-12161518",
-  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
   "applicationType": "ModelEvaluation",
   "jobDescription": "csp-baseline 02-classification-multiclass controlled responses",
   "evaluationConfig": {
@@ -14,7 +14,7 @@
       "dataset": {
        "name": "02-classification-multiclass-ctl",
        "datasetLocation": {
-        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/02-classification-multiclass/ctl.jsonl"
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/02-classification-multiclass/ctl.jsonl"
        }
       },
       "metricNames": [
@@ -65,7 +65,7 @@
    }
   },
   "outputDataConfig": {
-   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
   },
   "inferenceConfig": {
    "models": [
@@ -85,7 +85,7 @@
   "status": "Completed",
   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/yvxbkjc7yigo",
   "jobDescription": "csp-baseline 02-classification-multiclass controlled responses",
-  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
   "jobType": "Automated",
   "applicationType": "ModelEvaluation",
   "evaluationConfig": {
@@ -96,7 +96,7 @@
       "dataset": {
        "name": "02-classification-multiclass-ctl",
        "datasetLocation": {
-        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/02-classification-multiclass/ctl.jsonl"
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/02-classification-multiclass/ctl.jsonl"
        }
       },
       "metricNames": [
@@ -125,7 +125,7 @@
    ]
   },
   "outputDataConfig": {
-   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
   },
   "creationTime": "2026-12-16 07:18:22.808834+00:00",
   "lastModifiedTime": "2026-12-16 07:27:52.537871+00:00"

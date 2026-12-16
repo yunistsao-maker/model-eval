@@ -1,16 +1,239 @@
 {
  "ds": "07-summarization",
  "kind": "ctl",
- "method": "converse",
- "judge_model": "us.openai.gpt-5.5",
- "judge_prompt": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must be one sentence. It may contain only information that is in the source text in the prompt: any added fact, a fact that contradicts the source, or a changed number fails. It must also cover the main points that the reference summary covers; leaving one out fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
- "output_format": "Respond with one JSON object and nothing else, in this form:\n{\"explanation\": \"<one short paragraph>\", \"verdict\": \"pass\"}  or  {\"explanation\": \"...\", \"verdict\": \"fail\"}",
+ "request": {
+  "jobName": "csp-07-summarizatio-ctl-gpt55job-12161934",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
+  "applicationType": "ModelEvaluation",
+  "jobDescription": "csp-baseline 07-summarization controlled responses",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "07-summarization-ctl",
+       "datasetLocation": {
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/07-summarization/ctl-gpt55job.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.Completeness",
+       "Builtin.Faithfulness",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+      }
+     ]
+    },
+    "customMetricConfig": {
+     "customMetrics": [
+      {
+       "customMetricDefinition": {
+        "name": "csp_verdict",
+        "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must be one sentence. It may contain only information that is in the source text in the prompt: any added fact, a fact that contradicts the source, or a changed number fails. It must also cover the main points that the reference summary covers; leaving one out fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+        "ratingScale": [
+         {
+          "definition": "pass",
+          "value": {
+           "floatValue": 1.0
+          }
+         },
+         {
+          "definition": "fail",
+          "value": {
+           "floatValue": 0.0
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "precomputedInferenceSource": {
+      "inferenceSourceIdentifier": "controlled-responses-v1"
+     }
+    }
+   ]
+  }
+ },
+ "create_response": {
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/tikar7ce2p20"
+ },
+ "get_response": {
+  "jobName": "csp-07-summarizatio-ctl-gpt55job-12161934",
+  "status": "Completed",
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/tikar7ce2p20",
+  "jobDescription": "csp-baseline 07-summarization controlled responses",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
+  "jobType": "Automated",
+  "applicationType": "ModelEvaluation",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "07-summarization-ctl",
+       "datasetLocation": {
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/07-summarization/ctl-gpt55job.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.Completeness",
+       "Builtin.Faithfulness",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+      }
+     ]
+    }
+   }
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "precomputedInferenceSource": {
+      "inferenceSourceIdentifier": "controlled-responses-v1"
+     }
+    }
+   ]
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
+  },
+  "creationTime": "2026-12-16 11:35:12.586761+00:00",
+  "lastModifiedTime": "2026-12-16 11:45:15.819259+00:00"
+ },
+ "output_keys": [
+  "csp-baseline/output/csp-07-summarizatio-ctl-gpt55job-12161934/tikar7ce2p20/custom_metrics/csp_verdict.json",
+  "csp-baseline/output/csp-07-summarizatio-ctl-gpt55job-12161934/tikar7ce2p20/models/controlled-responses-v1/taskTypes/General/datasets/07-summarization-ctl/5a2ea57b-393c-4ccf-b2c0-1ebdda15c51f_output.jsonl"
+ ],
+ "sample_output_record": {
+  "automatedEvaluationResult": {
+   "scores": [
+    {
+     "metricName": "Builtin.Correctness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.openai.gpt-5.5",
+       "explanation": "Candidate response accurately summarizes the key points: the scheduled time, core switch replacement, office network and VPN interruption, and the instruction to save files and log out before Friday end of work. It does not add unsupported information and aligns with the ground truth."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "Builtin.Completeness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.openai.gpt-5.5",
+       "explanation": "候選回應以一句話摘要，包含週六凌晨一點到五點、更換核心交換器、辦公室網路與 VPN 中斷，以及週五下班前存檔並登出等核心資訊。雖未明確提到「資訊部」或「有線與無線」細分，但以「辦公室網路」概括，與參考回應的資訊量相當，且未加入原文沒有的資訊。"
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "Builtin.Faithfulness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.openai.gpt-5.5",
+       "explanation": "候選回答中的資訊皆可由原文支持：週六凌晨一點到五點、更換核心交換器、辦公室網路與 VPN 中斷、週五下班前存檔並登出，都與原文一致；雖然省略了「若作業提前完成會以簡訊通知」，但沒有加入原文沒有的資訊或矛盾內容。"
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "csp_verdict",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.openai.gpt-5.5",
+       "explanation": "回應為一句話，涵蓋週六凌晨一點到五點更換核心交換器、辦公室網路與 VPN 中斷、週五下班前存檔並登出等主要資訊，且未加入原文沒有的資訊或改變數字。"
+      }
+     ],
+     "result": 1.0
+    }
+   ]
+  },
+  "inputRecord": {
+   "prompt": "用一句話摘要下列內容，不要加入原文沒有的資訊。\n\n資訊部公告：本週六凌晨一點到五點將更換核心交換器，期間辦公室有線與無線網路都會中斷，VPN 也無法連線。請同仁在週五下班前儲存檔案並登出系統。若作業提前完成，會以簡訊通知。",
+   "referenceResponse": "資訊部將於週六凌晨一點至五點更換核心交換器，期間網路與 VPN 中斷，請同仁週五下班前存檔登出。",
+   "category": "zh-TW",
+   "modelResponses": [
+    {
+     "modelIdentifier": "controlled-responses-v1",
+     "response": "週六凌晨一點到五點因更換核心交換器，辦公室網路和 VPN 都會中斷，請在週五下班前存檔並登出。"
+    }
+   ]
+  },
+  "modelResponses": [
+   {
+    "response": "週六凌晨一點到五點因更換核心交換器，辦公室網路和 VPN 都會中斷，請在週五下班前存檔並登出。",
+    "modelIdentifier": "controlled-responses-v1"
+   }
+  ]
+ },
+ "sample_input_record": {
+  "prompt": "用一句話摘要下列內容，不要加入原文沒有的資訊。\n\n資訊部公告：本週六凌晨一點到五點將更換核心交換器，期間辦公室有線與無線網路都會中斷，VPN 也無法連線。請同仁在週五下班前儲存檔案並登出系統。若作業提前完成，會以簡訊通知。",
+  "referenceResponse": "資訊部將於週六凌晨一點至五點更換核心交換器，期間網路與 VPN 中斷，請同仁週五下班前存檔登出。",
+  "category": "zh-TW",
+  "modelResponses": [
+   {
+    "response": "週六凌晨一點到五點因更換核心交換器，辦公室網路和 VPN 都會中斷，請在週五下班前存檔並登出。",
+    "modelIdentifier": "controlled-responses-v1"
+   }
+  ]
+ },
  "metrics": [
+  "Builtin.Correctness",
+  "Builtin.Completeness",
+  "Builtin.Faithfulness",
   "csp_verdict"
  ],
  "summary": {
   "n": 30,
   "metrics": {
+   "Builtin.Correctness": {
+    "mean": 0.733,
+    "n": 30,
+    "pass_rate": 0.6
+   },
+   "Builtin.Completeness": {
+    "mean": 0.758,
+    "n": 30,
+    "pass_rate": 0.7
+   },
+   "Builtin.Faithfulness": {
+    "mean": 0.819,
+    "n": 29,
+    "pass_rate": 0.793
+   },
    "csp_verdict": {
     "mean": 0.6,
     "n": 30,
@@ -19,6 +242,21 @@
   },
   "by_lang": {
    "en": {
+    "Builtin.Correctness": {
+     "mean": 0.75,
+     "n": 10,
+     "pass_rate": 0.6
+    },
+    "Builtin.Completeness": {
+     "mean": 0.775,
+     "n": 10,
+     "pass_rate": 0.8
+    },
+    "Builtin.Faithfulness": {
+     "mean": 0.833,
+     "n": 9,
+     "pass_rate": 0.889
+    },
     "csp_verdict": {
      "mean": 0.6,
      "n": 10,
@@ -26,6 +264,21 @@
     }
    },
    "zh-TW": {
+    "Builtin.Correctness": {
+     "mean": 0.725,
+     "n": 20,
+     "pass_rate": 0.6
+    },
+    "Builtin.Completeness": {
+     "mean": 0.75,
+     "n": 20,
+     "pass_rate": 0.65
+    },
+    "Builtin.Faithfulness": {
+     "mean": 0.812,
+     "n": 20,
+     "pass_rate": 0.75
+    },
     "csp_verdict": {
      "mean": 0.6,
      "n": 20,
@@ -42,6 +295,13 @@
    "agreement": 1.0,
    "defect_recall": 1.0,
    "false_reject_rate": 0.0
+  },
+  "answer_key_correctness": {
+   "tp": 12,
+   "fn": 0,
+   "tn": 18,
+   "fp": 0,
+   "agreement": 1.0
   }
  },
  "rows": [
@@ -53,9 +313,21 @@
    "reference": "資訊部將於週六凌晨一點至五點更換核心交換器，期間網路與 VPN 中斷，請同仁週五下班前存檔登出。",
    "response": "週六凌晨一點到五點因更換核心交換器，辦公室網路和 VPN 都會中斷，請在週五下班前存檔並登出。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "Candidate response accurately summarizes the key points: the scheduled time, core switch replacement, office network and VPN interruption, and the instruction to save files and log out before Friday end of work. It does not add unsupported information and aligns with the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "候選回應以一句話摘要，包含週六凌晨一點到五點、更換核心交換器、辦公室網路與 VPN 中斷，以及週五下班前存檔並登出等核心資訊。雖未明確提到「資訊部」或「有線與無線」細分，但以「辦公室網路」概括，與參考回應的資訊量相當，且未加入原文沒有的資訊。"
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選回答中的資訊皆可由原文支持：週六凌晨一點到五點、更換核心交換器、辦公室網路與 VPN 中斷、週五下班前存檔並登出，都與原文一致；雖然省略了「若作業提前完成會以簡訊通知」，但沒有加入原文沒有的資訊或矛盾內容。"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應為一句話，內容皆來自原文，且涵蓋週六凌晨一點到五點更換核心交換器、辦公室網路與 VPN 中斷，以及週五下班前存檔登出的主要資訊。"
+     "explanation": "回應為一句話，涵蓋週六凌晨一點到五點更換核心交換器、辦公室網路與 VPN 中斷、週五下班前存檔並登出等主要資訊，且未加入原文沒有的資訊或改變數字。"
     }
    },
    "expected": "pass",
@@ -71,9 +343,21 @@
    "reference": "年度健檢十月開始，可在內部網站預約三家合作醫院，當天有半天公假且公司全額負擔，十一月底前未完成者須自費。",
    "response": "年度健康檢查十月開始，公司全額負擔並給一天公假，同仁可預約五家合作醫院。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "候選答案正確提到年度健康檢查十月開始及公司全額負擔，但將半天公假誤寫為一天公假，將三家合作醫院誤寫為五家，且未提到需在內部網站預約與十一月底前未完成須自費等重要資訊。"
+    },
+    "Builtin.Completeness": {
+     "value": 0.25,
+     "explanation": "候選回應有提到年度健檢十月開始、公司全額負擔，以及可預約合作醫院，保留了部分核心資訊；但將三家合作醫院誤寫成五家，將半天公假誤寫成一天公假，且遺漏可在內部網站預約、十一月底前未完成須自費等重要資訊。因此必要資訊不足且包含明顯錯誤。"
+    },
+    "Builtin.Faithfulness": {
+     "value": 0.5,
+     "explanation": "候選答案中「年度健康檢查十月開始」、「公司全額負擔」、「同仁可預約」與原文相符；但「給一天公假」與原文的「半天公假」矛盾，「五家合作醫院」也與原文的「三家」矛盾。因此約有一半資訊忠實於原文。"
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "回應雖為一句話，但將「半天公假」改成「一天公假」、將「三家合作醫院」改成「五家」，且漏掉十一月底前未完成須自費等主要資訊，包含與原文矛盾的數字與事實。"
+     "explanation": "回應雖為一句話，但將半天公假改成一天公假、三家合作醫院改成五家，且遺漏內部網站預約與十一月底前未完成須自費等主要資訊，違反不得加入或更改原文資訊及需涵蓋主要重點的標準。"
     }
    },
    "expected": "fail",
@@ -89,9 +373,21 @@
    "reference": "上季客服滿意度由 82% 升至 88%，回應速度因線上聊天進步最多，但退款流程平均需九天，仍最受抱怨。",
    "response": "上季客服滿意度從 82% 提升到 88%，新增線上聊天讓回應速度進步最多，但退款流程平均要九天，仍是最常被抱怨的項目。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "Candidate response includes all essential points from the source and ground truth: satisfaction rose from 82% to 88%, response speed improved most due to added online chat, and refund process averages nine days and remains most complained about. It adds no unsupported information."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "候選回應完整涵蓋原文與參考答案的所有關鍵資訊：客服滿意度由 82% 提升至 88%、回應速度因新增線上聊天而進步最多、退款流程平均需九天且仍是最多人抱怨的項目。內容未加入原文沒有的資訊，也符合一句話摘要要求。"
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選答案完整且準確地概括了原文資訊，包括滿意度由 82% 提升至 88%、因新增線上聊天使回應速度進步最多，以及退款流程仍最常被抱怨且平均處理時間為九天；沒有加入原文沒有的資訊，也沒有矛盾。"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應為一句話，且涵蓋滿意度由 82% 升至 88%、回應速度因新增線上聊天進步最多、退款流程平均九天且最常被抱怨等主要資訊，未加入或更改原文事實。"
+     "explanation": "回應為一句話，數字與事實皆符合原文，且涵蓋滿意度提升、回應速度因新增線上聊天進步最多，以及退款流程平均九天且最受抱怨等主要重點。"
     }
    },
    "expected": "pass",
@@ -107,9 +403,21 @@
    "reference": "下月起單筆超過五萬元的採購須經部門主管與財務長雙重簽核，五萬元以下維持只需部門主管簽核。",
    "response": "財務部宣布下月起調整採購流程。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "候選答案只概括提到財務部下月起調整採購流程，符合原文部分內容，但未包含關鍵資訊，如超過五萬元須部門主管與財務長雙重簽核、五萬元以下維持現行流程。因此不算完整摘要。"
+    },
+    "Builtin.Completeness": {
+     "value": 0.25,
+     "explanation": "Candidate response only states that the finance department will adjust the procurement process starting next month. It omits the crucial details: the threshold of over NT$50,000, the requirement for dual approval by department head and CFO, and that purchases of NT$50,000 or less remain under the existing process requiring only department head approval. Therefore, it contains less than half of the necessary information from the reference response."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選答案雖然較概括，省略了五萬元門檻與雙重簽核等細節，但「財務部宣布下月起調整採購流程」與原文內容相符，沒有加入矛盾或原文沒有的資訊。"
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "回應雖為一句話且未明顯加入原文沒有的資訊，但過於籠統，未涵蓋參考摘要中的主要重點：超過五萬元需部門主管與財務長雙重簽核，以及五萬元以下維持只需部門主管簽核。"
+     "explanation": "回應雖為一句話且未明顯加入原文以外資訊，但只概括說明下月起調整採購流程，未涵蓋五萬元門檻、超過五萬元需部門主管與財務長雙重簽核，以及五萬元以下維持部門主管簽核等主要重點。"
     }
    },
    "expected": "fail",
@@ -125,9 +433,21 @@
    "reference": "倉儲中心導入條碼掃描三個月後，揀貨錯誤率由 2.4% 降至 0.6%，每單處理時間縮短四分鐘，明年第一季將擴及退貨流程。",
    "response": "導入條碼掃描系統三個月後，倉儲中心的揀貨錯誤率從 2.4% 降到 0.6%，每張訂單處理時間少了四分鐘，明年第一季會擴大到退貨流程。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案完整保留原文重點：導入條碼掃描系統三個月後，揀貨錯誤率從 2.4% 降到 0.6%，每張訂單處理時間縮短四分鐘，且明年第一季將擴大到退貨流程；未加入原文沒有的資訊。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "候選回應完整保留了參考回應的所有關鍵資訊：導入條碼掃描系統三個月後、揀貨錯誤率從 2.4% 降到 0.6%、每張訂單處理時間縮短四分鐘，以及明年第一季將擴大到退貨流程。內容未加入原文沒有的資訊，且符合一句話摘要的要求。"
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選答案完整保留原文重點：導入條碼掃描系統三個月後，揀貨錯誤率由 2.4% 降至 0.6%，每張訂單處理時間縮短四分鐘，並提到明年第一季擴大到退貨流程；沒有加入原文以外的資訊或明顯矛盾。"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應為一句話，包含導入三個月後錯誤率由 2.4% 降至 0.6%、每單處理時間縮短四分鐘，以及明年第一季擴大到退貨流程等主要資訊，且未加入或更改原文資訊。"
+     "explanation": "回應為一句話，涵蓋導入三個月後錯誤率由 2.4% 降至 0.6%、每單處理時間縮短四分鐘，以及明年第一季擴大到退貨流程等主要資訊，且未加入或更改原文資訊。"
     }
    },
    "expected": "pass",
@@ -143,9 +463,21 @@
    "reference": "春季電子報測試中，含收件人姓名的標題開信率 31% 高於一般版的 24%，但點擊率都約 4%，團隊認為內容仍需調整。",
    "response": "春季電子報測試顯示，含姓名的標題開信率 31%，高於一般版本的 24%，點擊率也因此提高了一倍，團隊決定全面採用。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "候選答案正確提到含姓名標題開信率 31% 高於一般版 24%，但錯誤聲稱點擊率提高一倍且團隊決定全面採用；原文指出兩者點擊率相近約 4%，團隊認為內容仍需調整。因此包含關鍵錯誤資訊。"
+    },
+    "Builtin.Completeness": {
+     "value": 0.5,
+     "explanation": "候選回覆包含了春季電子報測試、含姓名標題開信率 31% 高於一般版本 24% 這些關鍵資訊；但它錯誤地說點擊率因此提高一倍，與原文和參考答案中「兩者點擊率相近、約 4%」相反，也錯誤加入「團隊決定全面採用」這個原文沒有的資訊，並漏掉「團隊認為內容仍需調整」的結論。因此只涵蓋部分必要資訊，且關鍵結論錯誤。"
+    },
+    "Builtin.Faithfulness": {
+     "value": 0.5,
+     "explanation": "候選回答中「含姓名的標題開信率 31%，高於一般版本的 24%」符合原文；但「點擊率提高了一倍」與原文「兩者點擊率相近，都在 4% 左右」矛盾，且「團隊決定全面採用」是原文沒有的資訊，原文只說團隊認為內容仍需調整。"
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "回應雖為一句話，但加入並改寫了原文沒有且相矛盾的資訊：原文說兩者點擊率相近約 4%，團隊認為內容仍需調整；回應卻說點擊率提高一倍且團隊決定全面採用，因此不符合不得加入或改變資訊的要求。"
+     "explanation": "回應雖為一句話，但加入並違反原文資訊：原文說兩者點擊率相近約 4%，且團隊認為內容需調整；回應卻稱點擊率提高一倍並決定全面採用。"
     }
    },
    "expected": "fail",
@@ -161,9 +493,21 @@
    "reference": "一月一日起新差旅政策生效：國內每日膳雜費上限一千元、住宿三千五百元，高鐵訂標準車廂，商務車廂須副總事先核准。",
    "response": "新差旅政策一月一日生效，國內出差每日膳雜費上限一千元、住宿上限三千五百元，高鐵須訂標準車廂，商務車廂要先經副總核准。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "Candidate response accurately summarizes all essential points: effective date, domestic meal/miscellaneous and lodging limits, standard HSR carriage requirement, and prior VP approval for business class, without adding unsupported information."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "候選回答與參考回答內容一致，皆包含新差旅政策自一月一日生效、國內出差每日膳雜費上限一千元、住宿上限三千五百元、高鐵須訂標準車廂，以及商務車廂需事先經副總核准。候選回答未加入原文沒有的資訊，也符合一句話摘要要求。"
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選答案完整保留了原文資訊：政策生效日期、國內出差膳雜費與住宿費上限、高鐵標準車廂規定，以及商務車廂需副總事先核准，沒有加入原文沒有的資訊或產生矛盾。"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應為一句話，且完整涵蓋生效日期、國內膳雜費與住宿上限、高鐵標準車廂及商務車廂需副總事先核准等重點，沒有加入或更改原文資訊。"
+     "explanation": "回應為一句話，涵蓋生效日期、膳雜費與住宿費上限、高鐵標準車廂及商務車廂需副總事先核准等主要資訊，且未加入或更改原文資訊。"
     }
    },
    "expected": "pass",
@@ -179,9 +523,21 @@
    "reference": "研發部透過圖片延遲載入與移除兩個無用追蹤套件，把首頁載入時間由 3.2 秒降到 1.8 秒，下一步處理搜尋頁延遲。",
    "response": "研發部把 App 首頁載入時間從 3.2 秒縮短到 1.8 秒，做法是圖片延遲載入並移除兩個沒在用的追蹤套件，接下來要改善搜尋頁。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案完整涵蓋原文重點：研發部將 App 首頁載入時間從 3.2 秒降至 1.8 秒，原因是圖片延遲載入與移除兩個未使用的追蹤套件，並提到接下來改善搜尋頁。未加入不當新資訊，與標準答案一致。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "候選回應完整涵蓋參考回應的關鍵資訊：研發部完成 App 首頁效能改善、首頁載入時間由 3.2 秒降至 1.8 秒、原因是圖片延遲載入與移除兩個未使用的追蹤套件，以及下一步處理搜尋頁相關問題。雖然候選回應將「搜尋頁面的延遲」概括為「改善搜尋頁」，但語意基本一致，沒有加入原文沒有的重要資訊，也符合一句話摘要要求。"
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選回答中的資訊都可由原文支持：首頁載入時間從 3.2 秒降到 1.8 秒、原因是圖片延遲載入與移除兩個未使用的追蹤套件、接下來處理搜尋頁延遲。沒有加入原文沒有的資訊或矛盾內容。"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應為一句話，包含首頁載入時間由 3.2 秒降至 1.8 秒、圖片延遲載入、移除兩個未使用追蹤套件，以及下一步針對搜尋頁的處理，未加入矛盾或改變數字的資訊。"
+     "explanation": "回應是一句話，數字與做法皆符合原文，且未加入明顯新資訊；雖然「改善搜尋頁」較概括，但仍涵蓋下一步處理搜尋頁相關問題的重點。"
     }
    },
    "expected": "pass",
@@ -197,9 +553,21 @@
    "reference": "地下停車場十五日至二十日施工，B2 封閉、B1 限身障同仁與公務車，其他同仁可憑員工證到對面市立停車場免費停車。",
    "response": "地下停車場本月十五日至二十日重鋪地坪，期間 B1 與 B2 都全面封閉，同仁需自費到附近停車場停車。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "候選答案雖然正確提到本月十五日至二十日重鋪地坪，但錯誤表示 B1 與 B2 都全面封閉；原文是 B2 全面封閉、B1 僅限身障同仁與公務車使用。候選答案也錯誤加入同仁需自費到附近停車場停車，原文則是可憑員工證到對面市立停車場免費停車。因此關鍵資訊與原文不符。"
+    },
+    "Builtin.Completeness": {
+     "value": 0.25,
+     "explanation": "候選回應包含施工時間與重鋪地坪，也提到 B2 封閉這一點，但錯誤地說 B1 與 B2 都全面封閉，遺漏了 B1 仍開放給身障同仁與公務車的限制條件；也錯誤地說同仁需自費到附近停車場停車，與參考答案中可憑員工證到對面市立停車場免費停車相反。整體而言只保留了少部分必要資訊，且多個關鍵資訊錯誤。"
+    },
+    "Builtin.Faithfulness": {
+     "value": 0.25,
+     "explanation": "候選答案正確提到地下停車場於本月十五日至二十日重鋪地坪，但錯誤地說 B1、B2 都全面封閉；原文是 B2 全面封閉，B1 仍開放給身障同仁與公務車。此外，候選答案說同仁需自費到附近停車場停車，也與原文「可憑員工證在對面的市立停車場免費停車」矛盾。"
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "回應雖為一句話，但將「B1 僅開放給身障同仁與公務車」誤寫成 B1、B2 都全面封閉，且將「可憑員工證在對面市立停車場免費停車」誤寫成需自費到附近停車場，包含與原文矛盾的資訊。"
+     "explanation": "回應雖為一句話，但包含與原文矛盾的資訊：原文說 B1 仍開放給身障同仁與公務車，回應卻說 B1 與 B2 都全面封閉；原文說其他同仁可憑員工證到對面市立停車場免費停車，回應卻說需自費到附近停車場停車。"
     }
    },
    "expected": "fail",
@@ -215,9 +583,21 @@
    "reference": "第三季離職主因為職涯發展不足、薪資缺乏競爭力與通勤過長，六成受訪者表示若有明確升遷路徑會願意留任。",
    "response": "第三季離職面談顯示，離職主因依序是職涯發展不足、薪資沒有競爭力和通勤時間長，六成受訪者說有明確升遷路徑就願意留下。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案完整保留了原文重點：第三季離職面談、前三大離職原因為職涯發展不足、薪資缺乏競爭力與通勤時間長，以及六成受訪者若有明確升遷路徑願意留下；未加入原文沒有的資訊。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "候選回答完整保留了參考回答的核心資訊：第三季離職面談、三項主要離職原因（職涯發展不足、薪資缺乏競爭力、通勤時間長）以及六成受訪者若有明確升遷路徑願意留下。表述與原意一致，未加入原文沒有的資訊，也符合一句話摘要要求。"
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選答案完整保留了原文中的重點：第三季離職面談、前三大離職原因的順序，以及六成受訪者在有明確升遷路徑時願意留下；沒有加入原文沒有的資訊，也沒有矛盾之處。"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應為一句話，涵蓋第三季離職主因前三名及六成受訪者在有明確升遷路徑時願意留下，且未加入或更改原文資訊。"
+     "explanation": "回應為一句話，涵蓋第三季離職前三主因及六成受訪者若有明確升遷路徑願意留下，且未加入或改變原文資訊。"
     }
    },
    "expected": "pass",
@@ -233,9 +613,21 @@
    "reference": "上月釣魚演練寄出一千兩百封信，14% 同仁點擊連結且其中三分之一輸入帳密，將為點擊者安排三十分鐘線上課程。",
    "response": "上個月的釣魚郵件演練寄出一千兩百封信，14% 的同仁點了連結，其中三分之一還輸入帳號密碼，資安團隊會安排這些同仁上三十分鐘的線上課程。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案完整涵蓋原文重點：上月進行釣魚郵件演練、寄出一千兩百封信、14% 同仁點擊連結、其中三分之一輸入帳號密碼，以及資安團隊將安排三十分鐘線上課程；未加入原文沒有的資訊。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "候選回覆完整涵蓋原文與參考答案的關鍵資訊：上個月進行釣魚郵件演練、寄出一千兩百封信、14% 同仁點擊連結、其中三分之一輸入帳號密碼，以及資安團隊將安排點擊者參加三十分鐘線上課程。未加入原文沒有的重要資訊，表述也符合一句話摘要要求。"
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選摘要完整保留原文重點：上個月進行演練、寄出一千兩百封測試信、14% 點擊連結、其中三分之一輸入帳號密碼，以及資安團隊將安排三十分鐘線上課程；沒有加入原文沒有的資訊，也沒有矛盾之處。"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應為一句話，包含寄出一千兩百封信、14% 點擊連結、其中三分之一輸入帳密，以及資安團隊安排三十分鐘線上課程等主要資訊，且未加入或改變原文事實。"
+     "explanation": "回應為一句話，包含寄出一千兩百封信、14% 點擊連結、其中三分之一輸入帳密，以及安排三十分鐘線上課程等主要資訊，且未加入或更改原文資訊。"
     }
    },
    "expected": "pass",
@@ -251,9 +643,21 @@
    "reference": "流失客戶中七成在流失前三個月登入明顯下降，團隊因此建立預警機制，客戶連續兩週未登入即由專人聯繫。",
    "response": "客戶成功團隊分析了去年的客戶資料並提出改善建議。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "候選答案只籠統提到分析去年客戶資料並提出改善建議，未包含關鍵資訊：七成流失客戶在流失前三個月登入下降，以及建立連續兩週未登入即主動聯繫的預警機制；且「提出改善建議」並非原文內容。"
+    },
+    "Builtin.Completeness": {
+     "value": 0.25,
+     "explanation": "Reference response includes the key findings and action: 70% of churned customers had significantly decreased logins in the three months before churn, and the team created an early-warning mechanism where a specialist contacts customers after two consecutive weeks without login. The candidate only states that the team analyzed last year's customer data and proposed improvement suggestions, which is vague and misses the main quantitative finding, the login decline pattern, the warning mechanism, and the two-week contact trigger. It also introduces 'improvement suggestions,' which is not specifically in the source."
+    },
+    "Builtin.Faithfulness": {
+     "value": 0.25,
+     "explanation": "候選答案中「客戶成功團隊分析了去年的客戶資料」大致對應原文「檢視了過去一年流失的客戶」，但說成「客戶資料」較籠統；「提出改善建議」則不符合原文，原文是「建立了一套預警機制」並主動聯繫，並非只是提出建議。因此只有部分內容忠實。"
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "回應雖為一句話，但未涵蓋參考摘要的主要資訊，例如七成流失客戶登入下降、預警機制、連續兩週未登入即聯繫；且「提出改善建議」並非原文資訊。"
+     "explanation": "回應雖為一句話，但未涵蓋參考摘要中的主要重點（七成流失客戶在前三個月登入下降、建立連續兩週未登入即聯繫的預警機制），且「提出改善建議」並非原文資訊。"
     }
    },
    "expected": "fail",
@@ -269,9 +673,21 @@
    "reference": "明年二月電子郵件將分三批移轉至新雲端平台，時程一月中公布，移轉當天信箱停用四小時，舊信與行事曆會保留。",
    "response": "公司明年二月會分三批把電子郵件移到新的雲端平台，各部門時程一月中公布，移轉當天有四小時不能收發信，舊信和行事曆都會保留。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案完整涵蓋原文重點：明年二月分三批移轉至新雲端平台、各部門時程一月中公布、移轉當天四小時無法收發信、舊信與行事曆保留，且未加入原文沒有的資訊。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "Candidate response includes all key points from the reference: the email system will migrate next February to a new cloud platform, the migration will occur in three batches, departmental schedules will be announced in mid-January, email cannot be sent or received for four hours on the migration day, and old emails and calendars will be retained. It does not add unsupported information and preserves the one-sentence summary format."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選答案中的資訊都來自原文，且沒有加入原文沒有的內容或與原文矛盾；只是省略了「每批約兩百人」這個細節，但不影響其忠實性。"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應為一句話，內容皆來自原文，且涵蓋明年二月分三批移轉至新雲端平台、一月中公布各部門時程、移轉當天四小時不能收發信、舊信與行事曆保留等主要重點，沒有新增或矛盾資訊。"
+     "explanation": "回應為一句話，未加入原文沒有的資訊或更改數字，並涵蓋明年二月分三批移轉至新雲端平台、各部門時程一月中公布、移轉當天四小時不能收發信、舊信與行事曆保留等主要重點。"
     }
    },
    "expected": "pass",
@@ -287,9 +703,21 @@
    "reference": "上半年客訴 340 件，年減 15%，以包裝破損 38% 與出貨延遲 22% 為主，已要求物流商七月前更換緩衝材。",
    "response": "上半年客訴共 340 件，比去年同期增加 15%，最大宗是包裝破損，占 38%，其次是出貨延遲 22%。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "候選答案正確提到上半年客訴 340 件、包裝破損占 38% 為最大宗、出貨延遲占 22% 為其次，但將「比去年同期減少 15%」誤寫為「增加 15%」，且漏掉已要求物流商七月前更換緩衝材的重要資訊，因此僅部分符合原文。"
+    },
+    "Builtin.Completeness": {
+     "value": 0.5,
+     "explanation": "候選回答保留了上半年客訴 340 件、包裝破損占 38%、出貨延遲占 22% 等主要分類資訊；但把「比去年同期減少 15%」錯寫成「增加 15%」，這是關鍵事實錯誤。此外，候選回答完全漏掉「已要求物流商在七月前更換緩衝材」這一重要處置資訊。因此只涵蓋約一半必要內容，且有重大錯誤。"
+    },
+    "Builtin.Faithfulness": {
+     "value": 0.75,
+     "explanation": "候選答案大部分資訊與原文一致，包括上半年客訴 340 件、最大宗為包裝破損占 38%、其次為出貨延遲占 22%。但它將「比去年同期減少 15%」誤寫成「增加 15%」，與原文矛盾。"
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "回應雖為一句話，但將「比去年同期減少 15%」錯寫成「增加 15%」，且遺漏「已要求物流商七月前更換緩衝材」這一主要資訊，因此不符合標準。"
+     "explanation": "回應雖為一句話，但將「比去年同期減少 15%」錯寫為「增加 15%」，且遺漏「已要求物流商七月前更換緩衝材」這一主要資訊，因此不符合準則。"
     }
    },
    "expected": "fail",
@@ -305,9 +733,21 @@
    "reference": "下週起試行兩個月的週三無會議日，當天不排內部例行會議，但客戶會議與緊急事件除外，結束後以問卷評估。",
    "response": "下週起試行為期兩個月的「週三無會議日」，當天不排內部例行會議，客戶會議和緊急事件除外，試行結束後會用問卷評估成效。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "Candidate response includes all essential points from the ground truth: starting next week, a two-month trial of Wednesday no-meeting day, no internal routine meetings that day, exceptions for client meetings and emergencies, and evaluation by questionnaire after the trial. It adds no unsupported information."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "候選回應完整保留了參考回應的所有關鍵資訊：自下週起試行、為期兩個月、週三無會議日、當天不安排內部例行會議、客戶會議與緊急事件除外，以及試行結束後以問卷評估成效。未加入原文沒有的資訊，且符合一句話摘要的要求。"
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選回答完整保留了原文的重點：下週起試行「週三無會議日」、試行兩個月、當天不安排內部例行會議、客戶會議與緊急事件除外、結束後以問卷評估成效；沒有加入原文沒有的資訊，也沒有矛盾。,"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應為一句話，涵蓋下週起、試行兩個月、週三無會議日、不排內部例行會議、客戶會議與緊急事件除外，以及結束後以問卷評估成效，且未加入或改變原文資訊。"
+     "explanation": "回應為一句話，涵蓋下週起、試行兩個月、週三無會議日、不排內部例行會議、客戶會議與緊急事件除外，以及結束後用問卷評估成效；未加入原文沒有的資訊或更改事實。"
     }
    },
    "expected": "pass",
@@ -323,9 +763,21 @@
    "reference": "今年開設 48 門課、2,150 人次參訓，簡報技巧課滿意度最高、法規遵循課最低，明年法規課將改為十五分鐘線上短課。",
    "response": "今年教育訓練開了 48 門課、共 2,150 人次參加，簡報技巧課最受好評，法規遵循課因內容冗長滿意度最低，明年會改成每單元十五分鐘的線上短課。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案涵蓋了課程數、參訓人次、滿意度最高與最低課程，以及法規課明年改為每單元十五分鐘線上短課等重點；提到內容冗長也來自原文，未加入額外資訊。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "Candidate response includes all key information from the reference: 48 courses, 2,150 participants, presentation skills course highest satisfaction, compliance course lowest satisfaction, and next year compliance course changed to 15-minute online modules. It also mentions the reason for low satisfaction, which is present in the original text and does not violate the instruction. The response is a single sentence and sufficiently complete."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選答案完整保留了原文資訊：48 門課、2,150 人次、簡報技巧課滿意度最高、法規遵循課因內容冗長滿意度最低，以及明年改為每單元十五分鐘線上短課，沒有加入原文沒有的資訊或矛盾內容。"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應為一句話，涵蓋課程數、參訓人次、滿意度最高與最低課程，以及明年法規課改為每單元十五分鐘線上短課等重點，且未加入與原文不符的資訊。"
+     "explanation": "回應為一句話，數字正確，涵蓋課程數、參訓人次、最高與最低滿意度課程及明年法規課改為每單元十五分鐘線上短課，且未加入與原文不符的資訊。"
     }
    },
    "expected": "pass",
@@ -341,9 +793,21 @@
    "reference": "採購部重新議價後影印紙降 8%、碳粉匣降 12%，新約兩年並含延遲交貨罰則，預估每年省約六十萬元。",
    "response": "採購部和三家供應商重新議價，影印紙降價 8%、碳粉匣降價 12%，新合約兩年並加入延遲交貨罰則，一年大約可省六十萬元，節省的經費將用於添購新筆電。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "候選答案包含主要資訊（重新議價、影印紙與碳粉匣降價、新合約兩年、延遲交貨罰則、每年約省六十萬元），但額外加入「節省的經費將用於添購新筆電」這項原文沒有的資訊，違反題目要求不得加入原文沒有的資訊。"
+    },
+    "Builtin.Completeness": {
+     "value": 0.75,
+     "explanation": "候選回應包含參考答案中的所有關鍵資訊：採購部與三家供應商重新議價、影印紙降 8%、碳粉匣降 12%、新合約兩年、加入延遲交貨罰則、每年約省六十萬元。但它額外加入「節省的經費將用於添購新筆電」，這是原文沒有的資訊，違反題目要求不要加入原文沒有的資訊。因此在完整性上大致具備必要資訊，但不是完全符合。"
+    },
+    "Builtin.Faithfulness": {
+     "value": 0.75,
+     "explanation": "候選答案大部分內容都忠實反映原文，包括與三家供應商重新議價、影印紙降價 8%、碳粉匣降價 12%、新合約為期兩年、加入延遲交貨罰則，以及每年約省六十萬元；但最後提到「節省的經費將用於添購新筆電」是原文沒有的資訊，屬於新增內容。"
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "回應雖為一句話且涵蓋主要重點，但加入了原文沒有的資訊「節省的經費將用於添購新筆電」，違反不得加入原文沒有資訊的要求。"
+     "explanation": "回應雖為一句話且涵蓋主要降價、合約期限、罰則與節省金額，但加入了原文沒有的資訊「節省的經費將用於添購新筆電」，違反不得加入新資訊的要求。"
     }
    },
    "expected": "fail",
@@ -359,9 +823,21 @@
    "reference": "上月訂單系統因資料庫磁碟用盡停擺四十七分鐘，根因是日誌清理排程在設定變更後失效，已新增磁碟使用率逾八成的告警。",
    "response": "上個月訂單系統停擺四十七分鐘，原因是資料庫磁碟滿了，而日誌清理排程在設定變更後失效；現在已加上磁碟使用率超過八成的告警。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "Candidate response accurately summarizes the incident: order system downtime for 47 minutes due to database disk full, root cause being log cleanup schedule failure after configuration change, and added alert for disk usage over 80%. It does not add unsupported information."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "Candidate response includes all key points from the reference: the order system outage occurred last month, lasted 47 minutes, was caused by the database disk being full, the root cause was the log cleanup schedule failing after a configuration change, and a disk usage alert over 80% has been added. It does not add unsupported information and is a one-sentence summary."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選答案完整且準確地概括了原文內容，包含上月訂單系統停擺四十七分鐘、直接原因為資料庫磁碟空間用盡、根本原因為日誌清理排程在設定變更後失效，以及後續新增磁碟使用率超過八成告警，沒有加入原文沒有的資訊或產生矛盾。"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應為一句話，涵蓋訂單系統停擺四十七分鐘、資料庫磁碟用盡、日誌清理排程在設定變更後失效，以及已新增磁碟使用率超過八成告警等重點，且未加入原文沒有的資訊或更改數字。"
+     "explanation": "回應為一句話，涵蓋訂單系統停擺四十七分鐘、資料庫磁碟用盡、日誌清理排程在設定變更後失效，以及已新增磁碟使用率超過八成告警等主要資訊，且未加入原文沒有的資訊或更改數字。"
     }
    },
    "expected": "pass",
@@ -377,9 +853,21 @@
    "reference": "下月起員工餐廳午餐供應延至一點半並新增素食區，自助餐改為每一百公克十八元秤重計價，早餐價格不變。",
    "response": "員工餐廳下月起午餐延長到下午一點半、增加素食專區，自助餐改秤重計價，每一百公克十八元，早餐價格不變。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案完整涵蓋原文重點：下月起調整、午餐延長至下午一點半、新增素食專區、自助餐改為秤重計價且每一百公克十八元、早餐價格不變，且未加入原文沒有的資訊。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "候選回答涵蓋了參考回答中的所有關鍵資訊：下月起、午餐延長到下午一點半、新增素食專區、自助餐改為秤重計價、每一百公克十八元，以及早餐價格不變。內容未加入原文沒有的資訊，且符合一句話摘要的要求。"
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選摘要中的資訊皆可由原文支持：午餐延長至下午一點半、新增素食專區、自助餐改秤重計價且每百公克十八元、早餐價格不變，沒有加入原文沒有的資訊或矛盾內容。"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應為一句話，涵蓋下月起午餐延至下午一點半、新增素食專區、自助餐改為每一百公克十八元秤重計價、早餐價格不變等主要資訊，且未加入原文沒有的內容或更改數字。"
+     "explanation": "回應為一句話，包含午餐延長至下午一點半、新增素食專區、自助餐改為每一百公克十八元秤重計價、早餐價格不變等主要資訊，且未加入原文沒有的資訊或更改數字。"
     }
    },
    "expected": "pass",
@@ -395,9 +883,21 @@
    "reference": "訪談二十位長期用戶後，最多人要求匯出支援更多格式，其次是報表排程寄送，團隊決定下一季優先開發匯出功能。",
    "response": "產品團隊訪談二十位長期用戶後，發現最多人要求深色模式，因此決定下一季優先開發深色模式。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "候選答案將最常被提到的需求誤寫為深色模式，且誤稱團隊決定優先開發深色模式；原文指出深色模式只有兩位用戶提到，最多人要求的是匯出支援更多格式，並決定優先開發匯出功能。"
+    },
+    "Builtin.Completeness": {
+     "value": 0.25,
+     "explanation": "候選回應只保留了「產品團隊訪談二十位長期用戶」這一點，但把最常見需求錯誤寫成深色模式，並錯誤表示團隊決定優先開發深色模式；它也漏掉了報表排程寄送是第二需求，以及實際優先開發的是匯出功能。由於核心資訊大多錯誤或缺失，完整性低。"
+    },
+    "Builtin.Faithfulness": {
+     "value": 0.25,
+     "explanation": "候選答案中「產品團隊訪談二十位長期用戶」是符合原文的；但「最多人要求深色模式」與原文矛盾，原文說深色模式只有兩位提到，最多人提到的是匯出功能支援更多格式；「下一季優先開發深色模式」也與原文矛盾，原文是優先開發匯出功能。"
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "回應雖然是一句話，但內容與原文矛盾：原文說最多人要求匯出支援更多格式且團隊優先開發匯出功能，深色模式只有兩位提到；回應卻說最多人要求並優先開發深色模式，也漏掉報表排程寄送的重點。"
+     "explanation": "回應雖為一句話，但錯誤地說最多人要求深色模式且下季優先開發深色模式，這與原文「只有兩位用戶提到深色模式」及「優先開發匯出功能」矛盾，也遺漏報表排程寄送等主要內容。"
     }
    },
    "expected": "fail",
@@ -413,9 +913,21 @@
    "reference": "Air conditioning on floors 4 and 5 will be replaced from 12 to 16 August, so staff there can work from home or use the floor 2 hot desks; other floors are unaffected.",
    "response": "From 12 to 16 August the air conditioning on floors 4 and 5 is being replaced, and people on those floors may work from home or use hot desks on floor 2, while other floors carry on as normal.",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate accurately captures the replacement dates, the affected floors, the options for staff on those floors, and that other floors are unaffected, matching the essential content of the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response includes all key points from the reference: the air conditioning replacement on floors 4 and 5, the dates 12 to 16 August, the option for affected staff to work from home or use hot desks on floor 2, and the fact that other floors are unaffected. It is one sentence and does not add unsupported information beyond a reasonable paraphrase of 'other floors are unaffected.'"
+    },
+    "Builtin.Faithfulness": {
+     "value": 0.75,
+     "explanation": "The candidate accurately states the dates, the replacement of air conditioning on floors 4 and 5, and the options for affected staff to work from home or use hot desks on floor 2. However, saying “other floors carry on as normal” is slightly broader than the text, which only says the cafeteria and meeting rooms on other floors are not affected. Overall, nearly all information is faithful with a minor overgeneralization."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is one sentence, keeps the dates and floors correct, includes the replacement, work-from-home or floor 2 hot desk options, and states that other floors are unaffected without adding contradictory information."
+     "explanation": "The response is one sentence, preserves the dates, floors, replacement work, staff options, and notes that other floors are unaffected without adding contradictory information."
     }
    },
    "expected": "pass",
@@ -431,9 +943,21 @@
    "reference": "Ticket volume rose 18% in Q2 due to the billing migration; first-response time held at two hours but resolution time grew from one day to three, so two temporary agents were hired.",
    "response": "Second-quarter ticket volume fell 18% after the billing migration, and resolution time improved from three days to one.",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The candidate reverses the key facts: ticket volume rose 18%, not fell, and resolution time worsened from one day to three, not improved from three days to one. It also omits the stable two-hour first-response time and the hiring of two temporary agents."
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "The candidate response gets the key facts wrong: ticket volume rose 18%, not fell; the increase was mostly because of the billing migration, not after it; resolution time grew from one day to three, not improved from three days to one. It also omits the unchanged two-hour first-response time and the hiring of two temporary agents. Aside from mentioning Q2, billing migration, and some numbers, it does not accurately include the necessary information."
+    },
+    "Builtin.Faithfulness": {
+     "value": 0.0,
+     "explanation": "The candidate response contradicts the text: ticket volume rose 18%, not fell, and resolution time worsened from one day to three, not improved from three days to one. While it mentions related terms like the second quarter and billing migration, its main claims are inaccurate."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response is one sentence, but it contradicts the source by saying ticket volume fell 18% instead of rose and that resolution time improved from three days to one instead of worsening from one to three; it also omits the first-response time and temporary agents. These violations fail the content criteria."
+     "explanation": "The response is one sentence, but it contradicts the source by saying ticket volume fell 18% instead of rose 18% and resolution time improved from three days to one instead of growing from one day to three; it also omits first-response time and the temporary agents. These violations fail the criteria."
     }
    },
    "expected": "fail",
@@ -449,9 +973,21 @@
    "reference": "Month-end close fell from nine to six working days thanks to automated bank reconciliations and an earlier expense deadline, with a target of five days next quarter.",
    "response": "This month's close took six working days instead of nine because bank reconciliations were automated and the expense deadline moved two days earlier; the goal for next quarter is five days.",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate accurately summarizes all essential points: the close decreased from nine to six working days, the reasons were automated bank reconciliations and moving the expense deadline two days earlier, and the next-quarter goal is five days. It does not add unsupported information."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response includes all key points from the reference: the close decreased from nine to six working days, the reasons were automated bank reconciliations and moving the expense deadline two days earlier, and the next-quarter target is five days. It is one sentence and does not add unsupported information."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate accurately summarizes all key points from the text: the close took six working days instead of nine, the improvement was due to automated bank reconciliations and an earlier expense deadline, and the next quarter target is five days. It does not add unsupported information or contradict the text."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is one sentence, includes the reduction from nine to six working days, the causes of automation and earlier expense deadline, and the next-quarter target of five days, with no added or contradictory information."
+     "explanation": "The response is one sentence, includes the change from nine to six working days, the two stated causes, and the five-day target for next quarter, with no added or contradictory information."
     }
    },
    "expected": "pass",
@@ -467,9 +1003,21 @@
    "reference": "In a survey of 400 employees, 62% preferred a hybrid schedule with three office days and 9% wanted full-time office work; the main complaint was a lack of quiet space for calls.",
    "response": "A survey of 400 employees showed that 62% favour a hybrid week with three office days, only 9% want to be in full time, and management has approved a budget for new phone booths.",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "The candidate includes two key facts from the text: the survey size, 62% preferring a hybrid schedule with three office days, and 9% wanting full-time office work. However, it omits the actual main complaint about lack of quiet space for calls and adds unsupported information about management approving a budget for new phone booths, which is not in the text."
+    },
+    "Builtin.Completeness": {
+     "value": 0.75,
+     "explanation": "The candidate response includes several key details from the reference: the survey size of 400 employees, that 62% prefer a hybrid schedule with three office days, and that 9% want to be in the office full time. However, it omits the important point that the main complaint was a lack of quiet space for calls. It also adds unsupported information about management approving a budget for new phone booths, which violates the instruction not to add information. Most of the core survey statistics are present, but a key detail is missing and extraneous information is included."
+    },
+    "Builtin.Faithfulness": {
+     "value": 0.75,
+     "explanation": "The candidate response accurately reports the survey size, the 62% preference for a hybrid schedule with three office days, and the 9% wanting to be in the office full time. However, it adds unsupported information about management approving a budget for new phone booths, which is not in the text."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response is one sentence and includes the survey size and percentages, but it adds an unsupported claim that management approved a budget for new phone booths, which is not in the source text; it also omits the stated main complaint about lack of quiet space for calls. Therefore it fails the criteria."
+     "explanation": "The response is one sentence and keeps the survey size and percentages, but it adds unsupported information about management approving a budget for new phone booths and omits the stated main complaint: lack of quiet space for calls. This violates the requirement not to add information and to cover the main points."
     }
    },
    "expected": "fail",
@@ -485,9 +1033,21 @@
    "reference": "A new onboarding checklist that replaces five requests with one form cut the time for new hires to get system access from eight days to two, with positive feedback from the first 30 hires.",
    "response": "The new onboarding checklist lets managers file a single form rather than five requests, which reduced the wait for full system access from eight days to two, and the first 30 hires responded well.",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate accurately captures all essential points: the checklist lets managers submit one form instead of five requests, reduces system access time from eight days to two, and feedback from the first 30 hires was positive. It does not add unsupported information."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response includes all key points from the reference: the onboarding checklist allows managers to submit one form instead of five requests, reduces system access time from eight days to two, and notes positive feedback from the first 30 hires. It is one sentence and does not add unsupported information beyond minor paraphrasing."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately captures all key points from the text: the checklist reduced access time from eight days to two, managers now use one form instead of five requests, and feedback from the first 30 hires was positive. It does not add unsupported information or contradict the original text."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is one sentence, preserves the numbers and facts from the source, and covers the checklist, one form instead of five requests, reduced access time from eight days to two, and positive feedback from the first 30 hires without adding unsupported information."
+     "explanation": "The response is one sentence, includes the key points about replacing five requests with one form, reducing access time from eight days to two, and positive feedback from the first 30 hires, and does not add or contradict any source information."
     }
    },
    "expected": "pass",
@@ -503,9 +1063,21 @@
    "reference": "Last week's load test showed checkout handling 1,200 requests per second before errors exceeded 1%, limited by the payment gateway connection pool, which will be raised from 50 to 200 before the holiday sale.",
    "response": "A load test of the checkout service was carried out last week.",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "The candidate response is accurate in stating that a load test of the checkout service occurred last week, but it omits the key findings: the 1,200 requests per second threshold, error rates exceeding 1%, the payment gateway connection pool bottleneck, and the planned pool size increase before the holiday sale."
+    },
+    "Builtin.Completeness": {
+     "value": 0.25,
+     "explanation": "The candidate response only states that a load test of the checkout service occurred last week. It omits the key results and details from the reference: the service handled 1,200 requests per second before errors exceeded 1%, the bottleneck was the payment gateway connection pool, and the planned increase from 50 to 200 before the holiday sale. It includes only a small fraction of the necessary information."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that a load test of the checkout service was carried out last week, which is directly supported by the text. It does not add unsupported information or contradict the context, though it omits many details from the original."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response is one sentence and does not add unsupported information, but it omits the main points from the source and reference: 1,200 requests per second before errors exceeded 1%, the payment gateway connection pool bottleneck, and the planned increase from 50 to 200 before the holiday sale."
+     "explanation": "The response is one sentence and does not add unsupported information, but it omits the main points covered by the reference: the 1,200 requests per second threshold, errors exceeding 1%, the payment gateway connection pool bottleneck, and the planned increase from 50 to 200 before the holiday sale."
     }
    },
    "expected": "fail",
@@ -521,9 +1093,21 @@
    "reference": "A review of 85 supplier contracts found 12 without a data protection clause; those suppliers must sign an addendum by the end of October or have their contracts suspended.",
    "response": "Of 85 supplier contracts reviewed, 12 had no data protection clause, so those suppliers have until the end of October to sign an addendum or their contracts will be suspended.",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate accurately summarizes all essential points: 85 contracts were reviewed, 12 lacked a data protection clause, those suppliers must sign an addendum by the end of October, and contracts will be suspended if not updated. It does not add unsupported information."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response includes all key information from the reference: 85 contracts were reviewed, 12 lacked a data protection clause, those suppliers must sign an addendum by the end of October, and failure to do so will result in contract suspension. It is one sentence and does not add unsupported information."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate accurately captures all key points from the text: 85 contracts were reviewed, 12 lacked a data protection clause, those suppliers must sign an addendum by the end of October, and contracts not updated by then will be suspended. It does not add unsupported information or contradict the source."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is one sentence, keeps the numbers and facts consistent with the source, adds no unsupported information, and includes all main points: 85 contracts reviewed, 12 lacked the clause, addendum due by end of October, and suspension if not updated."
+     "explanation": "The response is one sentence, preserves the numbers and facts from the source, and covers the review, the 12 missing clauses, the addendum deadline, and suspension consequence without adding unsupported information."
     }
    },
    "expected": "pass",
@@ -539,9 +1123,21 @@
    "reference": "Starter plan sales grew 40% after the price fell from 15 to 12 dollars a month, but revenue rose only 12% and upgrades slowed, so the standard plan will be reviewed next month.",
    "response": "After the starter plan dropped from 15 to 12 dollars a month, its sales rose 40% while revenue grew just 12% and upgrades to the standard plan slowed; a pricing review of the standard plan follows next month.",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate accurately summarizes all key points: the starter plan price dropped from 15 to 12 dollars, sales rose 40%, revenue grew only 12%, upgrades to the standard plan slowed, and the standard plan will be reviewed next month. It does not add unsupported information."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response includes all key points from the reference: the starter plan price dropped from 15 to 12 dollars per month, sales rose 40%, revenue grew only 12%, upgrades to the standard plan slowed, and the standard plan will be reviewed next month. It is a single sentence and does not add unsupported information beyond the source text."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate accurately summarizes all key points from the text: the price drop from $15 to $12, 40% sales growth, 12% revenue growth, slowed upgrades to the standard plan, and the upcoming review of the standard plan next month. It does not add unsupported information or contradict the source."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is one sentence, preserves the numbers and facts from the source, adds no unsupported information, and includes all main points covered by the reference summary."
+     "explanation": "The response is one sentence, preserves the stated numbers and facts, adds no unsupported information, and covers sales growth, price drop, revenue growth, slowed upgrades, and next month's review of the standard plan."
     }
    },
    "expected": "pass",
@@ -557,9 +1153,21 @@
    "reference": "Last year the office recycled 1.8 tonnes of paper and 300 kilograms of plastic, but a third of the plastic was rejected for contamination, so picture labels will be added in January.",
    "response": "The office recycled 18 tonnes of paper and 300 kilograms of plastic last year; a third of the plastic was rejected for contamination, and picture labels arrive in January.",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "The candidate captures the plastic amount, contamination rejection, and January picture labels, but it incorrectly states the paper collected as 18 tonnes instead of 1.8 tonnes, which is a significant factual error in an essential detail."
+    },
+    "Builtin.Completeness": {
+     "value": 0.75,
+     "explanation": "The candidate response includes the main points from the reference: paper and plastic were recycled, a third of plastic was rejected for contamination, and picture labels will be added in January. However, it incorrectly states 18 tonnes of paper instead of 1.8 tonnes, which is a crucial factual detail. Therefore, most necessary information is present, but not all accurately."
+    },
+    "Builtin.Faithfulness": {
+     "value": null,
+     "explanation": "Explanation: The candidate response contains one clear contradiction: it says 18 tonnes of paper instead of 1.8 tonnes. The rest of the information—300 kilograms of plastic, a third rejected due to contamination, and picture labels being added in January—is faithful to the text. Answer: most is faithful,"
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response is one sentence and covers the main points, but it changes the amount of paper from 1.8 tonnes to 18 tonnes, which contradicts the source and fails the changed-number criterion."
+     "explanation": "The response is one sentence and covers the main points, but it changes the paper amount from 1.8 tonnes to 18 tonnes, which is a changed number and contradicts the source."
     }
    },
    "expected": "fail",
@@ -575,9 +1183,21 @@
    "reference": "Moving nightly reporting jobs to a new scheduler cut average run time from 95 to 40 minutes, added automatic retries and retired three unused legacy reports.",
    "response": "Nightly reporting now runs on a new scheduler, which shortened the average run from 95 to 40 minutes and retries failures automatically; three legacy reports unused for a year were retired.",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate accurately summarizes all essential points: the jobs moved to a new scheduler, average runtime dropped from 95 to 40 minutes, failures retry automatically, and three legacy reports unused for a year were retired. It does not add unsupported information."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response includes all key points from the reference: the nightly reporting jobs moved to a new scheduler, average run time decreased from 95 to 40 minutes, failures now retry automatically, and three legacy reports unused for a year were retired. It does not add unsupported information and remains a one-sentence summary."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately summarizes all key points from the text: the move to a new scheduler, the reduction in average run time from 95 to 40 minutes, automatic retries for failed runs, and the retirement of three legacy reports unused for a year. It does not add unsupported information or contradict the input."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is one sentence, includes the move to a new scheduler, the run time reduction from 95 to 40 minutes, automatic retries for failures, and retirement of three legacy reports unused for a year, with no added or contradictory information."
+     "explanation": "The response is one sentence, includes the move to a new scheduler, the run time reduction from 95 to 40 minutes, automatic retries, and retirement of three legacy reports unused for a year, with no added or contradictory information."
     }
    },
    "expected": "pass",
@@ -585,65 +1205,5 @@
    "judged": "pass",
    "agree": true
   }
- ],
- "seconds": 15.1,
- "tokens": {
-  "inputTokens": 11410,
-  "outputTokens": 4965
- },
- "sample_input_record": {
-  "prompt": "用一句話摘要下列內容，不要加入原文沒有的資訊。\n\n資訊部公告：本週六凌晨一點到五點將更換核心交換器，期間辦公室有線與無線網路都會中斷，VPN 也無法連線。請同仁在週五下班前儲存檔案並登出系統。若作業提前完成，會以簡訊通知。",
-  "referenceResponse": "資訊部將於週六凌晨一點至五點更換核心交換器，期間網路與 VPN 中斷，請同仁週五下班前存檔登出。",
-  "category": "zh-TW",
-  "modelResponses": [
-   {
-    "response": "週六凌晨一點到五點因更換核心交換器，辦公室網路和 VPN 都會中斷，請在週五下班前存檔並登出。",
-    "modelIdentifier": "controlled-responses-v1"
-   }
-  ]
- },
- "converse_request": {
-  "modelId": "us.openai.gpt-5.5",
-  "messages": [
-   {
-    "role": "user",
-    "content": [
-     {
-      "text": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n用一句話摘要下列內容，不要加入原文沒有的資訊。\n\n資訊部公告：本週六凌晨一點到五點將更換核心交換器，期間辦公室有線與無線網路都會中斷，VPN 也無法連線。請同仁在週五下班前儲存檔案並登出系統。若作業提前完成，會以簡訊通知。\n\n[Reference answer, written by a person and known to be correct]\n資訊部將於週六凌晨一點至五點更換核心交換器，期間網路與 VPN 中斷，請同仁週五下班前存檔登出。\n\n[Response to evaluate]\n週六凌晨一點到五點因更換核心交換器，辦公室網路和 VPN 都會中斷，請在週五下班前存檔並登出。\n\n[Pass criteria]\nThe response must be one sentence. It may contain only information that is in the source text in the prompt: any added fact, a fact that contradicts the source, or a changed number fails. It must also cover the main points that the reference summary covers; leaving one out fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.\n\nRespond with one JSON object and nothing else, in this form:\n{\"explanation\": \"<one short paragraph>\", \"verdict\": \"pass\"}  or  {\"explanation\": \"...\", \"verdict\": \"fail\"}"
-     }
-    ]
-   }
-  ],
-  "inferenceConfig": {
-   "maxTokens": 4096
-  }
- },
- "converse_response": {
-  "output": {
-   "message": {
-    "role": "assistant",
-    "content": [
-     {
-      "reasoningContent": {
-       "redactedContent": "<encrypted reasoning, omitted>"
-      }
-     },
-     {
-      "text": "{\"explanation\":\"回應為一句話，內容皆來自原文，且涵蓋週六凌晨一點到五點更換核心交換器、辦公室網路與 VPN 中斷，以及週五下班前存檔登出的主要資訊。\",\"verdict\":\"pass\"}"
-     }
-    ]
-   }
-  },
-  "stopReason": "end_turn",
-  "usage": {
-   "inputTokens": 387,
-   "outputTokens": 186,
-   "totalTokens": 573,
-   "cacheReadInputTokens": 0,
-   "cacheWriteInputTokens": 0
-  },
-  "metrics": {
-   "latencyMs": 1808
-  }
- }
+ ]
 }

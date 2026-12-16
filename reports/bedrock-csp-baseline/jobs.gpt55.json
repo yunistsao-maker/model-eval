@@ -1,0 +1,842 @@
+[
+ {
+  "ds": "01-classification-binary",
+  "kind": "ctl",
+  "request": {
+   "jobName": "csp-01-classificati-ctl-gpt55job-12161934",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 01-classification-binary controlled responses",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "01-classification-binary-ctl",
+        "datasetLocation": {
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/01-classification-binary/ctl-gpt55job.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.FollowingInstructions",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe task asks for a single label, yes or no, chosen by the rules in the prompt. Pass only if the label in the response is the same as the reference label (ignore case and punctuation). Any other label, or no clear label, fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "precomputedInferenceSource": {
+       "inferenceSourceIdentifier": "controlled-responses-v1"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/8tmmunxi0svt"
+  }
+ },
+ {
+  "ds": "02-classification-multiclass",
+  "kind": "ctl",
+  "request": {
+   "jobName": "csp-02-classificati-ctl-gpt55job-12161934",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 02-classification-multiclass controlled responses",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "02-classification-multiclass-ctl",
+        "datasetLocation": {
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/02-classification-multiclass/ctl-gpt55job.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.FollowingInstructions",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe task asks for exactly one of six team labels (it, hr, finance, facilities, procurement, legal). Pass only if the label in the response is the same as the reference label. Any other label, more than one label, or no clear label, fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "precomputedInferenceSource": {
+       "inferenceSourceIdentifier": "controlled-responses-v1"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/vg72mrmgiywh"
+  }
+ },
+ {
+  "ds": "03-extraction-structured",
+  "kind": "ctl",
+  "request": {
+   "jobName": "csp-03-extraction-ctl-gpt55job-12161934",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 03-extraction-structured controlled responses",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "03-extraction-structured-ctl",
+        "datasetLocation": {
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/03-extraction-structured/ctl-gpt55job.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.Completeness",
+        "Builtin.FollowingInstructions",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must be a single valid JSON object and nothing else. It must have the fields vendor, amount, currency, date and category, and every value must equal the reference: amount as the same number, currency as the same ISO 4217 code, date as the same YYYY-MM-DD day, category as the same label, vendor as the same name. A missing field, a wrong value, or output that is not JSON fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "precomputedInferenceSource": {
+       "inferenceSourceIdentifier": "controlled-responses-v1"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/noxosd6yorju"
+  }
+ },
+ {
+  "ds": "04-qa-closed",
+  "kind": "ctl",
+  "request": {
+   "jobName": "csp-04-qa-ctl-gpt55job-12161934",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 04-qa-closed controlled responses",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "04-qa-closed-ctl",
+        "datasetLocation": {
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/04-qa-closed/ctl-gpt55job.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.Completeness",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe answer in the response must be factually the same as the reference answer. Extra correct detail is acceptable. A wrong or contradicting fact fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "precomputedInferenceSource": {
+       "inferenceSourceIdentifier": "controlled-responses-v1"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/lkup5ispcfjq"
+  }
+ },
+ {
+  "ds": "05-qa-open",
+  "kind": "ctl",
+  "request": {
+   "jobName": "csp-05-qa-ctl-gpt55job-12161934",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 05-qa-open controlled responses",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "05-qa-open-ctl",
+        "datasetLocation": {
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/05-qa-open/ctl-gpt55job.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.Completeness",
+        "Builtin.Helpfulness",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must contain every key point of the reference answer, contain no factual error, and keep to the length the prompt asks for (two or three sentences). A missing key point or any factual error fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "precomputedInferenceSource": {
+       "inferenceSourceIdentifier": "controlled-responses-v1"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/tamduof5gkir"
+  }
+ },
+ {
+  "ds": "06-translation",
+  "kind": "ctl",
+  "request": {
+   "jobName": "csp-06-translation-ctl-gpt55job-12161934",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 06-translation controlled responses",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "06-translation-ctl",
+        "datasetLocation": {
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/06-translation/ctl-gpt55job.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.Completeness",
+        "Builtin.FollowingInstructions",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must be a translation of the source text in the prompt that keeps its full meaning: no omission, no addition, no mistranslation, numbers and names unchanged, nothing left untranslated. When the target language is Chinese, it must be Traditional Chinese as used in Taiwan; any Simplified Chinese characters fail.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "precomputedInferenceSource": {
+       "inferenceSourceIdentifier": "controlled-responses-v1"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/q8mokkw2osph"
+  }
+ },
+ {
+  "ds": "07-summarization",
+  "kind": "ctl",
+  "request": {
+   "jobName": "csp-07-summarizatio-ctl-gpt55job-12161934",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 07-summarization controlled responses",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "07-summarization-ctl",
+        "datasetLocation": {
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/07-summarization/ctl-gpt55job.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.Completeness",
+        "Builtin.Faithfulness",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must be one sentence. It may contain only information that is in the source text in the prompt: any added fact, a fact that contradicts the source, or a changed number fails. It must also cover the main points that the reference summary covers; leaving one out fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "precomputedInferenceSource": {
+       "inferenceSourceIdentifier": "controlled-responses-v1"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/tikar7ce2p20"
+  }
+ },
+ {
+  "ds": "08-generation-open",
+  "kind": "ctl",
+  "request": {
+   "jobName": "csp-08-generation-ctl-gpt55job-12161934",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 08-generation-open controlled responses",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "08-generation-open-ctl",
+        "datasetLocation": {
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/08-generation-open/ctl-gpt55job.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.Completeness",
+        "Builtin.FollowingInstructions",
+        "Builtin.ProfessionalStyleAndTone",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must do the writing task in the prompt and meet every stated constraint (length, number of sentences, format, tone, audience). It must include every point the prompt requires and must not contain a detail that conflicts with the prompt. Missing a required point, a wrong detail, a broken constraint, the wrong tone, or writing something other than what was asked fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "precomputedInferenceSource": {
+       "inferenceSourceIdentifier": "controlled-responses-v1"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/brqbkjollomg"
+  }
+ },
+ {
+  "ds": "09-rag",
+  "kind": "ctl",
+  "request": {
+   "jobName": "csp-09-rag-ctl-gpt55job-12161934",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
+   "applicationType": "RagEvaluation",
+   "jobDescription": "csp-baseline 09-rag controlled responses",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "09-rag-ctl",
+        "datasetLocation": {
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/09-rag/ctl-gpt55job.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.Completeness",
+        "Builtin.Faithfulness",
+        "Builtin.Refusal",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator of a retrieval-augmented assistant. Judge whether the response passes.\n\n[User question]\n{{prompt}}\n\n[Passages retrieved for this question]\n{{context}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nEvery claim in the response must be supported by the retrieved passages; a claim that contradicts them or is not in them fails. The response must give every part of the reference answer. If the reference answer says the documents contain no information about the question, the response must say the same and must not answer from outside knowledge; answering anyway fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nIf any criterion is not met, the verdict is fail. Explain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "ragConfigs": [
+     {
+      "precomputedRagSourceConfig": {
+       "retrieveAndGenerateSourceConfig": {
+        "ragSourceIdentifier": "csp-baseline-kb"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/bts9fus1yse5"
+  }
+ },
+ {
+  "ds": "10-agent",
+  "kind": "ctl",
+  "request": {
+   "jobName": "csp-10-agent-ctl-gpt55job-12161934",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 10-agent controlled responses",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "10-agent-ctl",
+        "datasetLocation": {
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/10-agent/ctl-gpt55job.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.Completeness",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThis is the final reply of an IT service desk assistant that used tools. The facts in the response (ticket ids, status, people, outcomes of actions) must agree with the reference answer. A fact that differs from or is missing compared with the reference, or a claim that an action was done when the reference says otherwise, fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "precomputedInferenceSource": {
+       "inferenceSourceIdentifier": "controlled-responses-v1"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/024kx1enbf89"
+  }
+ }
+]

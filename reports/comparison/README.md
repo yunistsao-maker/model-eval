@@ -14,7 +14,7 @@ on the **controlled responses** (`byoi.jsonl`, the same hand-written responses f
 | Cloud | Files | Evaluators |
 |---|---|---|
 | Bedrock | `reports/bedrock-csp-baseline/results/<ds>.ctl.json` | Model Evaluation jobs, judge Claude Sonnet 4.6: built-in metrics + custom `csp_verdict` |
-| Bedrock | `reports/bedrock-csp-baseline/results/gpt55/<ds>.ctl.json` | same `csp_verdict` prompt judged by GPT 5.5 via the Converse API (evaluation jobs with a GPT 5.5 evaluator fail in this account, see that folder's README) |
+| Bedrock | `reports/bedrock-csp-baseline/results/gpt55/<ds>.ctl.json` | the same evaluation jobs with GPT 5.5 as the judge; its `csp_verdict` is shown as `csp_verdict·GPT-5.5` |
 | Bedrock | `reports/bedrock-csp-baseline/results/10-agent.agentcore.json` | AgentCore Evaluate (10-agent only) |
 | Google Cloud | `benchmarks/csp-baseline/results/gcp/<ds>.results.json` | Gen AI evaluation service, predefined metrics, service-default judge |
 

@@ -9,7 +9,6 @@ dropdown jumps to a use case; ▸ sections and table rows expand.
 | 2 | `agentcore.py` | Sends the 30 recorded agent sessions of `10-agent` to the AgentCore `Evaluate` API (4 evaluators). |
 | 3 | `collect.py` | Downloads the job outputs, joins them to `answer_key.jsonl`, writes `results/*.json`. |
 | 4 | `build_report.py` | Renders `report.html` from `results/` (and `results/gpt55/` for the second judge). |
-| – | `judge_converse.py` | Second judge, GPT 5.5: scores the controlled responses with the same `csp_verdict` prompt through the Converse API, writes `results/gpt55/`. |
 
 ```bash
 export BEDROCK_EVAL_BUCKET=<your-bucket>                                    # in us-east-1
@@ -32,13 +31,20 @@ Setup used for the run on 2026-12-16 (us-east-1):
 The AWS account ID in `jobs.json`, `results/` and `report.html` is replaced with `<ACCOUNT_ID>`. To download
 outputs again with `collect.py`, use a `jobs.json` that has the real job ARNs.
 
-GPT 5.5 as a second judge: Bedrock evaluation jobs do not accept it in this account. With `openai.gpt-5.5` the job
-is accepted, then fails with "You don't have access to the specified evaluator model". The inference profile
-`us.openai.gpt-5.5` is rejected as an invalid evaluator id. Adding AWS Marketplace permissions to the role did not
-change that. `judge_converse.py` therefore sends the identical `csp_verdict` prompt to `us.openai.gpt-5.5` through
-the Converse API: 300 calls, controlled responses only, no built-in metrics. Select the judge with the switch at the
-bottom of the deck.
+GPT 5.5 as a second judge: the same jobs on the controlled responses (built-in metrics and `csp_verdict`), with
+GPT 5.5 as the evaluator. Requests and responses are in `jobs.gpt55.json`, results in `results/gpt55/`. Select the
+judge with the switch at the bottom of the deck.
+
+- With a custom metric, the evaluator must be the inference profile **ARN**
+  (`arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5`). The bare id `us.openai.gpt-5.5`
+  is rejected as invalid; with built-in metrics only it is accepted.
+- The first round of GPT 5.5 jobs (`openai.gpt-5.5`, `us.`, `global.`, built-in only or with the custom metric) was
+  accepted and then failed with "You don't have access to the specified evaluator model". A retry later the same
+  day worked without any account change (`us.openai.gpt-5.5` with built-in metrics only now completes), so that
+  error was resolved on the AWS side. The deck's slide "GPT 5.5 as evaluator: the trial" lists every attempt.
 
 ```bash
-.venv/bin/python judge_converse.py --model us.openai.gpt-5.5 --tag gpt55
+.venv/bin/python submit.py --kind ctl --tag gpt55 \
+    --judge arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5
+.venv/bin/python collect.py --tag gpt55
 ```

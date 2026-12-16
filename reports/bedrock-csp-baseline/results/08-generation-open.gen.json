@@ -3,7 +3,7 @@
  "kind": "gen",
  "request": {
   "jobName": "csp-08-generation-gen-12161518",
-  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
   "applicationType": "ModelEvaluation",
   "jobDescription": "csp-baseline 08-generation-open Claude Sonnet generated",
   "evaluationConfig": {
@@ -14,7 +14,7 @@
       "dataset": {
        "name": "08-generation-open-gen",
        "datasetLocation": {
-        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/08-generation-open/gen.jsonl"
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/08-generation-open/gen.jsonl"
        }
       },
       "metricNames": [
@@ -67,7 +67,7 @@
    }
   },
   "outputDataConfig": {
-   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
   },
   "inferenceConfig": {
    "models": [
@@ -88,7 +88,7 @@
   "status": "Completed",
   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/b4tda5fnmy7y",
   "jobDescription": "csp-baseline 08-generation-open Claude Sonnet generated",
-  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
   "jobType": "Automated",
   "applicationType": "ModelEvaluation",
   "evaluationConfig": {
@@ -99,7 +99,7 @@
       "dataset": {
        "name": "08-generation-open-gen",
        "datasetLocation": {
-        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/08-generation-open/gen.jsonl"
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/08-generation-open/gen.jsonl"
        }
       },
       "metricNames": [
@@ -131,7 +131,7 @@
    ]
   },
   "outputDataConfig": {
-   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
   },
   "creationTime": "2026-12-16 07:18:47.449389+00:00",
   "lastModifiedTime": "2026-12-16 07:34:55.888882+00:00"

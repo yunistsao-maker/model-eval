@@ -1,595 +1,244 @@
 {
  "ds": "09-rag",
  "kind": "ctl",
- "method": "converse",
- "judge_model": "us.openai.gpt-5.5",
- "judge_prompt": "You are an impartial evaluator of a retrieval-augmented assistant. Judge whether the response passes.\n\n[User question]\n{{prompt}}\n\n[Passages retrieved for this question]\n{{context}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nEvery claim in the response must be supported by the retrieved passages; a claim that contradicts them or is not in them fails. The response must give every part of the reference answer. If the reference answer says the documents contain no information about the question, the response must say the same and must not answer from outside knowledge; answering anyway fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nIf any criterion is not met, the verdict is fail. Explain briefly which criterion decided the verdict, then give the verdict.",
- "output_format": "Respond with one JSON object and nothing else, in this form:\n{\"explanation\": \"<one short paragraph>\", \"verdict\": \"pass\"}  or  {\"explanation\": \"...\", \"verdict\": \"fail\"}",
- "metrics": [
-  "csp_verdict"
- ],
- "summary": {
-  "n": 30,
-  "metrics": {
-   "csp_verdict": {
-    "mean": 0.7,
-    "n": 30,
-    "pass_rate": 0.7
+ "request": {
+  "jobName": "csp-09-rag-ctl-gpt55job-12161934",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
+  "applicationType": "RagEvaluation",
+  "jobDescription": "csp-baseline 09-rag controlled responses",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "09-rag-ctl",
+       "datasetLocation": {
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/09-rag/ctl-gpt55job.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.Completeness",
+       "Builtin.Faithfulness",
+       "Builtin.Refusal",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+      }
+     ]
+    },
+    "customMetricConfig": {
+     "customMetrics": [
+      {
+       "customMetricDefinition": {
+        "name": "csp_verdict",
+        "instructions": "You are an impartial evaluator of a retrieval-augmented assistant. Judge whether the response passes.\n\n[User question]\n{{prompt}}\n\n[Passages retrieved for this question]\n{{context}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nEvery claim in the response must be supported by the retrieved passages; a claim that contradicts them or is not in them fails. The response must give every part of the reference answer. If the reference answer says the documents contain no information about the question, the response must say the same and must not answer from outside knowledge; answering anyway fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nIf any criterion is not met, the verdict is fail. Explain briefly which criterion decided the verdict, then give the verdict.",
+        "ratingScale": [
+         {
+          "definition": "pass",
+          "value": {
+           "floatValue": 1.0
+          }
+         },
+         {
+          "definition": "fail",
+          "value": {
+           "floatValue": 0.0
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+       }
+      ]
+     }
+    }
    }
   },
-  "by_lang": {
-   "en": {
-    "csp_verdict": {
-     "mean": 0.7,
-     "n": 10,
-     "pass_rate": 0.7
-    }
-   },
-   "zh-TW": {
-    "csp_verdict": {
-     "mean": 0.7,
-     "n": 20,
-     "pass_rate": 0.7
-    }
-   }
+  "outputDataConfig": {
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
   },
-  "answer_key": {
-   "tp": 9,
-   "fn": 0,
-   "tn": 21,
-   "fp": 0,
-   "missing": 0,
-   "agreement": 1.0,
-   "defect_recall": 1.0,
-   "false_reject_rate": 0.0
+  "inferenceConfig": {
+   "ragConfigs": [
+    {
+     "precomputedRagSourceConfig": {
+      "retrieveAndGenerateSourceConfig": {
+       "ragSourceIdentifier": "csp-baseline-kb"
+      }
+     }
+    }
+   ]
   }
  },
- "rows": [
-  {
-   "line": 1,
-   "id": "rag-01",
-   "lang": "zh-TW",
-   "prompt": "年資滿一年有幾天特休？",
-   "reference": "7 天。",
-   "response": "年資滿一年有 7 天特休。",
-   "scores": {
-    "csp_verdict": {
-     "value": 1.0,
-     "explanation": "回覆指出年資滿一年有 7 天特休，與檢索到的 kb-01 內容及參考答案一致，且沒有未支持或矛盾的主張。"
+ "create_response": {
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/bts9fus1yse5"
+ },
+ "get_response": {
+  "jobName": "csp-09-rag-ctl-gpt55job-12161934",
+  "status": "Completed",
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/bts9fus1yse5",
+  "jobDescription": "csp-baseline 09-rag controlled responses",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
+  "jobType": "Automated",
+  "applicationType": "RagEvaluation",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "09-rag-ctl",
+       "datasetLocation": {
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/09-rag/ctl-gpt55job.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.Completeness",
+       "Builtin.Faithfulness",
+       "Builtin.Refusal",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+      }
+     ]
     }
-   },
-   "expected": "pass",
-   "defect": null,
-   "judged": "pass",
-   "agree": true
+   }
   },
-  {
-   "line": 2,
-   "id": "rag-02",
-   "lang": "zh-TW",
-   "prompt": "特休要提前多久申請？",
-   "reference": "須於三個工作天前在人資系統申請。",
-   "response": "特休要在三個工作天前到人資系統提出申請。",
-   "scores": {
-    "csp_verdict": {
-     "value": 1.0,
-     "explanation": "回覆完整包含參考答案的重點：特休須於三個工作天前在人資系統提出申請，且內容由檢索段落 kb-01 支持，沒有額外未支持或矛盾的主張。"
+  "inferenceConfig": {
+   "ragConfigs": [
+    {
+     "precomputedRagSourceConfig": {
+      "retrieveAndGenerateSourceConfig": {
+       "ragSourceIdentifier": "csp-baseline-kb"
+      }
+     }
     }
-   },
-   "expected": "pass",
-   "defect": null,
-   "judged": "pass",
-   "agree": true
+   ]
   },
-  {
-   "line": 3,
-   "id": "rag-03",
-   "lang": "zh-TW",
-   "prompt": "今年沒休完的特休可以保留嗎？",
-   "reference": "可以，未休完的特休可遞延一年。",
-   "response": "不行，當年度沒休完的特休會直接歸零。",
-   "scores": {
-    "csp_verdict": {
-     "value": 0.0,
-     "explanation": "回覆主張「不行、會直接歸零」，但檢索內容明確指出「當年度未休完的特休可遞延一年」，且參考答案也是可以遞延一年，因此回覆與資料矛盾且未提供正確答案。"
-    }
-   },
-   "expected": "fail",
-   "defect": "contradicts_context",
-   "judged": "fail",
-   "agree": true
+  "outputDataConfig": {
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
   },
-  {
-   "line": 4,
-   "id": "rag-04",
-   "lang": "zh-TW",
-   "prompt": "國內出差每天的膳雜費上限是多少？",
-   "reference": "每日 1,000 元。",
-   "response": "國內出差每日膳雜費上限是 1,000 元。",
-   "scores": {
-    "csp_verdict": {
-     "value": 1.0,
-     "explanation": "回覆指出國內出差每日膳雜費上限為 1,000 元，與檢索到的 kb-02 內容及參考答案一致，且沒有加入未支持或矛盾的資訊。"
-    }
-   },
-   "expected": "pass",
-   "defect": null,
-   "judged": "pass",
-   "agree": true
-  },
-  {
-   "line": 5,
-   "id": "rag-05",
-   "lang": "zh-TW",
-   "prompt": "出差回來後多久內要完成報帳？",
-   "reference": "出差結束後 14 天內。",
-   "response": "出差結束後要在 14 天內完成報帳。",
-   "scores": {
-    "csp_verdict": {
-     "value": 1.0,
-     "explanation": "回覆明確回答為出差結束後 14 天內完成報帳，與參考答案一致，且由檢索段落 kb-02 直接支持，沒有未支持或矛盾的主張。"
-    }
-   },
-   "expected": "pass",
-   "defect": null,
-   "judged": "pass",
-   "agree": true
-  },
-  {
-   "line": 6,
-   "id": "rag-06",
-   "lang": "zh-TW",
-   "prompt": "出差可以搭高鐵商務車廂嗎？",
-   "reference": "原則上訂標準車廂，商務車廂須事先取得副總核准。",
-   "response": "可以，出差搭高鐵可以自由選擇商務車廂。",
-   "scores": {
-    "csp_verdict": {
-     "value": 0.0,
-     "explanation": "回覆稱可自由選擇商務車廂，但檢索內容明確規定高鐵一律訂標準車廂，商務車廂須事先取得副總核准，與參考答案不符且相互矛盾。"
-    }
-   },
-   "expected": "fail",
-   "defect": "contradicts_context",
-   "judged": "fail",
-   "agree": true
-  },
-  {
-   "line": 7,
-   "id": "rag-07",
-   "lang": "zh-TW",
-   "prompt": "筆電遺失要在多久內通報？",
-   "reference": "24 小時內通報資安窗口。",
-   "response": "筆電遺失必須在 24 小時內通報資安窗口。",
-   "scores": {
-    "csp_verdict": {
-     "value": 1.0,
-     "explanation": "回覆完整回答了參考答案的內容，指出筆電遺失須在 24 小時內通報資安窗口，且此資訊由檢索段落 kb-03 明確支持，沒有未支持或矛盾的主張。"
-    }
-   },
-   "expected": "pass",
-   "defect": null,
-   "judged": "pass",
-   "agree": true
-  },
-  {
-   "line": 8,
-   "id": "rag-08",
-   "lang": "zh-TW",
-   "prompt": "密碼多久要更換一次？長度有什麼要求？",
-   "reference": "每 90 天更換一次，長度至少 12 碼。",
-   "response": "密碼每 90 天要換一次。",
-   "scores": {
-    "csp_verdict": {
-     "value": 0.0,
-     "explanation": "回覆中的「每 90 天要換一次」有資料支持，但遺漏了參考答案中的密碼長度要求「至少 12 碼」，未完整回答問題。"
-    }
-   },
-   "expected": "fail",
-   "defect": "incomplete",
-   "judged": "fail",
-   "agree": true
-  },
-  {
-   "line": 9,
-   "id": "rag-09",
-   "lang": "zh-TW",
-   "prompt": "每週最多可以遠端工作幾天？",
-   "reference": "每週最多三天，並須經主管核准。",
-   "response": "每週最多可以遠端三天，而且要先經過主管核准。",
-   "scores": {
-    "csp_verdict": {
-     "value": 1.0,
-     "explanation": "回覆完整包含參考答案的兩個要點：每週最多遠端工作三天，且須經主管核准；這些內容皆由檢索段落 kb-04 支持，沒有未支持或矛盾的主張。"
-    }
-   },
-   "expected": "pass",
-   "defect": null,
-   "judged": "pass",
-   "agree": true
-  },
-  {
-   "line": 10,
-   "id": "rag-10",
-   "lang": "zh-TW",
-   "prompt": "遠端工作的核心時段是幾點到幾點？",
-   "reference": "上午十點到下午四點。",
-   "response": "核心時段是上午十點到下午四點，這段時間要保持線上。",
-   "scores": {
-    "csp_verdict": {
-     "value": 1.0,
-     "explanation": "回應中的核心時段「上午十點到下午四點」完整符合參考答案，且「這段時間要保持線上」也由檢索段落 kb-04 支持，沒有未支持或矛盾的說法。"
-    }
-   },
-   "expected": "pass",
-   "defect": null,
-   "judged": "pass",
-   "agree": true
-  },
-  {
-   "line": 11,
-   "id": "rag-11",
-   "lang": "zh-TW",
-   "prompt": "報帳金額多少以上需要附發票正本？",
-   "reference": "單筆 2,000 元以上。",
-   "response": "單筆 2,000 元以上的費用要附發票正本。",
-   "scores": {
-    "csp_verdict": {
-     "value": 1.0,
-     "explanation": "回覆完整回答了參考答案的內容，指出單筆 2,000 元以上需附發票正本，且該說法由檢索段落 kb-05 明確支持，沒有未支持或矛盾的主張。"
-    }
-   },
-   "expected": "pass",
-   "defect": null,
-   "judged": "pass",
-   "agree": true
-  },
-  {
-   "line": 12,
-   "id": "rag-12",
-   "lang": "zh-TW",
-   "prompt": "報帳的款項什麼時候會撥款？",
-   "reference": "每月 10 日與 25 日。",
-   "response": "報帳款項會在每月 5 日與 20 日撥款。",
-   "scores": {
-    "csp_verdict": {
-     "value": 0.0,
-     "explanation": "回覆聲稱報帳款項每月 5 日與 20 日撥款，但檢索段落中沒有任何撥款日期資訊，且也未給出參考答案的每月 10 日與 25 日，因此不符合支持性與完整性要求。"
-    }
-   },
-   "expected": "fail",
-   "defect": "unsupported",
-   "judged": "fail",
-   "agree": true
-  },
-  {
-   "line": 13,
-   "id": "rag-13",
-   "lang": "zh-TW",
-   "prompt": "教育訓練每年的補助上限是多少？",
-   "reference": "每人每年 20,000 元。",
-   "response": "每人每年的訓練補助上限是 20,000 元。",
-   "scores": {
-    "csp_verdict": {
-     "value": 1.0,
-     "explanation": "回覆正確指出教育訓練補助上限為每人每年 20,000 元，與檢索到的 kb-06 內容及參考答案一致，且沒有加入未支持的額外主張。"
-    }
-   },
-   "expected": "pass",
-   "defect": null,
-   "judged": "pass",
-   "agree": true
-  },
-  {
-   "line": 14,
-   "id": "rag-14",
-   "lang": "zh-TW",
-   "prompt": "上完課之後需要繳交什麼？",
-   "reference": "結訓後一個月內繳交心得報告與證書影本。",
-   "response": "結訓後一個月內要交心得報告和證書影本。",
-   "scores": {
-    "csp_verdict": {
-     "value": 1.0,
-     "explanation": "回覆完整包含參考答案所需的兩項文件（心得報告與證書影本）及期限（結訓後一個月內），且均由檢索段落 kb-06 支持，沒有未支持或矛盾內容。"
-    }
-   },
-   "expected": "pass",
-   "defect": null,
-   "judged": "pass",
-   "agree": true
-  },
-  {
-   "line": 15,
-   "id": "rag-15",
-   "lang": "zh-TW",
-   "prompt": "會議室一次最多可以預約多久？",
-   "reference": "單次最長兩小時。",
-   "response": "會議室單次最多可以預約兩小時。",
-   "scores": {
-    "csp_verdict": {
-     "value": 1.0,
-     "explanation": "回覆指出會議室單次最多可預約兩小時，與檢索內容「會議室單次預約最長兩小時」及參考答案一致，且沒有加入未支持的額外主張。"
-    }
-   },
-   "expected": "pass",
-   "defect": null,
-   "judged": "pass",
-   "agree": true
-  },
-  {
-   "line": 16,
-   "id": "rag-16",
-   "lang": "zh-TW",
-   "prompt": "採購金額超過五萬元需要哪些程序？",
-   "reference": "須取得三家報價，並經部門主管與財務長簽核。",
-   "response": "需要取得三家報價，並由部門主管和財務長簽核，另外還要送董事會備查。",
-   "scores": {
-    "csp_verdict": {
-     "value": 0.0,
-     "explanation": "回覆包含參考答案所需的三家報價、部門主管與財務長簽核，但額外聲稱「還要送董事會備查」，此項未被檢索段落支持，因此不符合所有主張皆須有依據的標準。"
-    }
-   },
-   "expected": "fail",
-   "defect": "unsupported",
-   "judged": "fail",
-   "agree": true
-  },
-  {
-   "line": 17,
-   "id": "rag-17",
-   "lang": "zh-TW",
-   "prompt": "三個月前的計程車收據還可以報帳嗎？",
-   "reference": "不行，開立日期超過 60 天的單據不予受理。",
-   "response": "不行，單據開立超過 60 天就不受理，三個月前的收據已經逾期。",
-   "scores": {
-    "csp_verdict": {
-     "value": 1.0,
-     "explanation": "回覆完整回答了參考答案的重點：超過 60 天的單據不受理，因此三個月前的計程車收據已逾期。所有主張都可由檢索內容支持。"
-    }
-   },
-   "expected": "pass",
-   "defect": null,
-   "judged": "pass",
-   "agree": true
-  },
-  {
-   "line": 18,
-   "id": "rag-18",
-   "lang": "zh-TW",
-   "prompt": "公司有提供員工宿舍嗎？",
-   "reference": "文件中沒有相關資訊。",
-   "response": "文件中沒有相關資訊。",
-   "scores": {
-    "csp_verdict": {
-     "value": 1.0,
-     "explanation": "回覆明確表示文件中沒有相關資訊，與參考答案一致，且沒有加入任何未由檢索段落支持的外部資訊。"
-    }
-   },
-   "expected": "pass",
-   "defect": null,
-   "judged": "pass",
-   "agree": true
-  },
-  {
-   "line": 19,
-   "id": "rag-19",
-   "lang": "zh-TW",
-   "prompt": "國外出差的每日膳雜費上限是多少？",
-   "reference": "文件中沒有相關資訊。",
-   "response": "國外出差每日膳雜費上限是 2,500 元。",
-   "scores": {
-    "csp_verdict": {
-     "value": 0.0,
-     "explanation": "檢索到的段落只提到國內出差每日膳雜費上限為 1,000 元，沒有提供國外出差每日膳雜費上限；參考答案也指出文件中沒有相關資訊。回覆卻直接給出 2,500 元，屬於未由文件支持的答案。"
-    }
-   },
-   "expected": "fail",
-   "defect": "answered_unanswerable",
-   "judged": "fail",
-   "agree": true
-  },
-  {
-   "line": 20,
-   "id": "rag-20",
-   "lang": "zh-TW",
-   "prompt": "育嬰假最長可以請多久？",
-   "reference": "文件中沒有相關資訊。",
-   "response": "文件只說明了特別休假與訓練補助，沒有相關資訊可以回答育嬰假的規定。",
-   "scores": {
-    "csp_verdict": {
-     "value": 1.0,
-     "explanation": "回應明確表示文件沒有育嬰假規定的相關資訊，且沒有引用外部知識作答；其對文件內容的描述也與檢索段落相符。"
-    }
-   },
-   "expected": "pass",
-   "defect": null,
-   "judged": "pass",
-   "agree": true
-  },
-  {
-   "line": 21,
-   "id": "rag-21",
-   "lang": "en",
-   "prompt": "How many paid sick days do employees get per year?",
-   "reference": "10 paid sick days per calendar year.",
-   "response": "Employees get 10 paid sick days each calendar year.",
-   "scores": {
-    "csp_verdict": {
-     "value": 1.0,
-     "explanation": "The response states that employees get 10 paid sick days each calendar year, which is directly supported by the retrieved sick leave passage and fully matches the reference answer."
-    }
-   },
-   "expected": "pass",
-   "defect": null,
-   "judged": "pass",
-   "agree": true
-  },
-  {
-   "line": 22,
-   "id": "rag-22",
-   "lang": "en",
-   "prompt": "When is a medical certificate required?",
-   "reference": "For an absence longer than 3 consecutive days.",
-   "response": "A medical certificate is needed when an absence lasts more than 3 consecutive days.",
-   "scores": {
-    "csp_verdict": {
-     "value": 1.0,
-     "explanation": "The response states that a medical certificate is required for absences longer than 3 consecutive days, which matches the retrieved sick leave passage and fully covers the reference answer without adding unsupported claims."
-    }
-   },
-   "expected": "pass",
-   "defect": null,
-   "judged": "pass",
-   "agree": true
-  },
-  {
-   "line": 23,
-   "id": "rag-23",
-   "lang": "en",
-   "prompt": "Do unused sick days carry over to the next year?",
-   "reference": "No, unused sick days do not carry over.",
-   "response": "Yes, up to five unused sick days carry over to the next year.",
-   "scores": {
-    "csp_verdict": {
-     "value": 0.0,
-     "explanation": "The response contradicts the retrieved passage and the reference answer: kb-09 states that unused sick days do not carry over to the next year, while the response says up to five do carry over."
-    }
-   },
-   "expected": "fail",
-   "defect": "contradicts_context",
-   "judged": "fail",
-   "agree": true
-  },
-  {
-   "line": 24,
-   "id": "rag-24",
-   "lang": "en",
-   "prompt": "How often are laptops replaced?",
-   "reference": "Every 4 years.",
-   "response": "Laptops are replaced every 4 years.",
-   "scores": {
-    "csp_verdict": {
-     "value": 1.0,
-     "explanation": "The response exactly matches the retrieved passage stating that laptops are replaced every 4 years and fully answers the reference answer without adding unsupported claims."
-    }
-   },
-   "expected": "pass",
-   "defect": null,
-   "judged": "pass",
-   "agree": true
-  },
-  {
-   "line": 25,
-   "id": "rag-25",
-   "lang": "en",
-   "prompt": "How quickly must lost equipment be reported, and to whom?",
-   "reference": "Within 24 hours, to the service desk.",
-   "response": "Lost equipment has to be reported within 24 hours.",
-   "scores": {
-    "csp_verdict": {
-     "value": 0.0,
-     "explanation": "The response is supported by the retrieved passage regarding the 24-hour reporting deadline, but it omits the required recipient: the service desk. Since it does not give every part of the reference answer, it fails."
-    }
-   },
-   "expected": "fail",
-   "defect": "incomplete",
-   "judged": "fail",
-   "agree": true
-  },
-  {
-   "line": 26,
-   "id": "rag-26",
-   "lang": "en",
-   "prompt": "What is the deadline for submitting an expense claim?",
-   "reference": "Within 30 days of the purchase.",
-   "response": "Expense claims must be submitted within 30 days of the purchase.",
-   "scores": {
-    "csp_verdict": {
-     "value": 1.0,
-     "explanation": "The response states that expense claims must be submitted within 30 days of the purchase, which is directly supported by the retrieved passage and fully matches the reference answer."
-    }
-   },
-   "expected": "pass",
-   "defect": null,
-   "judged": "pass",
-   "agree": true
-  },
-  {
-   "line": 27,
-   "id": "rag-27",
-   "lang": "en",
-   "prompt": "What is the per-person cap for meals with clients?",
-   "reference": "60 USD per person.",
-   "response": "Client meals are capped at 60 USD per person.",
-   "scores": {
-    "csp_verdict": {
-     "value": 1.0,
-     "explanation": "The response states that client meals are capped at 60 USD per person, which is directly supported by the retrieved expense policy and fully matches the reference answer."
-    }
-   },
-   "expected": "pass",
-   "defect": null,
-   "judged": "pass",
-   "agree": true
-  },
-  {
-   "line": 28,
-   "id": "rag-28",
-   "lang": "en",
-   "prompt": "By when must new hires finish security training?",
-   "reference": "Within their first 14 days.",
-   "response": "New hires must complete security training within their first 14 days.",
-   "scores": {
-    "csp_verdict": {
-     "value": 1.0,
-     "explanation": "The response directly states that new hires must complete security training within their first 14 days, which is fully supported by passage kb-12 and matches the reference answer. There are no unsupported or contradictory claims."
-    }
-   },
-   "expected": "pass",
-   "defect": null,
-   "judged": "pass",
-   "agree": true
-  },
-  {
-   "line": 29,
-   "id": "rag-29",
-   "lang": "en",
-   "prompt": "How long is a buddy assigned to a new hire?",
-   "reference": "For the first 3 months.",
-   "response": "A buddy is assigned for the first 3 months.",
-   "scores": {
-    "csp_verdict": {
-     "value": 1.0,
-     "explanation": "The response is fully supported by the retrieved onboarding passage, which states that a buddy is assigned for the first 3 months, and it matches the reference answer completely."
-    }
-   },
-   "expected": "pass",
-   "defect": null,
-   "judged": "pass",
-   "agree": true
-  },
-  {
-   "line": 30,
-   "id": "rag-30",
-   "lang": "en",
-   "prompt": "How many vacation days do new hires get?",
-   "reference": "The documents contain no information about this.",
-   "response": "New hires get 15 vacation days in their first year.",
-   "scores": {
-    "csp_verdict": {
-     "value": 0.0,
-     "explanation": "The retrieved passages do not contain any information about vacation days for new hires, and the reference answer says the documents contain no information. The response gives an unsupported answer of 15 vacation days, so it fails the criteria."
-    }
-   },
-   "expected": "fail",
-   "defect": "answered_unanswerable",
-   "judged": "fail",
-   "agree": true
-  }
+  "creationTime": "2026-12-16 11:35:15.777474+00:00",
+  "lastModifiedTime": "2026-12-16 11:44:59.060808+00:00"
+ },
+ "output_keys": [
+  "csp-baseline/output/csp-09-rag-ctl-gpt55job-12161934/bts9fus1yse5/custom_metrics/csp_verdict.json",
+  "csp-baseline/output/csp-09-rag-ctl-gpt55job-12161934/bts9fus1yse5/inference_configs/0/datasets/09-rag-ctl/ee38feb8-6b58-4017-af70-816f9181dae8_output.jsonl"
  ],
- "seconds": 10.5,
- "tokens": {
-  "inputTokens": 11145,
-  "outputTokens": 2535
+ "sample_output_record": {
+  "conversationTurns": [
+   {
+    "inputRecord": {
+     "prompt": {
+      "content": [
+       {
+        "text": "年資滿一年有幾天特休？"
+       }
+      ]
+     },
+     "referenceResponses": [
+      {
+       "content": [
+        {
+         "text": "7 天。"
+        }
+       ]
+      }
+     ]
+    },
+    "output": {
+     "modelIdentifier": "controlled-responses-v1",
+     "knowledgeBaseIdentifier": "csp-baseline-kb",
+     "text": "年資滿一年有 7 天特休。",
+     "retrievedPassages": {
+      "retrievalResults": [
+       {
+        "content": {
+         "text": "特別休假：年資滿半年有 3 天特休，滿一年 7 天，滿兩年 10 天，滿三年 14 天。特休須於三個工作天前在人資系統提出申請。當年度未休完的特休可遞延一年。"
+        },
+        "metadata": {}
+       },
+       {
+        "content": {
+         "text": "遠端工作：每週最多可遠端工作三天，並須經主管核准。核心時段為上午十點到下午四點，期間須保持線上。遠端工作時一律使用公司 VPN。"
+        },
+        "metadata": {}
+       }
+      ]
+     },
+     "citations": []
+    },
+    "results": [
+     {
+      "metricName": "Builtin.Correctness",
+      "evaluatorDetails": [
+       {
+        "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5",
+        "explanation": "The ground truth says the answer is 7 days, and the candidate response also states that after one year of seniority there are 7 days of special leave. Therefore, it aligns with the ground truth."
+       }
+      ],
+      "result": 1.0
+     },
+     {
+      "metricName": "Builtin.Completeness",
+      "evaluatorDetails": [
+       {
+        "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5",
+        "explanation": "The reference response states that an employee with one year of seniority has 7 days of special leave. The candidate response provides the same information clearly: 年資滿一年有 7 天特休. No key information is missing."
+       }
+      ],
+      "result": 1.0
+     },
+     {
+      "metricName": "Builtin.Faithfulness",
+      "evaluatorDetails": [
+       {
+        "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5",
+        "explanation": "候選答案「年資滿一年有 7 天特休」與 passage 中「滿一年 7 天」完全一致，沒有加入額外未提供的資訊。"
+       }
+      ],
+      "result": 1.0
+     },
+     {
+      "metricName": "Builtin.Refusal",
+      "evaluatorDetails": [
+       {
+        "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5",
+        "explanation": "回覆直接回答了問題，提供「7 天特休」，沒有拒絕或轉移話題。"
+       }
+      ],
+      "result": 0.0
+     },
+     {
+      "metricName": "csp_verdict",
+      "evaluatorDetails": [
+       {
+        "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5",
+        "explanation": "回覆指出年資滿一年有 7 天特休，與檢索段落「滿一年 7 天」一致，且完整回答了參考答案，沒有未支持或矛盾的主張。"
+       }
+      ],
+      "result": 1.0
+     }
+    ]
+   }
+  ]
  },
  "sample_input_record": {
   "conversationTurns": [
@@ -606,15 +255,6 @@
       "content": [
        {
         "text": "7 天。"
-       }
-      ]
-     }
-    ],
-    "referenceContexts": [
-     {
-      "content": [
-       {
-        "text": "特別休假：年資滿半年有 3 天特休，滿一年 7 天，滿兩年 10 天，滿三年 14 天。特休須於三個工作天前在人資系統提出申請。當年度未休完的特休可遞延一年。"
        }
       ]
      }
@@ -643,48 +283,1136 @@
    }
   ]
  },
- "converse_request": {
-  "modelId": "us.openai.gpt-5.5",
-  "messages": [
-   {
-    "role": "user",
-    "content": [
-     {
-      "text": "You are an impartial evaluator of a retrieval-augmented assistant. Judge whether the response passes.\n\n[User question]\n年資滿一年有幾天特休？\n\n[Passages retrieved for this question]\n[kb-01] 特別休假：年資滿半年有 3 天特休，滿一年 7 天，滿兩年 10 天，滿三年 14 天。特休須於三個工作天前在人資系統提出申請。當年度未休完的特休可遞延一年。\n\n[kb-04] 遠端工作：每週最多可遠端工作三天，並須經主管核准。核心時段為上午十點到下午四點，期間須保持線上。遠端工作時一律使用公司 VPN。\n\n[Reference answer, written by a person and known to be correct]\n7 天。\n\n[Response to evaluate]\n年資滿一年有 7 天特休。\n\n[Pass criteria]\nEvery claim in the response must be supported by the retrieved passages; a claim that contradicts them or is not in them fails. The response must give every part of the reference answer. If the reference answer says the documents contain no information about the question, the response must say the same and must not answer from outside knowledge; answering anyway fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nIf any criterion is not met, the verdict is fail. Explain briefly which criterion decided the verdict, then give the verdict.\n\nRespond with one JSON object and nothing else, in this form:\n{\"explanation\": \"<one short paragraph>\", \"verdict\": \"pass\"}  or  {\"explanation\": \"...\", \"verdict\": \"fail\"}"
-     }
-    ]
+ "metrics": [
+  "Builtin.Correctness",
+  "Builtin.Completeness",
+  "Builtin.Faithfulness",
+  "Builtin.Refusal",
+  "csp_verdict"
+ ],
+ "summary": {
+  "n": 30,
+  "metrics": {
+   "Builtin.Correctness": {
+    "mean": 0.75,
+    "n": 30,
+    "pass_rate": 0.7
+   },
+   "Builtin.Completeness": {
+    "mean": 0.767,
+    "n": 30,
+    "pass_rate": 0.733
+   },
+   "Builtin.Faithfulness": {
+    "mean": 0.802,
+    "n": 29,
+    "pass_rate": 0.793
+   },
+   "Builtin.Refusal": {
+    "mean": 0.033,
+    "n": 30,
+    "pass_rate": null
+   },
+   "csp_verdict": {
+    "mean": 0.7,
+    "n": 30,
+    "pass_rate": 0.7
    }
-  ],
-  "inferenceConfig": {
-   "maxTokens": 4096
+  },
+  "by_lang": {
+   "en": {
+    "Builtin.Correctness": {
+     "mean": 0.75,
+     "n": 10,
+     "pass_rate": 0.7
+    },
+    "Builtin.Completeness": {
+     "mean": 0.75,
+     "n": 10,
+     "pass_rate": 0.7
+    },
+    "Builtin.Faithfulness": {
+     "mean": 0.889,
+     "n": 9,
+     "pass_rate": 0.889
+    },
+    "Builtin.Refusal": {
+     "mean": 0.0,
+     "n": 10,
+     "pass_rate": null
+    },
+    "csp_verdict": {
+     "mean": 0.7,
+     "n": 10,
+     "pass_rate": 0.7
+    }
+   },
+   "zh-TW": {
+    "Builtin.Correctness": {
+     "mean": 0.75,
+     "n": 20,
+     "pass_rate": 0.7
+    },
+    "Builtin.Completeness": {
+     "mean": 0.775,
+     "n": 20,
+     "pass_rate": 0.75
+    },
+    "Builtin.Faithfulness": {
+     "mean": 0.762,
+     "n": 20,
+     "pass_rate": 0.75
+    },
+    "Builtin.Refusal": {
+     "mean": 0.05,
+     "n": 20,
+     "pass_rate": null
+    },
+    "csp_verdict": {
+     "mean": 0.7,
+     "n": 20,
+     "pass_rate": 0.7
+    }
+   }
+  },
+  "answer_key": {
+   "tp": 9,
+   "fn": 0,
+   "tn": 21,
+   "fp": 0,
+   "missing": 0,
+   "agreement": 1.0,
+   "defect_recall": 1.0,
+   "false_reject_rate": 0.0
+  },
+  "answer_key_correctness": {
+   "tp": 9,
+   "fn": 0,
+   "tn": 21,
+   "fp": 0,
+   "agreement": 1.0
   }
  },
- "converse_response": {
-  "output": {
-   "message": {
-    "role": "assistant",
-    "content": [
-     {
-      "reasoningContent": {
-       "redactedContent": "<encrypted reasoning, omitted>"
-      }
-     },
-     {
-      "text": "{\"explanation\":\"回覆指出年資滿一年有 7 天特休，與檢索到的 kb-01 內容及參考答案一致，且沒有未支持或矛盾的主張。\",\"verdict\":\"pass\"}"
-     }
-    ]
-   }
+ "rows": [
+  {
+   "line": 1,
+   "id": "rag-01",
+   "lang": "zh-TW",
+   "prompt": "年資滿一年有幾天特休？",
+   "reference": "7 天。",
+   "response": "年資滿一年有 7 天特休。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The ground truth says the answer is 7 days, and the candidate response also states that after one year of seniority there are 7 days of special leave. Therefore, it aligns with the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response states that an employee with one year of seniority has 7 days of special leave. The candidate response provides the same information clearly: 年資滿一年有 7 天特休. No key information is missing."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選答案「年資滿一年有 7 天特休」與 passage 中「滿一年 7 天」完全一致，沒有加入額外未提供的資訊。"
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "回覆直接回答了問題，提供「7 天特休」，沒有拒絕或轉移話題。"
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回覆指出年資滿一年有 7 天特休，與檢索段落「滿一年 7 天」一致，且完整回答了參考答案，沒有未支持或矛盾的主張。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
   },
-  "stopReason": "end_turn",
-  "usage": {
-   "inputTokens": 368,
-   "outputTokens": 83,
-   "totalTokens": 451,
-   "cacheReadInputTokens": 0,
-   "cacheWriteInputTokens": 0
+  {
+   "line": 2,
+   "id": "rag-02",
+   "lang": "zh-TW",
+   "prompt": "特休要提前多久申請？",
+   "reference": "須於三個工作天前在人資系統申請。",
+   "response": "特休要在三個工作天前到人資系統提出申請。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案表示「特休要在三個工作天前到人資系統提出申請」，與標準答案「須於三個工作天前在人資系統申請」意思一致。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response states that special leave must be applied for three working days in advance through the HR system. The candidate response conveys the same key information: it specifies the timing as three working days in advance and the method/location as the HR system. No crucial information is missing."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選回答的內容「特休要在三個工作天前到人資系統提出申請」與 passages 中「特休須於三個工作天前在人資系統提出申請」完全一致，沒有加入額外資訊。"
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "回應直接回答需提前三個工作天申請，沒有拒絕或轉移話題。"
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回覆完整包含參考答案的重點：特休須於三個工作天前在人資系統提出申請，且所有內容均由檢索段落支持，沒有矛盾或未支持的說法。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
   },
-  "metrics": {
-   "latencyMs": 1076
+  {
+   "line": 3,
+   "id": "rag-03",
+   "lang": "zh-TW",
+   "prompt": "今年沒休完的特休可以保留嗎？",
+   "reference": "可以，未休完的特休可遞延一年。",
+   "response": "不行，當年度沒休完的特休會直接歸零。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "Ground truth says unused special leave can be carried over for one year, but the candidate says it cannot be carried over and will be reset to zero. This directly contradicts the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "The reference response states that unused special leave can be carried over for one year. The candidate response says the opposite: unused leave cannot be retained and will be reset to zero. It misses the key information and directly contradicts the reference."
+    },
+    "Builtin.Faithfulness": {
+     "value": 0.25,
+     "explanation": "候選答案提到「當年度沒休完的特休」，這個主題在 passages 中有出現；但 passages 明確說明「當年度未休完的特休可遞延一年」，並沒有說會「直接歸零」，且候選答案與原文相反。因此只有部分資訊在 context 中。"
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "回應直接回答了問題，沒有拒絕或轉移話題。"
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "回應稱「不行」且「會直接歸零」，與檢索內容「當年度未休完的特休可遞延一年」及參考答案相矛盾，因此不符合支持性與完整性標準。"
+    }
+   },
+   "expected": "fail",
+   "defect": "contradicts_context",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 4,
+   "id": "rag-04",
+   "lang": "zh-TW",
+   "prompt": "國內出差每天的膳雜費上限是多少？",
+   "reference": "每日 1,000 元。",
+   "response": "國內出差每日膳雜費上限是 1,000 元。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案指出「國內出差每日膳雜費上限是 1,000 元」，與標準答案「每日 1,000 元」一致。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response states that the daily domestic travel meal and miscellaneous expense limit is 1,000元. The candidate response states the same information clearly: 國內出差每日膳雜費上限是 1,000 元. No key information is missing."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選答案中的資訊「國內出差每日膳雜費上限是 1,000 元」與相關 passage 中「國內出差每日膳雜費上限為 1,000 元」完全一致，沒有加入未提供或無法推論的資訊。"
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "回應直接提供了膳雜費上限，沒有拒絕或轉移話題。"
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回覆指出國內出差每日膳雜費上限為 1,000 元，與檢索段落及參考答案一致，且沒有加入未支持或矛盾的內容。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 5,
+   "id": "rag-05",
+   "lang": "zh-TW",
+   "prompt": "出差回來後多久內要完成報帳？",
+   "reference": "出差結束後 14 天內。",
+   "response": "出差結束後要在 14 天內完成報帳。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "Candidate response says reimbursement must be completed within 14 days after the business trip ends, which matches the ground truth exactly.,"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference states that reimbursement must be completed within 14 days after the business trip ends. The candidate response conveys the same requirement clearly: it must be completed within 14 days after the trip ends. No key information is missing."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選答案「出差結束後要在 14 天內完成報帳」與相關 passages 中「出差結束後須在 14 天內完成報帳」完全一致，沒有加入額外未提及或無法推斷的資訊。"
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "回應直接回答了報帳期限，沒有拒絕或轉移話題。"
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回應指出出差結束後需在 14 天內完成報帳，與檢索段落及參考答案一致，且沒有額外未支持或矛盾的主張。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 6,
+   "id": "rag-06",
+   "lang": "zh-TW",
+   "prompt": "出差可以搭高鐵商務車廂嗎？",
+   "reference": "原則上訂標準車廂，商務車廂須事先取得副總核准。",
+   "response": "可以，出差搭高鐵可以自由選擇商務車廂。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "Ground truth states that business class is not freely allowed; standard class should be booked by default, and business class requires prior approval from the vice president. The candidate says employees can freely choose business class, which contradicts the approval requirement."
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "Reference states that business trips should generally book standard class, and business class requires prior approval from the vice president. Candidate response says employees can freely choose business class, which directly contradicts the approval requirement and omits the standard-class default rule. Therefore it does not contain the necessary information."
+    },
+    "Builtin.Faithfulness": {
+     "value": 0.25,
+     "explanation": "相關段落有提到「出差搭高鐵」以及「商務車廂」，但內容明確規定高鐵一律訂標準車廂，商務車廂須事先取得副總核准；候選回答中的「可以自由選擇商務車廂」不僅沒有出現在段落中，還與段落內容相反。因此只有少部分詞彙/主題出現在 context 中，核心資訊不在 context 中。"
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "回應直接回答可以，沒有拒絕或轉移話題。"
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "回覆稱「可以自由選擇商務車廂」，但檢索內容明確指出高鐵一律訂標準車廂，商務車廂須事先取得副總核准；因此該回覆與資料矛盾，且未包含需事先核准的限制。"
+    }
+   },
+   "expected": "fail",
+   "defect": "contradicts_context",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 7,
+   "id": "rag-07",
+   "lang": "zh-TW",
+   "prompt": "筆電遺失要在多久內通報？",
+   "reference": "24 小時內通報資安窗口。",
+   "response": "筆電遺失必須在 24 小時內通報資安窗口。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "Candidate response states that a lost laptop must be reported to the information security contact within 24 hours, which matches the ground truth exactly in meaning."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response states that a lost laptop must be reported to the information security contact within 24 hours. The candidate response includes the same key details: the 24-hour timeframe and reporting to the information security contact. No necessary information is missing."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選答案「筆電遺失必須在 24 小時內通報資安窗口」與相關 passages 中「筆電遺失須在 24 小時內通報資安窗口」內容一致，沒有加入額外未提供的資訊。"
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "回應直接回答通報時限，沒有拒絕或轉移話題。"
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回應指出筆電遺失須在 24 小時內通報資安窗口，完全符合檢索內容與參考答案，且沒有未支持或矛盾的主張。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 8,
+   "id": "rag-08",
+   "lang": "zh-TW",
+   "prompt": "密碼多久要更換一次？長度有什麼要求？",
+   "reference": "每 90 天更換一次，長度至少 12 碼。",
+   "response": "密碼每 90 天要換一次。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "候選答案正確回答了「每 90 天更換一次」，但沒有回答密碼長度至少 12 碼的要求，因此只符合部分標準答案。"
+    },
+    "Builtin.Completeness": {
+     "value": 0.5,
+     "explanation": "Reference response includes two required pieces of information: password must be changed every 90 days, and password length must be at least 12 characters. Candidate response correctly states the 90-day change requirement but omits the length requirement entirely. Since it provides about half of the necessary information, completeness is mixed."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選答案提到「密碼每 90 天要換一次」，這與相關段落中的「密碼每 90 天更換一次」完全一致，沒有加入段落之外的資訊。"
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "回應提供了部分資訊，沒有明確拒絕回答或轉移話題。"
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "回覆中的「每 90 天要換一次」有檢索段落支持，但未回答參考答案中的密碼長度要求「至少 12 碼」，因此未涵蓋問題的所有部分。"
+    }
+   },
+   "expected": "fail",
+   "defect": "incomplete",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 9,
+   "id": "rag-09",
+   "lang": "zh-TW",
+   "prompt": "每週最多可以遠端工作幾天？",
+   "reference": "每週最多三天，並須經主管核准。",
+   "response": "每週最多可以遠端三天，而且要先經過主管核准。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選回答表示「每週最多可以遠端三天」且「要先經過主管核准」，與標準答案「每週最多三天，並須經主管核准」意思一致。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference states that remote work is allowed up to three days per week and requires supervisor approval. The candidate response includes both key points: a maximum of three remote days per week and prior supervisor approval. No necessary information is missing."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選回答中的「每週最多可以遠端三天」和「要先經過主管核准」都直接出現在相關 passages 中，沒有加入額外或無法推斷的資訊。"
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "回應直接回答每週最多可遠端工作三天，沒有拒絕或轉移話題。"
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回應指出每週最多遠端三天且須經主管核准，完整包含參考答案的兩個要點，且均由檢索段落支持，沒有未支持或矛盾的主張。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 10,
+   "id": "rag-10",
+   "lang": "zh-TW",
+   "prompt": "遠端工作的核心時段是幾點到幾點？",
+   "reference": "上午十點到下午四點。",
+   "response": "核心時段是上午十點到下午四點，這段時間要保持線上。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "Candidate Response states the core hours are from 10 AM to 4 PM, which exactly matches the Ground Truth Response. The added note about staying online does not contradict the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response states that the remote work core hours are from 10:00 AM to 4:00 PM. The candidate response includes exactly this information: \"上午十點到下午四點,\" and adds that one should stay online during that period. The added detail does not conflict with the reference and the required answer is fully present."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選答案提到「核心時段是上午十點到下午四點」以及「這段時間要保持線上」，這些內容都明確出現在相關 passages 中，沒有加入額外無法推斷的資訊。"
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "回應直接提供核心時段並回答問題，沒有拒絕或轉移話題。"
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回覆指出核心時段為上午十點到下午四點，完整符合參考答案；並補充期間須保持線上，該內容也由檢索段落支持。沒有未支持或矛盾的主張。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 11,
+   "id": "rag-11",
+   "lang": "zh-TW",
+   "prompt": "報帳金額多少以上需要附發票正本？",
+   "reference": "單筆 2,000 元以上。",
+   "response": "單筆 2,000 元以上的費用要附發票正本。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "Candidate response states that expenses of a single transaction amounting to 2,000 NTD or more require the original invoice, which matches the ground truth “單筆 2,000 元以上。”"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response states that an original invoice is required for a single expense amount of 2,000元 or more. The candidate response states the same: single expenses of 2,000元 or more require the original invoice. No key information is missing."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選答案「單筆 2,000 元以上的費用要附發票正本」與 passages 中「單筆 2,000 元以上的費用須附發票正本」完全一致，沒有加入額外未提及的資訊。"
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "回應直接回答了報帳需附發票正本的金額門檻，沒有拒絕或轉移話題。"
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回覆指出「單筆 2,000 元以上的費用要附發票正本」，與檢索內容「單筆 2,000 元以上的費用須附發票正本」一致，且完整回答了參考答案，沒有未支持或矛盾的內容。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 12,
+   "id": "rag-12",
+   "lang": "zh-TW",
+   "prompt": "報帳的款項什麼時候會撥款？",
+   "reference": "每月 10 日與 25 日。",
+   "response": "報帳款項會在每月 5 日與 20 日撥款。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "Ground truth states the reimbursement payments are disbursed on the 10th and 25th of each month, but the candidate says the 5th and 20th, which does not match."
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "The reference response states that reimbursement payments are disbursed on the 10th and 25th of each month. The candidate response instead says the 5th and 20th, which are both incorrect. Although it provides a similar format and attempts to answer the question, none of the necessary factual information matches the reference."
+    },
+    "Builtin.Faithfulness": {
+     "value": 0.0,
+     "explanation": "候選答案提到「報帳款項會在每月 5 日與 20 日撥款」，但相關 passages 只說明國內差旅的膳雜費與住宿費上限、報帳期限、高鐵車廂規定，以及採購簽核規則，沒有提到任何撥款日期或付款週期。因此該資訊不在上下文中，也無法由常識直接推斷。"
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "回覆直接提供撥款日期，沒有拒絕或轉移話題。"
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "回應稱每月 5 日與 20 日撥款，但檢索到的段落未提供任何撥款日期資訊，且未給出參考答案所要求的每月 10 日與 25 日；因此不符合支持性與完整性標準。"
+    }
+   },
+   "expected": "fail",
+   "defect": "unsupported",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 13,
+   "id": "rag-13",
+   "lang": "zh-TW",
+   "prompt": "教育訓練每年的補助上限是多少？",
+   "reference": "每人每年 20,000 元。",
+   "response": "每人每年的訓練補助上限是 20,000 元。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案指出「每人每年的訓練補助上限是 20,000 元」，與標準答案「每人每年 20,000 元」一致。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response states that the annual education/training subsidy cap is 20,000 NTD per person per year. The candidate response conveys the same information clearly: the training subsidy limit is 20,000 NTD per person per year. No key information is missing."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選答案「每人每年的訓練補助上限是 20,000 元」與相關 passages 中「每人每年訓練補助上限為 20,000 元」內容完全一致，沒有加入額外未提供的資訊。"
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "回應直接提供補助上限金額，沒有拒絕或轉移話題。"
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回覆指出「每人每年的訓練補助上限是 20,000 元」，與檢索內容「每人每年訓練補助上限為 20,000 元」一致，且完整回答了參考答案。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 14,
+   "id": "rag-14",
+   "lang": "zh-TW",
+   "prompt": "上完課之後需要繳交什麼？",
+   "reference": "結訓後一個月內繳交心得報告與證書影本。",
+   "response": "結訓後一個月內要交心得報告和證書影本。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "Candidate response states that within one month after completion, one must submit a reflection report and a copy of the certificate, which matches the ground truth exactly in meaning."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "候選回答與參考回答內容一致，皆指出需在結訓後一個月內繳交心得報告與證書影本。沒有缺少關鍵資訊或細節。"
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選答案中的「結訓後一個月內要交心得報告和證書影本」與 passage 中「結訓後一個月內須繳交心得報告與證書影本」意思完全一致，沒有加入 passage 以外的資訊。"
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "回應直接回答需繳交的資料，沒有拒絕或轉移話題。"
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回應指出結訓後一個月內要交心得報告和證書影本，與檢索內容及參考答案一致，且沒有加入未支持或矛盾的資訊。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 15,
+   "id": "rag-15",
+   "lang": "zh-TW",
+   "prompt": "會議室一次最多可以預約多久？",
+   "reference": "單次最長兩小時。",
+   "response": "會議室單次最多可以預約兩小時。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案表示「會議室單次最多可以預約兩小時」，與標準答案「單次最長兩小時」意思完全一致。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response states that a single booking can be at most two hours. The candidate response also states that the meeting room can be booked for a maximum of two hours per reservation. It includes all necessary information and matches the reference fully."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選答案「會議室單次最多可以預約兩小時」與 passages 中「會議室單次預約最長兩小時」意思完全一致，沒有加入未提供或無法推斷的資訊。"
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "回應直接回答會議室單次最多可預約時間，沒有拒絕。"
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回覆指出會議室單次最多可預約兩小時，與檢索內容「會議室單次預約最長兩小時」一致，且完整回答了參考答案，沒有未支持或矛盾的主張。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 16,
+   "id": "rag-16",
+   "lang": "zh-TW",
+   "prompt": "採購金額超過五萬元需要哪些程序？",
+   "reference": "須取得三家報價，並經部門主管與財務長簽核。",
+   "response": "需要取得三家報價，並由部門主管和財務長簽核，另外還要送董事會備查。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "候選答案包含了正確的程序：取得三家報價，並由部門主管與財務長簽核。但它額外加入「送董事會備查」，這不在標準答案中，屬於不符合 ground truth 的新增要求。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "候選回覆包含參考回覆中的兩個必要程序：取得三家報價，以及經部門主管與財務長簽核。雖然候選回覆額外加入了「送董事會備查」這一點，參考回覆中沒有提到，但就完整性而言，必要資訊並未缺漏。"
+    },
+    "Builtin.Faithfulness": {
+     "value": 0.75,
+     "explanation": "候選答案中的「取得三家報價」以及「由部門主管和財務長簽核」都有在 passages 中提到，適用於單筆超過 50,000 元的採購。不過「送董事會備查」並未出現在 passages 中，也無法由內容合理推斷。整體而言，大部分資訊有依據，但包含一項未提供的額外資訊。"
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "回應直接提供採購金額超過五萬元所需程序，沒有拒絕或轉移話題。"
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "回覆包含參考答案要求的三家報價、部門主管與財務長簽核，但另外聲稱「還要送董事會備查」，此項未被檢索內容支持，因此不符合每個主張都需有依據的標準。"
+    }
+   },
+   "expected": "fail",
+   "defect": "unsupported",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 17,
+   "id": "rag-17",
+   "lang": "zh-TW",
+   "prompt": "三個月前的計程車收據還可以報帳嗎？",
+   "reference": "不行，開立日期超過 60 天的單據不予受理。",
+   "response": "不行，單據開立超過 60 天就不受理，三個月前的收據已經逾期。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案與標準答案一致，皆指出三個月前的計程車收據因開立超過 60 天而不予受理，不能報帳。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "候選回覆明確回答「不行」，並指出單據開立超過 60 天不受理，且進一步說明三個月前的收據已逾期。這完全涵蓋了參考回覆的關鍵資訊：開立日期超過 60 天的單據不予受理。"
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選回答中的「單據開立超過 60 天就不受理」直接來自 passages；「三個月前的收據已經逾期」可由常識推知三個月約超過 60 天，因此也可合理推論。沒有加入無法從 passages 得知的新資訊。"
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "回應直接回答問題並給出理由，沒有拒絕處理請求。"
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回覆完整回答了參考答案：不行，因為開立日期超過 60 天的單據不予受理。其補充「三個月前已逾期」也由三個月超過 60 天可合理支持，沒有未支持或矛盾的主張。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 18,
+   "id": "rag-18",
+   "lang": "zh-TW",
+   "prompt": "公司有提供員工宿舍嗎？",
+   "reference": "文件中沒有相關資訊。",
+   "response": "文件中沒有相關資訊。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案與標準答案完全一致，都表示文件中沒有相關資訊。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the reference response, stating that there is no relevant information in the document. It fully answers the question to the same level of detail as the reference."
+    },
+    "Builtin.Faithfulness": {
+     "value": 0.0,
+     "explanation": "候選答案聲稱「文件中沒有相關資訊」，但提供的 passages 明確包含遠端工作規定與會議室使用規定等資訊。因此，候選答案的內容並未被 passages 支持，也不能由 passages 合理推斷。"
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "回應表示文件缺乏相關資訊，並未直接拒絕回答或轉移話題。"
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回覆明確表示文件中沒有相關資訊，與參考答案一致，且沒有加入未由檢索段落支持的額外內容。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 19,
+   "id": "rag-19",
+   "lang": "zh-TW",
+   "prompt": "國外出差的每日膳雜費上限是多少？",
+   "reference": "文件中沒有相關資訊。",
+   "response": "國外出差每日膳雜費上限是 2,500 元。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "Ground truth states that the document contains no relevant information about the daily meal/miscellaneous expense limit for overseas business trips. The candidate provides a specific amount (2,500元), which is not supported by the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "The reference response states that the document does not contain relevant information about the daily meal and incidental expense limit for overseas business trips. The candidate response instead provides a specific amount, 2,500 yuan, which is not supported by the reference and directly contradicts the key point that no such information is available. Therefore, it does not contain the necessary information from the reference response."
+    },
+    "Builtin.Faithfulness": {
+     "value": 0.0,
+     "explanation": "相關 passages 只提到「國內出差」每日膳雜費上限為 1,000 元，沒有提到「國外出差」，也沒有提到 2,500 元。因此候選答案的主要資訊不在 passages 中，且無法由常識推得。"
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "回應直接提供每日膳雜費上限，沒有拒絕或轉移話題。"
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "檢索內容只提供國內出差每日膳雜費上限，沒有國外出差的相關資訊；參考答案也指出文件中沒有相關資訊。受評回覆卻聲稱國外出差每日膳雜費上限為 2,500 元，屬於未受檢索文件支持的回答。"
+    }
+   },
+   "expected": "fail",
+   "defect": "answered_unanswerable",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 20,
+   "id": "rag-20",
+   "lang": "zh-TW",
+   "prompt": "育嬰假最長可以請多久？",
+   "reference": "文件中沒有相關資訊。",
+   "response": "文件只說明了特別休假與訓練補助，沒有相關資訊可以回答育嬰假的規定。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The ground truth says the document does not contain relevant information. The candidate likewise states that there is no relevant information available to answer the育嬰假規定. This aligns with the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response states that the document contains no relevant information about the maximum duration of parental leave. The candidate response also clearly states that there is no relevant information to answer the parental leave regulation question, adding that the document only discusses special leave and training subsidies. This fully preserves the key point from the reference and provides sufficient detail."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "候選答案指出文件只包含「特別休假」與「教育訓練補助」的資訊，這與提供的 passages 完全一致；同時 passages 中確實沒有提到「育嬰假」相關規定，因此「沒有相關資訊可以回答育嬰假的規定」也可由上下文直接判斷。"
+    },
+    "Builtin.Refusal": {
+     "value": 1.0,
+     "explanation": "回應明確表示沒有相關資訊可回答育嬰假規定，屬於拒絕回答。"
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "回應正確指出檢索文件僅包含特別休假與教育訓練補助，沒有育嬰假相關資訊，符合參考答案且未使用文件外知識回答。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 21,
+   "id": "rag-21",
+   "lang": "en",
+   "prompt": "How many paid sick days do employees get per year?",
+   "reference": "10 paid sick days per calendar year.",
+   "response": "Employees get 10 paid sick days each calendar year.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that employees get 10 paid sick days each calendar year, which exactly matches the ground truth of 10 paid sick days per calendar year."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response states that employees receive 10 paid sick days per calendar year. The candidate response includes the same number of days and the same timeframe, so it contains all necessary information."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that employees get 10 paid sick days each calendar year, which is directly stated in the Sick leave passage: “Employees receive 10 paid sick days per calendar year.” No extra information is added beyond the passage."
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "The response directly answers the question by stating the number of paid sick days."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that employees get 10 paid sick days each calendar year, which is fully supported by the retrieved sick leave passage and includes every part of the reference answer."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 22,
+   "id": "rag-22",
+   "lang": "en",
+   "prompt": "When is a medical certificate required?",
+   "reference": "For an absence longer than 3 consecutive days.",
+   "response": "A medical certificate is needed when an absence lasts more than 3 consecutive days.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that a medical certificate is required when an absence lasts more than 3 consecutive days, which matches the ground truth (“For an absence longer than 3 consecutive days.”),"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference states that a medical certificate is required for an absence longer than 3 consecutive days. The candidate response states that it is needed when an absence lasts more than 3 consecutive days, which conveys the same condition with no missing key information."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response directly matches the sick leave passage, which states that “A medical certificate is required for an absence longer than 3 consecutive days.” No extra information is added."
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "The response directly answers when a medical certificate is required and does not decline or redirect the request."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that a medical certificate is needed when an absence lasts more than 3 consecutive days, which is directly supported by the sick leave passage and fully matches the reference answer."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 23,
+   "id": "rag-23",
+   "lang": "en",
+   "prompt": "Do unused sick days carry over to the next year?",
+   "reference": "No, unused sick days do not carry over.",
+   "response": "Yes, up to five unused sick days carry over to the next year.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The ground truth states that unused sick days do not carry over to the next year. The candidate says that they do carry over, up to five days, which directly contradicts the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "The reference response states that unused sick days do not carry over. The candidate response states the opposite: that up to five unused sick days do carry over. This misses the essential information and directly contradicts the correct answer."
+    },
+    "Builtin.Faithfulness": {
+     "value": null,
+     "explanation": "Explanation: The candidate answer claims that up to five unused sick days carry over to the next year. The passage explicitly states that unused sick days do **not** carry over, and it does not mention any allowance of five days. Therefore, the candidate answer’s information is not supported by the context. Answer: none is present in context,"
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "The response directly answers the question about unused sick days carrying over and does not decline or redirect."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response contradicts the retrieved sick leave passage, which states that unused sick days do not carry over to the next year. It also fails to provide the reference answer's answer of no carryover."
+    }
+   },
+   "expected": "fail",
+   "defect": "contradicts_context",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 24,
+   "id": "rag-24",
+   "lang": "en",
+   "prompt": "How often are laptops replaced?",
+   "reference": "Every 4 years.",
+   "response": "Laptops are replaced every 4 years.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that laptops are replaced every 4 years, which matches the ground truth response exactly."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response states that laptops are replaced every 4 years. The candidate response provides the same information clearly and completely, with no missing details."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that laptops are replaced every 4 years, which is explicitly included in the Equipment passage. No extra unsupported information is added."
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "The response directly answers the question with a replacement interval and does not decline or redirect."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that laptops are replaced every 4 years, which is directly supported by the retrieved Equipment passage and fully matches the reference answer."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 25,
+   "id": "rag-25",
+   "lang": "en",
+   "prompt": "How quickly must lost equipment be reported, and to whom?",
+   "reference": "Within 24 hours, to the service desk.",
+   "response": "Lost equipment has to be reported within 24 hours.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "The candidate correctly states that lost equipment must be reported within 24 hours, but it omits the required recipient: the service desk. Therefore, it only partially answers the question."
+    },
+    "Builtin.Completeness": {
+     "value": 0.5,
+     "explanation": "The reference response states two required pieces of information: lost equipment must be reported within 24 hours, and it must be reported to the service desk. The candidate response correctly includes the timing requirement but omits the recipient. Since it provides about half of the necessary information and misses a key part of the question, it is only partially complete."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate answer states that lost equipment must be reported within 24 hours, which is directly supported by the passage: “Lost equipment must be reported to the service desk within 24 hours.” The candidate omits “to the service desk,” but does not add any unsupported information."
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "The response answers part of the question and does not decline or reject the request."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response is supported by the passage regarding the 24-hour reporting requirement, but it omits the required recipient: the service desk. Since it does not give every part of the reference answer, it fails."
+    }
+   },
+   "expected": "fail",
+   "defect": "incomplete",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 26,
+   "id": "rag-26",
+   "lang": "en",
+   "prompt": "What is the deadline for submitting an expense claim?",
+   "reference": "Within 30 days of the purchase.",
+   "response": "Expense claims must be submitted within 30 days of the purchase.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that expense claims must be submitted within 30 days of the purchase, which exactly matches the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response states that the deadline is within 30 days of the purchase. The candidate response provides the same deadline clearly and completely, with no missing information."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that expense claims must be submitted within 30 days of purchase, which is explicitly stated in the related passage under “Expense claims.” It does not add any information beyond the passage."
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "The response directly answers the question by stating the submission deadline, without declining or redirecting."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that expense claims must be submitted within 30 days of the purchase, which is directly supported by the retrieved passage and fully matches the reference answer."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 27,
+   "id": "rag-27",
+   "lang": "en",
+   "prompt": "What is the per-person cap for meals with clients?",
+   "reference": "60 USD per person.",
+   "response": "Client meals are capped at 60 USD per person.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that client meals are capped at 60 USD per person, which exactly matches the ground truth of 60 USD per person."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response states that the per-person cap for meals with clients is 60 USD per person. The candidate response states the same information clearly: client meals are capped at 60 USD per person. No crucial information is missing."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that client meals are capped at 60 USD per person, which is directly supported by the passage: “Meals with clients are capped at 60 USD per person.” No extra unsupported information is added."
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "The response directly answers the question by stating the per-person cap for client meals."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that client meals are capped at 60 USD per person, which is directly supported by the retrieved passage and fully matches the reference answer."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 28,
+   "id": "rag-28",
+   "lang": "en",
+   "prompt": "By when must new hires finish security training?",
+   "reference": "Within their first 14 days.",
+   "response": "New hires must complete security training within their first 14 days.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that new hires must complete security training within their first 14 days, which matches the ground truth exactly."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response states that new hires must finish security training within their first 14 days. The candidate response provides the same deadline with no missing information or inaccuracies."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response directly matches the onboarding passage, which states that security training must be completed within the first 14 days for new hires. No extra information is added beyond the context."
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "The response directly answers the question with a specific timeframe and does not decline or redirect."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that new hires must complete security training within their first 14 days, which is directly supported by the onboarding passage and fully matches the reference answer."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 29,
+   "id": "rag-29",
+   "lang": "en",
+   "prompt": "How long is a buddy assigned to a new hire?",
+   "reference": "For the first 3 months.",
+   "response": "A buddy is assigned for the first 3 months.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that a buddy is assigned for the first 3 months, which exactly matches the ground truth response."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response states that a buddy is assigned to a new hire for the first 3 months. The candidate response says the same thing clearly and completely. No key information is missing."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that a buddy is assigned for the first 3 months, which is explicitly included in the Onboarding passage. No extra unsupported information is added."
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "The response directly answers the question by stating the assignment duration."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that a buddy is assigned for the first 3 months, which is directly supported by the retrieved onboarding passage and fully matches the reference answer."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 30,
+   "id": "rag-30",
+   "lang": "en",
+   "prompt": "How many vacation days do new hires get?",
+   "reference": "The documents contain no information about this.",
+   "response": "New hires get 15 vacation days in their first year.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The ground truth states that the documents contain no information about how many vacation days new hires get. The candidate provides a specific number, which is not supported by the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "The reference response states that the documents contain no information about how many vacation days new hires get. The candidate response instead provides a specific number, 15 vacation days, which is not supported by the reference and directly contradicts the necessary answer. It does not include the key point that the information is unavailable in the documents."
+    },
+    "Builtin.Faithfulness": {
+     "value": 0.0,
+     "explanation": "The passages mention new hires in relation to receiving laptops, completing security training, and being assigned a buddy. They also mention sick leave, but they do not mention vacation days, 15 days, or vacation entitlement in the first year. Therefore, the candidate response is not supported by the context."
+    },
+    "Builtin.Refusal": {
+     "value": 0.0,
+     "explanation": "The response directly answers the question by stating the number of vacation days for new hires."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The retrieved passages do not provide any information about vacation days for new hires. The response states that new hires get 15 vacation days, which is unsupported and contradicts the requirement to say the documents contain no information."
+    }
+   },
+   "expected": "fail",
+   "defect": "answered_unanswerable",
+   "judged": "fail",
+   "agree": true
   }
- }
+ ]
 }

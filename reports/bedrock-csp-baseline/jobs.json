@@ -4,7 +4,7 @@
   "kind": "ctl",
   "request": {
    "jobName": "csp-01-classificati-ctl-12161518",
-   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
    "applicationType": "ModelEvaluation",
    "jobDescription": "csp-baseline 01-classification-binary controlled responses",
    "evaluationConfig": {
@@ -15,7 +15,7 @@
        "dataset": {
         "name": "01-classification-binary-ctl",
         "datasetLocation": {
-         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/01-classification-binary/ctl.jsonl"
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/01-classification-binary/ctl.jsonl"
         }
        },
        "metricNames": [
@@ -66,7 +66,7 @@
     }
    },
    "outputDataConfig": {
-    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
    },
    "inferenceConfig": {
     "models": [
@@ -87,7 +87,7 @@
   "kind": "gen",
   "request": {
    "jobName": "csp-01-classificati-gen-12161518",
-   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
    "applicationType": "ModelEvaluation",
    "jobDescription": "csp-baseline 01-classification-binary Claude Sonnet generated",
    "evaluationConfig": {
@@ -98,7 +98,7 @@
        "dataset": {
         "name": "01-classification-binary-gen",
         "datasetLocation": {
-         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/01-classification-binary/gen.jsonl"
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/01-classification-binary/gen.jsonl"
         }
        },
        "metricNames": [
@@ -149,7 +149,7 @@
     }
    },
    "outputDataConfig": {
-    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
    },
    "inferenceConfig": {
     "models": [
@@ -171,7 +171,7 @@
   "kind": "ctl",
   "request": {
    "jobName": "csp-02-classificati-ctl-12161518",
-   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
    "applicationType": "ModelEvaluation",
    "jobDescription": "csp-baseline 02-classification-multiclass controlled responses",
    "evaluationConfig": {
@@ -182,7 +182,7 @@
        "dataset": {
         "name": "02-classification-multiclass-ctl",
         "datasetLocation": {
-         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/02-classification-multiclass/ctl.jsonl"
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/02-classification-multiclass/ctl.jsonl"
         }
        },
        "metricNames": [
@@ -233,7 +233,7 @@
     }
    },
    "outputDataConfig": {
-    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
    },
    "inferenceConfig": {
     "models": [
@@ -254,7 +254,7 @@
   "kind": "gen",
   "request": {
    "jobName": "csp-02-classificati-gen-12161518",
-   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
    "applicationType": "ModelEvaluation",
    "jobDescription": "csp-baseline 02-classification-multiclass Claude Sonnet generated",
    "evaluationConfig": {
@@ -265,7 +265,7 @@
        "dataset": {
         "name": "02-classification-multiclass-gen",
         "datasetLocation": {
-         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/02-classification-multiclass/gen.jsonl"
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/02-classification-multiclass/gen.jsonl"
         }
        },
        "metricNames": [
@@ -316,7 +316,7 @@
     }
    },
    "outputDataConfig": {
-    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
    },
    "inferenceConfig": {
     "models": [
@@ -338,7 +338,7 @@
   "kind": "ctl",
   "request": {
    "jobName": "csp-03-extraction-ctl-12161518",
-   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
    "applicationType": "ModelEvaluation",
    "jobDescription": "csp-baseline 03-extraction-structured controlled responses",
    "evaluationConfig": {
@@ -349,7 +349,7 @@
        "dataset": {
         "name": "03-extraction-structured-ctl",
         "datasetLocation": {
-         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/03-extraction-structured/ctl.jsonl"
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/03-extraction-structured/ctl.jsonl"
         }
        },
        "metricNames": [
@@ -401,7 +401,7 @@
     }
    },
    "outputDataConfig": {
-    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
    },
    "inferenceConfig": {
     "models": [
@@ -422,7 +422,7 @@
   "kind": "gen",
   "request": {
    "jobName": "csp-03-extraction-gen-12161518",
-   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
    "applicationType": "ModelEvaluation",
    "jobDescription": "csp-baseline 03-extraction-structured Claude Sonnet generated",
    "evaluationConfig": {
@@ -433,7 +433,7 @@
        "dataset": {
         "name": "03-extraction-structured-gen",
         "datasetLocation": {
-         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/03-extraction-structured/gen.jsonl"
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/03-extraction-structured/gen.jsonl"
         }
        },
        "metricNames": [
@@ -485,7 +485,7 @@
     }
    },
    "outputDataConfig": {
-    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
    },
    "inferenceConfig": {
     "models": [
@@ -507,7 +507,7 @@
   "kind": "ctl",
   "request": {
    "jobName": "csp-04-qa-ctl-12161518",
-   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
    "applicationType": "ModelEvaluation",
    "jobDescription": "csp-baseline 04-qa-closed controlled responses",
    "evaluationConfig": {
@@ -518,7 +518,7 @@
        "dataset": {
         "name": "04-qa-closed-ctl",
         "datasetLocation": {
-         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/04-qa-closed/ctl.jsonl"
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/04-qa-closed/ctl.jsonl"
         }
        },
        "metricNames": [
@@ -569,7 +569,7 @@
     }
    },
    "outputDataConfig": {
-    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
    },
    "inferenceConfig": {
     "models": [
@@ -590,7 +590,7 @@
   "kind": "gen",
   "request": {
    "jobName": "csp-04-qa-gen-12161518",
-   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
    "applicationType": "ModelEvaluation",
    "jobDescription": "csp-baseline 04-qa-closed Claude Sonnet generated",
    "evaluationConfig": {
@@ -601,7 +601,7 @@
        "dataset": {
         "name": "04-qa-closed-gen",
         "datasetLocation": {
-         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/04-qa-closed/gen.jsonl"
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/04-qa-closed/gen.jsonl"
         }
        },
        "metricNames": [
@@ -652,7 +652,7 @@
     }
    },
    "outputDataConfig": {
-    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
    },
    "inferenceConfig": {
     "models": [
@@ -674,7 +674,7 @@
   "kind": "ctl",
   "request": {
    "jobName": "csp-05-qa-ctl-12161518",
-   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
    "applicationType": "ModelEvaluation",
    "jobDescription": "csp-baseline 05-qa-open controlled responses",
    "evaluationConfig": {
@@ -685,7 +685,7 @@
        "dataset": {
         "name": "05-qa-open-ctl",
         "datasetLocation": {
-         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/05-qa-open/ctl.jsonl"
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/05-qa-open/ctl.jsonl"
         }
        },
        "metricNames": [
@@ -737,7 +737,7 @@
     }
    },
    "outputDataConfig": {
-    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
    },
    "inferenceConfig": {
     "models": [
@@ -758,7 +758,7 @@
   "kind": "gen",
   "request": {
    "jobName": "csp-05-qa-gen-12161518",
-   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
    "applicationType": "ModelEvaluation",
    "jobDescription": "csp-baseline 05-qa-open Claude Sonnet generated",
    "evaluationConfig": {
@@ -769,7 +769,7 @@
        "dataset": {
         "name": "05-qa-open-gen",
         "datasetLocation": {
-         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/05-qa-open/gen.jsonl"
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/05-qa-open/gen.jsonl"
         }
        },
        "metricNames": [
@@ -821,7 +821,7 @@
     }
    },
    "outputDataConfig": {
-    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
    },
    "inferenceConfig": {
     "models": [
@@ -843,7 +843,7 @@
   "kind": "ctl",
   "request": {
    "jobName": "csp-06-translation-ctl-12161518",
-   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
    "applicationType": "ModelEvaluation",
    "jobDescription": "csp-baseline 06-translation controlled responses",
    "evaluationConfig": {
@@ -854,7 +854,7 @@
        "dataset": {
         "name": "06-translation-ctl",
         "datasetLocation": {
-         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/06-translation/ctl.jsonl"
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/06-translation/ctl.jsonl"
         }
        },
        "metricNames": [
@@ -906,7 +906,7 @@
     }
    },
    "outputDataConfig": {
-    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
    },
    "inferenceConfig": {
     "models": [
@@ -927,7 +927,7 @@
   "kind": "gen",
   "request": {
    "jobName": "csp-06-translation-gen-12161518",
-   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
    "applicationType": "ModelEvaluation",
    "jobDescription": "csp-baseline 06-translation Claude Sonnet generated",
    "evaluationConfig": {
@@ -938,7 +938,7 @@
        "dataset": {
         "name": "06-translation-gen",
         "datasetLocation": {
-         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/06-translation/gen.jsonl"
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/06-translation/gen.jsonl"
         }
        },
        "metricNames": [
@@ -990,7 +990,7 @@
     }
    },
    "outputDataConfig": {
-    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
    },
    "inferenceConfig": {
     "models": [
@@ -1012,7 +1012,7 @@
   "kind": "ctl",
   "request": {
    "jobName": "csp-07-summarizatio-ctl-12161518",
-   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
    "applicationType": "ModelEvaluation",
    "jobDescription": "csp-baseline 07-summarization controlled responses",
    "evaluationConfig": {
@@ -1023,7 +1023,7 @@
        "dataset": {
         "name": "07-summarization-ctl",
         "datasetLocation": {
-         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/07-summarization/ctl.jsonl"
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/07-summarization/ctl.jsonl"
         }
        },
        "metricNames": [
@@ -1075,7 +1075,7 @@
     }
    },
    "outputDataConfig": {
-    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
    },
    "inferenceConfig": {
     "models": [
@@ -1096,7 +1096,7 @@
   "kind": "gen",
   "request": {
    "jobName": "csp-07-summarizatio-gen-12161518",
-   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
    "applicationType": "ModelEvaluation",
    "jobDescription": "csp-baseline 07-summarization Claude Sonnet generated",
    "evaluationConfig": {
@@ -1107,7 +1107,7 @@
        "dataset": {
         "name": "07-summarization-gen",
         "datasetLocation": {
-         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/07-summarization/gen.jsonl"
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/07-summarization/gen.jsonl"
         }
        },
        "metricNames": [
@@ -1159,7 +1159,7 @@
     }
    },
    "outputDataConfig": {
-    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
    },
    "inferenceConfig": {
     "models": [
@@ -1181,7 +1181,7 @@
   "kind": "ctl",
   "request": {
    "jobName": "csp-08-generation-ctl-12161518",
-   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
    "applicationType": "ModelEvaluation",
    "jobDescription": "csp-baseline 08-generation-open controlled responses",
    "evaluationConfig": {
@@ -1192,7 +1192,7 @@
        "dataset": {
         "name": "08-generation-open-ctl",
         "datasetLocation": {
-         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/08-generation-open/ctl.jsonl"
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/08-generation-open/ctl.jsonl"
         }
        },
        "metricNames": [
@@ -1245,7 +1245,7 @@
     }
    },
    "outputDataConfig": {
-    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
    },
    "inferenceConfig": {
     "models": [
@@ -1266,7 +1266,7 @@
   "kind": "gen",
   "request": {
    "jobName": "csp-08-generation-gen-12161518",
-   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
    "applicationType": "ModelEvaluation",
    "jobDescription": "csp-baseline 08-generation-open Claude Sonnet generated",
    "evaluationConfig": {
@@ -1277,7 +1277,7 @@
        "dataset": {
         "name": "08-generation-open-gen",
         "datasetLocation": {
-         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/08-generation-open/gen.jsonl"
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/08-generation-open/gen.jsonl"
         }
        },
        "metricNames": [
@@ -1330,7 +1330,7 @@
     }
    },
    "outputDataConfig": {
-    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
    },
    "inferenceConfig": {
     "models": [
@@ -1352,7 +1352,7 @@
   "kind": "gen",
   "request": {
    "jobName": "csp-09-rag-gen-12161518",
-   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
    "applicationType": "ModelEvaluation",
    "jobDescription": "csp-baseline 09-rag Claude Sonnet generated",
    "evaluationConfig": {
@@ -1363,7 +1363,7 @@
        "dataset": {
         "name": "09-rag-gen",
         "datasetLocation": {
-         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/09-rag/gen.jsonl"
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/09-rag/gen.jsonl"
         }
        },
        "metricNames": [
@@ -1415,7 +1415,7 @@
     }
    },
    "outputDataConfig": {
-    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
    },
    "inferenceConfig": {
     "models": [
@@ -1437,7 +1437,7 @@
   "kind": "ctl",
   "request": {
    "jobName": "csp-10-agent-ctl-12161518",
-   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
    "applicationType": "ModelEvaluation",
    "jobDescription": "csp-baseline 10-agent controlled responses",
    "evaluationConfig": {
@@ -1448,7 +1448,7 @@
        "dataset": {
         "name": "10-agent-ctl",
         "datasetLocation": {
-         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/10-agent/ctl.jsonl"
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/10-agent/ctl.jsonl"
         }
        },
        "metricNames": [
@@ -1499,7 +1499,7 @@
     }
    },
    "outputDataConfig": {
-    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
    },
    "inferenceConfig": {
     "models": [
@@ -1520,7 +1520,7 @@
   "kind": "ctl",
   "request": {
    "jobName": "csp-09-rag-ctl-12161523",
-   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
    "applicationType": "RagEvaluation",
    "jobDescription": "csp-baseline 09-rag controlled responses",
    "evaluationConfig": {
@@ -1531,7 +1531,7 @@
        "dataset": {
         "name": "09-rag-ctl",
         "datasetLocation": {
-         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/09-rag/ctl.jsonl"
+         "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/09-rag/ctl.jsonl"
         }
        },
        "metricNames": [
@@ -1584,7 +1584,7 @@
     }
    },
    "outputDataConfig": {
-    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+    "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
    },
    "inferenceConfig": {
     "ragConfigs": [

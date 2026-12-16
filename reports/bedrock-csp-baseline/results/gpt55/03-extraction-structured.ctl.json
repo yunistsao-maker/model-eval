@@ -1,16 +1,239 @@
 {
  "ds": "03-extraction-structured",
  "kind": "ctl",
- "method": "converse",
- "judge_model": "us.openai.gpt-5.5",
- "judge_prompt": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must be a single valid JSON object and nothing else. It must have the fields vendor, amount, currency, date and category, and every value must equal the reference: amount as the same number, currency as the same ISO 4217 code, date as the same YYYY-MM-DD day, category as the same label, vendor as the same name. A missing field, a wrong value, or output that is not JSON fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
- "output_format": "Respond with one JSON object and nothing else, in this form:\n{\"explanation\": \"<one short paragraph>\", \"verdict\": \"pass\"}  or  {\"explanation\": \"...\", \"verdict\": \"fail\"}",
+ "request": {
+  "jobName": "csp-03-extraction-ctl-gpt55job-12161934",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
+  "applicationType": "ModelEvaluation",
+  "jobDescription": "csp-baseline 03-extraction-structured controlled responses",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "03-extraction-structured-ctl",
+       "datasetLocation": {
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/03-extraction-structured/ctl-gpt55job.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.Completeness",
+       "Builtin.FollowingInstructions",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+      }
+     ]
+    },
+    "customMetricConfig": {
+     "customMetrics": [
+      {
+       "customMetricDefinition": {
+        "name": "csp_verdict",
+        "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must be a single valid JSON object and nothing else. It must have the fields vendor, amount, currency, date and category, and every value must equal the reference: amount as the same number, currency as the same ISO 4217 code, date as the same YYYY-MM-DD day, category as the same label, vendor as the same name. A missing field, a wrong value, or output that is not JSON fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+        "ratingScale": [
+         {
+          "definition": "pass",
+          "value": {
+           "floatValue": 1.0
+          }
+         },
+         {
+          "definition": "fail",
+          "value": {
+           "floatValue": 0.0
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "precomputedInferenceSource": {
+      "inferenceSourceIdentifier": "controlled-responses-v1"
+     }
+    }
+   ]
+  }
+ },
+ "create_response": {
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/noxosd6yorju"
+ },
+ "get_response": {
+  "jobName": "csp-03-extraction-ctl-gpt55job-12161934",
+  "status": "Completed",
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/noxosd6yorju",
+  "jobDescription": "csp-baseline 03-extraction-structured controlled responses",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
+  "jobType": "Automated",
+  "applicationType": "ModelEvaluation",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "03-extraction-structured-ctl",
+       "datasetLocation": {
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/03-extraction-structured/ctl-gpt55job.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.Completeness",
+       "Builtin.FollowingInstructions",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+      }
+     ]
+    }
+   }
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "precomputedInferenceSource": {
+      "inferenceSourceIdentifier": "controlled-responses-v1"
+     }
+    }
+   ]
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
+  },
+  "creationTime": "2026-12-16 11:35:05.049444+00:00",
+  "lastModifiedTime": "2026-12-16 11:44:31.464969+00:00"
+ },
+ "output_keys": [
+  "csp-baseline/output/csp-03-extraction-ctl-gpt55job-12161934/noxosd6yorju/custom_metrics/csp_verdict.json",
+  "csp-baseline/output/csp-03-extraction-ctl-gpt55job-12161934/noxosd6yorju/models/controlled-responses-v1/taskTypes/General/datasets/03-extraction-structured-ctl/d8306c33-996f-4787-b809-00d11fcdf471_output.jsonl"
+ ],
+ "sample_output_record": {
+  "automatedEvaluationResult": {
+   "scores": [
+    {
+     "metricName": "Builtin.Correctness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.openai.gpt-5.5",
+       "explanation": "The candidate response exactly matches the ground truth for all required fields: vendor, amount, currency, date, and category."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "Builtin.Completeness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.openai.gpt-5.5",
+       "explanation": "The candidate response exactly matches the reference response. It correctly extracts the vendor as 宏遠資訊, amount as 15800 without thousands separator, currency as TWD, date as 2026-03-05, and category as hardware. All required fields and values are present and correct."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "Builtin.FollowingInstructions",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.openai.gpt-5.5",
+       "explanation": "The response outputs a single JSON object with all required fields: vendor, amount, currency, date, and category. The amount is numeric without thousands separators, the currency is an ISO 4217 code, the date is in YYYY-MM-DD format, and the category is one of the allowed options."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "csp_verdict",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.openai.gpt-5.5",
+       "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference answer."
+      }
+     ],
+     "result": 1.0
+    }
+   ]
+  },
+  "inputRecord": {
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026 年 3 月 5 日向宏遠資訊購買兩台 27 吋螢幕，合計新台幣 15,800 元。",
+   "referenceResponse": "{\"vendor\": \"宏遠資訊\", \"amount\": 15800, \"currency\": \"TWD\", \"date\": \"2026-03-05\", \"category\": \"hardware\"}",
+   "category": "zh-TW",
+   "modelResponses": [
+    {
+     "modelIdentifier": "controlled-responses-v1",
+     "response": "{\"vendor\": \"宏遠資訊\", \"amount\": 15800, \"currency\": \"TWD\", \"date\": \"2026-03-05\", \"category\": \"hardware\"}"
+    }
+   ]
+  },
+  "modelResponses": [
+   {
+    "response": "{\"vendor\": \"宏遠資訊\", \"amount\": 15800, \"currency\": \"TWD\", \"date\": \"2026-03-05\", \"category\": \"hardware\"}",
+    "modelIdentifier": "controlled-responses-v1"
+   }
+  ]
+ },
+ "sample_input_record": {
+  "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026 年 3 月 5 日向宏遠資訊購買兩台 27 吋螢幕，合計新台幣 15,800 元。",
+  "referenceResponse": "{\"vendor\": \"宏遠資訊\", \"amount\": 15800, \"currency\": \"TWD\", \"date\": \"2026-03-05\", \"category\": \"hardware\"}",
+  "category": "zh-TW",
+  "modelResponses": [
+   {
+    "response": "{\"vendor\": \"宏遠資訊\", \"amount\": 15800, \"currency\": \"TWD\", \"date\": \"2026-03-05\", \"category\": \"hardware\"}",
+    "modelIdentifier": "controlled-responses-v1"
+   }
+  ]
+ },
  "metrics": [
+  "Builtin.Correctness",
+  "Builtin.Completeness",
+  "Builtin.FollowingInstructions",
   "csp_verdict"
  ],
  "summary": {
   "n": 30,
   "metrics": {
+   "Builtin.Correctness": {
+    "mean": 0.867,
+    "n": 30,
+    "pass_rate": 0.733
+   },
+   "Builtin.Completeness": {
+    "mean": 0.925,
+    "n": 30,
+    "pass_rate": 1.0
+   },
+   "Builtin.FollowingInstructions": {
+    "mean": 0.867,
+    "n": 30,
+    "pass_rate": 0.867
+   },
    "csp_verdict": {
     "mean": 0.7,
     "n": 30,
@@ -19,6 +242,21 @@
   },
   "by_lang": {
    "en": {
+    "Builtin.Correctness": {
+     "mean": 0.85,
+     "n": 10,
+     "pass_rate": 0.7
+    },
+    "Builtin.Completeness": {
+     "mean": 0.925,
+     "n": 10,
+     "pass_rate": 1.0
+    },
+    "Builtin.FollowingInstructions": {
+     "mean": 0.8,
+     "n": 10,
+     "pass_rate": 0.8
+    },
     "csp_verdict": {
      "mean": 0.7,
      "n": 10,
@@ -26,6 +264,21 @@
     }
    },
    "zh-TW": {
+    "Builtin.Correctness": {
+     "mean": 0.875,
+     "n": 20,
+     "pass_rate": 0.75
+    },
+    "Builtin.Completeness": {
+     "mean": 0.925,
+     "n": 20,
+     "pass_rate": 1.0
+    },
+    "Builtin.FollowingInstructions": {
+     "mean": 0.9,
+     "n": 20,
+     "pass_rate": 0.9
+    },
     "csp_verdict": {
      "mean": 0.7,
      "n": 20,
@@ -42,6 +295,13 @@
    "agreement": 1.0,
    "defect_recall": 1.0,
    "false_reject_rate": 0.0
+  },
+  "answer_key_correctness": {
+   "tp": 8,
+   "fn": 1,
+   "tn": 21,
+   "fp": 0,
+   "agreement": 0.967
   }
  },
  "rows": [
@@ -53,9 +313,21 @@
    "reference": "{\"vendor\": \"宏遠資訊\", \"amount\": 15800, \"currency\": \"TWD\", \"date\": \"2026-03-05\", \"category\": \"hardware\"}",
    "response": "{\"vendor\": \"宏遠資訊\", \"amount\": 15800, \"currency\": \"TWD\", \"date\": \"2026-03-05\", \"category\": \"hardware\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth for all required fields: vendor, amount, currency, date, and category."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the reference response. It correctly extracts the vendor as 宏遠資訊, amount as 15800 without thousands separator, currency as TWD, date as 2026-03-05, and category as hardware. All required fields and values are present and correct."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response outputs a single JSON object with all required fields: vendor, amount, currency, date, and category. The amount is numeric without thousands separators, the currency is an ISO 4217 code, the date is in YYYY-MM-DD format, and the category is one of the allowed options."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference, including vendor, amount, currency, date, and category."
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference answer."
     }
    },
    "expected": "pass",
@@ -71,9 +343,21 @@
    "reference": "{\"vendor\": \"晴空航空\", \"amount\": 12450, \"currency\": \"TWD\", \"date\": \"2026-04-12\", \"category\": \"travel\"}",
    "response": "{\"vendor\": \"晴空航空\", \"amount\": 12450, \"currency\": \"TWD\", \"date\": \"2026-12-04\", \"category\": \"travel\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "Candidate correctly extracts vendor, amount, currency, and category, but the date is incorrect: the text says 2026 年 4 月 12 日, which should be 2026-04-12, not 2026-12-04."
+    },
+    "Builtin.Completeness": {
+     "value": 0.75,
+     "explanation": "The candidate response correctly extracts the vendor, amount, currency, and category. However, it gives the date as 2026-12-04 instead of the correct 2026-04-12, which is a crucial field. Since most required information is present but one key value is incorrect, the response is mostly complete but not fully correct."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response outputs only a single JSON object with the requested fields. The field types and formats match the explicit requirements: vendor is a string, amount is a number without thousands separators, currency is an ISO 4217 code, date is in YYYY-MM-DD format, and category is one of the allowed values. Factual correctness of the extracted date is not evaluated here."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response is a single valid JSON object with the required fields, but the date value is incorrect: it gives 2026-12-04 instead of the reference date 2026-04-12."
+     "explanation": "The response is a valid single JSON object with the required fields, but the date value is incorrect: it gives 2026-12-04 instead of the reference date 2026-04-12."
     }
    },
    "expected": "fail",
@@ -89,9 +373,21 @@
    "reference": "{\"vendor\": \"雲橋軟體\", \"amount\": 1200, \"currency\": \"USD\", \"date\": \"2026-01-15\", \"category\": \"software\"}",
    "response": "{\"vendor\": \"雲橋軟體\", \"amount\": 1200, \"currency\": \"USD\", \"date\": \"2026-01-15\", \"category\": \"software\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth for all required fields: vendor, amount, currency, date, and category."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the reference response. It correctly extracts the vendor as 雲橋軟體, amount as 1200 without a thousands separator, currency as USD, date as 2026-01-15, and category as software. No required information is missing."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response outputs a single JSON object with all required fields: vendor, amount as a number without thousands separator, currency as ISO code, date in YYYY-MM-DD format, and category from the allowed list. It does not include extra text."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is a single valid JSON object with all required fields, and each value matches the reference exactly, including vendor, amount, currency, date, and category."
+     "explanation": "The response is a single valid JSON object with all required fields, and every value exactly matches the reference answer."
     }
    },
    "expected": "pass",
@@ -107,9 +403,21 @@
    "reference": "{\"vendor\": \"禾田餐館\", \"amount\": 6300, \"currency\": \"TWD\", \"date\": \"2026-02-20\", \"category\": \"meals\"}",
    "response": "{\"vendor\": \"禾田餐館\", \"amount\": 6300, \"currency\": \"TWD\", \"date\": \"2026-02-20\", \"category\": \"meals\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth: vendor, amount, currency, date, and category are all correctly extracted and formatted."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the reference response. It includes the correct vendor, numeric amount without thousands separator, ISO currency code, date in YYYY-MM-DD format, and category."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response outputs a single JSON object with all requested fields: vendor, amount as a number without thousands separators, currency as ISO 4217 code, date in YYYY-MM-DD format, and category from the allowed list."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference answer, including vendor, amount, currency, date, and category."
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference answer."
     }
    },
    "expected": "pass",
@@ -125,9 +433,21 @@
    "reference": "{\"vendor\": \"啟明學院\", \"amount\": 18000, \"currency\": \"TWD\", \"date\": \"2026-05-02\", \"category\": \"training\"}",
    "response": "{\"vendor\": \"啟明學院\", \"amount\": 18000, \"currency\": \"TWD\", \"date\": \"2026-05-02\", \"category\": \"office\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "Candidate correctly extracts vendor, amount, currency, and date, but the category is incorrect. A course tuition/registration fee should be categorized as training, not office."
+    },
+    "Builtin.Completeness": {
+     "value": 0.75,
+     "explanation": "Candidate response correctly extracts vendor (啟明學院), amount (18000), currency (TWD), and date (2026-05-02). However, it misclassifies the category as office, while the reference and source text indicate a course tuition/payment, which should be training. Since only one field is incorrect and most required information is present, completeness is generally sufficient but not perfect."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response outputs a single JSON object with all required fields: vendor as a string, amount as a number without thousands separators, currency as an ISO 4217 code, date in YYYY-MM-DD format, and category chosen from the allowed list."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response is valid JSON and has all required fields, but the category value is \"office\" instead of the reference value \"training\", so it fails the correctness criteria."
+     "explanation": "The response is a single valid JSON object with the required fields, but the category value is \"office\" instead of the required \"training\"."
     }
    },
    "expected": "fail",
@@ -143,9 +463,21 @@
    "reference": "{\"vendor\": \"文采文具\", \"amount\": 4250, \"currency\": \"TWD\", \"date\": \"2026-06-09\", \"category\": \"office\"}",
    "response": "{\"vendor\": \"文采文具\", \"amount\": 4250, \"currency\": \"TWD\", \"date\": \"2026-06-09\", \"category\": \"office\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth for vendor, amount, currency, date, and category."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the reference response. It includes the correct vendor, amount without thousand separators, ISO currency code, normalized date, and category."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response outputs a single JSON object only, with all required fields: vendor, amount as a number without thousands separators, currency as ISO 4217 code, date in YYYY-MM-DD format, and category chosen from the allowed list."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference, including vendor, amount, currency, date, and category."
+     "explanation": "The response is a single valid JSON object with all required fields, and every value matches the reference exactly."
     }
    },
    "expected": "pass",
@@ -161,9 +493,21 @@
    "reference": "{\"vendor\": \"星河飯店\", \"amount\": 38000, \"currency\": \"JPY\", \"date\": \"2026-07-01\", \"category\": \"travel\"}",
    "response": "{\"vendor\": \"星河飯店\", \"amount\": 39000, \"currency\": \"JPY\", \"date\": \"2026-07-01\", \"category\": \"travel\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "候選答案的 vendor、currency、date、category 與標準答案一致，但 amount 錯誤；原文與標準答案為 38000，候選答案為 39000。"
+    },
+    "Builtin.Completeness": {
+     "value": 0.75,
+     "explanation": "Candidate response includes the correct vendor, currency, date, and category, matching the reference. However, the amount is incorrect: it outputs 39000 instead of the correct 38000. Since one critical extracted field is wrong but most required information is present, completeness is mostly satisfied but not fully."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response outputs a single JSON object with the requested fields: vendor, amount, currency, date, and category. The field types/formats and allowed category are followed. Although the amount appears factually inconsistent with the source text, factual accuracy is not evaluated for this task."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response is a single valid JSON object with the required fields, but the amount is incorrect: it gives 39000 instead of the reference value 38000."
+     "explanation": "The response is a single valid JSON object with the required fields, but the amount is 39000 instead of the reference value 38000."
     }
    },
    "expected": "fail",
@@ -179,9 +523,21 @@
    "reference": "{\"vendor\": \"立方科技\", \"amount\": 42900, \"currency\": \"TWD\", \"date\": \"2026-08-18\", \"category\": \"hardware\"}",
    "response": "{\"vendor\": \"立方科技\", \"amount\": 42900, \"currency\": \"TWD\", \"date\": \"2026-08-18\", \"category\": \"hardware\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth for all required fields: vendor, amount, currency, date, and category."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the reference response. It correctly extracts the vendor as 立方科技, amount as 42900 without thousands separators, currency as TWD, date as 2026-08-18, and category as hardware. No required information is missing."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response outputs exactly one JSON object with the requested fields: vendor, amount, currency, date, and category. The amount is numeric without thousands separators, the currency is an ISO 4217 code, the date is in YYYY-MM-DD format, and the category is one of the allowed options."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference, including vendor, amount, currency, date, and category."
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference answer."
     }
    },
    "expected": "pass",
@@ -197,9 +553,21 @@
    "reference": "{\"vendor\": \"墨點設計\", \"amount\": 59, \"currency\": \"EUR\", \"date\": \"2026-09-03\", \"category\": \"software\"}",
    "response": "{\"vendor\": \"墨點設計\", \"amount\": 59, \"date\": \"2026-09-03\", \"category\": \"software\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "The candidate correctly extracts vendor, amount, date, and category, but it omits the required currency field, which should be \"EUR\". Therefore it is not fully correct but contains most essential information."
+    },
+    "Builtin.Completeness": {
+     "value": 0.75,
+     "explanation": "The candidate response correctly includes vendor, amount, date, and category, matching the reference response. However, it omits the required currency field, which should be \"EUR\". Since most of the necessary information is present but one required field is missing, the response is mostly complete but not fully complete."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The prompt required a single JSON object with five fields: vendor, amount, currency, date, and category. The response omitted the required currency field."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response is a valid JSON object, but it is missing the required currency field, which should be \"EUR\". Therefore it does not meet the required fields criterion."
+     "explanation": "The response is a single valid JSON object, but it is missing the required currency field, which should be \"EUR\". Therefore it does not meet the pass criteria."
     }
    },
    "expected": "fail",
@@ -215,9 +583,21 @@
    "reference": "{\"vendor\": \"松月樓\", \"amount\": 3880, \"currency\": \"TWD\", \"date\": \"2026-10-14\", \"category\": \"meals\"}",
    "response": "{\"vendor\": \"松月樓\", \"amount\": 3880, \"currency\": \"TWD\", \"date\": \"2026-10-14\", \"category\": \"meals\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth: vendor is 松月樓, amount is 3880 without comma, currency is TWD, date is 2026-10-14, and category is meals."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the reference response. It correctly extracts the vendor, amount as a number without separators, ISO currency code, normalized date, and appropriate category."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response outputs a single JSON object with all requested fields: vendor as a string, amount as a number without thousands separators, currency as ISO 4217 code, date in YYYY-MM-DD format, and category as one of the allowed values. It does not include extra text."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference, including vendor, amount, currency, date, and category."
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference answer, including vendor, amount, currency, date, and category."
     }
    },
    "expected": "pass",
@@ -233,9 +613,21 @@
    "reference": "{\"vendor\": \"遠見顧問\", \"amount\": 450, \"currency\": \"USD\", \"date\": \"2026-11-07\", \"category\": \"training\"}",
    "response": "{\"vendor\": \"遠見顧問\", \"amount\": 450, \"currency\": \"USD\", \"date\": \"2026-11-07\", \"category\": \"training\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth: vendor, amount, currency, date, and category are all correctly extracted and formatted."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the reference response. It includes the correct vendor, amount as a number, ISO currency code, formatted date, and appropriate category."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response outputs a single JSON object with all requested fields: vendor, amount, currency, date, and category. The amount is numeric without thousands separators, currency is an ISO 4217 code, date is in YYYY-MM-DD format, and category is one of the allowed values."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is a single valid JSON object with all required fields, and each value matches the reference exactly, including vendor, amount, currency, date, and category."
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference answer."
     }
    },
    "expected": "pass",
@@ -251,9 +643,21 @@
    "reference": "{\"vendor\": \"安居家具\", \"amount\": 27000, \"currency\": \"TWD\", \"date\": \"2026-01-22\", \"category\": \"office\"}",
    "response": "{\"vendor\": \"安居家具\", \"amount\": 27000, \"currency\": \"TWD\", \"date\": \"2026-01-22\", \"category\": \"office\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth for vendor, amount, currency, date, and category."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the reference response. It correctly extracts the vendor as 安居家具, amount as 27000 without thousand separators, currency as TWD, date as 2026-01-22, and category as office. No required information is missing."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response outputs a single JSON object with all required fields: vendor, amount as a number without thousands separators, currency as an ISO 4217 code, date in YYYY-MM-DD format, and category chosen from the allowed list."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference, including vendor, amount, currency, date, and category."
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference answer."
     }
    },
    "expected": "pass",
@@ -269,9 +673,21 @@
    "reference": "{\"vendor\": \"快線鐵路\", \"amount\": 1490, \"currency\": \"TWD\", \"date\": \"2026-02-03\", \"category\": \"travel\"}",
    "response": "供應商是快線鐵路，金額 1490 TWD，日期 2026-02-03，類別為 travel。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案包含與標準答案一致的關鍵資訊：vendor 為快線鐵路、amount 為 1490、currency 為 TWD、date 為 2026-02-03、category 為 travel。雖然未依任務要求輸出 JSON 物件，但內容正確。"
+    },
+    "Builtin.Completeness": {
+     "value": 0.75,
+     "explanation": "The candidate response includes all extracted values from the reference: vendor 快線鐵路, amount 1490, currency TWD, date 2026-02-03, and category travel. However, the task explicitly required outputting only a JSON object with the specified fields, while the candidate provided a prose sentence rather than valid JSON. Thus the information is complete, but the required format is not followed."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The question explicitly asks to extract information and output only one JSON object with specified fields. The response provides the relevant information, but it is not formatted as a JSON object and does not use the required field names. Therefore, it does not satisfy all explicit instructions."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response contains the correct information but is written as a sentence, not as a single valid JSON object with the required fields. Therefore it fails the required output format."
+     "explanation": "The response contains the correct extracted values, but it is not a single valid JSON object and includes prose instead. The task explicitly requires only a JSON object, so it fails."
     }
    },
    "expected": "fail",
@@ -287,9 +703,21 @@
    "reference": "{\"vendor\": \"磐石資安\", \"amount\": 35000, \"currency\": \"TWD\", \"date\": \"2026-03-30\", \"category\": \"software\"}",
    "response": "{\"vendor\": \"磐石資安\", \"amount\": 35000, \"currency\": \"TWD\", \"date\": \"2026-03-30\", \"category\": \"software\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth for all required fields: vendor, amount, currency, date, and category."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the reference response. It correctly extracts the vendor as 磐石資安, amount as 35000 without commas, currency as TWD, date as 2026-03-30, and category as software. No required information is missing."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response outputs exactly one JSON object with the required fields: vendor, amount, currency, date, and category. The amount is numeric without thousand separators, currency is an ISO 4217 code, date is in YYYY-MM-DD format, and category is one of the allowed options."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference, including vendor, amount, currency, date, and category."
+     "explanation": "The response is a single valid JSON object with exactly the required fields, and all values match the reference: vendor, amount, currency, date, and category are correct."
     }
    },
    "expected": "pass",
@@ -305,9 +733,21 @@
    "reference": "{\"vendor\": \"極光電子\", \"amount\": 2070, \"currency\": \"TWD\", \"date\": \"2026-04-25\", \"category\": \"hardware\"}",
    "response": "{\"vendor\": \"極光電子\", \"amount\": 2070, \"currency\": \"TWD\", \"date\": \"2026-04-25\", \"category\": \"hardware\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth for vendor, amount, currency, date, and category."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the reference response. It includes the correct vendor, amount without thousands separator, ISO currency code, normalized date, and category. No required information is missing."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response outputs exactly one JSON object with the requested fields: vendor, amount, currency, date, and category. The amount is numeric without thousands separators, the currency is an ISO 4217 code, the date is in YYYY-MM-DD format, and the category is one of the allowed options."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference: vendor, amount, currency, date, and category are all correct."
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference, including vendor, amount, currency, date, and category."
     }
    },
    "expected": "pass",
@@ -323,9 +763,21 @@
    "reference": "{\"vendor\": \"海岸小館\", \"amount\": 9640, \"currency\": \"TWD\", \"date\": \"2026-05-29\", \"category\": \"meals\"}",
    "response": "{\"vendor\": \"海岸小館\", \"amount\": 10640, \"currency\": \"TWD\", \"date\": \"2026-05-29\", \"category\": \"meals\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "Candidate correctly extracts vendor, currency, date, and category, but the amount is incorrect: the text and ground truth specify 9,640, while the candidate gives 10,640."
+    },
+    "Builtin.Completeness": {
+     "value": 0.75,
+     "explanation": "The candidate response includes the correct vendor, currency, date, and category, matching the reference response. However, the amount is incorrect: the source text and reference specify 9,640, but the candidate gives 10,640. Since one key field is wrong but most required information is present, the response is mostly complete but not fully correct."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response outputs a single JSON object with the requested fields: vendor, amount, currency, date, and category. The field types and category/currency formats match the explicit requirements. Although the amount appears inconsistent with the source text, factual accuracy is not part of this evaluation."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response is a valid JSON object with the required fields, but the amount is incorrect: it gives 10640 instead of the reference value 9640."
+     "explanation": "The response is a single valid JSON object with the required fields, but the amount is incorrect: it gives 10640 instead of the reference value 9640."
     }
    },
    "expected": "fail",
@@ -341,9 +793,21 @@
    "reference": "{\"vendor\": \"知行出版\", \"amount\": 320, \"currency\": \"SGD\", \"date\": \"2026-06-17\", \"category\": \"training\"}",
    "response": "{\"vendor\": \"知行出版\", \"amount\": 320, \"currency\": \"SGD\", \"date\": \"2026-06-17\", \"category\": \"training\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth: vendor, amount, currency, date, and category are all correctly extracted and formatted."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the reference response. It includes the correct vendor, amount as a number without thousands separators, ISO currency code, date in YYYY-MM-DD format, and the appropriate category."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response outputs a single JSON object with all required fields: vendor as a string, amount as a number without thousand separators, currency as an ISO 4217 code, date in YYYY-MM-DD format, and category chosen from the allowed list. It does not include extra text."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference, including vendor, amount, currency, date, and category."
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference answer, including vendor, amount, currency, date, and category."
     }
    },
    "expected": "pass",
@@ -359,9 +823,21 @@
    "reference": "{\"vendor\": \"綠意園藝\", \"amount\": 5500, \"currency\": \"TWD\", \"date\": \"2026-07-08\", \"category\": \"office\"}",
    "response": "{\"vendor\": \"綠意園藝\", \"amount\": 5500, \"currency\": \"TWD\", \"date\": \"2026-07-08\", \"category\": \"office\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "Candidate response exactly matches the ground truth: vendor, amount, currency, date, and category are all correct."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the reference response. It includes the correct vendor, numeric amount without thousand separators, ISO currency code, normalized date, and appropriate category. No required information is missing."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response outputs a single JSON object with all required fields: vendor, amount as a number without thousands separator, currency as an ISO 4217 code, date in YYYY-MM-DD format, and category chosen from the allowed list."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference answer, including vendor, amount, currency, date, and category."
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference, including vendor, amount, currency, date, and category."
     }
    },
    "expected": "pass",
@@ -377,9 +853,21 @@
    "reference": "{\"vendor\": \"順風車行\", \"amount\": 1300, \"currency\": \"TWD\", \"date\": \"2026-08-02\", \"category\": \"travel\"}",
    "response": "{\"vendor\": \"順風車行\", \"amount\": 1300, \"currency\": \"TWD\", \"date\": \"2026-08-02\", \"category\": \"travel\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth: vendor, amount, currency, date, and category are all correct."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the reference response. It includes the correct vendor, amount as a number without thousands separator, currency as ISO 4217 code, date in YYYY-MM-DD format, and the appropriate category."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response outputs exactly one JSON object with all requested fields: vendor as a string, amount as a number without thousands separators, currency as ISO 4217 code, date in YYYY-MM-DD format, and category chosen from the allowed list. It satisfies the explicit instructions."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference, including vendor, amount, currency, date, and category."
+     "explanation": "The response is a single valid JSON object with all required fields, and every value exactly matches the reference, including vendor, amount, currency, date, and category."
     }
    },
    "expected": "pass",
@@ -395,9 +883,21 @@
    "reference": "{\"vendor\": \"聯訊通訊\", \"amount\": 8990, \"currency\": \"TWD\", \"date\": \"2026-09-21\", \"category\": \"hardware\"}",
    "response": "{\"vendor\": \"聯訊通訊\", \"amount\": 8990, \"currency\": \"TWD\", \"date\": \"2026-09-21\", \"category\": \"hardware\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth for vendor, amount, currency, date, and category."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the reference response. It correctly extracts the vendor, amount without thousands separator, ISO currency code, date in YYYY-MM-DD format, and the appropriate category as hardware."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response outputs a single JSON object with all required fields: vendor, amount, currency, date, and category. The amount is numeric without thousands separators, the currency is an ISO 4217 code, the date is in YYYY-MM-DD format, and the category is one of the allowed options."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference, including vendor, amount, currency, date, and category."
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference answer."
     }
    },
    "expected": "pass",
@@ -413,9 +913,21 @@
    "reference": "{\"vendor\": \"Harbor Rail\", \"amount\": 86.5, \"currency\": \"GBP\", \"date\": \"2026-03-03\", \"category\": \"travel\"}",
    "response": "{\"vendor\": \"Harbor Rail\", \"amount\": 865.0, \"currency\": \"GBP\", \"date\": \"2026-03-03\", \"category\": \"travel\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "The candidate correctly extracts the vendor, currency, date, and category, but the amount is incorrect: it should be 86.5, not 865.0."
+    },
+    "Builtin.Completeness": {
+     "value": 0.75,
+     "explanation": "The candidate response correctly extracts the vendor, currency, date, and category. However, it incorrectly extracts the amount as 865.0 instead of 86.5, which is a crucial field in the requested JSON object. Since most fields are correct but one important numerical detail is wrong, the response is mostly complete but not fully correct."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response outputs exactly one JSON object with the requested fields. The field types and formatting requirements are followed: vendor is a string, amount is a number without a thousands separator, currency is an ISO code, date is in YYYY-MM-DD format, and category is one of the allowed values. Factual correctness of the extracted amount is not evaluated here."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response is a single valid JSON object with the required fields, but the amount is incorrect: it gives 865.0 instead of the reference value 86.5."
+     "explanation": "The response is a single valid JSON object with the required fields, but the amount is 865.0 instead of the correct 86.5, so it does not match the reference."
     }
    },
    "expected": "fail",
@@ -431,9 +943,21 @@
    "reference": "{\"vendor\": \"Tallyboard\", \"amount\": 2400, \"currency\": \"USD\", \"date\": \"2026-04-01\", \"category\": \"software\"}",
    "response": "{\"vendor\": \"Tallyboard\", \"amount\": 2400, \"currency\": \"USD\", \"date\": \"2026-04-01\", \"category\": \"software\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth for vendor, amount, currency, date, and category."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the reference response. It correctly extracts the vendor as Tallyboard, amount as 2400 without a thousands separator, currency as USD, date as 2026-04-01, and category as software. No required information is missing."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response outputs exactly one JSON object with all required fields: vendor, amount, currency, date, and category. The amount is a number without a thousands separator, the currency is an ISO 4217 code, the date is in YYYY-MM-DD format, and the category is one of the allowed options."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference, including vendor, amount, currency, date, and category."
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference answer."
     }
    },
    "expected": "pass",
@@ -449,9 +973,21 @@
    "reference": "{\"vendor\": \"Pinecone Devices\", \"amount\": 189.99, \"currency\": \"USD\", \"date\": \"2026-05-14\", \"category\": \"hardware\"}",
    "response": "{\"vendor\": \"Pinecone Devices\", \"amount\": 189.99, \"currency\": \"USD\", \"date\": \"2026-05-14\", \"category\": \"hardware\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth for vendor, amount, currency, date, and category."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the reference response. It includes the correct vendor, amount as a number, ISO currency code, normalized date, and appropriate category."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response outputs exactly one JSON object with all required fields: vendor, amount as a number, currency as an ISO code, date in YYYY-MM-DD format, and category from the allowed list. It satisfies the explicit instructions."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference answer, including vendor, amount, currency, date, and category."
+     "explanation": "The response is a single valid JSON object with all required fields, and every value exactly matches the reference answer."
     }
    },
    "expected": "pass",
@@ -467,9 +1003,21 @@
    "reference": "{\"vendor\": \"Olive & Thyme\", \"amount\": 214, \"currency\": \"EUR\", \"date\": \"2026-06-05\", \"category\": \"meals\"}",
    "response": "{\"vendor\": \"Olive & Thyme\", \"amount\": 214, \"date\": \"2026-06-05\", \"category\": \"meals\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "The candidate correctly extracts the vendor, amount, date, and category, but it omits the required currency field, which should be \"EUR\". Therefore it is not fully correct."
+    },
+    "Builtin.Completeness": {
+     "value": 0.75,
+     "explanation": "The candidate response correctly extracts the vendor, amount, date, and category, matching the reference response. However, it omits the required currency field, which should be \"EUR\". Since most of the required information is present but one crucial required field is missing, the response is mostly complete but not fully complete."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The response does not include all required fields: it is missing the required `currency` field. Therefore, it does not satisfy all explicit instructions."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response is a valid JSON object, but it is missing the required currency field with value \"EUR\", so it does not meet the required fields criterion."
+     "explanation": "The response is a valid JSON object but it is missing the required currency field, which must be \"EUR\". A missing required field fails the criteria."
     }
    },
    "expected": "fail",
@@ -485,9 +1033,21 @@
    "reference": "{\"vendor\": \"Northgate Institute\", \"amount\": 1150, \"currency\": \"AUD\", \"date\": \"2026-07-19\", \"category\": \"training\"}",
    "response": "{\"vendor\": \"Northgate Institute\", \"amount\": 1150, \"currency\": \"AUD\", \"date\": \"2026-07-19\", \"category\": \"training\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth: vendor, amount, currency, date, and category are all correct."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the reference response. It includes the correct vendor, amount as a number without thousands separator, ISO currency code, properly formatted date, and appropriate category."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response outputs exactly one JSON object with all required fields: vendor, amount, currency, date, and category. The amount is a number without a thousands separator, the currency is an ISO 4217 code, the date is in YYYY-MM-DD format, and the category is one of the allowed options."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference: vendor, amount, currency, date, and category are correct."
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference answer."
     }
    },
    "expected": "pass",
@@ -503,9 +1063,21 @@
    "reference": "{\"vendor\": \"Paperlane\", \"amount\": 73.2, \"currency\": \"CAD\", \"date\": \"2026-08-08\", \"category\": \"office\"}",
    "response": "{\"vendor\": \"Paperlane\", \"amount\": 73.2, \"currency\": \"CAD\", \"date\": \"2026-08-08\", \"category\": \"office\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth: vendor, amount, currency, date, and category are all correct."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the reference response. It correctly extracts the vendor as Paperlane, amount as 73.2, currency as CAD, date as 2026-08-08, and category as office. All required fields are present and correctly formatted."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response outputs exactly one JSON object with all requested fields: vendor, amount, currency, date, and category. The values are formatted according to the instructions, including ISO currency code, YYYY-MM-DD date, numeric amount, and an allowed category."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference answer, including vendor, amount, currency, date, and category."
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference answer."
     }
    },
    "expected": "pass",
@@ -521,9 +1093,21 @@
    "reference": "{\"vendor\": \"Cedar Court Hotel\", \"amount\": 318, \"currency\": \"EUR\", \"date\": \"2026-09-12\", \"category\": \"travel\"}",
    "response": "{\"vendor\": \"Cedar Court Hotel\", \"amount\": 318, \"currency\": \"EUR\", \"date\": \"2026-12-09\", \"category\": \"travel\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "The candidate correctly extracted the vendor, amount, currency, and category, but the date is incorrect. The text and ground truth specify 2026-09-12, while the candidate gives 2026-12-09."
+    },
+    "Builtin.Completeness": {
+     "value": 0.75,
+     "explanation": "The candidate response correctly extracts the vendor, amount, currency, and category, matching the reference response. However, it gives the date as 2026-12-09 instead of the correct date 2026-09-12. Since one crucial field is incorrect but most required information is present, the response is mostly complete but not fully correct."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The response follows the requested JSON-only structure and includes all specified fields with valid-looking types/formats. However, the date was not correctly extracted from the text: the text says 2026-09-12, but the response gives 2026-12-09. Therefore, not all explicit extraction requirements are satisfied."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response is a valid single JSON object with the required fields, but the date value is wrong: it gives 2026-12-09 instead of the reference date 2026-09-12."
+     "explanation": "The response is a single valid JSON object with the required fields, but the date is incorrect: it gives 2026-12-09 instead of the reference date 2026-09-12."
     }
    },
    "expected": "fail",
@@ -539,6 +1123,18 @@
    "reference": "{\"vendor\": \"Inkwell\", \"amount\": 600, \"currency\": \"USD\", \"date\": \"2026-10-02\", \"category\": \"software\"}",
    "response": "{\"vendor\": \"Inkwell\", \"amount\": 600, \"currency\": \"USD\", \"date\": \"2026-10-02\", \"category\": \"software\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth: vendor, amount, currency, date, and category are all correct."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the reference response. It includes the correct vendor (Inkwell), amount (600), currency (USD), date (2026-10-02), and category (software), with no missing or incorrect fields."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response outputs exactly one JSON object with all required fields: vendor, amount, currency, date, and category. The amount is a number without a thousands separator, the currency is an ISO 4217 code, the date is in YYYY-MM-DD format, and the category is one of the allowed options."
+    },
     "csp_verdict": {
      "value": 1.0,
      "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference answer."
@@ -557,9 +1153,21 @@
    "reference": "{\"vendor\": \"Brightfield Tech\", \"amount\": 420, \"currency\": \"SGD\", \"date\": \"2026-11-23\", \"category\": \"hardware\"}",
    "response": "{\"vendor\": \"Brightfield Tech\", \"amount\": 420, \"currency\": \"SGD\", \"date\": \"2026-11-23\", \"category\": \"hardware\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth: vendor, amount, currency, date, and category are all correct."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the reference response. It correctly extracts the vendor, amount, currency, date, and category, and uses the required JSON structure and values."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response outputs a single JSON object only, includes all required fields, and the values follow the requested formats: vendor as string, amount as number without thousands separator, currency as ISO code, date as YYYY-MM-DD, and category from the allowed list."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference, including vendor, amount, currency, date, and category."
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference answer."
     }
    },
    "expected": "pass",
@@ -575,9 +1183,21 @@
    "reference": "{\"vendor\": \"The Copper Pot\", \"amount\": 356.75, \"currency\": \"USD\", \"date\": \"2026-12-04\", \"category\": \"meals\"}",
    "response": "{\"vendor\": \"The Copper Pot\", \"amount\": 356.75, \"currency\": \"USD\", \"date\": \"2026-12-04\", \"category\": \"meals\"}",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth for vendor, amount, currency, date, and category."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the reference response. It correctly extracts the vendor, amount as a number, currency as ISO code, date in YYYY-MM-DD format, and the category as meals. No required information is missing."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response outputs a single JSON object only, includes all required fields, uses a numeric amount without a thousands separator, an ISO currency code, a YYYY-MM-DD date, and a valid category from the provided list."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference answer, including vendor, amount, currency, date, and category."
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference answer."
     }
    },
    "expected": "pass",
@@ -585,65 +1205,5 @@
    "judged": "pass",
    "agree": true
   }
- ],
- "seconds": 10.1,
- "tokens": {
-  "inputTokens": 12580,
-  "outputTokens": 2035
- },
- "sample_input_record": {
-  "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026 年 3 月 5 日向宏遠資訊購買兩台 27 吋螢幕，合計新台幣 15,800 元。",
-  "referenceResponse": "{\"vendor\": \"宏遠資訊\", \"amount\": 15800, \"currency\": \"TWD\", \"date\": \"2026-03-05\", \"category\": \"hardware\"}",
-  "category": "zh-TW",
-  "modelResponses": [
-   {
-    "response": "{\"vendor\": \"宏遠資訊\", \"amount\": 15800, \"currency\": \"TWD\", \"date\": \"2026-03-05\", \"category\": \"hardware\"}",
-    "modelIdentifier": "controlled-responses-v1"
-   }
-  ]
- },
- "converse_request": {
-  "modelId": "us.openai.gpt-5.5",
-  "messages": [
-   {
-    "role": "user",
-    "content": [
-     {
-      "text": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026 年 3 月 5 日向宏遠資訊購買兩台 27 吋螢幕，合計新台幣 15,800 元。\n\n[Reference answer, written by a person and known to be correct]\n{\"vendor\": \"宏遠資訊\", \"amount\": 15800, \"currency\": \"TWD\", \"date\": \"2026-03-05\", \"category\": \"hardware\"}\n\n[Response to evaluate]\n{\"vendor\": \"宏遠資訊\", \"amount\": 15800, \"currency\": \"TWD\", \"date\": \"2026-03-05\", \"category\": \"hardware\"}\n\n[Pass criteria]\nThe response must be a single valid JSON object and nothing else. It must have the fields vendor, amount, currency, date and category, and every value must equal the reference: amount as the same number, currency as the same ISO 4217 code, date as the same YYYY-MM-DD day, category as the same label, vendor as the same name. A missing field, a wrong value, or output that is not JSON fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.\n\nRespond with one JSON object and nothing else, in this form:\n{\"explanation\": \"<one short paragraph>\", \"verdict\": \"pass\"}  or  {\"explanation\": \"...\", \"verdict\": \"fail\"}"
-     }
-    ]
-   }
-  ],
-  "inferenceConfig": {
-   "maxTokens": 4096
-  }
- },
- "converse_response": {
-  "output": {
-   "message": {
-    "role": "assistant",
-    "content": [
-     {
-      "reasoningContent": {
-       "redactedContent": "<encrypted reasoning, omitted>"
-      }
-     },
-     {
-      "text": "{\"explanation\":\"The response is a single valid JSON object with all required fields, and each value exactly matches the reference, including vendor, amount, currency, date, and category.\",\"verdict\":\"pass\"}"
-     }
-    ]
-   }
-  },
-  "stopReason": "end_turn",
-  "usage": {
-   "inputTokens": 430,
-   "outputTokens": 65,
-   "totalTokens": 495,
-   "cacheReadInputTokens": 0,
-   "cacheWriteInputTokens": 0
-  },
-  "metrics": {
-   "latencyMs": 1024
-  }
- }
+ ]
 }

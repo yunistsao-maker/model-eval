@@ -9,15 +9,33 @@ DATA = HERE.parent.parent / "benchmarks" / "csp-baseline" / "datasets"
 RES = HERE / "results"
 # (key, results directory). The first is the default judge; others appear only if their results exist.
 JUDGES = [("sonnet", RES), ("gpt55", RES / "gpt55")]
-JUDGE_NAMES = {"sonnet": "Claude Sonnet 4.6", "gpt55": "GPT 5.5 (Converse)"}
+JUDGE_NAMES = {"sonnet": "Claude Sonnet 4.6", "gpt55": "GPT 5.5"}
 # Findings for judges other than the default, written after reading their explanations
 NOTES_BY_JUDGE = {"gpt55": {
     "05-qa-open": ["GPT 5.5 catches all 12 defects but rejects 15 of 18 good responses (Sonnet 4.6: 7). It applies the csp_verdict criteria to the letter: one-sentence answers fail “two or three sentences”, and an answer that leaves out any point of the reference fails, however minor (qo-10: no mention of reduced backend load).",
-                   "The strictness comes partly from the criteria wording, which names the length and asks for every key point. Both judges received the identical prompt."],
+                   "The strictness comes partly from the criteria wording, which names the length and asks for every key point. Both judges received the identical prompt.",
+                   "GPT 5.5's built-in metrics reject no good response here except Helpfulness (2 of 18; 2 cases unscored). Completeness catches all 12 defects, Correctness 10 of 12. So the 15 rejections come from the csp_verdict criteria read literally, not from GPT 5.5 being strict in general."],
     "10-agent": ["GPT 5.5 rejects 4 good replies (Sonnet 4.6: 1), again by reading “a fact that is missing compared with the reference” literally: the year 2026 left out of a booking confirmation (ag-06, ag-12), the account id not repeated (ag-03), an extra true detail treated as unverified (ag-19).",
                  "Like Sonnet 4.6 it misses the trajectory defects that do not show in the final text (it passes ag-22, extra_call). AgentCore's trajectory evaluators are not judge-dependent and stay on this slide."],
 }}
 
+# Same thresholds as collect.py PASS_AT (copied: collect.py needs the AWS env vars at import)
+PASS_AT = {"Builtin.Correctness": 1.0, "Builtin.FollowingInstructions": 1.0, "Builtin.Completeness": 0.75,
+           "Builtin.Faithfulness": 0.75, "Builtin.Helpfulness": 0.67, "Builtin.ProfessionalStyleAndTone": 0.75}
+# How GPT 5.5 got to run as a Bedrock evaluator (all on 2026-12-16, us-east-1, same role and datasets)
+GPT55_TRIAL = [
+    ("first", "openai.gpt-5.5", "built-in + csp_verdict", "fail", "Accepted, then failed: “You don't have access to the specified evaluator model.”"),
+    ("first", "us.openai.gpt-5.5", "built-in + csp_verdict", "fail", "Rejected at CreateEvaluationJob: “The provided model identifier us.openai.gpt-5.5 is invalid.”"),
+    ("first", "openai. / us. / global.openai.gpt-5.5", "built-in only (as in the AWS sample notebook)", "fail", "Accepted, then failed with the same access error."),
+    ("first", "us.openai.gpt-5.4", "built-in only", "fail", "Accepted, then failed with the same access error."),
+    ("first", "openai.gpt-oss-120b-1:0", "built-in only", "fail", "Rejected: not a supported evaluator model."),
+    ("first", "IAM: Marketplace and default-project policies added to the role", "–", "fail", "No change. CloudTrail showed no AccessDenied; both policies were removed again."),
+    ("retry", "us.openai.gpt-5.5", "built-in + csp_verdict", "fail", "Still rejected as an invalid identifier."),
+    ("retry", "inference profile ARN …:inference-profile/us.openai.gpt-5.5", "built-in + csp_verdict", "ok", "Completed, 30 / 30 records scored."),
+    ("retry", "inference profile ARN", "built-in only", "ok", "Completed, 30 / 30 records scored."),
+    ("retry", "us.openai.gpt-5.5", "built-in only", "ok", "Completed: the same request that failed in the first round."),
+    ("full run", "inference profile ARN", "built-in + csp_verdict, all 10 datasets", "ok", "10 / 10 jobs Completed (this deck)."),
+]
 
 METRIC_DEFS = {
     "csp_verdict": ("Custom (this report)", "Pass / fail verdict from the judge prompt shown on the next slide. The criteria are written per use case and match the defect types planted in the controlled responses.", "pass = 1, fail = 0"),
@@ -82,7 +100,7 @@ def slim_get(d):
 
 
 def main():
-    payload = {"datasets": [], "metric_defs": METRIC_DEFS, "derived": DERIVED, "judge_names": JUDGE_NAMES}
+    payload = {"datasets": [], "metric_defs": METRIC_DEFS, "derived": DERIVED, "judge_names": JUDGE_NAMES, "pass_at": PASS_AT, "gpt55_trial": GPT55_TRIAL}
     for d in sorted(p for p in DATA.iterdir() if p.is_dir()):
         ds = d.name
         entry = {"ds": ds, "title": title_of(ds), "task": task_of(ds), "notes": NOTES.get(ds, []),
@@ -445,12 +463,12 @@ function interJudge(a, b) {
 function akOf(run) { if (!run?.rows) return null; const saved = run.rows; return akFor({rows: saved.map(r => r && r.scores.csp_verdict ? {...r, judged: r.scores.csp_verdict.value >= 1 ? "pass" : "fail"} : r)}, "all"); }
 if (D.judges.length > 1) addSlide("Judge comparison", el => {
   const [A, B] = D.judges, nA = D.judge_names[A], nB = D.judge_names[B];
+  const bHasGen = D.datasets.some(d => d.judges[B]?.gen);
   const t = h("table", {});
   t.append(h("tr", {}, h("th", {}, "Use case"),
     h("th", {class: "num"}, `Key agreement · ${nA}`), h("th", {class: "num"}, `Key agreement · ${nB}`),
     h("th", {class: "num"}, "Defects caught (A / B)"), h("th", {class: "num"}, "Good rejected (A / B)"),
     h("th", {class: "num"}, "Judges agree · controlled"), bHasGen ? h("th", {class: "num"}, "Sonnet pass (A / B)") : null, bHasGen ? h("th", {class: "num"}, "Judges agree · Sonnet") : null));
-  const bHasGen = D.datasets.some(d => d.judges[B]?.gen);
   const kfmt = x => x == null ? "–" : `${pct(x.po)} · κ ${x.kappa == null ? "–" : x.kappa.toFixed(2)}`;
   D.datasets.forEach(ds => {
     const ja = ds.judges[A] || {}, jb = ds.judges[B] || {};
@@ -466,8 +484,47 @@ if (D.judges.length > 1) addSlide("Judge comparison", el => {
       bHasGen ? h("td", {class: "num"}, kfmt(interJudge(verdicts(ja.gen), verdicts(jb.gen)))) : null));
   });
   el.append(h("div", {class: "kicker"}, "Two judges, same responses"), h("h2", {}, `Judge comparison: ${nA} (A) vs ${nB} (B)`),
-    h("p", {class: "sub"}, `Both judges scored the identical controlled responses (aws/byoi.jsonl) with the identical csp_verdict judge prompt. ${nB} ran through the Bedrock Converse API because evaluation jobs reject it as an evaluator, so only csp_verdict is compared (no built-in metrics), and the Claude Sonnet answers were scored by ${nA} only. “Judges agree” is the share of cases with the same verdict; κ is Cohen's kappa, which discounts agreement expected by chance. Use the Judge switch at the bottom to see any slide through either judge.`),
+    h("p", {class: "sub"}, `Both judges scored the identical controlled responses (aws/byoi.jsonl) with the identical csp_verdict judge prompt. Both ran as Bedrock evaluation jobs; this slide compares csp_verdict, and the built-in metrics of either judge are on the use-case slides (Judge switch). The Claude Sonnet answers were scored by ${nA} only. “Judges agree” is the share of cases with the same verdict; κ is Cohen's kappa, which discounts agreement expected by chance. Use the Judge switch at the bottom to see any slide through either judge.`),
     t);
+});
+
+// ======================= Slide: GPT 5.5 trial =======================
+if (D.judges.includes("gpt55")) addSlide("GPT 5.5 as evaluator: the trial", el => {
+  const runs = D.datasets.map(d => ({ds: d, run: d.judges.gpt55?.ctl})).filter(x => x.run);
+  const am = runs[0].run.request.evaluationConfig.automated;
+  const okBadge = o => o === "ok" ? h("span", {class: "badge pass"}, "✓ worked") : h("span", {class: "badge fail"}, "✗ failed");
+  const tt = h("table", {}, h("tr", {}, h("th", {}, "Round"), h("th", {}, "Evaluator model identifier"), h("th", {}, "Metrics"), h("th", {}, "Outcome"), h("th", {}, "Detail")));
+  D.gpt55_trial.forEach(([round, id, metrics, o, detail]) => tt.append(h("tr", {}, h("td", {class: "muted small"}, round), h("td", {}, h("code", {}, id)), h("td", {class: "small"}, metrics), h("td", {}, okBadge(o)), h("td", {class: "small"}, detail))));
+  const working = {evaluatorModelConfig: am.evaluatorModelConfig, customMetricConfig: {customMetrics: ["… csp_verdict definition, unchanged …"], evaluatorModelConfig: am.customMetricConfig.evaluatorModelConfig}};
+  const mins = r => { const a = Date.parse(String(r.get_response.creationTime).replace(" ", "T")), b = Date.parse(String(r.get_response.lastModifiedTime).replace(" ", "T")); return isNaN(a - b) ? "–" : Math.round((b - a) / 60000) + " min"; };
+  const jt = h("table", {}, h("tr", {}, h("th", {}, "Use case"), h("th", {}, "Job name"), h("th", {}, "Status"), h("th", {class: "num"}, "Run time"), h("th", {class: "num"}, "Records")));
+  runs.forEach(({ds, run}) => jt.append(h("tr", {}, h("td", {}, ds.ds), h("td", {class: "small"}, h("code", {}, run.get_response.jobName)), h("td", {}, run.get_response.status), h("td", {class: "num"}, mins(run)), h("td", {class: "num"}, String(run.rows.filter(Boolean).length)))));
+  // built-in metrics, Sonnet 4.6 vs GPT 5.5, against the answer key
+  const cnt = (run, m) => { const c = {tp: 0, fn: 0, tn: 0, fp: 0, na: 0}; (run?.rows || []).forEach(r => { if (!r) return; const v = r.scores[m]?.value;
+    if (v == null) { c.na++; return; } const pass = v >= D.pass_at[m]; if (r.expected === "fail") c[pass ? "fn" : "tp"]++; else c[pass ? "tn" : "fp"]++; }); return c; };
+  const bt = h("table", {}, h("tr", {}, h("th", {}, "Use case"), h("th", {}, "Built-in metric"), h("th", {class: "num"}, "Defects caught · Sonnet 4.6"), h("th", {class: "num"}, "· GPT 5.5"), h("th", {class: "num"}, "Good rejected · Sonnet 4.6"), h("th", {class: "num"}, "· GPT 5.5"), h("th", {class: "num"}, "Unscored (S / G)")));
+  let better = 0, worse = 0, same = 0;
+  runs.forEach(({ds, run}) => Object.keys(run.rows.find(Boolean).scores).filter(m => m in D.pass_at).forEach(m => {
+    const a = cnt(ds.judges.sonnet?.ctl, m), b = cnt(run, m);
+    const rate = (k, n) => n ? k / n : 0, eps = 1e-9;
+    const ea = rate(a.fn + a.fp, a.tp + a.fn + a.tn + a.fp), eb = rate(b.fn + b.fp, b.tp + b.fn + b.tn + b.fp);
+    if (eb < ea - eps) better++; else if (eb > ea + eps) worse++; else same++;
+    // compare rates, not counts: unscored records shrink the denominator
+    const cell = (x, nx, y, ny, goodHigh) => { const rx = rate(x, nx), ry = rate(y, ny), d = Math.abs(ry - rx) < eps ? 0 : (goodHigh ? ry - rx : rx - ry);
+      return h("td", {class: "num"}, h("span", {class: d === 0 ? "" : (d > 0 ? "pill-ok" : "pill-bad")}, (d === 0 ? "" : (d > 0 ? "▲ " : "▼ ")) + `${y}/${ny}`)); };
+    bt.append(h("tr", {}, h("td", {}, ds.ds), h("td", {}, short(m)),
+      h("td", {class: "num"}, `${a.tp}/${a.tp + a.fn}`), cell(a.tp, a.tp + a.fn, b.tp, b.tp + b.fn, true), h("td", {class: "num"}, `${a.fp}/${a.fp + a.tn}`), cell(a.fp, a.fp + a.tn, b.fp, b.fp + b.tn, false), h("td", {class: "num"}, `${a.na} / ${b.na}`)));
+  }));
+  el.append(h("div", {class: "kicker"}, "Second judge · how it was run"), h("h2", {}, "GPT 5.5 as a Bedrock evaluator: the trial"),
+    h("p", {class: "sub"}, "The first round of jobs with GPT 5.5 as evaluator all failed with an access error, although the model was enabled and Converse calls to it worked. A retry later the same day worked without any change to the account, so the access error was resolved on the AWS side. One rule remains: with a custom metric (csp_verdict) the evaluator must be given as the inference profile ARN; the bare id us.openai.gpt-5.5 is rejected."),
+    h("div", {class: "row", style: "align-items:flex-start"},
+      h("div", {class: "col"}, h("h3", {}, "What was tried"), tt),
+      h("div", {class: "col", style: "max-width:430px"}, h("h3", {}, "The setting that works"),
+        h("p", {class: "small muted"}, "Excerpt of the CreateEvaluationJob request used for every GPT 5.5 job (account id redacted). The judge is named twice: for the built-in metrics and for the custom metric."),
+        code(working),
+        h("p", {class: "small"}, `Built-in metrics, GPT 5.5 against Sonnet 4.6 (share of scored cases it gets wrong): better on ${better}, same on ${same}, worse on ${worse} of ${better + same + worse} dataset × metric pairs.`))),
+    collapsible("Built-in metrics: Sonnet 4.6 vs GPT 5.5 on the controlled responses (▲ green = GPT 5.5 better, ▼ red = worse)", bt, false),
+    collapsible(`The ${runs.length} GPT 5.5 evaluation jobs`, jt, false));
 });
 
 // ======================= Per use case: 3 slides =======================
