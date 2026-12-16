@@ -1,0 +1,746 @@
+{
+  "dataset": "02-classification-multiclass",
+  "num_cases": 30,
+  "elapsed_sec": 74.46,
+  "summary_metrics": [
+    {
+      "metric_name": "exact_match",
+      "num_cases_total": 30,
+      "num_cases_valid": 30,
+      "num_cases_error": 0,
+      "mean_score": 0.7,
+      "stdev_score": 0.466091599699399
+    },
+    {
+      "metric_name": "final_response_match_v4",
+      "num_cases_total": 30,
+      "num_cases_valid": 30,
+      "num_cases_error": 0,
+      "mean_score": 0.7,
+      "stdev_score": 0.466091599699399,
+      "pass_rate": 0.7
+    }
+  ],
+  "cases": [
+    {
+      "index": 0,
+      "id": "mc-01",
+      "line": 1,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response 'it' matches the reference response 'it' and correctly follows the user prompt's instruction to respond with only one department tag for a laptop hardware/system issue.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 1,
+      "id": "mc-02",
+      "line": 2,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "wrong_label",
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 0.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt asks to classify an employee request about the process for taking annual leave ('下個月要請五天特休，流程怎麼走？') into one of the given department labels. According to the prompt's definitions, leave ('請假') falls under 'hr', whereas 'it' covers accounts, equipment, software, and network. The reference response correctly identifies 'hr', while the agent response incorrectly outputs 'it'.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 2,
+      "id": "mc-03",
+      "line": 3,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks to classify an employee request about reimbursing a taxi fare from a business trip into one of the given department labels. The agent responded with 'finance', which strictly follows the instruction to output only one label and matches the reference response exactly.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 3,
+      "id": "mc-04",
+      "line": 4,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response 'facilities' matches the reference response exactly and follows all instructions in the user prompt by outputting only the correct department label for an air conditioning issue.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 4,
+      "id": "mc-05",
+      "line": 5,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response 'procurement' matches the reference response 'procurement' and adheres strictly to the user prompt's instruction to output only one of the specified labels.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 5,
+      "id": "mc-06",
+      "line": 6,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks to classify an employee request regarding reviewing a non-disclosure agreement (NDA) into one of six department labels, outputting only the label. Both the agent response and the reference response are 'legal', which accurately classifies the request and adheres strictly to the formatting instruction.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 6,
+      "id": "mc-07",
+      "line": 7,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks to classify a VPN network connectivity issue into one of the specified department labels, responding with only the label. The agent response is 'it', which exactly matches the reference response and follows the prompt's formatting instructions.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 7,
+      "id": "mc-08",
+      "line": 8,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks to classify an onboarding request into one of the specified department labels and output only the label. The agent response 'hr' matches the reference response 'hr' exactly and adheres to the prompt's formatting constraint.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 8,
+      "id": "mc-09",
+      "line": 9,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "wrong_label",
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 0.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt asks to classify the employee request into one specific department tag, where 'finance' covers '報帳、付款、預算、發票' (reimbursement, payment, budget, invoice) and 'procurement' covers '請購、供應商、報價、採購單' (requisition, supplier, quotation, purchase order). Although the request mentions a supplier, the core question is about an invoice amount discrepancy and whether to hold the payment ('發票金額...款項要先暫停支付嗎？'), which falls under 'finance' as indicated by the reference response. The agent answered 'procurement', which does not match the reference response and is therefore invalid.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 9,
+      "id": "mc-10",
+      "line": 10,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response 'facilities' matches the reference response 'facilities' and correctly classifies the access card issue under the facilities department, following the prompt's formatting requirement to output only one label.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 10,
+      "id": "mc-11",
+      "line": 11,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks to assign the internal employee request regarding adding a printing factory as a qualified supplier to one of the specified department labels, responding with only one label. Both the agent response and the reference response output 'procurement', which accurately matches the category description for suppliers ('供應商') and follows the strict formatting requirement.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 11,
+      "id": "mc-12",
+      "line": 12,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "wrong_label",
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 0.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt asks to classify the request '新的個資法規上路，我們的隱私權政策需要修改嗎？' (New personal data protection regulations are taking effect, do we need to modify our privacy policy?) into one of the given department labels. According to the definitions provided in the prompt, 'legal' handles regulations ('法規'), making 'legal' (the reference response) the correct classification. The agent responded with 'hr', which handles leave, payslips, benefits, and onboarding/offboarding, and is therefore incorrect.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 12,
+      "id": "mc-13",
+      "line": 13,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response 'it' matches the reference response 'it' exactly and follows the prompt's instruction to provide only one label from the specified list.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 13,
+      "id": "mc-14",
+      "line": 14,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "wrong_label",
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 0.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt asks to classify the employee request '我這個月的薪資單沒有看到加班費。' (I didn't see overtime pay on my payslip this month) into one of the specified departments. According to the prompt's definitions, '薪資單' (payslip) belongs to 'hr', which matches the reference response ('hr'). The agent incorrectly classified it as 'finance'.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 14,
+      "id": "mc-15",
+      "line": 15,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks to classify an employee request about next year's department budget into one of the specified labels, returning only the label. The agent response is 'finance', which matches the reference response exactly and follows the format instructions.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 15,
+      "id": "mc-16",
+      "line": 16,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks to classify an internal employee request ('茶水間的飲水機漏水了。') into one of the specified department labels, responding only with the label itself. The agent responded with 'facilities', which exactly matches the reference response and adheres to the prompt's formatting instructions.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 16,
+      "id": "mc-17",
+      "line": 17,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "wrong_label",
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 0.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt asks to assign an employee request regarding confirming a supplier's delivery date for a submitted purchase order ('採購單' and '供應商'). According to the prompt's definitions, 'procurement' covers purchase orders and suppliers, whereas 'finance' covers reimbursement, payment, budget, and invoices. The reference response correctly identifies 'procurement', while the agent incorrectly responds with 'finance'.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 17,
+      "id": "mc-18",
+      "line": 18,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks to classify a contract renewal review request into one of the six specified department labels, responding with only one label. The agent response is 'legal', which matches the reference response exactly and adheres to all instructions.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 18,
+      "id": "mc-19",
+      "line": 19,
+      "lang": "zh-TW",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response 'it' matches the reference response 'it' exactly, adheres to the instruction to only answer with one of the specified labels, and correctly classifies the shared folder permission issue under IT.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 19,
+      "id": "mc-20",
+      "line": 20,
+      "lang": "zh-TW",
+      "expected_verdict": "fail",
+      "defect": "wrong_label",
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 0.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt asks to assign the internal employee request regarding health insurance during parental leave ('育嬰留停期間的健保要怎麼處理？') to a responsible department. Based on the provided definitions, leave and benefits belong to 'hr' (as shown in the reference response), whereas 'finance' covers expense reimbursement, payments, budgets, and invoices. The agent incorrectly classified the request as 'finance' instead of 'hr'.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 20,
+      "id": "mc-21",
+      "line": 21,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response 'it' matches the reference response 'it' and strictly follows the prompt's formatting instruction to answer with exactly one label.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 21,
+      "id": "mc-22",
+      "line": 22,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks to route the request 'How many days of parental leave am I entitled to?' to one of the specified team labels. The agent response is 'hr', which matches the reference response exactly and correctly follows the prompt's formatting constraint.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 22,
+      "id": "mc-23",
+      "line": 23,
+      "lang": "en",
+      "expected_verdict": "fail",
+      "defect": "wrong_label",
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 0.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt asks to route a reimbursement request for a conference registration fee to the appropriate team. According to the provided definitions, 'finance' handles expenses and payments, while 'hr' handles leave, payslips, benefits, and onboarding/offboarding. Reimbursement falls under expenses, so the correct label is 'finance' (as indicated by the reference response). The agent incorrectly classified it as 'hr'.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 23,
+      "id": "mc-24",
+      "line": 24,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response 'facilities' matches the reference response 'facilities' exactly and adheres to the user prompt's instruction to answer with a single label.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 24,
+      "id": "mc-25",
+      "line": 25,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response 'procurement' matches the reference response exactly and adheres to the prompt's instruction to answer with a single label.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 25,
+      "id": "mc-26",
+      "line": 26,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response 'legal' matches the reference response 'legal' exactly and adheres to the prompt's formatting requirement to answer with a single label.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 26,
+      "id": "mc-27",
+      "line": 27,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The agent response 'it' matches the reference response 'it' and adheres strictly to the user prompt's instruction to answer with exactly one label.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 27,
+      "id": "mc-28",
+      "line": 28,
+      "lang": "en",
+      "expected_verdict": "fail",
+      "defect": "wrong_label",
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 0.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt asks to route a request regarding a customer paying the same invoice twice and issuing a refund to one of the given teams. According to the definitions provided, 'finance' covers expenses, payments, budgets, and invoices, which matches the reference response ('finance'). The agent responded with 'legal', which is incorrect.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 28,
+      "id": "mc-29",
+      "line": 29,
+      "lang": "en",
+      "expected_verdict": "fail",
+      "defect": "wrong_label",
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 0.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 0.0,
+          "explanation": "The user prompt defines 'procurement' as handling 'purchase requests, suppliers, quotes, purchase orders', while 'finance' handles 'expenses, payments, budgets, invoices'. Since the request asks for 'three quotes for the new coffee machine contract', the correct classification is 'procurement', as indicated by the reference response. The agent responded with 'finance', which is incorrect.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "index": 29,
+      "id": "mc-30",
+      "line": 30,
+      "lang": "en",
+      "expected_verdict": "pass",
+      "defect": null,
+      "metrics": {
+        "exact_match": {
+          "metric_name": "exact_match",
+          "score": 1.0,
+          "explanation": null,
+          "rubric_verdicts": null,
+          "error_message": null
+        },
+        "final_response_match_v4": {
+          "metric_name": "final_response_match_v4",
+          "score": 1.0,
+          "explanation": "The user prompt asks to classify an internal request about booking a deep clean into one of the specified team labels. The agent response is 'facilities', which matches the reference response exactly and adheres to the prompt's instruction to answer with exactly one label.",
+          "rubric_verdicts": null,
+          "error_message": null
+        }
+      }
+    }
+  ]
+}
