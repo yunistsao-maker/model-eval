@@ -38,8 +38,10 @@ judge with the switch at the bottom of the deck.
 - With a custom metric, the evaluator must be the inference profile **ARN**
   (`arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5`). The bare id `us.openai.gpt-5.5`
   is rejected as invalid; with built-in metrics only it is accepted.
-- Earlier attempts with `openai.gpt-5.5` were accepted and then failed with "You don't have access to the
-  specified evaluator model". The profile ARN works.
+- The first round of GPT 5.5 jobs (`openai.gpt-5.5`, `us.`, `global.`, built-in only or with the custom metric) was
+  accepted and then failed with "You don't have access to the specified evaluator model". A retry later the same
+  day worked without any account change (`us.openai.gpt-5.5` with built-in metrics only now completes), so that
+  error was resolved on the AWS side. The deck's slide "GPT 5.5 as evaluator: the trial" lists every attempt.
 
 ```bash
 .venv/bin/python submit.py --kind ctl --tag gpt55 \
