@@ -3,7 +3,7 @@
  "kind": "ctl",
  "request": {
   "jobName": "csp-01-classificati-ctl-12161518",
-  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
   "applicationType": "ModelEvaluation",
   "jobDescription": "csp-baseline 01-classification-binary controlled responses",
   "evaluationConfig": {
@@ -14,7 +14,7 @@
       "dataset": {
        "name": "01-classification-binary-ctl",
        "datasetLocation": {
-        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/01-classification-binary/ctl.jsonl"
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/01-classification-binary/ctl.jsonl"
        }
       },
       "metricNames": [
@@ -65,7 +65,7 @@
    }
   },
   "outputDataConfig": {
-   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
   },
   "inferenceConfig": {
    "models": [
@@ -85,7 +85,7 @@
   "status": "Completed",
   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/3mphkyxslrid",
   "jobDescription": "csp-baseline 01-classification-binary controlled responses",
-  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
   "jobType": "Automated",
   "applicationType": "ModelEvaluation",
   "evaluationConfig": {
@@ -96,7 +96,7 @@
       "dataset": {
        "name": "01-classification-binary-ctl",
        "datasetLocation": {
-        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/01-classification-binary/ctl.jsonl"
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/01-classification-binary/ctl.jsonl"
        }
       },
       "metricNames": [
@@ -125,7 +125,7 @@
    ]
   },
   "outputDataConfig": {
-   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
   },
   "creationTime": "2026-12-16 07:18:10.119898+00:00",
   "lastModifiedTime": "2026-12-16 07:27:14.282599+00:00"

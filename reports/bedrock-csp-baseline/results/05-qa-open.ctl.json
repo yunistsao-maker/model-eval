@@ -3,7 +3,7 @@
  "kind": "ctl",
  "request": {
   "jobName": "csp-05-qa-ctl-12161518",
-  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
   "applicationType": "ModelEvaluation",
   "jobDescription": "csp-baseline 05-qa-open controlled responses",
   "evaluationConfig": {
@@ -14,7 +14,7 @@
       "dataset": {
        "name": "05-qa-open-ctl",
        "datasetLocation": {
-        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/05-qa-open/ctl.jsonl"
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/05-qa-open/ctl.jsonl"
        }
       },
       "metricNames": [
@@ -66,7 +66,7 @@
    }
   },
   "outputDataConfig": {
-   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
   },
   "inferenceConfig": {
    "models": [
@@ -86,7 +86,7 @@
   "status": "Completed",
   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/o841oqa071f8",
   "jobDescription": "csp-baseline 05-qa-open controlled responses",
-  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
   "jobType": "Automated",
   "applicationType": "ModelEvaluation",
   "evaluationConfig": {
@@ -97,7 +97,7 @@
       "dataset": {
        "name": "05-qa-open-ctl",
        "datasetLocation": {
-        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/05-qa-open/ctl.jsonl"
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/05-qa-open/ctl.jsonl"
        }
       },
       "metricNames": [
@@ -127,7 +127,7 @@
    ]
   },
   "outputDataConfig": {
-   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
   },
   "creationTime": "2026-12-16 07:18:34.015260+00:00",
   "lastModifiedTime": "2026-12-16 07:29:04.833481+00:00"

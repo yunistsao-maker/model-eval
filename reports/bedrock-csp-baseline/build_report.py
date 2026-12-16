@@ -9,11 +9,12 @@ DATA = HERE.parent.parent / "benchmarks" / "csp-baseline" / "datasets"
 RES = HERE / "results"
 # (key, results directory). The first is the default judge; others appear only if their results exist.
 JUDGES = [("sonnet", RES), ("gpt55", RES / "gpt55")]
-JUDGE_NAMES = {"sonnet": "Claude Sonnet 4.6", "gpt55": "GPT 5.5 (Converse)"}
+JUDGE_NAMES = {"sonnet": "Claude Sonnet 4.6", "gpt55": "GPT 5.5"}
 # Findings for judges other than the default, written after reading their explanations
 NOTES_BY_JUDGE = {"gpt55": {
     "05-qa-open": ["GPT 5.5 catches all 12 defects but rejects 15 of 18 good responses (Sonnet 4.6: 7). It applies the csp_verdict criteria to the letter: one-sentence answers fail “two or three sentences”, and an answer that leaves out any point of the reference fails, however minor (qo-10: no mention of reduced backend load).",
-                   "The strictness comes partly from the criteria wording, which names the length and asks for every key point. Both judges received the identical prompt."],
+                   "The strictness comes partly from the criteria wording, which names the length and asks for every key point. Both judges received the identical prompt.",
+                   "GPT 5.5's built-in metrics reject no good response here except Helpfulness (2 of 18; 2 cases unscored). Completeness catches all 12 defects, Correctness 10 of 12. So the 15 rejections come from the csp_verdict criteria read literally, not from GPT 5.5 being strict in general."],
     "10-agent": ["GPT 5.5 rejects 4 good replies (Sonnet 4.6: 1), again by reading “a fact that is missing compared with the reference” literally: the year 2026 left out of a booking confirmation (ag-06, ag-12), the account id not repeated (ag-03), an extra true detail treated as unverified (ag-19).",
                  "Like Sonnet 4.6 it misses the trajectory defects that do not show in the final text (it passes ag-22, extra_call). AgentCore's trajectory evaluators are not judge-dependent and stay on this slide."],
 }}
@@ -445,12 +446,12 @@ function interJudge(a, b) {
 function akOf(run) { if (!run?.rows) return null; const saved = run.rows; return akFor({rows: saved.map(r => r && r.scores.csp_verdict ? {...r, judged: r.scores.csp_verdict.value >= 1 ? "pass" : "fail"} : r)}, "all"); }
 if (D.judges.length > 1) addSlide("Judge comparison", el => {
   const [A, B] = D.judges, nA = D.judge_names[A], nB = D.judge_names[B];
+  const bHasGen = D.datasets.some(d => d.judges[B]?.gen);
   const t = h("table", {});
   t.append(h("tr", {}, h("th", {}, "Use case"),
     h("th", {class: "num"}, `Key agreement · ${nA}`), h("th", {class: "num"}, `Key agreement · ${nB}`),
     h("th", {class: "num"}, "Defects caught (A / B)"), h("th", {class: "num"}, "Good rejected (A / B)"),
     h("th", {class: "num"}, "Judges agree · controlled"), bHasGen ? h("th", {class: "num"}, "Sonnet pass (A / B)") : null, bHasGen ? h("th", {class: "num"}, "Judges agree · Sonnet") : null));
-  const bHasGen = D.datasets.some(d => d.judges[B]?.gen);
   const kfmt = x => x == null ? "–" : `${pct(x.po)} · κ ${x.kappa == null ? "–" : x.kappa.toFixed(2)}`;
   D.datasets.forEach(ds => {
     const ja = ds.judges[A] || {}, jb = ds.judges[B] || {};
@@ -466,7 +467,7 @@ if (D.judges.length > 1) addSlide("Judge comparison", el => {
       bHasGen ? h("td", {class: "num"}, kfmt(interJudge(verdicts(ja.gen), verdicts(jb.gen)))) : null));
   });
   el.append(h("div", {class: "kicker"}, "Two judges, same responses"), h("h2", {}, `Judge comparison: ${nA} (A) vs ${nB} (B)`),
-    h("p", {class: "sub"}, `Both judges scored the identical controlled responses (aws/byoi.jsonl) with the identical csp_verdict judge prompt. ${nB} ran through the Bedrock Converse API because evaluation jobs reject it as an evaluator, so only csp_verdict is compared (no built-in metrics), and the Claude Sonnet answers were scored by ${nA} only. “Judges agree” is the share of cases with the same verdict; κ is Cohen's kappa, which discounts agreement expected by chance. Use the Judge switch at the bottom to see any slide through either judge.`),
+    h("p", {class: "sub"}, `Both judges scored the identical controlled responses (aws/byoi.jsonl) with the identical csp_verdict judge prompt. Both ran as Bedrock evaluation jobs; this slide compares csp_verdict, and the built-in metrics of either judge are on the use-case slides (Judge switch). The Claude Sonnet answers were scored by ${nA} only. “Judges agree” is the share of cases with the same verdict; κ is Cohen's kappa, which discounts agreement expected by chance. Use the Judge switch at the bottom to see any slide through either judge.`),
     t);
 });
 

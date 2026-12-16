@@ -120,7 +120,7 @@ def build_dataset(ds, aws_defs):
     gpt_path = AWS / "gpt55" / f"{ds}.ctl.json"
     gpt = json.loads(gpt_path.read_text(encoding="utf-8")) if gpt_path.exists() else None
     if gpt:
-        evaluators.append({"cloud": "aws", "metric": "csp_verdict·GPT-5.5", "threshold": 1.0, "kind": "custom judge prompt, GPT 5.5 via Converse (not an evaluation job)"})
+        evaluators.append({"cloud": "aws", "metric": "csp_verdict·GPT-5.5", "threshold": 1.0, "kind": "custom judge prompt, GPT 5.5 as evaluator"})
     if ac:
         evaluators += [{"cloud": "aws", "metric": "AgentCore." + e.split(".", 1)[1], "threshold": 1.0, "kind": "AgentCore"} for e in ac["evaluators"]]
     evaluators += [{"cloud": "gcp", "metric": s["metric_name"], "threshold": GCP_PASS,
@@ -279,7 +279,7 @@ addSlide("Title", el => {
       h("div", {class: "tile"}, h("div", {class: "cloudhead"}, cloudTag("aws")), h("ul", {class: "small", style: "margin:0;padding-left:18px"},
         h("li", {}, "Bedrock Model Evaluation (LLM-as-a-judge) jobs, us-east-1"),
         h("li", {}, "Judge: Claude Sonnet 4.6, named in the job request"),
-        h("li", {}, "Extra: the same csp_verdict prompt judged by GPT 5.5 through the Converse API (Bedrock jobs reject GPT 5.5 as evaluator in this account)"),
+        h("li", {}, "Extra: the same jobs with GPT 5.5 as the judge; its csp_verdict is shown as csp_verdict·GPT-5.5"),
         h("li", {}, "Metrics: built-in (Correctness, Completeness, …) plus one custom pass/fail prompt, csp_verdict, written for this benchmark"),
         h("li", {}, "Agent: AgentCore Evaluate on the recorded tool-call trajectories"))),
       h("div", {class: "tile"}, h("div", {class: "cloudhead"}, cloudTag("gcp")), h("ul", {class: "small", style: "margin:0;padding-left:18px"},

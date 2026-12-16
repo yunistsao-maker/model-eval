@@ -3,7 +3,7 @@
  "kind": "ctl",
  "request": {
   "jobName": "csp-07-summarizatio-ctl-12161518",
-  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
   "applicationType": "ModelEvaluation",
   "jobDescription": "csp-baseline 07-summarization controlled responses",
   "evaluationConfig": {
@@ -14,7 +14,7 @@
       "dataset": {
        "name": "07-summarization-ctl",
        "datasetLocation": {
-        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/07-summarization/ctl.jsonl"
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/07-summarization/ctl.jsonl"
        }
       },
       "metricNames": [
@@ -66,7 +66,7 @@
    }
   },
   "outputDataConfig": {
-   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
   },
   "inferenceConfig": {
    "models": [
@@ -86,7 +86,7 @@
   "status": "Completed",
   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/c7y96rrwu4f4",
   "jobDescription": "csp-baseline 07-summarization controlled responses",
-  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
   "jobType": "Automated",
   "applicationType": "ModelEvaluation",
   "evaluationConfig": {
@@ -97,7 +97,7 @@
       "dataset": {
        "name": "07-summarization-ctl",
        "datasetLocation": {
-        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/07-summarization/ctl.jsonl"
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/07-summarization/ctl.jsonl"
        }
       },
       "metricNames": [
@@ -127,7 +127,7 @@
    ]
   },
   "outputDataConfig": {
-   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
   },
   "creationTime": "2026-12-16 07:18:41.161648+00:00",
   "lastModifiedTime": "2026-12-16 07:30:33.702406+00:00"

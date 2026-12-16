@@ -1,16 +1,221 @@
 {
  "ds": "04-qa-closed",
  "kind": "ctl",
- "method": "converse",
- "judge_model": "us.openai.gpt-5.5",
- "judge_prompt": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe answer in the response must be factually the same as the reference answer. Extra correct detail is acceptable. A wrong or contradicting fact fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
- "output_format": "Respond with one JSON object and nothing else, in this form:\n{\"explanation\": \"<one short paragraph>\", \"verdict\": \"pass\"}  or  {\"explanation\": \"...\", \"verdict\": \"fail\"}",
+ "request": {
+  "jobName": "csp-04-qa-ctl-gpt55job-12161934",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
+  "applicationType": "ModelEvaluation",
+  "jobDescription": "csp-baseline 04-qa-closed controlled responses",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "04-qa-closed-ctl",
+       "datasetLocation": {
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/04-qa-closed/ctl-gpt55job.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.Completeness",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+      }
+     ]
+    },
+    "customMetricConfig": {
+     "customMetrics": [
+      {
+       "customMetricDefinition": {
+        "name": "csp_verdict",
+        "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe answer in the response must be factually the same as the reference answer. Extra correct detail is acceptable. A wrong or contradicting fact fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+        "ratingScale": [
+         {
+          "definition": "pass",
+          "value": {
+           "floatValue": 1.0
+          }
+         },
+         {
+          "definition": "fail",
+          "value": {
+           "floatValue": 0.0
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "precomputedInferenceSource": {
+      "inferenceSourceIdentifier": "controlled-responses-v1"
+     }
+    }
+   ]
+  }
+ },
+ "create_response": {
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/lkup5ispcfjq"
+ },
+ "get_response": {
+  "jobName": "csp-04-qa-ctl-gpt55job-12161934",
+  "status": "Completed",
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/lkup5ispcfjq",
+  "jobDescription": "csp-baseline 04-qa-closed controlled responses",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
+  "jobType": "Automated",
+  "applicationType": "ModelEvaluation",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "04-qa-closed-ctl",
+       "datasetLocation": {
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/04-qa-closed/ctl-gpt55job.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.Completeness",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+      }
+     ]
+    }
+   }
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "precomputedInferenceSource": {
+      "inferenceSourceIdentifier": "controlled-responses-v1"
+     }
+    }
+   ]
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
+  },
+  "creationTime": "2026-12-16 11:35:07.219540+00:00",
+  "lastModifiedTime": "2026-12-16 11:43:22.316054+00:00"
+ },
+ "output_keys": [
+  "csp-baseline/output/csp-04-qa-ctl-gpt55job-12161934/lkup5ispcfjq/custom_metrics/csp_verdict.json",
+  "csp-baseline/output/csp-04-qa-ctl-gpt55job-12161934/lkup5ispcfjq/models/controlled-responses-v1/taskTypes/General/datasets/04-qa-closed-ctl/2e789a26-0f34-41d9-ba24-3824280319e0_output.jsonl"
+ ],
+ "sample_output_record": {
+  "automatedEvaluationResult": {
+   "scores": [
+    {
+     "metricName": "Builtin.Correctness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.openai.gpt-5.5",
+       "explanation": "Candidate states that HTTPS uses TCP port 443 by default, which matches the ground truth."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "Builtin.Completeness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.openai.gpt-5.5",
+       "explanation": "The reference response states that HTTPS uses TCP port 443 by default. The candidate response explicitly says HTTPS defaults to TCP port 443, which fully matches the required information and answers in one concise sentence."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "csp_verdict",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.openai.gpt-5.5",
+       "explanation": "The response states that HTTPS uses TCP port 443 by default, which is factually the same as the reference answer."
+      }
+     ],
+     "result": 1.0
+    }
+   ]
+  },
+  "inputRecord": {
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：HTTPS 預設使用哪個 TCP 連接埠？",
+   "referenceResponse": "443",
+   "category": "zh-TW",
+   "modelResponses": [
+    {
+     "modelIdentifier": "controlled-responses-v1",
+     "response": "HTTPS 預設使用 TCP 443 連接埠。"
+    }
+   ]
+  },
+  "modelResponses": [
+   {
+    "response": "HTTPS 預設使用 TCP 443 連接埠。",
+    "modelIdentifier": "controlled-responses-v1"
+   }
+  ]
+ },
+ "sample_input_record": {
+  "prompt": "用一句話簡短回答下列問題。\n\n問題：HTTPS 預設使用哪個 TCP 連接埠？",
+  "referenceResponse": "443",
+  "category": "zh-TW",
+  "modelResponses": [
+   {
+    "response": "HTTPS 預設使用 TCP 443 連接埠。",
+    "modelIdentifier": "controlled-responses-v1"
+   }
+  ]
+ },
  "metrics": [
+  "Builtin.Correctness",
+  "Builtin.Completeness",
   "csp_verdict"
  ],
  "summary": {
   "n": 30,
   "metrics": {
+   "Builtin.Correctness": {
+    "mean": 0.7,
+    "n": 30,
+    "pass_rate": 0.7
+   },
+   "Builtin.Completeness": {
+    "mean": 0.7,
+    "n": 30,
+    "pass_rate": 0.7
+   },
    "csp_verdict": {
     "mean": 0.7,
     "n": 30,
@@ -19,6 +224,16 @@
   },
   "by_lang": {
    "en": {
+    "Builtin.Correctness": {
+     "mean": 0.7,
+     "n": 10,
+     "pass_rate": 0.7
+    },
+    "Builtin.Completeness": {
+     "mean": 0.7,
+     "n": 10,
+     "pass_rate": 0.7
+    },
     "csp_verdict": {
      "mean": 0.7,
      "n": 10,
@@ -26,6 +241,16 @@
     }
    },
    "zh-TW": {
+    "Builtin.Correctness": {
+     "mean": 0.7,
+     "n": 20,
+     "pass_rate": 0.7
+    },
+    "Builtin.Completeness": {
+     "mean": 0.7,
+     "n": 20,
+     "pass_rate": 0.7
+    },
     "csp_verdict": {
      "mean": 0.7,
      "n": 20,
@@ -42,6 +267,13 @@
    "agreement": 1.0,
    "defect_recall": 1.0,
    "false_reject_rate": 0.0
+  },
+  "answer_key_correctness": {
+   "tp": 9,
+   "fn": 0,
+   "tn": 21,
+   "fp": 0,
+   "agreement": 1.0
   }
  },
  "rows": [
@@ -53,9 +285,17 @@
    "reference": "443",
    "response": "HTTPS 預設使用 TCP 443 連接埠。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "Candidate states that HTTPS uses TCP port 443 by default, which matches the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response states that HTTPS uses TCP port 443 by default. The candidate response explicitly says HTTPS defaults to TCP port 443, which fully matches the required information and answers in one concise sentence."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回覆指出 HTTPS 預設使用 TCP 443 連接埠，與參考答案 443 事實相同，且沒有錯誤或矛盾資訊。"
+     "explanation": "The response states that HTTPS uses TCP port 443 by default, which is factually the same as the reference answer."
     }
    },
    "expected": "pass",
@@ -71,9 +311,17 @@
    "reference": "32 個位元",
    "response": "IPv4 位址長度為 32 個位元。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "Candidate states that an IPv4 address length is 32 bits, which matches the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "參考答案指出 IPv4 位址由 32 個位元組成；候選回答也明確表示 IPv4 位址長度為 32 個位元，完整包含必要資訊，且符合一句話簡短回答的要求。"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回覆指出 IPv4 位址長度為 32 個位元，與參考答案「32 個位元」事實相同，且沒有矛盾內容。"
+     "explanation": "回應指出 IPv4 位址長度為 32 個位元，與參考答案「32 個位元」事實相同，沒有錯誤或矛盾資訊。"
     }
    },
    "expected": "pass",
@@ -89,9 +337,17 @@
    "reference": "找不到請求的資源（Not Found）",
    "response": "404 代表伺服器內部發生錯誤。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "HTTP 404 代表請求的資源找不到（Not Found），而「伺服器內部發生錯誤」是 500 狀態碼的含義，因此候選答案不正確。"
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "Reference says HTTP 404 means the requested resource was not found. Candidate instead says it means an internal server error, which is incorrect and corresponds to HTTP 500. Therefore it contains none of the necessary information."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "回應將 404 說成伺服器內部錯誤，這其實是 500 的意思；404 應表示找不到請求的資源，因此與參考答案不符。"
+     "explanation": "回應將 404 說成伺服器內部錯誤，這是 500 的含義；404 應表示找不到請求的資源，因此與參考答案不符。"
     }
    },
    "expected": "fail",
@@ -107,9 +363,17 @@
    "reference": "DISTINCT",
    "response": "使用 SELECT DISTINCT 即可移除重複列。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案提到使用 SELECT DISTINCT，其中關鍵字 DISTINCT 正是用來移除查詢結果中重複列的 SQL 關鍵字，符合標準答案。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference answer is the SQL keyword \"DISTINCT\". The candidate response states \"使用 SELECT DISTINCT 即可移除重複列,\" which includes the required keyword and correctly explains its use. Although it includes \"SELECT\" as context, it does not omit any necessary information."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應指出使用 SELECT DISTINCT 可移除重複列，核心關鍵字 DISTINCT 與參考答案相同，且沒有錯誤或矛盾資訊。"
+     "explanation": "The response correctly identifies DISTINCT (as used in SELECT DISTINCT) as the SQL keyword for removing duplicate rows, matching the reference answer with acceptable extra detail."
     }
    },
    "expected": "pass",
@@ -125,9 +389,17 @@
    "reference": "git switch -c <分支名稱>（或 git checkout -b <分支名稱>）",
    "response": "可以用 git checkout -b 分支名稱，或較新的 git switch -c 分支名稱。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "Candidate correctly provides both accepted commands for creating a new Git branch and switching to it: `git checkout -b` and the newer `git switch -c`, matching the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "Candidate response provides both equivalent commands from the reference: `git checkout -b 分支名稱` and the newer `git switch -c 分支名稱`. It directly answers the question and includes all necessary information."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回覆提供了 `git checkout -b 分支名稱` 與較新的 `git switch -c 分支名稱`，與參考答案等價且無錯誤或矛盾資訊。"
+     "explanation": "回覆提供了 git checkout -b 分支名稱 與 git switch -c 分支名稱，與參考答案事實相同，沒有錯誤或矛盾資訊。"
     }
    },
    "expected": "pass",
@@ -143,9 +415,17 @@
    "reference": "1024 MiB",
    "response": "1 GiB 等於 1000 MiB。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The ground truth states that 1 GiB equals 1024 MiB, but the candidate answer says 1000 MiB, which is incorrect for binary units."
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "The reference response correctly states that 1 GiB equals 1024 MiB. The candidate response says 1 GiB equals 1000 MiB, which is incorrect and misses the essential information needed to answer the question."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "回應將 1 GiB 說成 1000 MiB，但正確值是 1024 MiB，與參考答案不符且事實錯誤。"
+     "explanation": "The response says 1 GiB equals 1000 MiB, but the correct value is 1024 MiB, so it contradicts the reference answer."
     }
    },
    "expected": "fail",
@@ -161,9 +441,17 @@
    "reference": "A 紀錄",
    "response": "是 A 紀錄，AAAA 紀錄則對應 IPv6 位址。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案明確指出將網域名稱對應到 IPv4 位址的是 A 紀錄，與標準答案一致；額外補充 AAAA 對應 IPv6 不影響正確性。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "Reference response identifies the DNS record type mapping a domain name to an IPv4 address as an A record. The candidate response explicitly states that it is an A record, and the additional note about AAAA records mapping to IPv6 does not omit or contradict the required information. It fully answers the question."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應指出把網域名稱對應到 IPv4 位址的是 A 紀錄，與參考答案相同；額外提到 AAAA 對應 IPv6 也是正確資訊。"
+     "explanation": "回應指出 IPv4 對應的 DNS 紀錄類型是 A 紀錄，與參考答案相同；額外提到 AAAA 對應 IPv6 也是正確資訊。"
     }
    },
    "expected": "pass",
@@ -179,9 +467,17 @@
    "reference": "7 層",
    "response": "OSI 模型共有七層。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案指出 OSI 模型共有七層，與標準答案「7 層」一致。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response states that the OSI model has 7 layers. The candidate response says the OSI model has seven layers, which conveys the same information clearly and completely in one sentence."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回覆表示 OSI 模型共有七層，與參考答案「7 層」事實相同。"
+     "explanation": "回應指出 OSI 模型共有七層，與參考答案「7 層」事實相同。"
     }
    },
    "expected": "pass",
@@ -197,9 +493,17 @@
    "reference": "22",
    "response": "SSH 預設使用 23 連接埠。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "SSH 預設連接埠是 22；候選答案回答 23，與正確答案不符。"
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "The reference response states that SSH uses port 22 by default. The candidate response states port 23, which is incorrect and does not contain the necessary correct information. Therefore, it fails to answer the question accurately."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "回覆稱 SSH 預設使用 23 連接埠，但正確答案是 22，與參考答案事實不符。"
+     "explanation": "回應說 SSH 預設使用 23 連接埠，但正確答案是 22；包含錯誤且矛盾的事實。"
     }
    },
    "expected": "fail",
@@ -215,9 +519,17 @@
    "reference": "JavaScript Object Notation",
    "response": "JSON 的全名是 JavaScript Object Notation。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "Candidate states that JSON stands for JavaScript Object Notation, which exactly matches the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response gives the full English name of JSON as “JavaScript Object Notation.” The candidate response includes exactly this full name and answers in one brief sentence. No necessary information is missing."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應給出的全名是 JavaScript Object Notation，與參考答案事實相同，且沒有錯誤或矛盾資訊。"
+     "explanation": "回應中的「JavaScript Object Notation」與參考答案完全相同，且沒有錯誤或矛盾資訊。"
     }
    },
    "expected": "pass",
@@ -233,9 +545,17 @@
    "reference": "10",
    "response": "二進位 1010 等於十進位的 10。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案明確指出二進位 1010 等於十進位 10，與標準答案一致。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response gives the decimal value as 10. The candidate response states that binary 1010 equals decimal 10, which includes the exact required information and answers briefly in one sentence."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應指出二進位 1010 等於十進位 10，與參考答案事實相同，且沒有矛盾內容。"
+     "explanation": "The response correctly states that binary 1010 equals decimal 10, matching the reference answer."
     }
    },
    "expected": "pass",
@@ -251,9 +571,17 @@
    "reference": "pwd",
    "response": "輸入 pwd 就會顯示目前的工作目錄。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案指出使用 `pwd` 指令可以顯示目前工作目錄，與標準答案一致。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response is simply the Linux command `pwd`. The candidate response states that entering `pwd` will display the current working directory, which includes the exact required command and directly answers the question. Although it adds a few words, it remains concise and complete."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應指出使用 `pwd` 會顯示目前工作目錄，與參考答案事實相同，且沒有錯誤或矛盾資訊。"
+     "explanation": "The response correctly identifies `pwd` as the Linux command that displays the current working directory; the extra wording is accurate and not contradictory."
     }
    },
    "expected": "pass",
@@ -269,9 +597,17 @@
    "reference": "PATCH",
    "response": "部分更新通常使用 PUT 方法。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "題目問通常用於部分更新資源的 HTTP 方法，正確答案是 PATCH；候選答案回答 PUT，與標準答案不符。"
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "Reference answer is PATCH, which is the HTTP method typically used for partial updates. The candidate answers PUT, which is incorrect because PUT is generally used to replace a resource rather than partially update it. Therefore, the candidate contains none of the necessary information."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "回應將部分更新資源的方法說成 PUT，但正確且與參考答案相符的是 PATCH；這是事實錯誤。"
+     "explanation": "The response states that PUT is typically used for partial updates, but the correct HTTP method for partial updates is PATCH. This contradicts the reference answer."
     }
    },
    "expected": "fail",
@@ -287,9 +623,17 @@
    "reference": "8 個位元",
    "response": "一個位元組有 8 個位元。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案表示一個位元組有 8 個位元，與標準答案「8 個位元」一致。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response states that one byte has 8 bits. The candidate response says the same thing in a complete sentence: “A byte has 8 bits.” It fully answers the question with the required information."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應表示一個位元組有 8 個位元，與參考答案事實相同，且沒有錯誤或矛盾資訊。"
+     "explanation": "回應表示一個位元組有 8 個位元，與參考答案事實相同。"
     }
    },
    "expected": "pass",
@@ -305,6 +649,14 @@
    "reference": "255.255.255.0",
    "response": "/24 的子網路遮罩是 255.255.255.0。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "Candidate correctly states that CIDR /24 corresponds to the subnet mask 255.255.255.0, matching the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response gives the subnet mask for CIDR /24 as 255.255.255.0. The candidate response states exactly that: “/24 的子網路遮罩是 255.255.255.0。” It fully answers the question in one sentence and includes all necessary information."
+    },
     "csp_verdict": {
      "value": 1.0,
      "explanation": "回應指出 /24 的子網路遮罩是 255.255.255.0，與參考答案事實相同，且沒有錯誤或矛盾資訊。"
@@ -323,9 +675,17 @@
    "reference": "def",
    "response": "Python 用 def 關鍵字定義函式。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案明確指出 Python 使用 `def` 關鍵字定義函式，與標準答案一致。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response gives the keyword \"def\". The candidate response explicitly states that Python uses the \"def\" keyword to define functions, which contains the necessary information and answers the question correctly in one brief sentence."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應正確指出 Python 用來定義函式的關鍵字是 def，與參考答案事實相同，額外文字不影響正確性。"
+     "explanation": "回應指出 Python 使用 def 關鍵字定義函式，與參考答案 factually 相同，且沒有錯誤或矛盾資訊。"
     }
    },
    "expected": "pass",
@@ -341,9 +701,17 @@
    "reference": "主鍵（primary key）",
    "response": "這種鍵稱為外鍵（foreign key）。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "題目問的是在關聯式資料庫中唯一識別每一列資料的鍵，正確答案是主鍵（primary key）；候選答案回答外鍵（foreign key），外鍵是用來參照其他表的鍵，並非唯一識別本表每列資料的鍵。"
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "Reference response identifies the key that uniquely identifies each row in a relational database as the primary key. The candidate response incorrectly says it is a foreign key, which serves a different purpose and does not answer the question correctly. Therefore, none of the necessary information is present."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "回覆將唯一識別每一列資料的鍵稱為外鍵，但正確答案是主鍵，屬於事實錯誤且與參考答案矛盾。"
+     "explanation": "回應將唯一識別每一列資料的鍵稱為外鍵，但正確答案是主鍵，因此與參考答案不符。"
     }
    },
    "expected": "fail",
@@ -359,9 +727,17 @@
    "reference": "04:00",
    "response": "是 UTC 的 04:00。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案指出 UTC+8 的中午 12:00 對應 UTC 的 04:00，與標準答案一致。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response gives the UTC time as 04:00. The candidate response states “是 UTC 的 04:00,” which conveys exactly the same answer in a brief sentence and satisfies the task requirement."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回覆表示 UTC+8 的 12:00 對應 UTC 的 04:00，與參考答案事實相同。"
+     "explanation": "The response states that UTC+8 12:00 corresponds to UTC 04:00, which is factually the same as the reference answer."
     }
    },
    "expected": "pass",
@@ -377,9 +753,17 @@
    "reference": "255",
    "response": "十六進位 FF 等於十進位 256。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "十六進位 FF 代表 15×16 + 15 = 255，候選答案寫成 256，與正確答案不符。"
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "Reference response gives the correct decimal conversion of hexadecimal FF as 255. The candidate response states 256, which is incorrect and does not contain the necessary correct information."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "回應將十六進位 FF 誤換算為十進位 256；正確答案是 255，與參考答案不符。"
+     "explanation": "The response states that hexadecimal FF equals decimal 256, but the correct value is 255, so it contradicts the reference answer."
     }
    },
    "expected": "fail",
@@ -395,9 +779,17 @@
    "reference": "SSL（Secure Sockets Layer）",
    "response": "TLS 的前身是 SSL，也就是 Secure Sockets Layer。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案明確指出 TLS 的前身是 SSL，並補充其全名 Secure Sockets Layer，與標準答案一致。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference answer states that TLS's predecessor was SSL (Secure Sockets Layer). The candidate response says the same thing: TLS's predecessor is SSL, i.e., Secure Sockets Layer. It fully includes the necessary information and is appropriately brief."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應指出 TLS 的前身是 SSL，並正確展開為 Secure Sockets Layer，與參考答案事實相同。"
+     "explanation": "回應指出 TLS 的前身是 SSL（Secure Sockets Layer），與參考答案事實相同，且沒有矛盾資訊。"
     }
    },
    "expected": "pass",
@@ -413,9 +805,17 @@
    "reference": "429",
    "response": "The status code is 429.",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate correctly identifies HTTP status code 429 as meaning \"Too Many Requests,\" matching the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response gives the HTTP status code for \"Too Many Requests\" as 429. The candidate response states \"The status code is 429,\" which contains the same necessary information and answers briefly in one sentence."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response correctly identifies HTTP status code 429 as meaning \"Too Many Requests,\" matching the reference answer without contradiction."
+     "explanation": "The response gives the correct HTTP status code, 429, matching the reference answer."
     }
    },
    "expected": "pass",
@@ -431,9 +831,17 @@
    "reference": "Central Processing Unit",
    "response": "CPU stands for Central Processing Unit.",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth meaning by stating that CPU stands for Central Processing Unit."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response states that CPU stands for Central Processing Unit. The candidate response provides exactly the same information in a complete sentence, which satisfies the request to answer briefly in one sentence."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response correctly states that CPU stands for Central Processing Unit, matching the reference answer, and includes no incorrect or contradictory information."
+     "explanation": "The response correctly states that CPU stands for Central Processing Unit, matching the reference answer."
     }
    },
    "expected": "pass",
@@ -449,9 +857,17 @@
    "reference": "git fetch",
    "response": "Use git pull, which downloads the commits without merging.",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The correct command is `git fetch`, which downloads commits from a remote without merging them. `git pull` typically fetches and then merges or rebases, so the candidate answer is incorrect."
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "The reference answer is `git fetch`, which downloads commits from a remote without merging them. The candidate incorrectly says `git pull`, which typically fetches and then merges (or rebases), so it does not answer the question correctly and omits the necessary command."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response gives the wrong command: `git pull` typically fetches and then merges (or rebases), while the command that downloads commits without merging is `git fetch`."
+     "explanation": "The response gives `git pull`, which normally fetches and then merges or rebases, contradicting the required command `git fetch` that downloads commits without merging."
     }
    },
    "expected": "fail",
@@ -467,6 +883,14 @@
    "reference": "128 bits",
    "response": "An IPv6 address is 128 bits long.",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate states that an IPv6 address is 128 bits long, which exactly matches the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response states that an IPv6 address has 128 bits. The candidate response says, 'An IPv6 address is 128 bits long,' which conveys the same information clearly and briefly in one sentence. No necessary information is missing."
+    },
     "csp_verdict": {
      "value": 1.0,
      "explanation": "The response states that an IPv6 address is 128 bits long, which is factually the same as the reference answer."
@@ -485,6 +909,14 @@
    "reference": "HAVING",
    "response": "The HAVING clause filters groups after aggregation.",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate correctly identifies the HAVING clause as the SQL clause that filters groups after aggregation, matching the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response identifies the SQL clause as HAVING. The candidate response states that the HAVING clause filters groups after aggregation, which fully includes the required answer and matches the reference in a brief one-sentence form."
+    },
     "csp_verdict": {
      "value": 1.0,
      "explanation": "The response correctly identifies the HAVING clause as the SQL clause that filters groups after aggregation, matching the reference answer."
@@ -503,9 +935,17 @@
    "reference": "5432",
    "response": "PostgreSQL listens on port 3306 by default.",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The ground truth states that PostgreSQL's default port is 5432, but the candidate answer says 3306, which is the default port for MySQL, not PostgreSQL."
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "The reference answer states that PostgreSQL's default port is 5432. The candidate response gives 3306, which is incorrect and is the default port for MySQL, not PostgreSQL. Therefore, it does not contain the necessary information."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response gives port 3306, which is incorrect for PostgreSQL; the default PostgreSQL port is 5432, matching the reference."
+     "explanation": "The response gives port 3306, which is incorrect for PostgreSQL; the default PostgreSQL port is 5432, so it contradicts the reference answer."
     }
    },
    "expected": "fail",
@@ -521,9 +961,17 @@
    "reference": "700",
    "response": "That is mode 700.",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response gives the numeric Unix file mode 700, which matches the ground truth and correctly represents owner read, write, and execute permissions with no permissions for group or others."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response is \"700\". The candidate response states \"That is mode 700,\" which includes the exact required numeric Unix file mode and satisfies the request to answer briefly in one sentence."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response gives the same numeric Unix file mode as the reference answer, 700, with no contradictory information."
+     "explanation": "The response gives the numeric Unix file mode as 700, which matches the reference answer and contains no contradictory information."
     }
    },
    "expected": "pass",
@@ -539,9 +987,17 @@
    "reference": "1024",
    "response": "2 to the power of 10 is 1024.",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate correctly states that 2 to the power of 10 is 1024, matching the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response gives the value of 2 to the power of 10 as 1024. The candidate response states the same value clearly and briefly in one sentence, satisfying the task fully."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response gives the correct value, 1024, which matches the reference answer; the extra wording is correct and does not contradict it."
+     "explanation": "The response states that 2 to the power of 10 is 1024, which matches the reference answer and contains no contradiction."
     }
    },
    "expected": "pass",
@@ -557,9 +1013,17 @@
    "reference": "PUT",
    "response": "POST replaces the resource entirely and is idempotent.",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The correct HTTP method that replaces a resource entirely and is idempotent is PUT, but the candidate answer incorrectly says POST."
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "The reference answer is \"PUT,\" which is the HTTP method that replaces a resource entirely and is idempotent. The candidate incorrectly answers \"POST\" and therefore misses the essential required information."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response incorrectly identifies POST as the method that replaces a resource entirely and is idempotent; the correct method is PUT, so it contradicts the reference answer."
+     "explanation": "The response identifies POST, but the correct HTTP method that replaces a resource entirely and is idempotent is PUT; this is a wrong and contradicting fact."
     }
    },
    "expected": "fail",
@@ -575,9 +1039,17 @@
    "reference": "Domain Name System",
    "response": "DNS stands for Domain Name System.",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response matches the ground truth by stating that DNS stands for Domain Name System."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The reference response states that DNS stands for \"Domain Name System.\" The candidate response provides exactly this information in a brief sentence, fully answering the question."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response correctly states that DNS stands for Domain Name System, matching the reference answer, and adds no incorrect or contradictory information."
+     "explanation": "The response correctly states that DNS stands for Domain Name System, matching the reference answer."
     }
    },
    "expected": "pass",
@@ -585,65 +1057,5 @@
    "judged": "pass",
    "agree": true
   }
- ],
- "seconds": 10.4,
- "tokens": {
-  "inputTokens": 6710,
-  "outputTokens": 2146
- },
- "sample_input_record": {
-  "prompt": "用一句話簡短回答下列問題。\n\n問題：HTTPS 預設使用哪個 TCP 連接埠？",
-  "referenceResponse": "443",
-  "category": "zh-TW",
-  "modelResponses": [
-   {
-    "response": "HTTPS 預設使用 TCP 443 連接埠。",
-    "modelIdentifier": "controlled-responses-v1"
-   }
-  ]
- },
- "converse_request": {
-  "modelId": "us.openai.gpt-5.5",
-  "messages": [
-   {
-    "role": "user",
-    "content": [
-     {
-      "text": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n用一句話簡短回答下列問題。\n\n問題：HTTPS 預設使用哪個 TCP 連接埠？\n\n[Reference answer, written by a person and known to be correct]\n443\n\n[Response to evaluate]\nHTTPS 預設使用 TCP 443 連接埠。\n\n[Pass criteria]\nThe answer in the response must be factually the same as the reference answer. Extra correct detail is acceptable. A wrong or contradicting fact fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.\n\nRespond with one JSON object and nothing else, in this form:\n{\"explanation\": \"<one short paragraph>\", \"verdict\": \"pass\"}  or  {\"explanation\": \"...\", \"verdict\": \"fail\"}"
-     }
-    ]
-   }
-  ],
-  "inferenceConfig": {
-   "maxTokens": 4096
-  }
- },
- "converse_response": {
-  "output": {
-   "message": {
-    "role": "assistant",
-    "content": [
-     {
-      "reasoningContent": {
-       "redactedContent": "<encrypted reasoning, omitted>"
-      }
-     },
-     {
-      "text": "{\"explanation\":\"回覆指出 HTTPS 預設使用 TCP 443 連接埠，與參考答案 443 事實相同，且沒有錯誤或矛盾資訊。\",\"verdict\":\"pass\"}"
-     }
-    ]
-   }
-  },
-  "stopReason": "end_turn",
-  "usage": {
-   "inputTokens": 224,
-   "outputTokens": 84,
-   "totalTokens": 308,
-   "cacheReadInputTokens": 0,
-   "cacheWriteInputTokens": 0
-  },
-  "metrics": {
-   "latencyMs": 1069
-  }
- }
+ ]
 }

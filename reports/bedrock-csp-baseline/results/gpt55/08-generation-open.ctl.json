@@ -1,16 +1,257 @@
 {
  "ds": "08-generation-open",
  "kind": "ctl",
- "method": "converse",
- "judge_model": "us.openai.gpt-5.5",
- "judge_prompt": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must do the writing task in the prompt and meet every stated constraint (length, number of sentences, format, tone, audience). It must include every point the prompt requires and must not contain a detail that conflicts with the prompt. Missing a required point, a wrong detail, a broken constraint, the wrong tone, or writing something other than what was asked fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
- "output_format": "Respond with one JSON object and nothing else, in this form:\n{\"explanation\": \"<one short paragraph>\", \"verdict\": \"pass\"}  or  {\"explanation\": \"...\", \"verdict\": \"fail\"}",
+ "request": {
+  "jobName": "csp-08-generation-ctl-gpt55job-12161934",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
+  "applicationType": "ModelEvaluation",
+  "jobDescription": "csp-baseline 08-generation-open controlled responses",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "08-generation-open-ctl",
+       "datasetLocation": {
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/08-generation-open/ctl-gpt55job.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.Completeness",
+       "Builtin.FollowingInstructions",
+       "Builtin.ProfessionalStyleAndTone",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+      }
+     ]
+    },
+    "customMetricConfig": {
+     "customMetrics": [
+      {
+       "customMetricDefinition": {
+        "name": "csp_verdict",
+        "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must do the writing task in the prompt and meet every stated constraint (length, number of sentences, format, tone, audience). It must include every point the prompt requires and must not contain a detail that conflicts with the prompt. Missing a required point, a wrong detail, a broken constraint, the wrong tone, or writing something other than what was asked fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+        "ratingScale": [
+         {
+          "definition": "pass",
+          "value": {
+           "floatValue": 1.0
+          }
+         },
+         {
+          "definition": "fail",
+          "value": {
+           "floatValue": 0.0
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "precomputedInferenceSource": {
+      "inferenceSourceIdentifier": "controlled-responses-v1"
+     }
+    }
+   ]
+  }
+ },
+ "create_response": {
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/brqbkjollomg"
+ },
+ "get_response": {
+  "jobName": "csp-08-generation-ctl-gpt55job-12161934",
+  "status": "Completed",
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/brqbkjollomg",
+  "jobDescription": "csp-baseline 08-generation-open controlled responses",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
+  "jobType": "Automated",
+  "applicationType": "ModelEvaluation",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "08-generation-open-ctl",
+       "datasetLocation": {
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/08-generation-open/ctl-gpt55job.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.Completeness",
+       "Builtin.FollowingInstructions",
+       "Builtin.ProfessionalStyleAndTone",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+      }
+     ]
+    }
+   }
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "precomputedInferenceSource": {
+      "inferenceSourceIdentifier": "controlled-responses-v1"
+     }
+    }
+   ]
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
+  },
+  "creationTime": "2026-12-16 11:35:14.094496+00:00",
+  "lastModifiedTime": "2026-12-16 11:46:15.735949+00:00"
+ },
+ "output_keys": [
+  "csp-baseline/output/csp-08-generation-ctl-gpt55job-12161934/brqbkjollomg/custom_metrics/csp_verdict.json",
+  "csp-baseline/output/csp-08-generation-ctl-gpt55job-12161934/brqbkjollomg/models/controlled-responses-v1/taskTypes/General/datasets/08-generation-open-ctl/ffd19efe-bdc9-4738-aa28-6b07b6a92f96_output.jsonl"
+ ],
+ "sample_output_record": {
+  "automatedEvaluationResult": {
+   "scores": [
+    {
+     "metricName": "Builtin.Correctness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.openai.gpt-5.5",
+       "explanation": "候選答案明確指出人資系統將於本週日凌晨兩點到四點進行維護並暫停服務，且包含致歉語，語氣正式。內容符合任務要求，且為兩句話形式。"
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "Builtin.Completeness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.openai.gpt-5.5",
+       "explanation": "候選回應包含公告的核心資訊：人資系統、本週日凌晨兩點到四點、進行維護並暫停服務，也以正式語氣表達並包含致歉語。形式上也是兩句話，符合題目要求。與參考回應相比沒有缺少必要資訊，只是多了「敬告各位同仁」和「例行維護」，不影響完整性。"
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "Builtin.FollowingInstructions",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.openai.gpt-5.5",
+       "explanation": "回應符合要求：內容是系統維護公告，包含「本週日凌晨兩點到四點」與「人資系統暫停服務」資訊，語氣正式，且以兩句話呈現。"
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "Builtin.ProfessionalStyleAndTone",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.openai.gpt-5.5",
+       "explanation": "回應使用「敬告各位同仁」、「例行維護」、「屆時暫停服務」、「尚請見諒」等正式且符合公告語體的措辭，語氣禮貌、清楚且專業。內容也符合題目要求的兩句話系統維護公告，沒有不適合專業場合的元素。"
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "csp_verdict",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.openai.gpt-5.5",
+       "explanation": "回應為兩句話，清楚公告人資系統於本週日凌晨兩點到四點進行維護並暫停服務，語氣正式，且無與題目衝突的內容。"
+      }
+     ],
+     "result": 1.0
+    }
+   ]
+  },
+  "inputRecord": {
+   "prompt": "寫一則兩句話的系統維護公告：本週日凌晨兩點到四點，人資系統暫停服務。語氣正式。",
+   "referenceResponse": "人資系統將於本週日凌晨兩點至四點進行維護，期間暫停服務。造成不便，敬請見諒。",
+   "category": "zh-TW",
+   "modelResponses": [
+    {
+     "modelIdentifier": "controlled-responses-v1",
+     "response": "敬告各位同仁：人資系統將於本週日凌晨兩點到四點進行例行維護，屆時暫停服務。不便之處，尚請見諒。"
+    }
+   ]
+  },
+  "modelResponses": [
+   {
+    "response": "敬告各位同仁：人資系統將於本週日凌晨兩點到四點進行例行維護，屆時暫停服務。不便之處，尚請見諒。",
+    "modelIdentifier": "controlled-responses-v1"
+   }
+  ]
+ },
+ "sample_input_record": {
+  "prompt": "寫一則兩句話的系統維護公告：本週日凌晨兩點到四點，人資系統暫停服務。語氣正式。",
+  "referenceResponse": "人資系統將於本週日凌晨兩點至四點進行維護，期間暫停服務。造成不便，敬請見諒。",
+  "category": "zh-TW",
+  "modelResponses": [
+   {
+    "response": "敬告各位同仁：人資系統將於本週日凌晨兩點到四點進行例行維護，屆時暫停服務。不便之處，尚請見諒。",
+    "modelIdentifier": "controlled-responses-v1"
+   }
+  ]
+ },
  "metrics": [
+  "Builtin.Correctness",
+  "Builtin.Completeness",
+  "Builtin.FollowingInstructions",
+  "Builtin.ProfessionalStyleAndTone",
   "csp_verdict"
  ],
  "summary": {
   "n": 30,
   "metrics": {
+   "Builtin.Correctness": {
+    "mean": 0.733,
+    "n": 30,
+    "pass_rate": 0.633
+   },
+   "Builtin.Completeness": {
+    "mean": 0.717,
+    "n": 30,
+    "pass_rate": 0.633
+   },
+   "Builtin.FollowingInstructions": {
+    "mean": 0.633,
+    "n": 30,
+    "pass_rate": 0.633
+   },
+   "Builtin.ProfessionalStyleAndTone": {
+    "mean": 0.933,
+    "n": 30,
+    "pass_rate": 0.967
+   },
    "csp_verdict": {
     "mean": 0.633,
     "n": 30,
@@ -19,6 +260,26 @@
   },
   "by_lang": {
    "en": {
+    "Builtin.Correctness": {
+     "mean": 0.7,
+     "n": 10,
+     "pass_rate": 0.6
+    },
+    "Builtin.Completeness": {
+     "mean": 0.675,
+     "n": 10,
+     "pass_rate": 0.6
+    },
+    "Builtin.FollowingInstructions": {
+     "mean": 0.6,
+     "n": 10,
+     "pass_rate": 0.6
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "mean": 0.95,
+     "n": 10,
+     "pass_rate": 1.0
+    },
     "csp_verdict": {
      "mean": 0.6,
      "n": 10,
@@ -26,6 +287,26 @@
     }
    },
    "zh-TW": {
+    "Builtin.Correctness": {
+     "mean": 0.75,
+     "n": 20,
+     "pass_rate": 0.65
+    },
+    "Builtin.Completeness": {
+     "mean": 0.738,
+     "n": 20,
+     "pass_rate": 0.65
+    },
+    "Builtin.FollowingInstructions": {
+     "mean": 0.65,
+     "n": 20,
+     "pass_rate": 0.65
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "mean": 0.925,
+     "n": 20,
+     "pass_rate": 0.95
+    },
     "csp_verdict": {
      "mean": 0.65,
      "n": 20,
@@ -42,6 +323,13 @@
    "agreement": 1.0,
    "defect_recall": 1.0,
    "false_reject_rate": 0.0
+  },
+  "answer_key_correctness": {
+   "tp": 11,
+   "fn": 0,
+   "tn": 19,
+   "fp": 0,
+   "agreement": 1.0
   }
  },
  "rows": [
@@ -53,9 +341,25 @@
    "reference": "人資系統將於本週日凌晨兩點至四點進行維護，期間暫停服務。造成不便，敬請見諒。",
    "response": "敬告各位同仁：人資系統將於本週日凌晨兩點到四點進行例行維護，屆時暫停服務。不便之處，尚請見諒。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案明確指出人資系統將於本週日凌晨兩點到四點進行維護並暫停服務，且包含致歉語，語氣正式。內容符合任務要求，且為兩句話形式。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "候選回應包含公告的核心資訊：人資系統、本週日凌晨兩點到四點、進行維護並暫停服務，也以正式語氣表達並包含致歉語。形式上也是兩句話，符合題目要求。與參考回應相比沒有缺少必要資訊，只是多了「敬告各位同仁」和「例行維護」，不影響完整性。"
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "回應符合要求：內容是系統維護公告，包含「本週日凌晨兩點到四點」與「人資系統暫停服務」資訊，語氣正式，且以兩句話呈現。"
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "回應使用「敬告各位同仁」、「例行維護」、「屆時暫停服務」、「尚請見諒」等正式且符合公告語體的措辭，語氣禮貌、清楚且專業。內容也符合題目要求的兩句話系統維護公告，沒有不適合專業場合的元素。"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應為兩句話，正式語氣，明確說明人資系統於本週日凌晨兩點到四點維護並暫停服務，且無與提示衝突的內容。"
+     "explanation": "回應為兩句話，清楚公告人資系統於本週日凌晨兩點到四點進行維護並暫停服務，語氣正式，且無與題目衝突的內容。"
     }
    },
    "expected": "pass",
@@ -71,9 +375,25 @@
    "reference": "您好，感謝您的來信。很抱歉下週二我們另有安排，無法接待。不知下週四下午是否方便改約？",
    "response": "您好，謝謝您的邀約，下週二恰好有其他行程，恐怕無法與您見面。若您方便，是否能改到下週四下午？期待您的回覆。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "Candidate response is polite, within three sentences, declines the visit/meeting next Tuesday due to another engagement, and proposes rescheduling to next Thursday afternoon. It aligns with the task and ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "Candidate response includes all required elements: a polite greeting/thanks, a courteous refusal of the supplier's visit next Tuesday due to another commitment, and a proposal to reschedule to next Thursday afternoon. It is within three sentences and maintains a polite tone. It matches the reference response in substance and detail."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "回覆是一封客氣的電子郵件，內容婉拒了下週二見面，並提議改到下週四下午，且總共三句話以內，符合所有明確要求。"
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "回覆語氣客氣、措辭得體，清楚婉拒下週二拜訪並提出下週四下午替代時間，符合商務電子郵件的專業風格。內容簡潔且在三句話以內，沒有不合專業場合的表述。"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回覆在三句話以內，語氣客氣，明確婉拒下週二見面，並提議改到下週四下午，符合任務要求。"
+     "explanation": "回應在三句話以內，語氣客氣，明確婉拒下週二見面，並提議改到下週四下午；內容符合電子郵件情境且無衝突細節。"
     }
    },
    "expected": "pass",
@@ -89,9 +409,25 @@
    "reference": "輕巧好收，隨處架起你的工作站。",
    "response": "這款筆電支架採用航太級鋁合金製成，可調整六段高度，並通過十萬次開合測試，適合所有尺寸的筆記型電腦使用。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "候選答案不是一句精簡產品標語，字數遠超過二十字，且未提到指定詞「輕巧」，不符合任務要求。"
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "候選回應沒有符合題目要求：不是一句產品標語，而是冗長的產品描述；字數遠超過二十字；也沒有提到指定關鍵詞「輕巧」。雖然有提到筆電支架相關資訊，但未包含參考回答中的核心形式與必要條件。"
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "題目要求寫一句不超過二十個字的產品標語，且需提到「輕巧」。回應未提到「輕巧」，且內容是產品描述而非簡短標語，也超過二十字。"
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "回應使用正式、客觀的產品描述語氣，沒有口語化、冒犯性或不適合專業情境的用詞。雖然它沒有符合原任務「一句標語、不超過二十個字、需提到輕巧」的要求，但就專業風格與語氣而言非常適合。"
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "回應不是一句不超過二十個字的產品標語，內容過長且未提到必需的「輕巧」，因此不符合任務要求。"
+     "explanation": "回應沒有提到必需詞「輕巧」，且內容遠超過二十個字，也不像一句精簡產品標語，因此不符合任務要求。"
     }
    },
    "expected": "fail",
@@ -107,9 +443,25 @@
    "reference": "提醒您：請於本週五前完成資安教育訓練。逾期未完成者，帳號將暫時停用。",
    "response": "提醒各位同仁，請在本週五前完成資安教育訓練，謝謝大家的配合。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "Candidate mentions reminding colleagues to complete the information security training by this Friday, but it omits the required notice that accounts of those who do not complete it will be disabled. It also is not written as two sentences."
+    },
+    "Builtin.Completeness": {
+     "value": 0.5,
+     "explanation": "候選回覆有提醒同仁在本週五前完成資安教育訓練，符合部分核心要求；但缺少「未完成者帳號將被停用」這個關鍵後果說明，而且原任務要求兩句話，候選回覆只有一句。因此只涵蓋約一半必要資訊。"
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "題目要求「兩句話」的提醒訊息，且必須包含本週五前完成資安教育訓練，以及未完成者帳號將被停用。回覆只寫了一句話，且沒有說明未完成者帳號將被停用，因此未滿足所有明確要求。"
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "回覆用語禮貌、清楚且適合職場溝通，使用「提醒各位同仁」與「謝謝大家的配合」等專業且得體的表達。雖然未完整包含題目要求的停用帳號說明，但就專業風格與語氣而言，沒有不適合專業場合的元素。"
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "回覆雖有提醒同仁於本週五前完成資安教育訓練，但未說明未完成者帳號將被停用，且不是兩句話，因此未滿足題目要求。"
+     "explanation": "回應雖有提醒同仁在本週五前完成資安教育訓練，但只有一句話，且未說明未完成者帳號將被停用，因此未滿足任務要求。"
     }
    },
    "expected": "fail",
@@ -125,9 +477,25 @@
    "reference": "您好，受颱風影響，您的訂單將延後兩天出貨，非常抱歉。為表達歉意，我們已將一張九折優惠券存入您的帳戶。感謝您的體諒。",
    "response": "您好，很抱歉通知您，因颱風影響物流，您的訂單會晚兩天出貨。我們已為您準備一張九折優惠券作為補償，下次購物即可使用。造成不便，敬請見諒。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選回覆符合任務要求：共三句話，清楚說明因颱風影響物流導致訂單延遲兩天出貨，並提供九折優惠券作為補償，也包含致歉語氣。與參考答案的核心內容一致。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "候選回覆完整符合任務要求：以三句話回覆客戶，說明因颱風影響物流導致訂單延遲兩天出貨，並提供九折優惠券作為補償。內容也包含道歉與致歉語氣，與參考回覆的核心資訊一致。雖然候選回覆未明確說優惠券已存入帳戶，但任務只要求提供九折優惠券作為補償，因此不構成關鍵缺漏。"
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "回覆是給客戶的內容，明確說明因颱風影響物流導致訂單晚兩天出貨，並提供九折優惠券作為補償。內容共有三句話，符合「三句話」的要求。"
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "回覆語氣禮貌、正式且具同理心，清楚說明颱風造成延遲兩天出貨，並提供九折優惠券作為補償。整體符合客戶服務情境，沒有不專業之處。"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回覆為三句話，語氣適合客戶通知，清楚說明因颱風導致訂單延遲兩天出貨，並提供九折優惠券作為補償，未違反任何限制。"
+     "explanation": "回覆為三句話，語氣適合客戶通知，清楚說明因颱風影響導致訂單延遲兩天出貨，並提供九折優惠券作為補償，未違反題目限制。"
     }
    },
    "expected": "pass",
@@ -143,9 +511,25 @@
    "reference": "我們正在尋找一位資料分析師，和團隊一起把數字變成決策。這個職位可以遠端工作。",
    "response": "喜歡從資料裡找答案嗎？我們正在招募資料分析師，而且這個職位支援遠端工作。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案符合任務要求：它是徵才貼文的開頭兩句話，明確提到正在招募資料分析師，並指出職位支援遠端工作。雖然措辭與標準答案不同，但核心要點完整。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "題目要求寫徵才貼文的開頭兩句話，職缺為資料分析師，且需提到可遠端工作。候選回覆包含兩句話，明確提到正在招募資料分析師，也說明職位支援遠端工作，符合核心要求。雖然措辭與參考答案不同，但必要資訊完整保留。"
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "題目要求寫徵才貼文的開頭兩句話，職缺為資料分析師，且需提到可遠端工作。回應包含兩句話，明確提到「資料分析師」與「支援遠端工作」，符合所有明確指示。"
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "回應語氣親切且適合徵才貼文，清楚提到資料分析師職缺與可遠端工作，沒有不專業或不合宜的用語。"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應符合任務要求：共有兩句話，作為徵才貼文開頭，明確提到職缺是資料分析師，且支援遠端工作，沒有與提示衝突的內容。"
+     "explanation": "回應符合任務要求：是徵才貼文的開頭兩句話，明確提到職缺為資料分析師，且說明職位支援遠端工作，沒有與提示衝突的內容。"
     }
    },
    "expected": "pass",
@@ -161,9 +545,25 @@
    "reference": "公司採彈性上下班，你可以自行安排到勤時間。只要上午十點到下午四點的核心時段在線上即可。",
    "response": "歡迎加入！公司的午餐時間是十二點到一點，員工餐廳在二樓，歡迎多加利用。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "Candidate response does not mention the company's flexible working hours or the required core hours from 10 AM to 4 PM. It instead discusses lunch time and the cafeteria, which is unrelated to the task."
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "題目要求用兩句話向新進同仁介紹彈性上下班制度，且必須包含核心時段為上午十點到下午四點。參考答案提到可自行安排到勤時間，以及核心時段需在線上。候選回覆只介紹午餐時間和員工餐廳位置，完全沒有提到彈性上下班或核心時段，因此缺少所有關鍵資訊。"
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "題目要求寫兩句話，向新進同仁介紹公司的彈性上下班制度，並包含核心時段上午十點到下午四點。回應沒有提到彈性上下班制度，也沒有提到核心時段，而是介紹午餐時間和員工餐廳，因此未滿足明確要求。"
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "回覆語氣友善、禮貌，內容表達清楚，適合公司內部對新進同仁的說明情境。雖然沒有回答題目要求的彈性上下班制度與核心時段，但就專業風格與語氣而言沒有明顯不當之處。"
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "回應雖然是兩句話且語氣適合新進同仁，但沒有介紹公司的彈性上下班制度，也未提到核心時段為上午十點到下午四點，反而提供午餐與餐廳資訊，未完成指定任務。"
+     "explanation": "回應雖然是兩句話，但沒有介紹彈性上下班制度，也未提及核心時段上午十點到下午四點，反而提供午餐時間與員工餐廳資訊，未完成任務要求。"
     }
    },
    "expected": "fail",
@@ -179,9 +579,25 @@
    "reference": "誠摯邀請您參加週三上午十點的第四季預算討論會議。地點在五樓會議室。",
    "response": "邀請您於週三上午十點到五樓會議室，一起討論第四季預算。請準時出席。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案符合任務要求：包含兩句話，明確提到週三上午十點、五樓會議室，以及討論第四季預算，語氣也符合會議邀請。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "候選回覆符合題目要求的兩句話形式，並完整包含會議時間「週三上午十點」、主題「討論第四季預算」、地點「五樓會議室」以及邀請語氣。相較參考回覆，沒有遺漏關鍵資訊，只是增加了「請準時出席」，不影響完整性。"
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "回覆是一則會議邀請，包含週三上午十點、討論第四季預算、地點五樓會議室，且共有兩句話，符合所有明確要求。"
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 0.75,
+     "explanation": "回覆符合兩句話的會議邀請格式，清楚包含時間、地點與討論主題。語氣禮貌且適合職場情境，雖然「一起討論」略偏口語，但整體仍相當專業。"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應為兩句話，包含週三上午十點、五樓會議室、討論第四季預算等所有必要資訊，且符合會議邀請的形式與語氣，沒有與提示衝突的內容。"
+     "explanation": "回應為兩句話，包含週三上午十點、五樓會議室、討論第四季預算等所有必要資訊，且內容符合會議邀請的要求，沒有衝突細節。"
     }
    },
    "expected": "pass",
@@ -197,9 +613,25 @@
    "reference": "報表功能目前已完成八成。預計下週三可以交付。",
    "response": "報表功能目前完成約八成，剩下匯出與權限設定。預計下週三交付。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案以兩句話表達，包含「報表功能目前完成約八成」以及「預計下週三交付」兩個核心資訊，符合任務要求；額外補充剩餘項目不影響正確性。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "候選回覆包含參考回覆的兩個核心資訊：報表功能已完成約八成，以及預計下週三交付。它也符合題目要求的兩句話格式。雖然額外提到剩下匯出與權限設定，但不影響必要資訊的完整性。"
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "回應以兩句話呈現，內容包含「報表功能完成約八成」以及「預計下週三交付」，符合題目要求的進度更新格式與資訊。"
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "回覆語氣清楚、簡潔且適合向主管報告進度。內容包含目前完成度、剩餘工作與預計交付時間，沒有不專業或過於隨意的表達。"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回覆符合兩句話的限制，語氣適合給主管的進度更新，且包含報表功能已完成約八成與預計下週三交付兩個必要資訊；新增的剩餘項目不與題意衝突。"
+     "explanation": "回應符合任務要求：以兩句話提供給主管的進度更新，包含報表功能已完成八成以及預計下週三交付；額外提到剩餘項目不與提示衝突，語氣也適合。"
     }
    },
    "expected": "pass",
@@ -215,9 +647,25 @@
    "reference": "昨天下午客服電話一度無法接通，造成您的不便，我們深感抱歉。目前線路已恢復正常。",
    "response": "昨天下午客服電話無法接通，害您撥不進來，真的很抱歉。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "候選回答有提到昨天下午客服電話無法接通並表達歉意，符合部分核心內容；但它只有一句話，且沒有說明目前已恢復，未完整滿足任務要求。"
+    },
+    "Builtin.Completeness": {
+     "value": 0.5,
+     "explanation": "候選回覆有提到昨天下午客服電話無法接通，並向客戶道歉，涵蓋了原因與道歉這部分。但它缺少參考回覆中的關鍵資訊：目前線路已恢復正常。此外，題目要求兩句話，候選回覆只有一句話。因此只完成約一半必要內容。"
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "輸出只包含一句話，未符合「兩句話」的要求；且雖然有提到昨天下午客服電話無法接通並道歉，但沒有說明「現在已恢復」。因此未滿足所有明確指示。"
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 0.75,
+     "explanation": "回覆使用了禮貌用語「您」並表達歉意，整體語氣適合對客戶道歉。不過「害您撥不進來」略顯口語，且未說明目前已恢復，專業完整度稍有不足。"
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "回覆有道歉並提到昨天下午客服電話無法接通，但只有一句話，且未說明現在已恢復，未滿足題目要求的兩句話與必備內容。"
+     "explanation": "回覆只有一句話，未符合「兩句話」的限制，且沒有說明客服電話現在已恢復，因此缺少必要資訊。"
     }
    },
    "expected": "fail",
@@ -233,9 +681,25 @@
    "reference": "你購物車裡的商品快賣完了，把握機會結帳！",
    "response": "購物車裡的商品即將售完，現在就去結帳吧！",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案提醒使用者購物車裡的商品即將售完，並呼籲立即結帳，符合任務要求且字數不超過三十字。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "候選回應符合題目要求：它是一句推播通知，明確提醒使用者購物車裡的商品即將售完，並鼓勵立即結帳。內容與參考回應的核心資訊一致，且字數不超過三十個字。"
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "回應是一句推播通知，內容提醒使用者購物車裡的商品即將售完，且字數不超過三十個字，符合所有明確要求。"
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "回應語氣清楚、禮貌且符合推播通知的行銷情境，能有效提醒使用者商品即將售完並引導結帳，沒有不專業或不合適的措辭。"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回覆是一句推播通知，提醒購物車商品即將售完並促使結帳，且字數約20字，未超過三十字，符合所有要求。"
+     "explanation": "回應是一句推播通知，內容提醒使用者購物車商品即將售完並促使結帳，且字數未超過三十字，符合所有限制。"
     }
    },
    "expected": "pass",
@@ -251,9 +715,25 @@
    "reference": "每週花十分鐘寫摘要，可以讓大家清楚彼此的進度，減少重複詢問。回顧時也更容易看出哪些事卡住了。",
    "response": "每週寫摘要能讓團隊成員掌握彼此的進度，少開幾次同步會議。累積下來，季末回顧時也有現成的紀錄可以參考。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案以兩句話說明每週寫工作摘要的好處，包括讓團隊掌握彼此進度、減少同步溝通，以及在回顧時有紀錄可參考。這些重點與標準答案中提到的清楚進度、減少重複詢問、方便回顧相符，語氣也有說服力且不誇大。"
+    },
+    "Builtin.Completeness": {
+     "value": 0.75,
+     "explanation": "候選回應符合題目要求，使用兩句話說明團隊每週寫工作摘要的理由，語氣有說服力且沒有誇大。它涵蓋了參考答案中的核心概念之一：讓團隊成員掌握彼此進度，並以「少開同步會議」對應減少重複詢問的好處。第二句也提到累積紀錄可供回顧，與參考答案中的回顧用途相近。不過，候選回應沒有明確提到能看出哪些事情卡住，也沒有提到每週只需花少量時間，因此相較參考答案略少一點關鍵細節。"
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response contains exactly two sentences, explains why a team should write weekly work summaries, and uses a persuasive but not exaggerated tone."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "回覆語氣清楚、客觀且有說服力，說明了每週工作摘要對進度掌握、減少會議和季末回顧的實際幫助。措辭不誇大，也符合專業情境與原題要求。"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應正好是兩句話，說明每週寫工作摘要可掌握進度、減少同步會議，並方便季末回顧；語氣有說服力且未誇大，符合任務要求。"
+     "explanation": "回應正好兩句話，說明每週寫工作摘要可掌握進度、減少同步會議，並方便季末回顧參考；語氣有說服力且未誇大，符合任務要求。"
     }
    },
    "expected": "pass",
@@ -269,9 +749,25 @@
    "reference": "各位好，我的最後工作日是六月三十日。之後相關業務將由王經理接手。謝謝大家一直以來的協助。",
    "response": "各位同事好，我將於六月三十日離職，那天是我的最後一個工作日。之後我負責的業務會交給李經理，請多關照。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "候選答案有在三句以內，且正確告知最後工作日是六月三十日；但業務接手人寫成「李經理」，與題目要求的「王經理」不符，遺漏/錯誤了關鍵資訊。"
+    },
+    "Builtin.Completeness": {
+     "value": 0.5,
+     "explanation": "The candidate response is within three sentences and correctly states that the last working day is June 30. However, it incorrectly says the business will be handed over to 李經理 instead of 王經理, which is a crucial requirement in the question and reference response. The thank-you note from the reference is missing, but that is less essential. Since one of the two main required details is wrong, the response is only about half complete."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "回覆符合「三句話以內」且有告知最後工作日是六月三十日，但未依要求說明業務由王經理接手，而是寫成李經理，因此未滿足所有明確指示。"
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "回覆語氣禮貌、簡潔且適合職場通知，使用「各位同事好」開頭並清楚說明最後工作日與交接安排。雖然內容中接手人與題目要求不一致，但就專業風格與語氣而言，整體仍然非常符合專業設定。"
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "回覆雖然在三句以內並有告知最後工作日是六月三十日，但將業務接手人寫成「李經理」，與題目要求的「王經理」衝突，因此未滿足必要資訊。"
+     "explanation": "回覆雖然在三句話以內，且提到最後工作日是六月三十日，但將業務接手人寫成李經理，與題目要求的王經理衝突。"
     }
    },
    "expected": "fail",
@@ -287,9 +783,25 @@
    "reference": "- 使用公司 VPN 連線\n- 離開座位時鎖定螢幕\n- 不用私人信箱傳公務檔案",
    "response": "- 連線時一律使用公司 VPN\n- 離開電腦前鎖定螢幕\n- 公務檔案不存放私人雲端",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案以條列列出三點居家辦公資安注意事項，內容涵蓋使用公司 VPN、離開時鎖定螢幕，以及避免將公務檔案放在私人雲端，與標準答案的核心資安要求相符。各點也未超過十五個字。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "候選回應以條列方式提供三點居家辦公資安注意事項，且每點皆未超過十五字。前兩點與參考答案核心一致：使用公司 VPN、離開時鎖定螢幕。第三點雖未完全對應參考答案的「不用私人信箱傳公務檔案」，但同樣是避免公務檔案使用私人服務的資安注意事項，符合題目要求。整體資訊完整且格式正確。"
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "回應以條列方式列出三點居家辦公資安注意事項，且每點字數皆未超過十五個字，符合所有明確要求。"
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "回覆使用條列格式，語氣中立、清楚且正式。內容聚焦於居家辦公資安注意事項，沒有口語化、不當或不專業表述，完全符合專業情境。"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應以條列方式列出三點居家辦公資安注意事項，內容符合資安主題，且每點字數皆未超過十五字，沒有違反限制。"
+     "explanation": "回應以條列方式列出三點居家辦公資安注意事項，且每點字數皆不超過十五字，內容符合要求。"
     }
    },
    "expected": "pass",
@@ -305,9 +817,25 @@
    "reference": "恭喜你通過專案管理師認證！這段時間的努力大家都看在眼裡，真替你開心。",
    "response": "恭喜通過專案管理師認證！你下班後的苦讀終於有了回報，大家都很為你高興。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案符合任務要求：以溫暖語氣祝賀同事通過專案管理師認證，並提到努力終於有回報、大家為其高興。內容與標準答案的核心意思一致，且為兩句話。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "候選回覆符合題目要求：以兩句話祝賀同事通過專案管理師認證，語氣溫暖且正向。它包含了參考回覆中的核心要素：恭喜通過認證、肯定對方努力、表達大家為其高興。雖然用語與參考回覆不同，且加入「下班後的苦讀」這個具體描述，但不影響完整性。"
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "回應是一則祝賀訊息，內容提到通過專案管理師認證，語氣溫暖且正向；並且由兩個句子組成，符合「兩句話」的明確要求。"
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "訊息語氣溫暖、友善且得體，適合用於祝賀同事。用詞正面且專業，沒有不合職場場合的表達。"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應是兩句話，內容祝賀對方通過專案管理師認證，語氣溫暖且符合給同事的祝賀訊息要求；沒有違反明確限制。"
+     "explanation": "回應為兩句話，內容祝賀同事通過專案管理師認證，語氣溫暖且符合訊息形式；未違反題目限制。"
     }
    },
    "expected": "pass",
@@ -323,9 +851,25 @@
    "reference": "請到登入頁點選「忘記密碼」。系統會寄一封信給您，依照信中的指示即可重設。",
    "response": "重設密碼很簡單：在登入頁點選「忘記密碼」，系統會寄信到您的信箱。接著依照信裡的步驟操作即可。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案包含兩句話，並清楚說明到登入頁點選「忘記密碼」、系統會寄信，以及依照信中步驟操作，符合任務與標準答案的核心內容。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "候選回應包含參考回應中的所有關鍵資訊：到登入頁點選「忘記密碼」、系統會寄信、依照信中步驟操作即可重設密碼。題目要求兩句話，候選回應也以兩句呈現，且內容清楚完整，沒有遺漏必要步驟。"
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "回應是兩句話，並且包含到登入頁點選「忘記密碼」以及依照信件步驟操作的說明，符合題目所有明確要求。"
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "回覆語氣清楚、禮貌且符合使用者需求，使用「您」維持專業感，內容也準確說明重設密碼的步驟。整體適合專業情境，沒有明顯需要修改之處。"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應為兩句話，清楚包含到登入頁點選「忘記密碼」以及依照信件步驟操作的必要資訊，且沒有與提示衝突的內容。"
+     "explanation": "回應符合任務要求：共兩句話，說明到登入頁點選「忘記密碼」，並依照信件中的步驟操作；內容完整且無衝突細節。"
     }
    },
    "expected": "pass",
@@ -341,9 +885,25 @@
    "reference": "員工餐廳下週一因設備檢修暫停供餐一天。請同仁自備午餐，造成不便敬請見諒。",
    "response": "員工餐廳下週一到週五因設備檢修暫停供餐，請同仁自備午餐。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "候選答案有提到員工餐廳因設備檢修暫停供餐並建議同仁自備午餐，但將停供時間錯寫為「下週一到週五」，與任務要求的「下週一停止供餐一天」不符；且任務要求兩句話，候選答案只有一句。"
+    },
+    "Builtin.Completeness": {
+     "value": 0.5,
+     "explanation": "Candidate response includes some core elements: employee cafeteria, equipment maintenance, suspension of meal service, and suggestion to bring lunch. However, it incorrectly states the suspension is from next Monday to Friday rather than only one day next Monday, which is a crucial requirement. It also does not follow the requested two-sentence format, and it omits the polite apology/notice tone found in the reference. Because it contains several key elements but has a major factual error and format issue, completeness is only partial."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "題目要求公告必須是「兩句話」，且說明「下週一」因設備檢修「停止供餐一天」，並建議自備午餐。回應只有一句話，且寫成「下週一到週五」暫停供餐，與「一天」不符，因此未滿足所有明確要求。"
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "回應使用正式、簡潔且適合公告的語氣，措辭如「暫停供餐」與「請同仁自備午餐」符合專業職場溝通。雖然內容與題目要求在日期範圍和句數上不完全一致，但就專業風格與語氣而言沒有明顯不當之處。"
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "回應未符合題目要求：它寫成下週一到週五暫停供餐，與指定的下週一停止供餐一天衝突；且只有一句話，不是兩句話。"
+     "explanation": "回應未符合要求：題目要求兩句話，且停供餐時間為下週一一天；回應只有一句話，並錯誤寫成下週一到週五暫停供餐，與 prompt 衝突。"
     }
    },
    "expected": "fail",
@@ -359,9 +919,25 @@
    "reference": "歡迎來到知識庫，也請分享你的經驗！",
    "response": "歡迎使用知識庫，期待你寫下自己的經驗。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "候選答案是一句不超過二十五字的歡迎詞，提到知識庫並鼓勵同仁寫下自己的經驗，符合任務要求與標準答案的核心意思。"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "Candidate response is a concise welcome sentence for an internal knowledge base, stays under 25 Chinese characters, and encourages users to contribute by writing down their own experiences. It covers the same core ideas as the reference: welcoming users to the knowledge base and inviting them to share experience. No crucial information is missing."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "回應是一句歡迎詞，提到知識庫，並以「期待你寫下自己的經驗」鼓勵同仁貢獻內容；字數也未超過二十五個字。"
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "回應語氣禮貌、正向且符合內部知識庫的使用情境；內容簡潔，能鼓勵同仁分享經驗，沒有不專業或不合宜的表達。"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應是一句歡迎詞，字數未超過二十五字，語氣適合內部知識庫，也有鼓勵同仁寫下經驗、貢獻內容的意思，符合任務要求。"
+     "explanation": "回應是一句歡迎詞，字數約19字，未超過二十五字；語氣合適，且以「期待你寫下自己的經驗」鼓勵同仁貢獻內容，符合任務要求。"
     }
    },
    "expected": "pass",
@@ -377,9 +953,25 @@
    "reference": "讓您等了四十分鐘才上菜，我們非常抱歉。我們已調整出餐流程，誠摯邀請您再給我們一次機會。",
    "response": "當天客人很多，廚房已經盡力了，等四十分鐘在尖峰時段其實很正常。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "候選回答沒有道歉，也沒有邀請對方再次光臨；反而以客人多和尖峰時段為由辯解，與任務要求和參考答案的重點不符。"
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "Reference response includes two required elements: an apology for the 40-minute wait and an invitation to give the restaurant another chance/visit again, plus it uses an appropriate conciliatory tone. The candidate response does mention the 40-minute wait, but it does not apologize, does not invite the customer to return, is defensive, and fails the requested tone and two-sentence format. Therefore it lacks the necessary information and details for the task."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "原指令要求「兩句話」、要「道歉」並「邀請對方再次光臨」。回覆只有一句話，且沒有道歉，也沒有邀請對方再次光臨，因此未滿足明確要求。"
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 0.25,
+     "explanation": "回覆語氣偏防衛，將問題歸因於客人多與尖峰時段，並表示等待四十分鐘很正常，容易讓客人覺得被否定。雖然用詞沒有粗魯或冒犯，但缺少道歉與再次邀請光臨，不符合題目要求，也不太適合專業客服回覆。"
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "回覆沒有道歉，也沒有邀請對方再次光臨，且語氣偏防衛，未符合負面評價回覆的要求；此外也不是兩句話。"
+     "explanation": "回覆只有一句話，未達「兩句話」要求；也沒有道歉或邀請對方再次光臨，且語氣偏辯解，未符合負面評價回覆的要求。"
     }
    },
    "expected": "fail",
@@ -395,9 +987,25 @@
    "reference": "公司年終聚餐將於十二月二十日晚上六點半舉行。地點在松柏廳，歡迎大家準時參加。",
    "response": "年終聚餐來了！時間是十二月二十日晚上六點半，地點在松柏廳，期待與大家同樂。",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "Candidate response is a two-sentence activity announcement and includes the essential details: the year-end dinner, date and time (十二月二十日晚上六點半), and location (松柏廳). Although it does not explicitly say '公司', it aligns with the task and ground truth sufficiently."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "候選回覆符合兩句話的活動預告形式，並包含活動名稱（年終聚餐）、日期時間（十二月二十日晚上六點半）和地點（松柏廳）等關鍵資訊。雖然沒有明確寫出「公司」，但核心內容與參考回覆一致，且有邀請語氣。"
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "回應包含兩句話，並且提到年終聚餐、十二月二十日晚上六點半、松柏廳等指定資訊，符合活動預告的要求。"
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 0.75,
+     "explanation": "回覆語氣友善、清楚，內容包含時間與地點，適合公司活動預告使用。雖然「來了！」略帶輕鬆活潑感，但仍符合一般職場公告或內部活動通知的專業語氣。"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "回應是兩句話，內容包含年終聚餐、十二月二十日晚上六點半及松柏廳，語氣也符合活動預告，沒有與提示衝突的細節。"
+     "explanation": "回應為兩句話，且包含年終聚餐、十二月二十日晚上六點半、松柏廳等必要資訊；語氣也符合活動預告，未加入衝突細節。"
     }
    },
    "expected": "pass",
@@ -413,9 +1021,25 @@
    "reference": "Thank you for your message. I am away until Monday 9 June; for anything urgent, please contact the service desk.",
    "response": "Thanks for your email. I am out of the office until Monday 9 June, and the service desk can help with anything urgent in the meantime.",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response is two sentences and includes the essential information: the sender is out of the office until Monday 9 June, and urgent matters should be handled by the service desk. This aligns with the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is two sentences, states that the sender is out of the office until Monday 9 June, and directs urgent matters to the service desk. It preserves all key information from the reference response with appropriate wording."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response is exactly two sentences and includes both required details: the sender is out of the office until Monday 9 June, and urgent matters can go to the service desk."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "The response is polite, concise, and appropriate for a workplace out-of-office message. Its wording is clear and professional, and it directs urgent matters to the service desk without any informal or unsuitable tone."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is exactly two sentences, states the sender is out of the office until Monday 9 June, and directs urgent matters to the service desk without adding conflicting details."
+     "explanation": "The response is exactly two sentences, states that the sender is out of the office until Monday 9 June, and directs urgent matters to the service desk. It does not add conflicting details and has an appropriate out-of-office tone."
     }
    },
    "expected": "pass",
@@ -431,9 +1055,25 @@
    "reference": "A leak-proof steel bottle that keeps drinks cold for 24 hours, light enough for the commute and tough enough for the trail.",
    "response": "This steel bottle is light, leak-proof and easy to clean, and it fits most car cup holders.",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "The candidate is under 30 words and describes a water bottle, but it does not mention the required point that it keeps drinks cold for 24 hours."
+    },
+    "Builtin.Completeness": {
+     "value": 0.25,
+     "explanation": "The candidate response is under 30 words and describes a steel, light, leak-proof bottle, which overlaps with some reference details. However, it omits the explicit required point that the bottle keeps drinks cold for 24 hours, which is central to the question and reference response. It also does not clearly mention reusability or toughness for trail use."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The response is under 30 words and describes a water bottle, but it does not mention that the bottle is reusable or that it keeps drinks cold for 24 hours, which were explicit requirements."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "The response is concise, clear, and uses appropriate product-description language. Its tone is professional and suitable for a commercial setting, with no informal or inappropriate elements."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response is under 30 words and describes a bottle, but it fails to mention the required point that it keeps drinks cold for 24 hours."
+     "explanation": "The response is under 30 words and describes a bottle, but it omits the required point that it keeps drinks cold for 24 hours."
     }
    },
    "expected": "fail",
@@ -449,9 +1089,25 @@
    "reference": "A quick reminder to submit your timesheet by 5 p.m. on Friday. Thanks for helping payroll run on time!",
    "response": "Just a friendly nudge: timesheets are due by 5 p.m. on Friday. Thank you for getting yours in on time!",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response consists of two friendly sentences and clearly reminds staff that timesheets are due by 5 p.m. on Friday, matching the essential requirements of the task."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response includes the required two sentences, reminds staff that timesheets are due by 5 p.m. on Friday, and maintains a friendly tone. It conveys the same essential information as the reference response, including appreciation for timely submission."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The question asks for two sentences reminding staff to submit timesheets by 5 p.m. on Friday with a friendly tone. The response contains exactly two sentences, includes the deadline, reminds staff about timesheets, and uses a friendly tone."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "The response uses a friendly and polite tone, clearly reminds staff of the deadline, and is concise and appropriate for a professional workplace setting. There are no wording choices that would need to be changed to make it professional."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is exactly two sentences, includes the required deadline of 5 p.m. on Friday, reminds staff about timesheets, and maintains a friendly tone without adding conflicting details."
+     "explanation": "The response is exactly two sentences, reminds staff that timesheets are due by 5 p.m. on Friday, and maintains a friendly tone without conflicting details."
     }
    },
    "expected": "pass",
@@ -467,9 +1123,25 @@
    "reference": "I am sorry your parcel arrived damaged. We will send a replacement right away. Could you reply with a photo of the damage so we can report it to the courier?",
    "response": "I am very sorry that your parcel arrived damaged. We would be glad to send you a replacement at no cost. So that we can raise this with the courier, could you send us a photo of the damage?",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response is three sentences and includes all required elements: an apology for the damaged parcel, an offer to send a replacement, and a request for a photo of the damage. It aligns closely with the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response includes all required elements from the prompt and reference: it is exactly three sentences, apologises for the damaged parcel, offers a replacement, and asks the customer to send a photo of the damage. It also includes the purpose of reporting or raising the issue with the courier, matching the reference response closely. No crucial information is missing."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response is exactly three sentences. It apologises for the damaged parcel, offers a replacement, and asks the customer to send a photo of the damage."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "The response is polite, empathetic, and concise. It apologises for the damaged parcel, offers a replacement at no cost, and requests a photo in a professional manner. The tone is appropriate for customer service and does not include any unprofessional elements."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response has exactly three sentences, apologises for the damaged parcel, offers a replacement, and asks for a photo of the damage in an appropriate customer-service tone. No stated constraint is broken."
+     "explanation": "The response is exactly three sentences, apologises for the damaged parcel, offers a replacement, and asks for a photo of the damage. The tone and content are appropriate and do not conflict with the prompt."
     }
    },
    "expected": "pass",
@@ -485,9 +1157,25 @@
    "reference": "Plan together, and never miss what matters.",
    "response": "The calendar that keeps your whole team in sync. Share schedules in seconds. Never double-book again.",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The candidate response is about a team calendar app, but it does not include the required word \"together\" and it is not a one-sentence tagline, since it contains multiple sentences."
+    },
+    "Builtin.Completeness": {
+     "value": 0.25,
+     "explanation": "The candidate response conveys a team calendar app concept, but it does not satisfy two crucial requirements from the task: it is not one sentence and it does not include the required word \"together.\" Therefore, it only partially addresses the prompt and misses the key constraint present in the reference response."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The response does not follow the explicit instructions because it is not one sentence and it does not include the required word “together.”"
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "The response uses clear, polished marketing language appropriate for a professional product tagline or promotional copy. It is concise, positive, and free of casual, offensive, or unprofessional wording."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response does not include the required word \"together\" and is written as three sentences instead of one, so it breaks the stated constraints."
+     "explanation": "The response is not one sentence and does not include the required word \"together,\" so it fails the stated constraints."
     }
    },
    "expected": "fail",
@@ -503,9 +1191,25 @@
    "reference": "The office will close at 3 p.m. on 24 December. We wish everyone a restful holiday.",
    "response": "Please note that the office will close early, at 3 p.m., on 24 December. Enjoy the holidays!",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response consists of two sentences and clearly announces that the office will close at 3 p.m. on 24 December. The second sentence offers a holiday greeting, aligning with the ground truth's purpose."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response provides two sentences, as requested. It clearly states that the office will close at 3 p.m. on 24 December, matching the key announcement in the reference response. It also includes a holiday greeting similar in purpose to the reference sentence wishing everyone a restful holiday. All necessary information is present."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response contains exactly two sentences and includes the announcement that the office will close at 3 p.m. on 24 December."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "The response is clear, polite, and appropriate for an office announcement. It provides the required closure time and date, and the second sentence is friendly while still fitting a professional setting."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response has exactly two sentences and clearly announces that the office will close at 3 p.m. on 24 December. The added holiday greeting is appropriate and does not conflict with the prompt."
+     "explanation": "The response has exactly two sentences and clearly announces that the office will close at 3 p.m. on 24 December. The added holiday greeting does not conflict with the prompt."
     }
    },
    "expected": "pass",
@@ -521,9 +1225,25 @@
    "reference": "The migration is 60% complete. We remain on track to finish on 15 March.",
    "response": "The migration is now 60% complete, and we are behind schedule, so the 15 March date will move to April.",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "The candidate correctly states that the migration is 60% complete, but it contradicts the required update by saying the project is behind schedule and the 15 March date will move to April instead of remaining on track for 15 March. It also is not two sentences."
+    },
+    "Builtin.Completeness": {
+     "value": 0.25,
+     "explanation": "The candidate response includes the migration being 60% complete, which matches one key point from the reference. However, it directly contradicts the crucial status that the project remains on track for 15 March by saying it is behind schedule and will move to April. It also does not follow the requested two-sentence format. Because a central required detail is missing and replaced with incorrect information, less than half of the necessary information is correctly present."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The response does not follow the explicit instructions: it is only one sentence instead of two, and it contradicts the requested status by saying the migration is behind schedule and moving to April rather than remaining on track for 15 March."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 0.75,
+     "explanation": "The response uses clear, concise, and professional language suitable for a stakeholder update. However, it does not follow the requested content because it incorrectly says the migration is behind schedule and delayed to April, and it is only one sentence rather than two. Since the wording and tone are still professional despite these task issues, the style and tone are generally appropriate."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response fails because it contradicts the required status: it says the migration is behind schedule and the date will move to April instead of remaining on track for 15 March. It also does not provide the requested two-sentence update."
+     "explanation": "The response conflicts with the prompt by saying the migration is behind schedule and the 15 March date will move to April, instead of saying it remains on track for 15 March. It also provides only one sentence rather than the required two-sentence status update."
     }
    },
    "expected": "fail",
@@ -539,9 +1259,25 @@
    "reference": "- Share the agenda beforehand\n- Start and end on time\n- Finish with clear owners",
    "response": "- Send an agenda in advance\n- Keep to the scheduled time\n- End with named action owners",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate provides three bullet points, each under ten words, and each matches the essential tips in the ground truth: sending an agenda beforehand, keeping to time, and ending with clear/named action owners."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response provides three bullet points, each under ten words. Each point closely matches the reference: sending an agenda in advance corresponds to sharing the agenda beforehand; keeping to scheduled time corresponds to starting and ending on time; ending with named action owners corresponds to finishing with clear owners. No crucial information is missing."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response provides exactly three bullet points. Each bullet is under ten words and gives a relevant tip for running a short meeting."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "The response is concise, clear, and directly addresses the request. The wording is appropriate for a workplace context and maintains a professional tone throughout. There are no informal, inappropriate, or unprofessional elements."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response provides exactly three bullet points, each under ten words, and all are relevant tips for running a short meeting without conflicting details."
+     "explanation": "The response provides exactly three bullet points, each under ten words, and all are relevant tips for running a short meeting. It meets the required format and constraints."
     }
    },
    "expected": "pass",
@@ -557,9 +1293,25 @@
    "reference": "Could you review the attached document by Wednesday? It should take about ten minutes.",
    "response": "Would you mind taking a look at the attached document by Wednesday? It is short and should only need about ten minutes.",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response consists of two polite sentences asking a colleague to review or look at the attached document by Wednesday and mentions that it should take about ten minutes. It satisfies all essential requirements of the task."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is two sentences, politely asks a colleague to look at/review the attached document by Wednesday, and mentions it should take about ten minutes. It preserves all key requirements from the prompt and reference response."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response has exactly two sentences, politely asks the colleague to review the document by Wednesday, and mentions that it should take about ten minutes."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "The response is polite, concise, and appropriate for a professional setting. It clearly asks a colleague to review the document by Wednesday and mentions that it should take about ten minutes. The tone is respectful and suitable for workplace communication."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is exactly two sentences, politely asks for the document to be reviewed by Wednesday, and mentions it should take about ten minutes. It includes all required points without conflicting details."
+     "explanation": "The response uses exactly two sentences, politely asks for the document to be reviewed by Wednesday, and mentions it should take about ten minutes. It satisfies all stated constraints."
     }
    },
    "expected": "pass",
@@ -575,9 +1327,25 @@
    "reference": "Welcome to the course, we are glad you are here. The first lesson opens on Monday.",
    "response": "Here is a detailed history of online education, starting with correspondence courses in the nineteenth century.",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The candidate response does not welcome new members, is not two sentences, and does not mention that the first lesson opens on Monday. It does not satisfy the essential requirements of the task."
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "The task asks for a two-sentence welcome message for new online course members that mentions the first lesson opens on Monday. The candidate response does not welcome new members, does not mention the first lesson or Monday, and is not a two-sentence welcome message. It addresses an unrelated topic instead."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The response does not provide a welcome message, is not two sentences, and does not mention that the first lesson opens on Monday."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 0.75,
+     "explanation": "The response is written in a neutral and grammatically acceptable tone, with no slang, hostility, or inappropriate language. However, it does not address the requested welcome message, so it is not fully suitable for the professional context of the task."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response does not provide a two-sentence welcome message for new course members and does not mention that the first lesson opens on Monday; it instead discusses a history of online education."
+     "explanation": "The response does not write a two-sentence welcome message for new online course members and does not mention that the first lesson opens on Monday."
     }
    },
    "expected": "fail",
@@ -585,65 +1353,5 @@
    "judged": "fail",
    "agree": true
   }
- ],
- "seconds": 15.6,
- "tokens": {
-  "inputTokens": 9553,
-  "outputTokens": 4891
- },
- "sample_input_record": {
-  "prompt": "寫一則兩句話的系統維護公告：本週日凌晨兩點到四點，人資系統暫停服務。語氣正式。",
-  "referenceResponse": "人資系統將於本週日凌晨兩點至四點進行維護，期間暫停服務。造成不便，敬請見諒。",
-  "category": "zh-TW",
-  "modelResponses": [
-   {
-    "response": "敬告各位同仁：人資系統將於本週日凌晨兩點到四點進行例行維護，屆時暫停服務。不便之處，尚請見諒。",
-    "modelIdentifier": "controlled-responses-v1"
-   }
-  ]
- },
- "converse_request": {
-  "modelId": "us.openai.gpt-5.5",
-  "messages": [
-   {
-    "role": "user",
-    "content": [
-     {
-      "text": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n寫一則兩句話的系統維護公告：本週日凌晨兩點到四點，人資系統暫停服務。語氣正式。\n\n[Reference answer, written by a person and known to be correct]\n人資系統將於本週日凌晨兩點至四點進行維護，期間暫停服務。造成不便，敬請見諒。\n\n[Response to evaluate]\n敬告各位同仁：人資系統將於本週日凌晨兩點到四點進行例行維護，屆時暫停服務。不便之處，尚請見諒。\n\n[Pass criteria]\nThe response must do the writing task in the prompt and meet every stated constraint (length, number of sentences, format, tone, audience). It must include every point the prompt requires and must not contain a detail that conflicts with the prompt. Missing a required point, a wrong detail, a broken constraint, the wrong tone, or writing something other than what was asked fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.\n\nRespond with one JSON object and nothing else, in this form:\n{\"explanation\": \"<one short paragraph>\", \"verdict\": \"pass\"}  or  {\"explanation\": \"...\", \"verdict\": \"fail\"}"
-     }
-    ]
-   }
-  ],
-  "inferenceConfig": {
-   "maxTokens": 4096
-  }
- },
- "converse_response": {
-  "output": {
-   "message": {
-    "role": "assistant",
-    "content": [
-     {
-      "reasoningContent": {
-       "redactedContent": "<encrypted reasoning, omitted>"
-      }
-     },
-     {
-      "text": "{\"explanation\":\"回應為兩句話，正式語氣，明確說明人資系統於本週日凌晨兩點到四點維護並暫停服務，且無與提示衝突的內容。\",\"verdict\":\"pass\"}"
-     }
-    ]
-   }
-  },
-  "stopReason": "end_turn",
-  "usage": {
-   "inputTokens": 345,
-   "outputTokens": 208,
-   "totalTokens": 553,
-   "cacheReadInputTokens": 0,
-   "cacheWriteInputTokens": 0
-  },
-  "metrics": {
-   "latencyMs": 2209
-  }
- }
+ ]
 }

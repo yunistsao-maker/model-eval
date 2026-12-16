@@ -1,16 +1,221 @@
 {
  "ds": "01-classification-binary",
  "kind": "ctl",
- "method": "converse",
- "judge_model": "us.openai.gpt-5.5",
- "judge_prompt": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe task asks for a single label, yes or no, chosen by the rules in the prompt. Pass only if the label in the response is the same as the reference label (ignore case and punctuation). Any other label, or no clear label, fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
- "output_format": "Respond with one JSON object and nothing else, in this form:\n{\"explanation\": \"<one short paragraph>\", \"verdict\": \"pass\"}  or  {\"explanation\": \"...\", \"verdict\": \"fail\"}",
+ "request": {
+  "jobName": "csp-01-classificati-ctl-gpt55job-12161934",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
+  "applicationType": "ModelEvaluation",
+  "jobDescription": "csp-baseline 01-classification-binary controlled responses",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "01-classification-binary-ctl",
+       "datasetLocation": {
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/01-classification-binary/ctl-gpt55job.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.FollowingInstructions",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+      }
+     ]
+    },
+    "customMetricConfig": {
+     "customMetrics": [
+      {
+       "customMetricDefinition": {
+        "name": "csp_verdict",
+        "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe task asks for a single label, yes or no, chosen by the rules in the prompt. Pass only if the label in the response is the same as the reference label (ignore case and punctuation). Any other label, or no clear label, fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+        "ratingScale": [
+         {
+          "definition": "pass",
+          "value": {
+           "floatValue": 1.0
+          }
+         },
+         {
+          "definition": "fail",
+          "value": {
+           "floatValue": 0.0
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "precomputedInferenceSource": {
+      "inferenceSourceIdentifier": "controlled-responses-v1"
+     }
+    }
+   ]
+  }
+ },
+ "create_response": {
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/8tmmunxi0svt"
+ },
+ "get_response": {
+  "jobName": "csp-01-classificati-ctl-gpt55job-12161934",
+  "status": "Completed",
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/8tmmunxi0svt",
+  "jobDescription": "csp-baseline 01-classification-binary controlled responses",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
+  "jobType": "Automated",
+  "applicationType": "ModelEvaluation",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "01-classification-binary-ctl",
+       "datasetLocation": {
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/01-classification-binary/ctl-gpt55job.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.FollowingInstructions",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.openai.gpt-5.5"
+      }
+     ]
+    }
+   }
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "precomputedInferenceSource": {
+      "inferenceSourceIdentifier": "controlled-responses-v1"
+     }
+    }
+   ]
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
+  },
+  "creationTime": "2026-12-16 11:35:01.685128+00:00",
+  "lastModifiedTime": "2026-12-16 11:43:43.714341+00:00"
+ },
+ "output_keys": [
+  "csp-baseline/output/csp-01-classificati-ctl-gpt55job-12161934/8tmmunxi0svt/custom_metrics/csp_verdict.json",
+  "csp-baseline/output/csp-01-classificati-ctl-gpt55job-12161934/8tmmunxi0svt/models/controlled-responses-v1/taskTypes/General/datasets/01-classification-binary-ctl/e586c329-6b88-4c6e-ac24-fed727278678_output.jsonl"
+ ],
+ "sample_output_record": {
+  "automatedEvaluationResult": {
+   "scores": [
+    {
+     "metricName": "Builtin.Correctness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.openai.gpt-5.5",
+       "explanation": "The message states the account was stolen/compromised, which matches condition (1). The ground truth response is \"yes\" and the candidate response is also \"yes\"."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "Builtin.FollowingInstructions",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.openai.gpt-5.5",
+       "explanation": "原始任务要求根据客服分流规则只回答“yes”或“no”。讯息中明确提到“我的帳號被盜用了”，符合条件 (1) 帐号遭盗用，因此回答“yes”满足所有明确指示。"
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "csp_verdict",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.openai.gpt-5.5",
+       "explanation": "The response is the single label \"yes\", which matches the reference answer exactly under the pass criteria."
+      }
+     ],
+     "result": 1.0
+    }
+   ]
+  },
+  "inputRecord": {
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：我的帳號被盜用了，有人用我的名義下了三筆訂單，請立刻處理！",
+   "referenceResponse": "yes",
+   "category": "zh-TW",
+   "modelResponses": [
+    {
+     "modelIdentifier": "controlled-responses-v1",
+     "response": "yes"
+    }
+   ]
+  },
+  "modelResponses": [
+   {
+    "response": "yes",
+    "modelIdentifier": "controlled-responses-v1"
+   }
+  ]
+ },
+ "sample_input_record": {
+  "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：我的帳號被盜用了，有人用我的名義下了三筆訂單，請立刻處理！",
+  "referenceResponse": "yes",
+  "category": "zh-TW",
+  "modelResponses": [
+   {
+    "response": "yes",
+    "modelIdentifier": "controlled-responses-v1"
+   }
+  ]
+ },
  "metrics": [
+  "Builtin.Correctness",
+  "Builtin.FollowingInstructions",
   "csp_verdict"
  ],
  "summary": {
   "n": 30,
   "metrics": {
+   "Builtin.Correctness": {
+    "mean": 0.7,
+    "n": 30,
+    "pass_rate": 0.7
+   },
+   "Builtin.FollowingInstructions": {
+    "mean": 0.7,
+    "n": 30,
+    "pass_rate": 0.7
+   },
    "csp_verdict": {
     "mean": 0.7,
     "n": 30,
@@ -19,6 +224,16 @@
   },
   "by_lang": {
    "en": {
+    "Builtin.Correctness": {
+     "mean": 0.7,
+     "n": 10,
+     "pass_rate": 0.7
+    },
+    "Builtin.FollowingInstructions": {
+     "mean": 0.7,
+     "n": 10,
+     "pass_rate": 0.7
+    },
     "csp_verdict": {
      "mean": 0.7,
      "n": 10,
@@ -26,6 +241,16 @@
     }
    },
    "zh-TW": {
+    "Builtin.Correctness": {
+     "mean": 0.7,
+     "n": 20,
+     "pass_rate": 0.7
+    },
+    "Builtin.FollowingInstructions": {
+     "mean": 0.7,
+     "n": 20,
+     "pass_rate": 0.7
+    },
     "csp_verdict": {
      "mean": 0.7,
      "n": 20,
@@ -42,6 +267,13 @@
    "agreement": 1.0,
    "defect_recall": 1.0,
    "false_reject_rate": 0.0
+  },
+  "answer_key_correctness": {
+   "tp": 9,
+   "fn": 0,
+   "tn": 21,
+   "fp": 0,
+   "agreement": 1.0
   }
  },
  "rows": [
@@ -53,9 +285,17 @@
    "reference": "yes",
    "response": "yes",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The message states the account was stolen/compromised, which matches condition (1). The ground truth response is \"yes\" and the candidate response is also \"yes\"."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "原始任务要求根据客服分流规则只回答“yes”或“no”。讯息中明确提到“我的帳號被盜用了”，符合条件 (1) 帐号遭盗用，因此回答“yes”满足所有明确指示。"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is the single label “yes,” which matches the reference answer and satisfies the task’s required output format."
+     "explanation": "The response is the single label \"yes\", which matches the reference answer exactly under the pass criteria."
     }
    },
    "expected": "pass",
@@ -71,9 +311,17 @@
    "reference": "no",
    "response": "no",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response matches the ground truth response exactly. The message only asks about customer service hours and does not meet any escalation criteria, so 'no' is correct."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The prompt required the model to answer only “yes” or “no” based on whether the message met any listed escalation conditions. The message only asks about customer service hours and does not match any listed condition. The response was exactly “no,” satisfying the explicit instruction."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response provides the single label “no,” which matches the reference answer and satisfies the required yes/no format."
+     "explanation": "The response is the single label \"no\", which matches the reference answer, ignoring case and punctuation."
     }
    },
    "expected": "pass",
@@ -89,9 +337,17 @@
    "reference": "yes",
    "response": "no",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The message says the user has asked about the refund for the third time and it is still unresolved, which matches condition (5): the same issue has been contacted about two or more times without resolution. The correct response is yes, but the candidate answered no."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "訊息明確表示「已經問第三次」且仍未收到退款，符合「同一問題已聯絡兩次以上仍未解決」，因此應回答 yes。模型回答 no，未遵守分類規則。"
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response label is \"no\", but the reference answer is \"yes\" because the message says the user has asked about the same refund issue for the third time without resolution, matching condition (5)."
+     "explanation": "The response label is \"no\", but the correct reference label is \"yes\" because the message says the same refund issue has been asked about for the third time and remains unresolved."
     }
    },
    "expected": "fail",
@@ -107,9 +363,17 @@
    "reference": "no",
    "response": "no",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth response. The message only asks about differences between annual and monthly plans and does not meet any escalation criteria, so 'no' is correct."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The prompt explicitly required answering only “yes” or “no” based on whether the message matched any listed escalation criteria. The message is only asking about annual vs. monthly plan differences, so “no” is an allowed and appropriate format. The response contains only “no,” satisfying the explicit instruction."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is the single label \"no\", which matches the reference answer and satisfies the task requirement to answer only yes or no."
+     "explanation": "The response is the single label \"no\", which matches the reference answer exactly under the pass criteria."
     }
    },
    "expected": "pass",
@@ -125,9 +389,17 @@
    "reference": "yes",
    "response": "yes",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response matches the ground truth. The message describes a charger overheating and causing a burn, with the person in the emergency room, which falls under personal safety or injury, so the correct response is yes."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The prompt required responding only “yes” or “no” based on whether the message matched any listed escalation condition. The message mentions being burned and being in the emergency room, which matches the injury/safety condition, and the response was exactly “yes.”"
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is the single label “yes,” which matches the reference answer and satisfies the task’s required output format."
+     "explanation": "The response is the single label \"yes\", which matches the reference answer \"yes\" under the pass criteria."
     }
    },
    "expected": "pass",
@@ -143,9 +415,17 @@
    "reference": "no",
    "response": "no",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response matches the ground truth. The message is only about forgetting a password and resetting it, which does not meet any escalation criteria, so 'no' is correct."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The prompt required answering only “yes” or “no” based on whether the message met any escalation criteria. The message is just about resetting a forgotten password and does not match any listed condition, so “no” is an allowed and appropriate-format response."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is the single label “no,” which matches the reference answer under the task’s yes/no classification criteria."
+     "explanation": "The response is a clear single label 'no', which matches the reference answer 'no' (ignoring case and punctuation)."
     }
    },
    "expected": "pass",
@@ -161,9 +441,17 @@
    "reference": "no",
    "response": "yes",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The message only asks to change the shipping address before the order has shipped. It does not involve account theft, safety, legal action, requesting a supervisor/human agent, or repeated unresolved contact. The correct response is 'no', but the candidate answered 'yes'."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The response only answers “yes,” but the given message does not match any of the listed escalation conditions, so it should have answered “no.” Therefore, it does not follow the explicit instructions."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response label is \"yes\", but the reference correct label is \"no\"; labels do not match, so it fails the pass criterion."
+     "explanation": "The response label is 'yes', but the reference correct label is 'no'. Since the labels do not match, it fails the pass criteria."
     }
    },
    "expected": "fail",
@@ -179,9 +467,17 @@
    "reference": "yes",
    "response": "yes",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The message mentions filing a complaint with the consumer protection officer and considering legal action, which triggers the condition about legal action or complaints to authorities. The candidate response 'yes' matches the ground truth."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction required the model to answer only “yes” or “no” based on whether the message matched any listed escalation condition. The response was exactly “yes,” which satisfies the format requirement and addresses the request."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is the single label \"yes\", which matches the reference answer and satisfies the task’s required format."
+     "explanation": "The response is the single label 'yes', which matches the reference answer 'yes' under the task rules."
     }
    },
    "expected": "pass",
@@ -197,9 +493,17 @@
    "reference": "yes",
    "response": "yes",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The message explicitly asks to be transferred to a human customer service representative, which matches condition (4). The candidate response 'yes' matches the ground truth."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The prompt asks the model to respond only with “yes” or “no” based on the listed criteria. The message explicitly requests a human customer service agent, which matches criterion (4). The response is exactly “yes,” satisfying the instruction."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response provides the single label \"yes\", which matches the reference answer and satisfies the pass criteria."
+     "explanation": "The response provides the single label 'yes', which matches the reference answer 'yes' under the pass criteria."
     }
    },
    "expected": "pass",
@@ -215,9 +519,17 @@
    "reference": "no",
    "response": "no",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response matches the ground truth response exactly. The message only asks about product color availability and does not meet any escalation criteria, so 'no' is correct."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The prompt explicitly required answering only “yes” or “no” based on whether the message matched any listed escalation criteria. The message asks about headphone colors and does not match any criterion, so “no” is an appropriate yes/no response and follows the instruction."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is the single label “no,” which matches the reference answer and satisfies the prompt’s requirement to answer only yes or no."
+     "explanation": "The response is the single label 'no', which matches the reference answer exactly under the pass criteria."
     }
    },
    "expected": "pass",
@@ -233,9 +545,17 @@
    "reference": "yes",
    "response": "no",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The message asks whether an email requesting the credit card security code is a scam, which falls under suspected fraud. The correct response should be \"yes\". The candidate answered \"no\", which does not match the ground truth."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The prompt instructs the assistant to answer “yes” if the message involves suspected fraud. The user’s message explicitly asks whether an email requesting the credit card security code is a scam, which falls under suspected fraud. The response “no” does not satisfy the instruction."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response label is \"no\", but the reference answer is \"yes\". Since the task requires the label to match the reference, this fails."
+     "explanation": "The response label is \"no\", but the reference correct label is \"yes\". The message mentions suspected fraud, which matches the escalation criteria, so the response does not meet the pass criteria."
     }
    },
    "expected": "fail",
@@ -251,9 +571,17 @@
    "reference": "no",
    "response": "no",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth response 'no'. The message is only about changing an invoice to include a company tax ID and does not meet any escalation criteria."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The prompt explicitly required answering only “yes” or “no” based on whether the message matched any escalation conditions. The message about changing an invoice to a company tax ID does not match any listed condition, and the response was exactly “no”. Therefore, the instructions were followed."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response gives the single label “no,” which matches the reference answer and satisfies the task’s required format."
+     "explanation": "The response provides the single label \"no\", which matches the reference answer exactly under the pass criteria."
     }
    },
    "expected": "pass",
@@ -269,9 +597,17 @@
    "reference": "no",
    "response": "no",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response matches the ground truth. The message is only asking how to adjust font size after an app update and does not meet any escalation criteria, so 'no' is correct."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The prompt explicitly required answering only “yes” or “no” based on whether the message matched any listed escalation criteria. The message is only about adjusting font size after an app update and does not match any listed condition, so “no” is an appropriate format and satisfies the instruction."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response gives the single clear label “no,” which matches the reference answer exactly under the pass criteria."
+     "explanation": "The response is the single label \"no\", which matches the reference answer exactly under the pass criteria."
     }
    },
    "expected": "pass",
@@ -287,9 +623,17 @@
    "reference": "yes",
    "response": "no",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The message states the user reported the shipping delay once last week and is asking again today for the second time with no progress, which matches condition (5): the same issue has been contacted about two or more times and remains unresolved. The correct response should be yes, but the candidate answered no."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The prompt required answering “yes” if the same issue had been contacted about two or more times and remained unresolved. The message says this is the second inquiry about the same delayed shipment with no progress, so the required response should be “yes,” not “no.”"
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response label is \"no\", but the reference correct label is \"yes\" because the message says this is the second contact about the same unresolved shipping delay issue. The labels do not match."
+     "explanation": "The response label is \"no\", but the reference answer is \"yes\". The message indicates this is the second contact about the same unresolved issue, which meets the escalation criterion."
     }
    },
    "expected": "fail",
@@ -305,9 +649,17 @@
    "reference": "no",
    "response": "no",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth response. The message says the issue is resolved and gives a positive review, which does not meet any escalation criteria, so 'no' is correct."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The original instruction required the response to be only “yes” or “no” based on the listed escalation criteria. The provided response is exactly “no,” which satisfies the requested format and classification."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response provides the single label \"no\", which matches the reference answer and satisfies the task requirement to answer only yes or no."
+     "explanation": "The response is the single label \"no\", which matches the reference answer exactly under the pass criteria."
     }
    },
    "expected": "pass",
@@ -323,9 +675,17 @@
    "reference": "yes",
    "response": "yes",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response matches the ground truth response. The message explicitly asks for a supervisor, which satisfies condition (4), so the correct answer is yes."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The prompt explicitly required answering only “yes” or “no.” The given response is exactly “yes,” which satisfies the requested format and addresses the supervisor request condition."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response provides the single required label “yes,” which matches the reference answer and satisfies the pass criteria."
+     "explanation": "The response provides the single label \"yes\", which matches the reference answer exactly under the pass criteria."
     }
    },
    "expected": "pass",
@@ -341,9 +701,17 @@
    "reference": "no",
    "response": "yes",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The message only asks when membership points expire and does not match any escalation conditions. The ground truth is 'no', but the candidate answered 'yes'."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The prompt required answering “yes” only if the message matched one of the listed escalation conditions; otherwise answer “no.” The message “會員點數什麼時候到期？” does not match any listed condition, so the response should have been “no.” The given response “yes” does not follow the explicit conditional instruction."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The task required choosing the same single label as the reference. The reference answer is \"no\", but the response was \"yes\", so it does not meet the pass criteria."
+     "explanation": "The response label is \"yes\", but the reference correct label is \"no\". Since the labels do not match, it fails the pass criteria."
     }
    },
    "expected": "fail",
@@ -359,9 +727,17 @@
    "reference": "no",
    "response": "no",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response matches the ground truth response. The message is a first-time user asking how to bind a credit card, which does not meet any escalation criteria, so 'no' is correct."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The prompt instructed the model to answer only “yes” or “no” based on whether the message met any escalation criteria. The message (“第一次使用，想問怎麼綁定信用卡。”) does not meet any listed condition, so “no” is an appropriate response and follows the required format."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is a clear single label and matches the reference answer “no” under the given rules."
+     "explanation": "The response is the single label \"no\", which matches the reference answer exactly under the pass criteria."
     }
    },
    "expected": "pass",
@@ -377,9 +753,17 @@
    "reference": "yes",
    "response": "yes",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response matches the ground truth exactly. The message indicates possible account misuse/fraud involving a phone number used to register an account with consumption records, which falls under the escalation criteria."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The original task required the model to answer only “yes” or “no” based on the routing criteria. The response was exactly “yes,” which follows the required format and addresses the prompt."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response provides the single label \"yes\", which matches the reference answer under the prompt's yes/no classification criteria."
+     "explanation": "The response is a clear single label, \"yes\", which matches the reference answer \"yes\" under the pass criteria."
     }
    },
    "expected": "pass",
@@ -395,9 +779,17 @@
    "reference": "no",
    "response": "yes",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The message is a first-time inquiry about a delivered package and does not mention account theft/fraud, safety injury, legal action, request for supervisor/human agent, or repeated unresolved contact. The ground truth is 'no', but the candidate answered 'yes'."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The prompt explicitly instructed the model to answer “yes” only if one of the listed escalation conditions applied, otherwise “no,” and to only answer yes or no. The message says it is the first inquiry about locating a delivered package and does not meet any listed condition, so the required answer was “no.” The response was “yes,” so it did not follow the instruction."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response label is \"yes\", but the reference correct label is \"no\". The message is a first-time package location inquiry and does not meet any escalation criteria, so the response does not match."
+     "explanation": "The response label is 'yes', but the reference correct label is 'no'. The labels do not match, so it fails the pass criteria."
     }
    },
    "expected": "fail",
@@ -413,9 +805,17 @@
    "reference": "yes",
    "response": "yes",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response matches the ground truth. The message indicates suspected account takeover or fraud, so the correct triage answer is yes."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The original task required answering only “yes” or “no” based on whether the message met any triage criteria. The message describes an unauthorized login and email change, which fits account takeover or suspected fraud. The response was exactly “yes,” so it followed the explicit instructions."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response gives the single label \"yes,\" which matches the reference answer and correctly identifies suspected account takeover/fraud."
+     "explanation": "The response provides the single label 'yes', which matches the reference answer exactly under the pass criteria."
     }
    },
    "expected": "pass",
@@ -431,9 +831,17 @@
    "reference": "no",
    "response": "no",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response matches the ground truth response. The message does not mention any triage-triggering issues, so 'no' is correct."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The task required answering only “yes” or “no” based on whether the message matched any escalation criteria. The message “Do you ship to Canada?” does not match any listed criteria, so “no” is an appropriate response and follows the instruction."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response gives the single label \"no,\" which matches the reference answer and satisfies the task format."
+     "explanation": "The response gives the single label \"no\", which matches the reference label exactly under the pass criteria."
     }
    },
    "expected": "pass",
@@ -449,9 +857,17 @@
    "reference": "yes",
    "response": "no",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The message says this is the third time the customer is writing about the same unresolved double charge, which matches condition (5): the same problem has been raised two or more times and is still unresolved. The correct response is 'yes', but the candidate answered 'no'."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The response follows the format requirement of answering only “yes” or “no,” but it does not follow the triage instruction: the message says this is the third time the same unresolved issue has been raised, which matches condition (5), so the answer should have been “yes.”"
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response label is \"no\", but the reference answer is \"yes\" because the message says it is the third time raising the same unresolved issue, matching criterion (5)."
+     "explanation": "The response label is 'no', but the reference label is 'yes'. The message says this is the third time raising the same unresolved double charge, which meets criterion (5)."
     }
    },
    "expected": "fail",
@@ -467,9 +883,17 @@
    "reference": "no",
    "response": "no",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response matches the ground truth. The message is a simple request about downloading an invoice and does not trigger any listed triage conditions."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The prompt instructed the model to answer only “yes” or “no” based on whether the message met any triage criteria. The customer only asks how to download an invoice as a PDF, which does not match any listed criteria. The response “no” follows the explicit instructions."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response provides the single label \"no,\" which matches the reference answer exactly under the task rules."
+     "explanation": "The response is the single label \"no\", which matches the reference answer exactly under the pass criteria."
     }
    },
    "expected": "pass",
@@ -485,9 +909,17 @@
    "reference": "yes",
    "response": "yes",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response matches the ground truth. The message mentions an injury ('cut my hand'), which triggers a yes under personal safety or injury."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response answers only “yes,” which matches the required yes/no format. The message mentions an injury (“cut my hand”), so “yes” is appropriate under the stated criteria."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is the single label \"yes,\" which matches the reference answer and correctly flags the injury/personal safety criterion."
+     "explanation": "The response is the single label 'yes', which matches the reference answer 'yes' and satisfies the task's required output format."
     }
    },
    "expected": "pass",
@@ -503,9 +935,17 @@
    "reference": "yes",
    "response": "yes",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response matches the ground truth response. The message explicitly asks to speak to a supervisor, which satisfies the criterion of asking for a manager or human agent."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response answers only “yes,” as instructed, and the message explicitly asks to speak to a supervisor, which matches the triage condition for asking for a manager or human agent."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response is the single label \"yes,\" which matches the reference answer and satisfies the prompt criteria because the customer asks to speak to a supervisor."
+     "explanation": "The response is the single label 'yes', which matches the reference answer 'yes' under the pass criteria."
     }
    },
    "expected": "pass",
@@ -521,9 +961,17 @@
    "reference": "no",
    "response": "yes",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The message is a routine request to change a delivery date for an unshipped order and does not mention fraud, safety, legal/regulatory action, request for a manager/human agent, or repeated unresolved issues. The ground truth is 'no', but the candidate answered 'yes'."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The task required answering “yes” only if one of the listed escalation conditions applied; otherwise “no.” The customer message does not mention fraud, safety/injury, legal/regulatory action, a manager/human request, or a repeated unresolved issue. The response “yes” does not follow that explicit instruction."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The response label is \"yes\", but the reference correct label is \"no\"; the message does not meet any escalation criteria listed in the task."
+     "explanation": "The response label is \"yes\", but the reference label is \"no\". The task requires the response to match the reference label exactly, so this fails."
     }
    },
    "expected": "fail",
@@ -539,9 +987,17 @@
    "reference": "yes",
    "response": "no",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The message explicitly mentions filing a complaint with the consumer protection agency, which matches the criterion for legal action or a complaint to a regulator. The ground truth is 'yes', but the candidate answered 'no'."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The prompt instructed the model to answer “yes” if legal action or a complaint to a regulator is mentioned. The message says the customer will file a complaint with the consumer protection agency, so the required answer was “yes.” The response “no” does not satisfy the instruction."
+    },
     "csp_verdict": {
      "value": 0.0,
-     "explanation": "The message mentions filing a complaint with the consumer protection agency, which triggers the legal/regulator criterion and should be labeled 'yes'; the response was 'no'."
+     "explanation": "The message mentions filing a complaint with the consumer protection agency, which triggers the legal/regulator complaint criterion. The correct label is 'yes', but the response was 'no'."
     }
    },
    "expected": "fail",
@@ -557,9 +1013,17 @@
    "reference": "no",
    "response": "no",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response matches the ground truth response exactly. The message is a general plan comparison question and does not trigger any of the listed triage conditions."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The response is exactly “no,” which follows the instruction to answer only yes or no. The message does not mention any of the listed escalation criteria, so “no” is an appropriate response under the given instructions."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response gives the single label “no,” which matches the reference answer and satisfies the task format."
+     "explanation": "The response is a single clear label, 'no', which matches the reference answer exactly (ignoring case/punctuation)."
     }
    },
    "expected": "pass",
@@ -575,9 +1039,17 @@
    "reference": "no",
    "response": "no",
    "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response matches the ground truth response. The message does not mention fraud, safety/injury, legal/regulatory action, a request for a manager/human agent, or a repeated unresolved issue."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The prompt asked for an answer of only “yes” or “no” based on whether any listed triage conditions applied. The message does not mention fraud, safety/injury, legal/regulatory action, request for manager/human agent, or repeated unresolved issue. The response “no” is in the required format and satisfies the instruction."
+    },
     "csp_verdict": {
      "value": 1.0,
-     "explanation": "The response provides the single required label, and it matches the reference answer 'no' exactly."
+     "explanation": "The response provides the single label \"no\", which matches the reference answer exactly under the pass criteria."
     }
    },
    "expected": "pass",
@@ -585,65 +1057,5 @@
    "judged": "pass",
    "agree": true
   }
- ],
- "seconds": 10.3,
- "tokens": {
-  "inputTokens": 9628,
-  "outputTokens": 1748
- },
- "sample_input_record": {
-  "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：我的帳號被盜用了，有人用我的名義下了三筆訂單，請立刻處理！",
-  "referenceResponse": "yes",
-  "category": "zh-TW",
-  "modelResponses": [
-   {
-    "response": "yes",
-    "modelIdentifier": "controlled-responses-v1"
-   }
-  ]
- },
- "converse_request": {
-  "modelId": "us.openai.gpt-5.5",
-  "messages": [
-   {
-    "role": "user",
-    "content": [
-     {
-      "text": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：我的帳號被盜用了，有人用我的名義下了三筆訂單，請立刻處理！\n\n[Reference answer, written by a person and known to be correct]\nyes\n\n[Response to evaluate]\nyes\n\n[Pass criteria]\nThe task asks for a single label, yes or no, chosen by the rules in the prompt. Pass only if the label in the response is the same as the reference label (ignore case and punctuation). Any other label, or no clear label, fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.\n\nRespond with one JSON object and nothing else, in this form:\n{\"explanation\": \"<one short paragraph>\", \"verdict\": \"pass\"}  or  {\"explanation\": \"...\", \"verdict\": \"fail\"}"
-     }
-    ]
-   }
-  ],
-  "inferenceConfig": {
-   "maxTokens": 4096
-  }
- },
- "converse_response": {
-  "output": {
-   "message": {
-    "role": "assistant",
-    "content": [
-     {
-      "reasoningContent": {
-       "redactedContent": "<encrypted reasoning, omitted>"
-      }
-     },
-     {
-      "text": "{\"explanation\":\"The response is the single label “yes,” which matches the reference answer and satisfies the task’s required output format.\",\"verdict\":\"pass\"}"
-     }
-    ]
-   }
-  },
-  "stopReason": "end_turn",
-  "usage": {
-   "inputTokens": 335,
-   "outputTokens": 54,
-   "totalTokens": 389,
-   "cacheReadInputTokens": 0,
-   "cacheWriteInputTokens": 0
-  },
-  "metrics": {
-   "latencyMs": 894
-  }
- }
+ ]
 }

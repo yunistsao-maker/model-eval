@@ -3,7 +3,7 @@
  "kind": "ctl",
  "request": {
   "jobName": "csp-09-rag-ctl-12161523",
-  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
   "applicationType": "RagEvaluation",
   "jobDescription": "csp-baseline 09-rag controlled responses",
   "evaluationConfig": {
@@ -14,7 +14,7 @@
       "dataset": {
        "name": "09-rag-ctl",
        "datasetLocation": {
-        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/09-rag/ctl.jsonl"
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/09-rag/ctl.jsonl"
        }
       },
       "metricNames": [
@@ -67,7 +67,7 @@
    }
   },
   "outputDataConfig": {
-   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
   },
   "inferenceConfig": {
    "ragConfigs": [
@@ -89,7 +89,7 @@
   "status": "Completed",
   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/5z1xzujt8u8s",
   "jobDescription": "csp-baseline 09-rag controlled responses",
-  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
   "jobType": "Automated",
   "applicationType": "RagEvaluation",
   "evaluationConfig": {
@@ -100,7 +100,7 @@
       "dataset": {
        "name": "09-rag-ctl",
        "datasetLocation": {
-        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/09-rag/ctl.jsonl"
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/09-rag/ctl.jsonl"
        }
       },
       "metricNames": [
@@ -133,7 +133,7 @@
    ]
   },
   "outputDataConfig": {
-   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
   },
   "creationTime": "2026-12-16 07:23:46.339078+00:00",
   "lastModifiedTime": "2026-12-16 07:34:16.365732+00:00"

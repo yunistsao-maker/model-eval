@@ -3,7 +3,7 @@
  "kind": "gen",
  "request": {
   "jobName": "csp-04-qa-gen-12161518",
-  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
   "applicationType": "ModelEvaluation",
   "jobDescription": "csp-baseline 04-qa-closed Claude Sonnet generated",
   "evaluationConfig": {
@@ -14,7 +14,7 @@
       "dataset": {
        "name": "04-qa-closed-gen",
        "datasetLocation": {
-        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/04-qa-closed/gen.jsonl"
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/04-qa-closed/gen.jsonl"
        }
       },
       "metricNames": [
@@ -65,7 +65,7 @@
    }
   },
   "outputDataConfig": {
-   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
   },
   "inferenceConfig": {
    "models": [
@@ -86,7 +86,7 @@
   "status": "Completed",
   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/k4mdwfmi6530",
   "jobDescription": "csp-baseline 04-qa-closed Claude Sonnet generated",
-  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/<EVAL_ROLE>",
   "jobType": "Automated",
   "applicationType": "ModelEvaluation",
   "evaluationConfig": {
@@ -97,7 +97,7 @@
       "dataset": {
        "name": "04-qa-closed-gen",
        "datasetLocation": {
-        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/04-qa-closed/gen.jsonl"
+        "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/input/04-qa-closed/gen.jsonl"
        }
       },
       "metricNames": [
@@ -127,7 +127,7 @@
    ]
   },
   "outputDataConfig": {
-   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   "s3Uri": "s3://<EVAL_BUCKET>/csp-baseline/output/"
   },
   "creationTime": "2026-12-16 07:18:32.201918+00:00",
   "lastModifiedTime": "2026-12-16 07:30:07.461934+00:00"
