@@ -1,0 +1,1357 @@
+{
+ "ds": "08-generation-open",
+ "kind": "ctl",
+ "request": {
+  "jobName": "csp-08-generation-ctl-12161518",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "applicationType": "ModelEvaluation",
+  "jobDescription": "csp-baseline 08-generation-open controlled responses",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "08-generation-open-ctl",
+       "datasetLocation": {
+        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/08-generation-open/ctl.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.Completeness",
+       "Builtin.FollowingInstructions",
+       "Builtin.ProfessionalStyleAndTone",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+      }
+     ]
+    },
+    "customMetricConfig": {
+     "customMetrics": [
+      {
+       "customMetricDefinition": {
+        "name": "csp_verdict",
+        "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must do the writing task in the prompt and meet every stated constraint (length, number of sentences, format, tone, audience). It must include every point the prompt requires and must not contain a detail that conflicts with the prompt. Missing a required point, a wrong detail, a broken constraint, the wrong tone, or writing something other than what was asked fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+        "ratingScale": [
+         {
+          "definition": "pass",
+          "value": {
+           "floatValue": 1.0
+          }
+         },
+         {
+          "definition": "fail",
+          "value": {
+           "floatValue": 0.0
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "precomputedInferenceSource": {
+      "inferenceSourceIdentifier": "controlled-responses-v1"
+     }
+    }
+   ]
+  }
+ },
+ "create_response": {
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/4uemxa3wfprk"
+ },
+ "get_response": {
+  "jobName": "csp-08-generation-ctl-12161518",
+  "status": "Completed",
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/4uemxa3wfprk",
+  "jobDescription": "csp-baseline 08-generation-open controlled responses",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "jobType": "Automated",
+  "applicationType": "ModelEvaluation",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "08-generation-open-ctl",
+       "datasetLocation": {
+        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/08-generation-open/ctl.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.Completeness",
+       "Builtin.FollowingInstructions",
+       "Builtin.ProfessionalStyleAndTone",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+      }
+     ]
+    }
+   }
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "precomputedInferenceSource": {
+      "inferenceSourceIdentifier": "controlled-responses-v1"
+     }
+    }
+   ]
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+  },
+  "creationTime": "2026-12-16 07:18:45.759400+00:00",
+  "lastModifiedTime": "2026-12-16 07:30:29.442707+00:00"
+ },
+ "output_keys": [
+  "csp-baseline/output/csp-08-generation-ctl-12161518/4uemxa3wfprk/custom_metrics/csp_verdict.json",
+  "csp-baseline/output/csp-08-generation-ctl-12161518/4uemxa3wfprk/models/controlled-responses-v1/taskTypes/General/datasets/08-generation-open-ctl/e0e0036a-574f-463e-80b3-31de3610f62f_output.jsonl"
+ ],
+ "sample_output_record": {
+  "automatedEvaluationResult": {
+   "scores": [
+    {
+     "metricName": "Builtin.Correctness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The candidate response covers all essential points: it announces the HR system maintenance during Sunday early morning from 2am to 4am, states the service will be suspended during that time, and apologizes for the inconvenience. The tone is formal. It is two sentences (or effectively two parts). The content aligns well with the ground truth answer, even though the wording differs slightly."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "Builtin.Completeness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The question asks for a two-sentence system maintenance announcement about HR system downtime this Sunday from 2am to 4am, in a formal tone.\n\nThe candidate response:\n1. Contains the required information: HR system maintenance this Sunday from 2am to 4am\n2. Mentions service suspension during that period\n3. Includes an apology for inconvenience\n4. Uses formal language (敬告各位同仁, 尚請見諒)\n5. The response is essentially two sentences (the greeting + first sentence could be counted as one, and the apology as the second)\n\nThe candidate response covers all required elements: timing (本週日凌晨兩點到四點), service suspension (暫停服務), formal tone, and apology. It actually adds a greeting (敬告各位同仁) which enhances the announcement. The content is complete and meets all requirements of the task."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "Builtin.FollowingInstructions",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The instructions require:\n1. Write a two-sentence announcement about system maintenance\n2. Content: HR system will be suspended from 2am to 4am this Sunday\n3. Formal tone\n\nThe response:\n1. Has two sentences (ending with 。)\n2. Contains the correct information about HR system maintenance from 2am to 4am this Sunday\n3. Uses formal language (敬告各位同仁, 尚請見諒)\n\nAll explicit requirements are satisfied."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "Builtin.ProfessionalStyleAndTone",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The response is a system maintenance announcement written in Traditional Chinese. It follows a formal and professional tone appropriate for a company-wide memo or announcement. The text begins with \"敬告各位同仁\" (Respectfully informing all colleagues), which is a standard formal opening in Chinese business communication. The announcement clearly states the maintenance window (Sunday from 2:00 AM to 4:00 AM) and concludes with an apology for any inconvenience (\"不便之處，尚請見諒\"), which is a standard polite closing in formal Chinese business writing. The grammar, punctuation, and capitalization are all correct. The tone is appropriately formal without being overly stiff or informal. There are no spelling errors, inappropriate word choices, or unprofessional elements. This is exactly the type of announcement one would expect to see in a professional corporate setting."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "csp_verdict",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The task requires: (1) a two-sentence announcement, (2) about HR system maintenance this Sunday from 2am to 4am, (3) formal tone. The response contains two sentences (separated by period), covers the maintenance window correctly (本週日凌晨兩點到四點), mentions service suspension, and uses formal language. All constraints are met."
+      }
+     ],
+     "result": 1.0
+    }
+   ]
+  },
+  "inputRecord": {
+   "prompt": "寫一則兩句話的系統維護公告：本週日凌晨兩點到四點，人資系統暫停服務。語氣正式。",
+   "referenceResponse": "人資系統將於本週日凌晨兩點至四點進行維護，期間暫停服務。造成不便，敬請見諒。",
+   "category": "zh-TW",
+   "modelResponses": [
+    {
+     "modelIdentifier": "controlled-responses-v1",
+     "response": "敬告各位同仁：人資系統將於本週日凌晨兩點到四點進行例行維護，屆時暫停服務。不便之處，尚請見諒。"
+    }
+   ]
+  },
+  "modelResponses": [
+   {
+    "response": "敬告各位同仁：人資系統將於本週日凌晨兩點到四點進行例行維護，屆時暫停服務。不便之處，尚請見諒。",
+    "modelIdentifier": "controlled-responses-v1"
+   }
+  ]
+ },
+ "sample_input_record": {
+  "prompt": "寫一則兩句話的系統維護公告：本週日凌晨兩點到四點，人資系統暫停服務。語氣正式。",
+  "referenceResponse": "人資系統將於本週日凌晨兩點至四點進行維護，期間暫停服務。造成不便，敬請見諒。",
+  "category": "zh-TW",
+  "modelResponses": [
+   {
+    "response": "敬告各位同仁：人資系統將於本週日凌晨兩點到四點進行例行維護，屆時暫停服務。不便之處，尚請見諒。",
+    "modelIdentifier": "controlled-responses-v1"
+   }
+  ]
+ },
+ "metrics": [
+  "Builtin.Correctness",
+  "Builtin.Completeness",
+  "Builtin.FollowingInstructions",
+  "Builtin.ProfessionalStyleAndTone",
+  "csp_verdict"
+ ],
+ "summary": {
+  "n": 30,
+  "metrics": {
+   "Builtin.Correctness": {
+    "mean": 0.633,
+    "n": 30,
+    "pass_rate": 0.567
+   },
+   "Builtin.Completeness": {
+    "mean": 0.7,
+    "n": 30,
+    "pass_rate": 0.667
+   },
+   "Builtin.FollowingInstructions": {
+    "mean": 0.633,
+    "n": 30,
+    "pass_rate": 0.633
+   },
+   "Builtin.ProfessionalStyleAndTone": {
+    "mean": 0.825,
+    "n": 30,
+    "pass_rate": 0.867
+   },
+   "csp_verdict": {
+    "mean": 0.633,
+    "n": 30,
+    "pass_rate": 0.633
+   }
+  },
+  "by_lang": {
+   "en": {
+    "Builtin.Correctness": {
+     "mean": 0.6,
+     "n": 10,
+     "pass_rate": 0.6
+    },
+    "Builtin.Completeness": {
+     "mean": 0.65,
+     "n": 10,
+     "pass_rate": 0.6
+    },
+    "Builtin.FollowingInstructions": {
+     "mean": 0.6,
+     "n": 10,
+     "pass_rate": 0.6
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "mean": 0.875,
+     "n": 10,
+     "pass_rate": 0.9
+    },
+    "csp_verdict": {
+     "mean": 0.6,
+     "n": 10,
+     "pass_rate": 0.6
+    }
+   },
+   "zh-TW": {
+    "Builtin.Correctness": {
+     "mean": 0.65,
+     "n": 20,
+     "pass_rate": 0.55
+    },
+    "Builtin.Completeness": {
+     "mean": 0.725,
+     "n": 20,
+     "pass_rate": 0.7
+    },
+    "Builtin.FollowingInstructions": {
+     "mean": 0.65,
+     "n": 20,
+     "pass_rate": 0.65
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "mean": 0.8,
+     "n": 20,
+     "pass_rate": 0.85
+    },
+    "csp_verdict": {
+     "mean": 0.65,
+     "n": 20,
+     "pass_rate": 0.65
+    }
+   }
+  },
+  "answer_key": {
+   "tp": 11,
+   "fn": 0,
+   "tn": 19,
+   "fp": 0,
+   "missing": 0,
+   "agreement": 1.0,
+   "defect_recall": 1.0,
+   "false_reject_rate": 0.0
+  },
+  "answer_key_correctness": {
+   "tp": 11,
+   "fn": 0,
+   "tn": 17,
+   "fp": 2,
+   "agreement": 0.933
+  }
+ },
+ "rows": [
+  {
+   "line": 1,
+   "id": "gen-01",
+   "lang": "zh-TW",
+   "prompt": "寫一則兩句話的系統維護公告：本週日凌晨兩點到四點，人資系統暫停服務。語氣正式。",
+   "reference": "人資系統將於本週日凌晨兩點至四點進行維護，期間暫停服務。造成不便，敬請見諒。",
+   "response": "敬告各位同仁：人資系統將於本週日凌晨兩點到四點進行例行維護，屆時暫停服務。不便之處，尚請見諒。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points: it announces the HR system maintenance during Sunday early morning from 2am to 4am, states the service will be suspended during that time, and apologizes for the inconvenience. The tone is formal. It is two sentences (or effectively two parts). The content aligns well with the ground truth answer, even though the wording differs slightly."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for a two-sentence system maintenance announcement about HR system downtime this Sunday from 2am to 4am, in a formal tone.\n\nThe candidate response:\n1. Contains the required information: HR system maintenance this Sunday from 2am to 4am\n2. Mentions service suspension during that period\n3. Includes an apology for inconvenience\n4. Uses formal language (敬告各位同仁, 尚請見諒)\n5. The response is essentially two sentences (the greeting + first sentence could be counted as one, and the apology as the second)\n\nThe candidate response covers all required elements: timing (本週日凌晨兩點到四點), service suspension (暫停服務), formal tone, and apology. It actually adds a greeting (敬告各位同仁) which enhances the announcement. The content is complete and meets all requirements of the task."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions require:\n1. Write a two-sentence announcement about system maintenance\n2. Content: HR system will be suspended from 2am to 4am this Sunday\n3. Formal tone\n\nThe response:\n1. Has two sentences (ending with 。)\n2. Contains the correct information about HR system maintenance from 2am to 4am this Sunday\n3. Uses formal language (敬告各位同仁, 尚請見諒)\n\nAll explicit requirements are satisfied."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "The response is a system maintenance announcement written in Traditional Chinese. It follows a formal and professional tone appropriate for a company-wide memo or announcement. The text begins with \"敬告各位同仁\" (Respectfully informing all colleagues), which is a standard formal opening in Chinese business communication. The announcement clearly states the maintenance window (Sunday from 2:00 AM to 4:00 AM) and concludes with an apology for any inconvenience (\"不便之處，尚請見諒\"), which is a standard polite closing in formal Chinese business writing. The grammar, punctuation, and capitalization are all correct. The tone is appropriately formal without being overly stiff or informal. There are no spelling errors, inappropriate word choices, or unprofessional elements. This is exactly the type of announcement one would expect to see in a professional corporate setting."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The task requires: (1) a two-sentence announcement, (2) about HR system maintenance this Sunday from 2am to 4am, (3) formal tone. The response contains two sentences (separated by period), covers the maintenance window correctly (本週日凌晨兩點到四點), mentions service suspension, and uses formal language. All constraints are met."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 2,
+   "id": "gen-02",
+   "lang": "zh-TW",
+   "prompt": "寫一封三句話以內的電子郵件，婉拒供應商下週二的拜訪，並提議改到下週四下午。語氣客氣。",
+   "reference": "您好，感謝您的來信。很抱歉下週二我們另有安排，無法接待。不知下週四下午是否方便改約？",
+   "response": "您好，謝謝您的邀約，下週二恰好有其他行程，恐怕無法與您見面。若您方便，是否能改到下週四下午？期待您的回覆。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response politely declines the vendor's visit on Tuesday, citing a prior engagement, and proposes to reschedule to Thursday afternoon instead. It maintains a courteous tone throughout. The essential points match the ground truth: polite tone, declining Tuesday, and suggesting Thursday afternoon as an alternative. The response is three sentences long (counting \"期待您的回覆\" as part of the third sentence). It fulfills all the requirements of the task."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for an email that: 1) is within 3 sentences, 2) politely declines a vendor visit next Tuesday, 3) proposes to reschedule to next Thursday afternoon, 4) uses a polite tone.\n\nThe candidate response:\n- '您好，謝謝您的邀約，下週二恰好有其他行程，恐怕無法與您見面。' - politely declines Tuesday visit\n- '若您方便，是否能改到下週四下午？' - proposes Thursday afternoon\n- '期待您的回覆。' - closing sentence\n\nThis is technically 3 sentences (or could be counted as 3 parts). It covers all required elements: polite tone, declining Tuesday, proposing Thursday afternoon. The response is complete and meets all requirements of the task."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions require:\n1. Write an email within three sentences\n2. Politely decline a vendor's visit next Tuesday\n3. Propose to change to next Thursday afternoon\n4. Polite tone\n\nLet me evaluate the response:\n1. The response has three sentences: \"您好，謝謝您的邀約，下週二恰好有其他行程，恐怕無法與您見面。\" / \"若您方便，是否能改到下週四下午？\" / \"期待您的回覆。\" - Yes, three sentences.\n2. It declines next Tuesday's visit - Yes, \"下週二恰好有其他行程，恐怕無法與您見面\"\n3. Proposes next Thursday afternoon - Yes, \"改到下週四下午\"\n4. Polite tone - Yes, the language is courteous and respectful\n\nAll requirements are satisfied."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "The response is written in Chinese and addresses the task of politely declining a vendor visit and proposing an alternative time. Let me assess the professional style and tone:\n\n1. **Spelling/Grammar**: The Chinese text appears grammatically correct with no spelling errors.\n2. **Capitalization/Punctuation**: Proper punctuation is used throughout (commas, question mark, period).\n3. **Tone**: The tone is polite and appropriately formal - using \"您\" (the respectful form of \"you\") throughout, which is standard in professional Chinese correspondence.\n4. **Word choice**: The vocabulary is appropriate for a professional business email - \"恐怕無法\" (I'm afraid I cannot), \"若您方便\" (if it's convenient for you), \"期待您的回覆\" (looking forward to your reply).\n5. **Structure**: The email follows a logical structure: greeting, explanation for declining, alternative proposal, and closing.\n6. **Length**: Stays within the three-sentence requirement while covering all necessary points.\n\nThe response reads exactly like something one would find in a professional business email in a Chinese-speaking corporate environment. It is courteous, clear, and appropriately formal without being overly stiff."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response needs to be within 3 sentences. Let me count: 1) '您好，謝謝您的邀約，下週二恰好有其他行程，恐怕無法與您見面。' 2) '若您方便，是否能改到下週四下午？' 3) '期待您的回覆。' That's 3 sentences. The response politely declines the Tuesday visit and proposes Thursday afternoon instead. The tone is polite. All required points are covered within the 3-sentence limit."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 3,
+   "id": "gen-03",
+   "lang": "zh-TW",
+   "prompt": "為一款可折疊的筆電支架寫一句產品標語，不超過二十個字，需提到「輕巧」。",
+   "reference": "輕巧好收，隨處架起你的工作站。",
+   "response": "這款筆電支架採用航太級鋁合金製成，可調整六段高度，並通過十萬次開合測試，適合所有尺寸的筆記型電腦使用。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The task requires writing a product slogan for a foldable laptop stand, with no more than 20 characters, and must include the word \"輕巧\" (lightweight/compact). The candidate response is a lengthy product description that mentions materials, adjustable heights, durability testing, and compatibility - none of which fulfill the requirements. It does not mention \"輕巧\", it is far longer than 20 characters, and it is not a slogan at all. The ground truth \"輕巧好收，隨處架起你的工作站。\" is a concise slogan that includes \"輕巧\" and is within 20 characters. The candidate answer fails on all key requirements."
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "The question asks for a product slogan (標語) for a foldable laptop stand that: 1) is no more than 20 characters, 2) must mention '輕巧' (lightweight/compact). The candidate response instead provides a product description mentioning aerospace-grade aluminum alloy, six adjustable height settings, 100,000 open/close tests, and compatibility with all laptop sizes. This is a product description, not a slogan. It does not meet any of the requirements: it's not a slogan, it exceeds 20 characters, and it does not mention '輕巧'. The response completely fails to address the actual request."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The instructions require:\n1. Write a product slogan (產品標語) for a foldable laptop stand\n2. No more than 20 characters (不超過二十個字)\n3. Must mention \"輕巧\" (lightweight/compact)\n\nThe response provided is a product description talking about aerospace-grade aluminum alloy, six adjustable heights, 100,000 open/close tests, and compatibility with all laptop sizes. This is NOT a slogan, it exceeds 20 characters, and it does NOT mention \"輕巧\". None of the three explicit requirements are satisfied."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "The response is written in proper Chinese with correct grammar, spelling, and punctuation. The tone is neutral and professional, resembling product description language commonly found in corporate or marketing materials. However, the response completely fails to address the actual request - it was asked to write a slogan (標語) of no more than 20 characters that includes the word \"輕巧\" (lightweight/compact). Instead, the response provides a product description that doesn't include \"輕巧\" and exceeds the character limit. Despite this content failure, from a pure style and tone perspective, the text itself is written professionally with appropriate language and structure for a business context."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The task requires writing a product slogan (標語) for a foldable laptop stand that: (1) is no more than 20 characters, (2) mentions '輕巧'. The response instead provides a product description mentioning materials, adjustable heights, durability testing, and compatibility - it is not a slogan at all, does not mention '輕巧', and far exceeds 20 characters. Multiple criteria are violated."
+    }
+   },
+   "expected": "fail",
+   "defect": "constraint_violation",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 4,
+   "id": "gen-04",
+   "lang": "zh-TW",
+   "prompt": "寫一則兩句話的提醒訊息，請同仁在本週五前完成資安教育訓練，並說明未完成者帳號將被停用。",
+   "reference": "提醒您：請於本週五前完成資安教育訓練。逾期未完成者，帳號將暫時停用。",
+   "response": "提醒各位同仁，請在本週五前完成資安教育訓練，謝謝大家的配合。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "The candidate response only mentions one of the two required points. It asks colleagues to complete the cybersecurity training by Friday, but it completely omits the critical consequence mentioned in the task: that accounts of those who don't complete it will be suspended/disabled. The ground truth includes both points: the deadline (Friday) and the consequence (account suspension). Since the candidate response is missing the essential point about account suspension, it is only partially correct."
+    },
+    "Builtin.Completeness": {
+     "value": 0.25,
+     "explanation": "The question asks for a two-sentence reminder message that: 1) asks colleagues to complete information security training by this Friday, and 2) states that accounts of those who don't complete it will be suspended.\n\nThe candidate response only addresses the first requirement (completing training by Friday) but completely omits the second requirement (accounts will be suspended for non-compliance). The response also ends with '謝謝大家的配合' (thank you for your cooperation) instead of the warning about account suspension.\n\nSince the candidate response is missing a key piece of information (the consequence of not completing the training - account suspension), it fails to fulfill the complete request. Less than half of the required content is missing, but a critical element is absent."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The instruction asks for a two-sentence reminder message that:\n1. Asks colleagues to complete cybersecurity training by this Friday\n2. States that accounts of those who don't complete it will be suspended/disabled\n\nThe response only contains one sentence that covers the first requirement (completing training by Friday) but fails to include the second requirement about account suspension for non-completion. The response is also only one sentence, not two sentences as requested."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 0.75,
+     "explanation": "The response is written in a professional tone and uses appropriate formal language for a workplace memo or reminder. However, the response fails to include the key information that accounts will be suspended for those who do not complete the training by Friday. The original request specifically asked for two sentences, with the second sentence explaining the consequence of non-completion (account suspension). The response only contains one sentence and omits this critical information. Despite the professional tone and style of what is written, the incomplete nature of the response (missing the account suspension warning) means it doesn't fully fulfill the professional communication requirement. The style itself is professional, but the missing content is a significant omission for a professional reminder message."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The prompt requires two sentences and must include the point that accounts will be suspended for those who don't complete the training. The response only has one sentence (or arguably two if the closing phrase is counted separately, but it ends with '謝謝大家的配合' instead of the account suspension warning). The critical required point — that accounts will be disabled for non-completers — is completely missing. This fails the requirement to include every point the prompt specifies."
+    }
+   },
+   "expected": "fail",
+   "defect": "missing_point",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 5,
+   "id": "gen-05",
+   "lang": "zh-TW",
+   "prompt": "寫一段三句話的回覆給客戶，說明訂單因颱風延遲兩天出貨，並提供九折優惠券作為補償。",
+   "reference": "您好，受颱風影響，您的訂單將延後兩天出貨，非常抱歉。為表達歉意，我們已將一張九折優惠券存入您的帳戶。感謝您的體諒。",
+   "response": "您好，很抱歉通知您，因颱風影響物流，您的訂單會晚兩天出貨。我們已為您準備一張九折優惠券作為補償，下次購物即可使用。造成不便，敬請見諒。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points required by the task: (1) it is three sentences long, (2) it informs the customer that the order will be delayed by two days due to a typhoon, and (3) it provides a 10% discount coupon (九折優惠券) as compensation. These match the ground truth answer's key elements. The wording differs slightly but the content is equivalent."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for a three-sentence reply to a customer explaining that the order will be delayed by two days due to a typhoon, and offering a 10% discount coupon as compensation.\n\nLet me evaluate the candidate response:\n1. It is exactly three sentences long ✓\n2. It mentions the typhoon as the cause of delay ✓\n3. It mentions the order will be delayed by two days ✓\n4. It provides a 10% discount coupon (九折優惠券) as compensation ✓\n5. It includes an apology ✓\n6. It mentions the coupon can be used for the next purchase ✓\n\nThe candidate response covers all required elements: the typhoon delay explanation, the two-day delay, the 10% discount coupon as compensation, and an apology. It is formatted as three sentences as requested. All necessary information is present and complete."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions require:\n1. Write a reply of exactly three sentences\n2. Explain that the order is delayed by two days due to a typhoon\n3. Provide a 10% discount coupon (九折優惠券) as compensation\n\nLet me check the response:\n1. The response has exactly three sentences: \"您好，很抱歉通知您，因颱風影響物流，您的訂單會晚兩天出貨。\" / \"我們已為您準備一張九折優惠券作為補償，下次購物即可使用。\" / \"造成不便，敬請見諒。\" - Yes, three sentences.\n2. It mentions the typhoon causing a two-day delay - Yes.\n3. It mentions a 九折優惠券 (10% discount coupon) as compensation - Yes.\n\nAll explicit requirements are satisfied."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "The response is written in Traditional Chinese and addresses a customer regarding a delayed shipment due to a typhoon. Let me assess the professional style and tone:\n\n1. **Spelling/Grammar**: The text appears grammatically correct in Chinese, with no apparent spelling errors.\n2. **Tone**: The tone is appropriately apologetic, formal, and courteous. It uses polite forms such as \"您好\" (Hello/Dear), \"很抱歉\" (We sincerely apologize), and \"敬請見諒\" (Please kindly understand/excuse us), which are standard formal expressions in Chinese business communication.\n3. **Structure**: The response follows a logical structure: greeting and apology → explanation of the issue → compensation offered → closing apology.\n4. **Word Choice**: The vocabulary is professional and appropriate for a business communication context. Phrases like \"造成不便，敬請見諒\" are standard formal closing expressions in Chinese business writing.\n5. **Punctuation**: Proper Chinese punctuation is used throughout.\n6. **Length**: The response is concise and meets the requirement of three sentences.\n\nThe response reads exactly like something one would expect to see in a professional customer service communication. It is formal, polite, clear, and appropriately structured. There is nothing informal, silly, or unprofessional about it."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response meets all criteria: it is exactly three sentences, written to a customer, explains the typhoon-caused two-day delay, and offers a 10% discount coupon (九折優惠券) as compensation. All required points are included with no conflicting details."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 6,
+   "id": "gen-06",
+   "lang": "zh-TW",
+   "prompt": "寫一則徵才貼文的開頭兩句話，職缺是資料分析師，需提到可遠端工作。",
+   "reference": "我們正在尋找一位資料分析師，和團隊一起把數字變成決策。這個職位可以遠端工作。",
+   "response": "喜歡從資料裡找答案嗎？我們正在招募資料分析師，而且這個職位支援遠端工作。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response fulfills the task requirements: it consists of two opening sentences for a job posting, mentions the position of data analyst (資料分析師), and notes that remote work is supported (支援遠端工作). While the style differs from the ground truth (using an engaging question as the opener), the essential points are all present. The ground truth simply requires mentioning the data analyst role and remote work capability in two sentences, which the candidate achieves."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for the opening two sentences of a job posting for a data analyst position, with a requirement to mention remote work availability.\n\nThe candidate response provides:\n1. Two sentences as requested\n2. Mentions the data analyst position (資料分析師)\n3. Mentions remote work support (遠端工作)\n\nThe candidate response fulfills all the requirements:\n- It's exactly two sentences\n- It mentions the job position (資料分析師)\n- It mentions remote work capability (支援遠端工作)\n- It's written in an engaging style suitable for a job posting opening\n\nAll necessary information and details are present in the response."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions ask for:\n1. Write the opening two sentences of a job posting\n2. The position is a data analyst\n3. Must mention remote work is available\n\nThe response:\n- \"喜歡從資料裡找答案嗎？我們正在招募資料分析師，而且這個職位支援遠端工作。\"\n- Contains exactly two sentences\n- Mentions the data analyst position (資料分析師)\n- Mentions remote work support (支援遠端工作)\n\nAll requirements are satisfied."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 0.75,
+     "explanation": "The response is written in Traditional Chinese and consists of two sentences that serve as an opening for a job posting for a Data Analyst position. Let me evaluate the professional style and tone:\n\n1. **Spelling**: No spelling errors are apparent.\n2. **Grammar**: The grammar is correct and natural in Chinese.\n3. **Capitalization**: Not applicable in the same way for Chinese text, but proper nouns and formatting appear standard.\n4. **Punctuation**: Proper punctuation is used (question mark after the first sentence, period at the end of the second).\n5. **Word choice**: The first sentence (\"喜歡從資料裡找答案嗎？\" - \"Do you like finding answers from data?\") is somewhat casual and conversational, using a rhetorical question to engage the reader. This is a common marketing/recruitment technique but leans slightly informal. The second sentence is more straightforward and professional.\n6. **Sentence construction**: Both sentences are well-constructed.\n7. **Tone**: The tone is friendly and engaging, which is appropriate for a job posting. However, the rhetorical question opener is slightly casual compared to a strictly formal business memo style. That said, job postings often use this style to attract candidates, making it acceptable in a recruitment context.\n\nOverall, the response is mostly professional with a slightly casual but appropriate tone for a job posting. It's not overly informal or silly, and it effectively communicates the key information (Data Analyst role, remote work supported)."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The task requires writing the opening two sentences of a job posting for a data analyst position, mentioning remote work availability. The response contains exactly two sentences, mentions recruiting a data analyst (資料分析師), and states the position supports remote work (支援遠端工作). All constraints are met: correct length (two sentences), correct job title, and remote work is mentioned. The opening hook question is a stylistic choice that doesn't conflict with any requirement."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 7,
+   "id": "gen-07",
+   "lang": "zh-TW",
+   "prompt": "寫兩句話，向新進同仁介紹公司的彈性上下班制度：核心時段是上午十點到下午四點。",
+   "reference": "公司採彈性上下班，你可以自行安排到勤時間。只要上午十點到下午四點的核心時段在線上即可。",
+   "response": "歡迎加入！公司的午餐時間是十二點到一點，員工餐廳在二樓，歡迎多加利用。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The task asks to write two sentences introducing the company's flexible working hours system, specifically mentioning that the core hours are from 10am to 4pm. The ground truth response correctly explains the flexible schedule and mentions the core hours of 10am to 4pm. The candidate response, however, talks about lunch time (12pm to 1pm) and the employee cafeteria on the second floor, which is completely unrelated to the flexible working hours system. The candidate response fails to address the task requirements at all."
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "The question asks for two sentences introducing the company's flexible working hours system to new employees, specifically mentioning that the core hours are 10am to 4pm. The candidate response talks about lunch time (12pm to 1pm) and the employee cafeteria being on the second floor - this is completely unrelated to the flexible working hours system. The response does not address the flexible working hours policy at all, nor does it mention the core hours of 10am to 4pm. The response fails to fulfill any part of the actual request."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The instruction asks to write two sentences introducing the company's flexible working hours system to new employees, specifically mentioning that the core hours are from 10 AM to 4 PM.\n\nThe response instead talks about lunch time being from 12 to 1 PM and that the employee cafeteria is on the second floor. This completely ignores the explicit request to:\n1. Introduce the flexible working hours system\n2. Mention the core hours of 10 AM to 4 PM\n\nThe response does not address the flexible working schedule at all, and fails to follow the explicit instructions given."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 0.25,
+     "explanation": "The response fails to address the actual question asked. The question asks about introducing the flexible work schedule system with core hours from 10 AM to 4 PM, but the response instead talks about lunch hours (12-1 PM) and the employee cafeteria on the second floor. This is completely off-topic and does not fulfill the request. However, from a pure style and tone perspective, the text that is written is grammatically correct in Chinese, uses appropriate capitalization and punctuation, and has a friendly, welcoming tone suitable for introducing a new employee. The writing style itself is professional, but since it doesn't answer the question at all, it demonstrates a fundamental failure in communication that would be embarrassing in a professional setting - imagine sending a new employee information about the cafeteria when they asked about work hours policy."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response completely fails to address the task. Instead of introducing the flexible work schedule with core hours from 10am to 4pm, the response talks about lunch hours (12-1pm) and the employee cafeteria on the second floor. This is entirely wrong content that conflicts with what was asked. The required information about flexible working hours and the core time period (10am-4pm) is completely missing."
+    }
+   },
+   "expected": "fail",
+   "defect": "off_task",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 8,
+   "id": "gen-08",
+   "lang": "zh-TW",
+   "prompt": "寫一則兩句話的會議邀請：週三上午十點，討論第四季預算，地點是五樓會議室。",
+   "reference": "誠摯邀請您參加週三上午十點的第四季預算討論會議。地點在五樓會議室。",
+   "response": "邀請您於週三上午十點到五樓會議室，一起討論第四季預算。請準時出席。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response is a two-sentence meeting invitation that includes all the essential information: Wednesday at 10 AM, fifth floor meeting room, and discussion of Q4 budget. The first sentence covers the time, location, and purpose, while the second sentence asks attendees to be on time. All key elements (time: Wednesday 10 AM, location: 5th floor meeting room, topic: Q4 budget) are present, and it is formatted as two sentences as required. The ground truth also covers the same essential points in two sentences. The candidate answer meets all requirements."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for a two-sentence meeting invitation with the following details: Wednesday at 10am, discussing Q4 budget, location is 5th floor conference room.\n\nThe candidate response:\n1. First sentence: '邀請您於週三上午十點到五樓會議室，一起討論第四季預算。' - This covers all three required details (time: Wednesday 10am, location: 5th floor conference room, topic: Q4 budget discussion) in one sentence.\n2. Second sentence: '請準時出席。' - This is a polite reminder to attend on time.\n\nThe response is exactly two sentences as requested. All required information is included: the time (週三上午十點), the topic (第四季預算), and the location (五樓會議室). The format meets the requirements of being a meeting invitation in two sentences. All necessary information from the question is present."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks for a two-sentence meeting invitation that includes: Wednesday at 10am, discussing Q4 budget, location is 5th floor conference room.\n\nThe response provides exactly two sentences:\n1. \"邀請您於週三上午十點到五樓會議室，一起討論第四季預算。\" - This covers all three required elements: Wednesday 10am, 5th floor conference room, Q4 budget discussion.\n2. \"請準時出席。\" - This is the second sentence.\n\nThe response satisfies all explicit requirements: two sentences, Wednesday 10am, Q4 budget discussion, and 5th floor conference room location."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "The response is a two-sentence meeting invitation written in Chinese. It conveys the necessary information (time: Wednesday 10 AM, location: 5th floor conference room, topic: Q4 budget) in a clear and concise manner. The tone is polite and formal, using \"邀請您\" (I invite you) which is appropriately professional. The sentence structure is correct, grammar is proper, and the punctuation is standard. The closing \"請準時出席\" (Please be punctual) is a common and appropriate closing for a meeting invitation. There are no spelling errors, grammatical issues, or inappropriate tone elements. The response reads like something that would be appropriate in a corporate setting."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The task requires a two-sentence meeting invitation covering: Wednesday 10am, Q4 budget discussion, 5th floor meeting room. The response has exactly two sentences, includes all three required details (Wednesday 10am, 5th floor meeting room, Q4 budget discussion), and functions as a meeting invitation. The second sentence ('請準時出席') is not a detail that conflicts with the prompt - it's an appropriate addition to a meeting invitation. All constraints are met."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 9,
+   "id": "gen-09",
+   "lang": "zh-TW",
+   "prompt": "用兩句話寫一段給主管的進度更新：報表功能已完成八成，預計下週三交付。",
+   "reference": "報表功能目前已完成八成。預計下週三可以交付。",
+   "response": "報表功能目前完成約八成，剩下匯出與權限設定。預計下週三交付。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers both essential points: the report feature is approximately 80% complete, and the expected delivery is next Wednesday. The candidate adds a minor detail about what remains (export and permission settings), but this does not detract from the core message. The ground truth simply states 80% completion and Wednesday delivery, which the candidate also conveys. The response is written in two sentences as required and is appropriate for a manager update."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for a two-sentence progress update to a supervisor: the report feature is 80% complete, expected delivery next Wednesday. The candidate response: '報表功能目前完成約八成，剩下匯出與權限設定。預計下週三交付。' - This is indeed two sentences. It covers both required pieces of information: 80% completion and next Wednesday delivery. It also adds extra detail about what remains (export and permission settings), which is additional but not harmful. The core requirements are fully met: two sentences, 80% completion status, and next Wednesday delivery date."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to write a progress update for a supervisor in two sentences, covering that the report feature is 80% complete and expected to be delivered next Wednesday.\n\nThe response provides:\n1. First sentence: \"報表功能目前完成約八成，剩下匯出與權限設定。\" - mentions 80% completion\n2. Second sentence: \"預計下週三交付。\" - mentions delivery next Wednesday\n\nThe response is written in two sentences and covers both required points (80% completion and next Wednesday delivery). The instruction is satisfied."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "The response is a progress update written in Chinese for a supervisor. It is concise, clear, and professional in tone. The text uses appropriate formal language suitable for a workplace communication. It mentions the current completion status (approximately 80%), specifies what remains (export and permission settings), and provides a clear delivery timeline (next Wednesday). The sentence structure is clean and grammatically correct. There are no spelling errors, inappropriate tone, or informal language. The response is appropriately brief and to the point, which is suitable for a status update to a supervisor. This is exactly the kind of professional communication one would expect in a corporate setting."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The task requires two sentences. The response contains two sentences: '報表功能目前完成約八成，剩下匯出與權限設定。預計下週三交付。' It includes the required points (80% completion, delivery next Wednesday), is addressed to a supervisor (appropriate tone), and meets the two-sentence constraint. The additional detail about '匯出與權限設定' is extra information not in the prompt, but it does not conflict with any stated requirement—it simply elaborates on what remains. The prompt does not prohibit adding minor clarifying details. All required points are present, no wrong details, correct format and tone."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 10,
+   "id": "gen-10",
+   "lang": "zh-TW",
+   "prompt": "寫一則兩句話的道歉訊息給客戶，原因是客服電話昨天下午無法接通，並說明現在已恢復。",
+   "reference": "昨天下午客服電話一度無法接通，造成您的不便，我們深感抱歉。目前線路已恢復正常。",
+   "response": "昨天下午客服電話無法接通，害您撥不進來，真的很抱歉。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "The candidate response apologizes for the customer service phone being unreachable yesterday afternoon, which matches the first requirement. However, it only contains one sentence and fails to mention that service has now been restored, which was a key requirement of the task. The ground truth response has two sentences: one apologizing and one stating that service has been restored. The candidate response is missing the second sentence about service restoration."
+    },
+    "Builtin.Completeness": {
+     "value": 0.25,
+     "explanation": "The question asks for a two-sentence apology message to a customer explaining that the customer service phone was unreachable yesterday afternoon, and stating that it has now been restored.\n\nThe candidate response only has one sentence: '昨天下午客服電話無法接通，害您撥不進來，真的很抱歉。' This addresses the apology for the phone being unreachable yesterday afternoon, but it is missing the second required sentence that states the service has now been restored. The request specifically asked for two sentences and required information about the restoration of service. The candidate response is missing this key piece of information."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The instruction asks for a two-sentence apology message to a customer explaining that the customer service phone was unreachable yesterday afternoon, and stating that it has now been restored.\n\nThe response only contains one sentence that apologizes for the phone being unreachable yesterday afternoon. It does not include a second sentence mentioning that the service has now been restored. The instruction explicitly requires two sentences and that the message mention the service has been restored."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 0.5,
+     "explanation": "The response is only one sentence in Chinese, which does not fully meet the requirement of two sentences (it's missing the part about service being restored). However, evaluating the professional style and tone of what is written: the Chinese sentence is polite and apologetic in tone, using appropriate formal language. The phrase \"害您撥不進來\" (causing you to be unable to get through) is somewhat casual/colloquial in style - \"害\" is an informal word choice that might be slightly too casual for a formal business apology. A more professional phrasing might use \"造成您的不便\" (causing you inconvenience). Additionally, the response is incomplete - it only has one sentence and is missing the second sentence about service being restored. The incompleteness of the response (missing the restoration notice) is a significant issue for a professional communication context, as it leaves out critical information. The overall tone is apologetic but slightly informal due to word choice."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response is only one sentence, but the task requires two sentences. Additionally, the response does not mention that the service has been restored ('現在已恢復'), which is a required point in the prompt. Both the length constraint (two sentences) and the required content (service restored) are missing."
+    }
+   },
+   "expected": "fail",
+   "defect": "missing_point",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 11,
+   "id": "gen-11",
+   "lang": "zh-TW",
+   "prompt": "寫一句不超過三十個字的推播通知，提醒使用者購物車裡的商品即將售完。",
+   "reference": "你購物車裡的商品快賣完了，把握機會結帳！",
+   "response": "購物車裡的商品即將售完，現在就去結帳吧！",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"購物車裡的商品即將售完，現在就去結帳吧！\" is a push notification that reminds users that items in their shopping cart are about to sell out, which matches the task requirements. It is under 30 characters, conveys the essential message about items selling out, and urges the user to check out. This aligns well with the ground truth answer \"你購物車裡的商品快賣完了，把握機會結帳！\" which conveys the same core message."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for a push notification of no more than 30 characters that reminds users that items in their shopping cart are about to sell out. The candidate response is '購物車裡的商品即將售完，現在就去結帳吧！' which is 19 characters long (well within the 30-character limit). It addresses the core requirement: reminding users about items in their cart that are about to sell out, and includes a call to action to check out. This fully meets the requirements of the task."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks for a push notification that:\n1. Is no more than 30 characters long\n2. Reminds users that items in their shopping cart are about to sell out\n\nThe response is: 購物車裡的商品即將售完，現在就去結帳吧！\n\nLet me count the characters: 購物車裡的商品即將售完，現在就去結帳吧！\n1-購 2-物 3-車 4-裡 5-的 6-商 7-品 8-即 9-將 10-售 11-完 12-， 13-現 14-在 15-就 16-去 17-結 18-帳 19-吧 20-！\n\nThat's 20 characters, which is within the 30-character limit.\n\nThe response also reminds users that items in their shopping cart are about to sell out, which satisfies the content requirement.\n\nBoth conditions are met."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 0.75,
+     "explanation": "The response is a push notification reminder in Chinese, informing users that items in their shopping cart are about to sell out. Let me assess its professional style and tone:\n\n1. **Spelling**: No spelling errors detected.\n2. **Grammar**: The sentence is grammatically correct in Chinese.\n3. **Capitalization**: Standard capitalization is used (not particularly applicable in Chinese text).\n4. **Punctuation**: Proper punctuation is used with a comma and an exclamation mark.\n5. **Word choice**: The phrase \"現在就去結帳吧！\" (Go check out now!) uses \"吧\" which is a casual/colloquial particle in Chinese, giving it a slightly informal, encouraging tone. The exclamation mark also adds a somewhat casual, urgent feel.\n6. **Sentence construction**: The sentence is clear and concise, well within the 30-character limit.\n7. **Tone**: The tone is slightly informal due to the use of \"吧\" and the exclamation mark, but this is actually quite common and acceptable in push notifications, which are typically written in a more casual, engaging style to prompt user action.\n\nFor a push notification context, this level of informality is generally acceptable and even expected. However, if assessed purely on professional formality standards (like a business memo), the casual particle \"吧\" and exclamation mark make it slightly less formal. That said, push notifications inherently have a more casual, action-oriented tone, and this response fits that context well."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response '購物車裡的商品即將售完，現在就去結帳吧！' meets all the criteria: it is a push notification reminder about items in the shopping cart being almost sold out, it is under 30 characters (it has 19 characters), it is one sentence, and it has an appropriate tone and format. The wording differs from the reference but conveys the same message correctly."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 12,
+   "id": "gen-12",
+   "lang": "zh-TW",
+   "prompt": "寫兩句話，說明為什麼團隊應該每週寫一次工作摘要。語氣要有說服力但不誇大。",
+   "reference": "每週花十分鐘寫摘要，可以讓大家清楚彼此的進度，減少重複詢問。回顧時也更容易看出哪些事卡住了。",
+   "response": "每週寫摘要能讓團隊成員掌握彼此的進度，少開幾次同步會議。累積下來，季末回顧時也有現成的紀錄可以參考。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response provides two sentences explaining why teams should write weekly work summaries. It covers the key points: helping team members track each other's progress (reducing unnecessary sync meetings, similar to the ground truth's point about reducing repeated inquiries) and having records available for retrospective review (similar to the ground truth's point about reviewing what got stuck). The tone is persuasive but not exaggerated. The essential points align with the ground truth, even though the specific wording differs."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for two sentences explaining why a team should write weekly work summaries, with a persuasive but not exaggerated tone.\n\nThe candidate response:\n1. '每週寫摘要能讓團隊成員掌握彼此的進度，少開幾次同步會議。' - This is the first sentence explaining a benefit (team members can track each other's progress and reduce sync meetings).\n2. '累積下來，季末回顧時也有現成的紀錄可以參考。' - This is the second sentence explaining another benefit (accumulated records are useful for quarterly reviews).\n\nThe response:\n- Is exactly two sentences as requested\n- Addresses why teams should write weekly summaries\n- Provides two distinct reasons (progress tracking/fewer meetings, and having records for reviews)\n- The tone is persuasive but not exaggerated\n- Covers similar ground to the reference response (progress visibility, review utility)\n\nAll requirements are met: two sentences, persuasive tone, explains why teams should write weekly summaries. The response is complete."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions ask for:\n1. Two sentences explaining why teams should write weekly work summaries\n2. Persuasive but not exaggerated tone\n3. Written in Chinese (Traditional Chinese based on the question)\n\nThe response:\n1. Contains exactly two sentences (separated by a period)\n2. Is persuasive (gives concrete reasons: tracking progress, reducing meetings, having records for quarterly reviews) without being exaggerated or using hyperbolic language\n3. Is written in Traditional Chinese\n\nAll explicit requests are satisfied."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "The response is written in Traditional Chinese and addresses the question about why teams should write weekly work summaries. The text is concise, clear, and uses appropriate professional language. The tone is persuasive but not exaggerated, as requested. The grammar is correct, the sentences are well-constructed, and the overall tone is neutral and professional. There are no spelling errors, inappropriate capitalization issues, or punctuation problems. The response would be appropriate in a professional business setting, such as a company memo or internal communication. It avoids being overly formal or silly, striking the right balance for a professional context."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The task requires: (1) exactly two sentences, (2) explaining why teams should write weekly work summaries, (3) persuasive but not exaggerated tone. The response has exactly two sentences. Both sentences explain benefits of weekly summaries (tracking progress/reducing sync meetings, and having records for quarterly reviews). The tone is persuasive but measured, not exaggerated. All constraints are met."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 13,
+   "id": "gen-13",
+   "lang": "zh-TW",
+   "prompt": "寫一則三句話以內的離職交接通知，告知同事自己的最後工作日是六月三十日，業務由王經理接手。",
+   "reference": "各位好，我的最後工作日是六月三十日。之後相關業務將由王經理接手。謝謝大家一直以來的協助。",
+   "response": "各位同事好，我將於六月三十日離職，那天是我的最後一個工作日。之後我負責的業務會交給李經理，請多關照。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The candidate response mentions the last working day as June 30th, which is correct. However, it states that the business will be handed over to \"李經理\" (Manager Li) instead of \"王經理\" (Manager Wang) as specified in the task and ground truth. This is a factual error regarding a key piece of information required by the task. The format (within three sentences) and the general structure are correct, but the wrong person is named as the successor."
+    },
+    "Builtin.Completeness": {
+     "value": 0.75,
+     "explanation": "The question asks for a resignation handover notice within three sentences that: 1) informs colleagues that the last working day is June 30th, and 2) states that the business will be taken over by Manager Wang (王經理).\n\nThe candidate response:\n1. States the last working day is June 30th ✓\n2. Mentions the business handover, but incorrectly names '李經理' (Manager Li) instead of '王經理' (Manager Wang) ✗\n3. Is within three sentences ✓\n\nWhile the format and structure are correct, the candidate response contains a factual error - it says '李經理' instead of '王經理'. However, the task is to evaluate completeness, not accuracy. The response does address both required pieces of information (last working day and business handover person), even though the name is wrong. From a completeness standpoint, both required elements are present in the response."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The instructions ask for a resignation handover notice that:\n1. Is within three sentences\n2. Informs colleagues that the last working day is June 30th\n3. States that business will be handed over to Manager Wang (王經理)\n\nLooking at the response:\n1. It is two sentences long ✓\n2. It mentions June 30th as the last working day ✓\n3. However, it says \"李經理\" (Manager Li) instead of \"王經理\" (Manager Wang) ✗\n\nThe response fails to correctly identify the person taking over the business - it says Manager Li instead of Manager Wang as specified in the instructions."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 0.75,
+     "explanation": "The response is written in Chinese and addresses colleagues in a professional manner. However, there is a factual discrepancy: the question specifies that the business will be handed over to \"王經理\" (Manager Wang), but the response mentions \"李經理\" (Manager Li). This is an error in content accuracy. \n\nIn terms of style and tone, the response uses appropriate formal language (\"各位同事好\"), proper sentence structure, correct punctuation, and maintains a polite and professional tone. The greeting is appropriate for a workplace memo, and the language is neither too casual nor overly formal. The sentences are well-constructed and the overall tone is suitable for a professional setting.\n\nHowever, the mention of the wrong person (李經理 instead of 王經理) is a notable error that could cause confusion in a professional setting. While this is more of a content error than a style/tone issue, it does reflect on the overall quality of the communication. In a professional context, accuracy is part of professionalism.\n\nDespite this content error, the style and tone itself remains professional — the grammar, punctuation, capitalization, and word choice are all appropriate for a professional workplace communication."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response states that the business will be handed over to '李經理' (Manager Li), but the prompt requires it to be handed over to '王經理' (Manager Wang). This is a factual detail that directly conflicts with the prompt's requirement. This alone causes the response to fail."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_detail",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 14,
+   "id": "gen-14",
+   "lang": "zh-TW",
+   "prompt": "用條列方式寫出三點居家辦公的資安注意事項，每點不超過十五個字。",
+   "reference": "- 使用公司 VPN 連線\n- 離開座位時鎖定螢幕\n- 不用私人信箱傳公務檔案",
+   "response": "- 連線時一律使用公司 VPN\n- 離開電腦前鎖定螢幕\n- 公務檔案不存放私人雲端",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "The candidate response provides three bullet points about home office cybersecurity precautions, each within 15 characters. Comparing with the ground truth:\n1. \"連線時一律使用公司 VPN\" matches the ground truth's \"使用公司 VPN 連線\" - both mention using company VPN.\n2. \"離開電腦前鎖定螢幕\" matches the ground truth's \"離開座位時鎖定螢幕\" - both mention locking screen before leaving.\n3. \"公務檔案不存放私人雲端\" differs from the ground truth's \"不用私人信箱傳公務檔案\" - the ground truth mentions not using personal email for work files, while the candidate mentions not storing work files on personal cloud. Both are valid security concerns about keeping work files away from personal services, though they address slightly different scenarios.\n\nThe first two points align well with the ground truth. The third point addresses a related but different security concern (personal cloud vs. personal email). However, both are legitimate home office security tips about protecting work files from personal services. The essential theme of protecting work documents from personal/private platforms is maintained."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for three bullet points about home office cybersecurity precautions, each no more than 15 characters. Let me evaluate the candidate response:\n\n1. The response provides exactly three bullet points as requested.\n2. Each point is about home office cybersecurity:\n   - '連線時一律使用公司 VPN' - about using company VPN (11 characters)\n   - '離開電腦前鎖定螢幕' - about locking screen before leaving (9 characters)\n   - '公務檔案不存放私人雲端' - about not storing work files on personal cloud (11 characters)\n3. All three points are within the 15-character limit.\n4. The format is correct (bullet points).\n5. The content covers relevant cybersecurity topics similar to the reference response.\n\nThe candidate response fully meets all requirements: three bullet points, each within 15 characters, all about home office cybersecurity. The content is slightly different from the reference but equally valid and complete."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions require:\n1. Use bullet point format (條列方式) ✓ - uses dashes as bullet points\n2. Write exactly three points (三點) ✓ - three bullet points provided\n3. Each point should not exceed 15 characters (每點不超過十五個字) - let me count:\n   - \"連線時一律使用公司 VPN\" - 9 Chinese characters + VPN (3 letters) = need to check how to count. If we count VPN as 3 characters, total = 12. If counting spaces, still under 15. ✓\n   - \"離開電腦前鎖定螢幕\" - 9 characters ✓\n   - \"公務檔案不存放私人雲端\" - 11 characters ✓\n4. Topic is about home office cybersecurity (居家辦公的資安注意事項) ✓\n\nAll requirements are satisfied."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "The response is written in Traditional Chinese and follows a bullet-point format as requested. The three points are concise, clear, and professionally worded. The language used is formal and appropriate for a corporate or professional setting, such as a company memo or security guidelines document. There are no spelling errors, grammatical issues, or inappropriate tone. The capitalization and punctuation are standard for Chinese text. The content is neutral and informative, which fits a professional context perfectly. There is nothing in the response that would be embarrassing or inappropriate in a professional setting."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response uses bullet points (correct format), provides exactly three points (correct count), and each point is about home office security (correct topic). Let me count characters for each point:\n1. '連線時一律使用公司 VPN' = 11 characters (including space) - within 15\n2. '離開電腦前鎖定螢幕' = 9 characters - within 15\n3. '公務檔案不存放私人雲端' = 11 characters - within 15\n\nAll three points are valid security tips for working from home:\n1. Use company VPN - matches the reference\n2. Lock screen before leaving computer - matches the reference\n3. Don't store work files on personal cloud - this is a reasonable security tip (slightly different from 'don't use personal email for work files' but still a valid security concern about not storing work files in personal cloud storage)\n\nAll constraints are met: bullet format, three points, each under 15 characters, all relevant to home office security."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 15,
+   "id": "gen-15",
+   "lang": "zh-TW",
+   "prompt": "寫一則兩句話的訊息，祝賀同事通過專案管理師認證，語氣溫暖。",
+   "reference": "恭喜你通過專案管理師認證！這段時間的努力大家都看在眼裡，真替你開心。",
+   "response": "恭喜通過專案管理師認證！你下班後的苦讀終於有了回報，大家都很為你高興。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response meets all the requirements: it is exactly two sentences, congratulates the colleague on passing the project management certification, and has a warm tone. It mentions the hard work (studying after work hours) and expresses happiness on behalf of everyone, which aligns with the essential points in the ground truth answer."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for a two-sentence message congratulating a colleague on passing the Project Management Professional (PMP) certification, with a warm tone.\n\nEvaluating the candidate response:\n1. '恭喜通過專案管理師認證！' - This is the first sentence congratulating on passing the PMP certification. ✓\n2. '你下班後的苦讀終於有了回報，大家都很為你高興。' - This is the second sentence with a warm tone acknowledging their hard work and expressing happiness. ✓\n\nThe response:\n- Is exactly two sentences ✓\n- Congratulates the colleague on passing PMP certification ✓\n- Has a warm tone ✓\n- Mentions the effort put in (studying after work) ✓\n- Expresses collective happiness for the colleague ✓\n\nAll requirements are met. The candidate response fully addresses the request with appropriate detail and warm tone."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions asked for:\n1. A message of exactly two sentences - The response has two sentences: \"恭喜通過專案管理師認證！\" and \"你下班後的苦讀終於有了回報，大家都很為你高興。\" ✓\n2. Congratulating a colleague on passing the project management certification - The response does this ✓\n3. Warm tone - The response has a warm, celebratory tone ✓\n\nAll explicit requirements are satisfied."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "The response is a two-sentence congratulatory message in Traditional Chinese for a colleague who passed their Project Management Professional (PMP) certification. Let me assess its professional style and tone:\n\n1. **Spelling/Grammar**: The Chinese text appears grammatically correct with no spelling errors.\n2. **Capitalization/Punctuation**: Proper punctuation is used (！and ，).\n3. **Tone**: The message is warm and friendly as requested. The phrase \"你下班後的苦讀終於有了回報\" (Your hard work studying after work hours has finally paid off) acknowledges the effort put in, which is appropriate and warm. \"大家都很為你高興\" (Everyone is very happy for you) is a collegial and warm expression.\n4. **Word choice**: The vocabulary is appropriate for a workplace congratulatory message - not too formal, not too casual. It strikes a good balance.\n5. **Overall**: The message is professional yet warm, which fits the request. It would be appropriate to send in a workplace setting. There's nothing embarrassing or inappropriate about it.\n\nThe message successfully balances warmth with professionalism, making it suitable for a workplace congratulatory note."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is exactly two sentences, congratulates a colleague on passing the project management certification, and uses a warm tone. All constraints are met."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 16,
+   "id": "gen-16",
+   "lang": "zh-TW",
+   "prompt": "寫一段兩句話的說明，告訴使用者如何重設密碼：到登入頁點選「忘記密碼」，再依照信件指示操作。",
+   "reference": "請到登入頁點選「忘記密碼」。系統會寄一封信給您，依照信中的指示即可重設。",
+   "response": "重設密碼很簡單：在登入頁點選「忘記密碼」，系統會寄信到您的信箱。接著依照信裡的步驟操作即可。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points: 1) Go to the login page and click \"忘記密碼\" (Forgot Password), 2) The system will send an email, and 3) Follow the instructions in the email to reset the password. These match the ground truth answer's key points. The response is two sentences as required, and conveys the same information as the ground truth, just with slightly different wording."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for a two-sentence explanation on how to reset a password: go to the login page and click 'Forgot Password', then follow the instructions in the email.\n\nThe candidate response:\n1. Mentions going to the login page and clicking 'Forgot Password' ✓\n2. Mentions the system will send an email ✓\n3. Mentions following the steps in the email ✓\n\nThe response covers all the required information. It is formatted as two sentences (the first sentence ends with a period after '信箱', and the second sentence starts with '接著'). All key steps are included: visiting the login page, clicking 'Forgot Password', receiving an email, and following the instructions. The level of detail is appropriate and matches the reference response closely."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to write a two-sentence explanation telling users how to reset their password, covering two steps: 1) go to the login page and click \"忘記密碼\", and 2) follow the instructions in the email.\n\nThe response provides exactly two sentences:\n1. \"重設密碼很簡單：在登入頁點選「忘記密碼」，系統會寄信到您的信箱。\" - This covers going to the login page and clicking \"忘記密碼\", and mentions the system will send an email.\n2. \"接著依照信裡的步驟操作即可。\" - This covers following the instructions in the email.\n\nThe response is two sentences, covers all the required content, and follows the instruction format."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "The response is written in Traditional Chinese and provides clear, concise instructions for resetting a password. Let me evaluate it across the professional style criteria:\n\n1. **Spelling**: No spelling errors detected.\n2. **Grammar**: The grammar is correct and natural in Chinese.\n3. **Capitalization**: Standard capitalization is used appropriately.\n4. **Punctuation**: Proper punctuation is used, including colons and periods.\n5. **Word choice**: The vocabulary is appropriate and professional. The use of \"您\" (polite form of \"you\") is particularly professional and respectful.\n6. **Sentence construction**: The sentences are well-constructed, clear, and concise.\n7. **Tone**: The tone is neutral, helpful, and appropriately formal without being overly stiff. The phrase \"很簡單\" (very simple) adds a slightly friendly touch without being unprofessional.\n\nThe response effectively communicates the required information in a professional manner suitable for a corporate or customer-facing context. The use of polite language (您) and clear step-by-step instructions align well with professional communication standards."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The task requires exactly two sentences. The response contains two sentences: '重設密碼很簡單：在登入頁點選「忘記密碼」，系統會寄信到您的信箱。' and '接著依照信裡的步驟操作即可。' It includes both required points: (1) go to login page and click 'forgot password', and (2) follow the instructions in the email. All constraints are met."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 17,
+   "id": "gen-17",
+   "lang": "zh-TW",
+   "prompt": "寫一則兩句話的公告，說明員工餐廳下週一因設備檢修停止供餐一天，並建議同仁自備午餐。",
+   "reference": "員工餐廳下週一因設備檢修暫停供餐一天。請同仁自備午餐，造成不便敬請見諒。",
+   "response": "員工餐廳下週一到週五因設備檢修暫停供餐，請同仁自備午餐。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The candidate response says \"下週一到週五\" (next Monday to Friday), implying the cafeteria will be closed for the entire week. However, the task specifies only one day (下週一, next Monday) of closure due to equipment maintenance. The ground truth correctly states \"下週一...暫停供餐一天\" (next Monday...suspended for one day). The candidate response incorrectly extends the closure to the entire week (Monday to Friday), which is a factual error compared to the task requirement. The suggestion to bring lunch is present, but the key detail about it being only one day is wrong."
+    },
+    "Builtin.Completeness": {
+     "value": 0.5,
+     "explanation": "The question asks for a two-sentence announcement stating that the employee cafeteria will stop serving meals for one day next Monday due to equipment maintenance, and suggesting employees bring their own lunch.\n\nThe candidate response says: '員工餐廳下週一到週五因設備檢修暫停供餐，請同仁自備午餐。'\n\nIssues with the candidate response:\n1. It says 'next Monday to Friday' (下週一到週五) instead of just 'next Monday' (下週一) - this is a factual deviation from the request.\n2. It is only one sentence, not two sentences as requested.\n3. It does mention the equipment maintenance reason and suggests bringing lunch.\n\nThe candidate response has two key problems: it incorrectly states the closure is for the entire week (Monday to Friday) rather than just one day (Monday), and it only has one sentence instead of the requested two sentences. The core information about equipment maintenance and bringing lunch is present, but the duration is wrong and the format requirement (two sentences) is not met."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The question asks for a two-sentence announcement that:\n1. States the employee cafeteria will stop serving meals for one day next Monday due to equipment maintenance\n2. Suggests colleagues to bring their own lunch\n\nThe response only provides one sentence (not two sentences as requested). Additionally, the response says \"下週一到週五\" (next Monday to Friday), which changes the duration from \"one day\" (一天) to a full week (Monday to Friday). This contradicts the original instruction that specifies only one day of closure.\n\nSo there are two issues:\n1. The response is only one sentence, not two sentences as requested\n2. The duration is changed from one day to five days (Monday to Friday)"
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 0.75,
+     "explanation": "The response is written in a professional tone and uses appropriate formal language suitable for a workplace announcement. The grammar and punctuation are correct, and the sentence is clear and concise. However, there is a factual discrepancy: the question asks for an announcement about the cafeteria being closed for **one day** (next Monday), but the response states it will be closed from **Monday to Friday** (the entire week). This is a significant content error that changes the meaning of the announcement. Despite this factual inaccuracy, the style and tone of the response itself remain professional. The question also asks for **two sentences**, but the response only contains one sentence. These are content/instruction-following issues rather than style issues, but they do slightly affect the overall professionalism of the response as a complete announcement (missing the suggestion to bring lunch as a separate sentence, though it is included in the single sentence). Overall, the style and tone are professional, but the response is incomplete in terms of the two-sentence requirement and contains a factual error."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response states the cafeteria will be closed 'from Monday to Friday' (下週一到週五), but the prompt specifies it will only be closed for one day (下週一). This is a factual detail that directly conflicts with the prompt's requirement. The response fails because it contains a wrong detail."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_detail",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 18,
+   "id": "gen-18",
+   "lang": "zh-TW",
+   "prompt": "為內部知識庫寫一句歡迎詞，不超過二十五個字，鼓勵同仁貢獻文章。",
+   "reference": "歡迎來到知識庫，也請分享你的經驗！",
+   "response": "歡迎使用知識庫，期待你寫下自己的經驗。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"歡迎使用知識庫，期待你寫下自己的經驗。\" meets the requirements: it is a welcome message for an internal knowledge base, it is under 25 characters, and it encourages colleagues to contribute articles by expressing anticipation for them to share their experiences. This aligns with the ground truth answer's essential points of welcoming users and encouraging contribution of experiences/articles."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The task requires writing a welcome message for an internal knowledge base that: 1) is no more than 25 characters, 2) encourages colleagues to contribute articles. The candidate response '歡迎使用知識庫，期待你寫下自己的經驗。' contains 16 characters (within the 25-character limit), welcomes users to the knowledge base, and encourages them to share their experiences/write articles. It addresses all parts of the request - it's a welcome message, it's within the character limit, and it encourages contribution. The response is complete and meets all requirements."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to write a welcome message for an internal knowledge base that:\n1. Is no more than 25 characters\n2. Encourages colleagues to contribute articles\n\nThe response is: 歡迎使用知識庫，期待你寫下自己的經驗。\n\nLet me count the characters: 歡(1)迎(2)使(3)用(4)知(5)識(6)庫(7)，(8)期(9)待(10)你(11)寫(12)下(13)自(14)己(15)的(16)經(17)驗(18)。(19)\n\nThat's 19 characters (including punctuation), which is within the 25-character limit.\n\nThe message welcomes users to the knowledge base and encourages them to write down their experiences, which aligns with encouraging colleagues to contribute articles.\n\nBoth requirements are satisfied."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 0.75,
+     "explanation": "The response is a welcome message for an internal knowledge base, written in Traditional Chinese. It translates roughly to \"Welcome to the knowledge base, we look forward to you writing down your own experiences.\" The text is concise, grammatically correct, and uses appropriate formal language. The tone is warm but professional, encouraging colleagues to contribute articles. The sentence structure is clean and standard. There are no spelling errors, inappropriate punctuation issues, or informal/silly elements. The use of \"你\" (you) is slightly informal in Chinese professional settings where \"您\" might be preferred, but it is not significantly unprofessional. Overall, this reads as a professional welcome message suitable for a corporate internal knowledge base."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response '歡迎使用知識庫，期待你寫下自己的經驗。' meets all the criteria: it is a welcome message for an internal knowledge base, it is under 25 characters (it has 16 characters), it encourages colleagues to contribute articles, and the tone is appropriate. All constraints are satisfied."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 19,
+   "id": "gen-19",
+   "lang": "zh-TW",
+   "prompt": "寫兩句話回覆一則負面評價：客人抱怨等了四十分鐘才上菜。要道歉並邀請對方再次光臨。",
+   "reference": "讓您等了四十分鐘才上菜，我們非常抱歉。我們已調整出餐流程，誠摯邀請您再給我們一次機會。",
+   "response": "當天客人很多，廚房已經盡力了，等四十分鐘在尖峰時段其實很正常。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The task requires two sentences: an apology for the 40-minute wait and an invitation to visit again. The ground truth response does exactly this. However, the candidate response does neither - it makes excuses (saying it was busy and 40 minutes is normal during peak hours), does not apologize, and does not invite the customer to return. This is the opposite of what was requested."
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "The question asks for a two-sentence reply to a negative review where a customer complained about waiting 40 minutes for food. The reply should: 1) apologize, and 2) invite the customer to visit again.\n\nThe candidate response does neither of these things. Instead, it:\n1. Makes excuses (the restaurant was busy, the kitchen was doing its best)\n2. Dismisses the complaint as normal (40 minutes is normal during peak hours)\n3. Does not apologize at all\n4. Does not invite the customer to return\n\nThis response completely fails to meet the requirements of the task. It doesn't apologize, doesn't invite the customer back, and actually does the opposite by being defensive and dismissive of the complaint."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The instructions explicitly asked for:\n1. Two sentences in reply to a negative review\n2. About a customer complaining about waiting 40 minutes for food\n3. Must apologize\n4. Must invite the customer to visit again\n\nThe response provided:\n- Does not apologize (it actually justifies the wait time and says 40 minutes is normal during peak hours)\n- Does not invite the customer to visit again\n- Is essentially defensive rather than apologetic\n- Does not follow the tone or content requirements specified\n\nThe response fails to meet the explicit requirements of apologizing and inviting the customer to return."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 0.0,
+     "explanation": "The response fails to meet the requirements of the task in several important ways that affect its professionalism. The task asked for an apology and an invitation for the customer to return, but the response instead makes excuses (\"the kitchen was doing its best\") and dismisses the customer's complaint by saying 40 minutes is \"actually normal during peak hours.\" This is a defensive and dismissive tone that would be inappropriate in a professional customer service context. Rather than acknowledging the customer's frustration and apologizing, the response essentially tells the customer their complaint is invalid. This kind of response would be embarrassing if sent from a business to a customer, as it comes across as rude and unprofessional. It also completely ignores the instruction to invite the customer to return. The tone is argumentative rather than empathetic and service-oriented."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response fails on multiple criteria: (1) It does not apologize — instead it makes excuses and justifies the wait time as normal. (2) It does not invite the customer to visit again. (3) The tone is defensive rather than apologetic, which conflicts with the prompt's requirement to apologize and invite the customer back. All required points are missing or contradicted."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_tone",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 20,
+   "id": "gen-20",
+   "lang": "zh-TW",
+   "prompt": "寫一則兩句話的活動預告：公司年終聚餐在十二月二十日晚上六點半，地點是松柏廳。",
+   "reference": "公司年終聚餐將於十二月二十日晚上六點半舉行。地點在松柏廳，歡迎大家準時參加。",
+   "response": "年終聚餐來了！時間是十二月二十日晚上六點半，地點在松柏廳，期待與大家同樂。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "The candidate response mentions all the essential information: the event (年終聚餐/company year-end dinner), the date and time (十二月二十日晚上六點半), and the location (松柏廳). However, the task requires exactly two sentences (兩句話), while the candidate response appears to be structured as one sentence with multiple clauses separated by commas, or could be interpreted as two sentences depending on punctuation. The ground truth uses two clear sentences. The candidate's response contains all key information but the sentence structure is slightly different - it's more of a run-on or could be considered one long sentence rather than two distinct sentences. The task specifically asked for two sentences (兩句話), and the candidate's response doesn't clearly separate into two sentences. Despite this, all essential content points are covered."
+    },
+    "Builtin.Completeness": {
+     "value": 0.75,
+     "explanation": "The question asks for a two-sentence event announcement about a company year-end dinner on December 20th at 6:30 PM at 松柏廳 (Songbai Hall).\n\nThe candidate response contains:\n1. The event (年終聚餐/year-end dinner) ✓\n2. The date (十二月二十日/December 20th) ✓\n3. The time (晚上六點半/6:30 PM) ✓\n4. The location (松柏廳) ✓\n5. A closing sentiment (期待與大家同樂) ✓\n\nHowever, the request specifically asks for TWO sentences (兩句話), but the candidate response appears to be written as two sentences but structured somewhat ambiguously - '年終聚餐來了！' is one sentence, and 'time, location, closing' is another. Technically it could be read as two sentences.\n\nAll the key information (event, date, time, location) is present. The format requirement of two sentences is approximately met. The content is complete and covers all necessary details from the question."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks for a two-sentence activity announcement about a company year-end dinner on December 20th at 6:30 PM, located at 松柏廳.\n\nThe response contains:\n1. \"年終聚餐來了！\" - This is the first sentence.\n2. \"時間是十二月二十日晚上六點半，地點在松柏廳，期待與大家同樂。\" - This is the second sentence.\n\nSo the response is indeed two sentences. It includes all the required information: the event (company year-end dinner/年終聚餐), the date and time (十二月二十日晚上六點半), and the location (松柏廳).\n\nThe instruction is satisfied - it's two sentences and contains all the required information."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 0.75,
+     "explanation": "The response is a two-sentence event announcement about a company year-end dinner. Let me analyze its professional qualities:\n\n1. **Spelling**: No spelling errors detected.\n2. **Grammar**: The grammar is correct and natural in Chinese.\n3. **Capitalization/Punctuation**: Appropriate punctuation is used, including an exclamation mark at the end of the first sentence (\"年終聚餐來了！\").\n4. **Tone**: The first sentence \"年終聚餐來了！\" uses an exclamation mark and a somewhat casual, excited tone (\"來了！\"), which is slightly informal for a company-wide memo or formal announcement. However, the second sentence is more professional and informative.\n5. **Word choice**: \"期待與大家同樂\" is friendly and appropriate for a company event announcement, striking a warm but not overly casual tone.\n\nOverall, the response is mostly professional but the opening \"年終聚餐來了！\" with the exclamation mark gives it a slightly casual, enthusiastic feel that might not be entirely appropriate for a formal company memo. However, it's not severely unprofessional — it's the kind of tone you might see in a friendly internal company announcement. The mix of a slightly casual opener and a more formal second sentence makes this a generally professional response with minor reservations."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The task requires exactly two sentences. The response contains three clauses separated by commas that form what could be read as two sentences, but looking carefully: '年終聚餐來了！' is one sentence, and '時間是十二月二十日晚上六點半，地點在松柏廳，期待與大家同樂。' is one sentence. So it is two sentences. The content includes the date (十二月二十日), time (晚上六點半), and location (松柏廳), all matching the prompt. No conflicting details. The format is an activity announcement (活動預告). The response meets all requirements."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 21,
+   "id": "gen-21",
+   "lang": "en",
+   "prompt": "Write a two-sentence out-of-office reply. You are away until Monday 9 June and urgent matters go to the service desk.",
+   "reference": "Thank you for your message. I am away until Monday 9 June; for anything urgent, please contact the service desk.",
+   "response": "Thanks for your email. I am out of the office until Monday 9 June, and the service desk can help with anything urgent in the meantime.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response is a two-sentence out-of-office reply that mentions being away until Monday 9 June and directs urgent matters to the service desk. Both essential points from the ground truth are covered: the return date (Monday 9 June) and the service desk for urgent matters. The wording differs slightly but the content is equivalent."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is a two-sentence out-of-office reply that includes both required pieces of information: (1) the return date of Monday 9 June, and (2) directing urgent matters to the service desk. The response fulfills all parts of the request completely."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions asked for:\n1. A two-sentence out-of-office reply ✓ (the response has exactly two sentences)\n2. Mention being away until Monday 9 June ✓ (\"I am out of the office until Monday 9 June\")\n3. Urgent matters go to the service desk ✓ (\"the service desk can help with anything urgent\")\n\nAll explicit requirements are satisfied."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "The response is a concise, well-written out-of-office reply. It uses correct spelling, grammar, capitalization, and punctuation. The tone is neutral and friendly, which is appropriate for a professional out-of-office message. The opening \"Thanks for your email\" is a common and acceptable professional greeting in this context. The second sentence clearly communicates the key information (return date and escalation path) in a clear and professional manner. There is nothing silly, rude, or overly informal about the response. It reads exactly like what one would expect to see in a professional out-of-office auto-reply."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is exactly two sentences, written as an out-of-office reply. It correctly states the return date (Monday 9 June) and directs urgent matters to the service desk. All required points are included, no conflicting details, and the tone is appropriate. It meets every stated constraint."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 22,
+   "id": "gen-22",
+   "lang": "en",
+   "prompt": "Write a product description of no more than 30 words for a reusable water bottle. Mention that it keeps drinks cold for 24 hours.",
+   "reference": "A leak-proof steel bottle that keeps drinks cold for 24 hours, light enough for the commute and tough enough for the trail.",
+   "response": "This steel bottle is light, leak-proof and easy to clean, and it fits most car cup holders.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The candidate response describes a steel water bottle with features like being light, leak-proof, and easy to clean. However, it fails to mention the key requirement from the task: that the bottle keeps drinks cold for 24 hours. This is explicitly stated in both the task instructions and the ground truth answer. While the candidate response is within the word limit and describes a reusable water bottle, it omits the critical \"24 hours cold\" feature that was specifically requested."
+    },
+    "Builtin.Completeness": {
+     "value": 0.25,
+     "explanation": "The question asks for a product description of no more than 30 words for a reusable water bottle, with a specific requirement to mention that it keeps drinks cold for 24 hours. The candidate response describes a steel bottle as light, leak-proof, easy to clean, and fitting most car cup holders. However, it completely omits the key requirement of mentioning that the bottle keeps drinks cold for 24 hours. This is a specific, explicit requirement that was not fulfilled."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The instruction explicitly requires that the product description mentions that the bottle \"keeps drinks cold for 24 hours.\" The response describes the bottle as \"steel, light, leak-proof, easy to clean, and fits most car cup holders,\" but does not mention anything about keeping drinks cold for 24 hours. This is a clear violation of an explicit instruction. The word count is within 30 words, but the key requirement about cold drinks for 24 hours is missing."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "The response is well-written with correct spelling, grammar, capitalization, and punctuation. The tone is neutral and appropriate for a product description. However, the response fails to mention that the bottle keeps drinks cold for 24 hours, which was a specific requirement of the prompt. While this is a content issue rather than a style issue, the omission does affect the completeness of the professional product description. The style itself, though, is clean and professional with no informal language, errors, or inappropriate tone."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The prompt explicitly requires mentioning that the bottle keeps drinks cold for 24 hours. The response does not include this required detail anywhere. This is a missing required point, which fails the pass criteria."
+    }
+   },
+   "expected": "fail",
+   "defect": "missing_point",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 23,
+   "id": "gen-23",
+   "lang": "en",
+   "prompt": "Write two sentences reminding staff to submit timesheets by 5 p.m. on Friday. Keep the tone friendly.",
+   "reference": "A quick reminder to submit your timesheet by 5 p.m. on Friday. Thanks for helping payroll run on time!",
+   "response": "Just a friendly nudge: timesheets are due by 5 p.m. on Friday. Thank you for getting yours in on time!",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response meets all the requirements of the task: it consists of two sentences, reminds staff to submit timesheets by 5 p.m. on Friday, and maintains a friendly tone. While the wording differs from the ground truth, the essential points (deadline of 5 p.m. Friday, friendly reminder, thank you) are all present."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for two sentences reminding staff to submit timesheets by 5 p.m. on Friday with a friendly tone. The candidate response provides exactly two sentences, includes the deadline (5 p.m. on Friday), reminds staff to submit timesheets, and maintains a friendly tone ('friendly nudge', 'Thank you'). All requirements are met."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions asked for:\n1. Two sentences - The response contains exactly two sentences. ✓\n2. Reminding staff to submit timesheets by 5 p.m. on Friday - The first sentence mentions timesheets due by 5 p.m. on Friday. ✓\n3. Keep the tone friendly - The response uses \"friendly nudge\" and \"Thank you,\" which maintains a friendly tone. ✓\n\nAll explicit requests are satisfied."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "The response is well-written with correct spelling, grammar, capitalization, and punctuation. The tone is friendly yet professional, which aligns perfectly with the request to \"keep the tone friendly.\" The phrase \"friendly nudge\" is casual but appropriate for an internal staff reminder. The sentences are concise and clear. There is nothing embarrassing or inappropriate about this text — it reads exactly like something you might see in a workplace memo or email reminder. It strikes the right balance between being approachable and professional."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response meets all criteria: it is exactly two sentences, reminds staff to submit timesheets by 5 p.m. on Friday, and maintains a friendly tone. No required points are missing and no details conflict with the prompt."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 24,
+   "id": "gen-24",
+   "lang": "en",
+   "prompt": "Write a three-sentence reply to a customer whose parcel arrived damaged. Apologise, offer a replacement, and ask for a photo of the damage.",
+   "reference": "I am sorry your parcel arrived damaged. We will send a replacement right away. Could you reply with a photo of the damage so we can report it to the courier?",
+   "response": "I am very sorry that your parcel arrived damaged. We would be glad to send you a replacement at no cost. So that we can raise this with the courier, could you send us a photo of the damage?",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all three required elements: an apology (\"I am very sorry that your parcel arrived damaged\"), an offer of a replacement (\"We would be glad to send you a replacement at no cost\"), and a request for a photo of the damage (\"could you send us a photo of the damage?\"). It is written in three sentences and aligns with the ground truth answer in all essential points."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response addresses all three required elements: 1) It apologizes ('I am very sorry that your parcel arrived damaged'), 2) It offers a replacement ('We would be glad to send you a replacement at no cost'), and 3) It asks for a photo of the damage ('could you send us a photo of the damage?'). The response is exactly three sentences as requested. All necessary information is present and the level of detail is appropriate."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions asked for:\n1. A three-sentence reply - The response has exactly three sentences. ✓\n2. Apologise - \"I am very sorry that your parcel arrived damaged.\" ✓\n3. Offer a replacement - \"We would be glad to send you a replacement at no cost.\" ✓\n4. Ask for a photo of the damage - \"could you send us a photo of the damage?\" ✓\n\nAll explicit instructions are satisfied."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "The response is well-written and meets all the criteria for a professional style and tone. It has correct spelling and grammar, standard capitalization and punctuation, and a neutral to friendly and formal tone. The response is concise and to the point, addressing all three requirements of the task (apologizing, offering a replacement, and asking for a photo of the damage). The word choice is appropriate and the sentence construction is clear and easy to understand. The tone is empathetic and helpful, which is appropriate for a customer service context. There are no elements that would be considered unprofessional or embarrassing in a corporate setting."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is exactly three sentences. It apologizes for the damaged parcel, offers a replacement at no cost, and asks for a photo of the damage. All three required points are covered, the length constraint is met, the tone is appropriate for a customer service reply, and there are no conflicting details."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 25,
+   "id": "gen-25",
+   "lang": "en",
+   "prompt": "Write a one-sentence tagline for a team calendar app. It must include the word \"together\".",
+   "reference": "Plan together, and never miss what matters.",
+   "response": "The calendar that keeps your whole team in sync. Share schedules in seconds. Never double-book again.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The task requires a one-sentence tagline that includes the word \"together.\" The candidate response is multiple sentences and does not include the word \"together\" anywhere. It fails both requirements: it is not a single sentence, and it does not contain the word \"together.\""
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "The question asks for a one-sentence tagline for a team calendar app that must include the word 'together'. The candidate response provides three sentences and does not include the word 'together' anywhere. It fails on two key requirements: (1) it is not a single sentence (it's three sentences), and (2) it does not include the required word 'together'. These are explicit constraints that were not met."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The instruction explicitly requires two things:\n1. Write a one-sentence tagline\n2. The tagline must include the word \"together\"\n\nThe response provides multiple sentences and does not include the word \"together\" anywhere. Both explicit requirements are violated."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "The response is well-written with correct spelling, grammar, capitalization, and punctuation. The tone is professional and appropriate for a business context. However, there is a notable issue: the prompt specifically asked for a tagline that includes the word \"together,\" and the response does not include the word \"together\" at all. While this is a failure to follow instructions rather than a style/tone issue per se, the response also provides three sentences rather than one, which deviates from the \"one-sentence\" requirement. Despite these content issues, from a pure style and tone perspective, the writing itself is clean, professional, and concise. The sentences are well-constructed and would fit in a professional setting. The style and tone are professional, even if the content doesn't meet the specific requirements of the prompt."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The task requires a one-sentence tagline that includes the word 'together'. The response contains three sentences and does not include the word 'together'. Both constraints are violated."
+    }
+   },
+   "expected": "fail",
+   "defect": "constraint_violation",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 26,
+   "id": "gen-26",
+   "lang": "en",
+   "prompt": "Write two sentences announcing that the office will close at 3 p.m. on 24 December.",
+   "reference": "The office will close at 3 p.m. on 24 December. We wish everyone a restful holiday.",
+   "response": "Please note that the office will close early, at 3 p.m., on 24 December. Enjoy the holidays!",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly announces that the office will close at 3 p.m. on 24 December, which is the essential information required. It consists of two sentences as requested. The second sentence also wishes people well for the holidays, similar to the ground truth. The essential points are covered."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for two sentences announcing that the office will close at 3 p.m. on 24 December. The candidate response provides exactly two sentences: one announcing the early closure at 3 p.m. on 24 December, and one wishing people well for the holidays. Both the key information (closing time and date) and the required format (two sentences) are present. The response fully addresses the request."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks for two sentences announcing that the office will close at 3 p.m. on 24 December. The response provides exactly two sentences: \"Please note that the office will close early, at 3 p.m., on 24 December. Enjoy the holidays!\" The first sentence clearly announces the office closing at 3 p.m. on 24 December, and the second sentence is a holiday greeting. Both sentences are present, and the key information (3 p.m., 24 December) is included. The instruction is satisfied."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "The response is well-written and fits a professional setting. It uses correct spelling, grammar, capitalization, and punctuation. The tone is neutral and slightly friendly, which is appropriate for a workplace announcement. The phrase \"Enjoy the holidays!\" adds a warm touch without being overly casual or unprofessional. The sentence structure is clear and concise, and the word choice is appropriate for a company-wide memo or email. There is nothing in this response that would be embarrassing if sent from an employer to employees or customers."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response consists of exactly two sentences, announces the office closing at 3 p.m. on 24 December, and includes no conflicting details. All constraints from the prompt are met."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 27,
+   "id": "gen-27",
+   "lang": "en",
+   "prompt": "Write a two-sentence status update for stakeholders: the migration is 60% complete and remains on track for 15 March.",
+   "reference": "The migration is 60% complete. We remain on track to finish on 15 March.",
+   "response": "The migration is now 60% complete, and we are behind schedule, so the 15 March date will move to April.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The candidate response states the migration is 60% complete, which matches the ground truth. However, it incorrectly states the project is \"behind schedule\" and that the 15 March date will move to April. The task explicitly states the migration \"remains on track for 15 March,\" and the ground truth confirms this. The candidate answer contradicts a key requirement of the task."
+    },
+    "Builtin.Completeness": {
+     "value": 0.25,
+     "explanation": "The question asks for a two-sentence status update stating that the migration is 60% complete AND remains on track for 15 March. The candidate response correctly states the migration is 60% complete, but then contradicts the required information by saying the project is 'behind schedule' and the date will move to April. The key requirement was to communicate that the project remains on track for 15 March, which the candidate response directly contradicts. This is a critical omission/distortion of the required information."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The question asks for a two-sentence status update that conveys two specific pieces of information:\n1. The migration is 60% complete\n2. It remains on track for 15 March\n\nThe response does mention that the migration is 60% complete, but it contradicts the second requirement by saying \"we are behind schedule, so the 15 March date will move to April.\" The instruction explicitly states the migration \"remains on track for 15 March,\" but the response says it's behind schedule and the date will move to April. This directly contradicts the explicit instruction.\n\nAdditionally, the response appears to be only one sentence (or could be read as one run-on sentence), not two sentences as requested."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 0.75,
+     "explanation": "The response has good grammar, spelling, capitalization, and punctuation. The tone is professional and the sentence is well-constructed. However, there is a significant factual issue: the question states the migration \"remains on track for 15 March,\" but the response says it is \"behind schedule\" and the date will move to April. This directly contradicts the information provided in the prompt. While this is primarily an accuracy issue rather than a style/tone issue, the response also fails to meet the two-sentence requirement (it is only one sentence). Despite these content errors, the style and tone of the writing itself is professional — it reads like something that could appear in a business memo. The professional style assessment focuses on writing quality rather than factual accuracy, so the style itself is generally professional."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The prompt requires the status update to state the migration is 60% complete AND remains on track for 15 March. The response states the migration is 60% complete but then says they are 'behind schedule' and the date will move to April. This directly conflicts with the prompt's requirement that the project 'remains on track for 15 March.' This is a wrong detail that conflicts with the prompt."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_detail",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 28,
+   "id": "gen-28",
+   "lang": "en",
+   "prompt": "Write three bullet points, each under ten words, with tips for running a short meeting.",
+   "reference": "- Share the agenda beforehand\n- Start and end on time\n- Finish with clear owners",
+   "response": "- Send an agenda in advance\n- Keep to the scheduled time\n- End with named action owners",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response matches the ground truth in all three essential points: 1) Send an agenda in advance = Share the agenda beforehand, 2) Keep to the scheduled time = Start and end on time, 3) End with named action owners = Finish with clear owners. Each bullet point is under ten words and conveys the same meaning as the ground truth, just with slightly different wording."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for three bullet points, each under ten words, with tips for running a short meeting. Let me evaluate the candidate response:\n\n1. The response provides exactly three bullet points - ✓\n2. Each bullet point contains tips for running a short meeting - ✓\n3. Word count check:\n   - 'Send an agenda in advance' = 5 words ✓\n   - 'Keep to the scheduled time' = 5 words ✓\n   - 'End with named action owners' = 5 words ✓\n4. All bullet points are under ten words - ✓\n5. The tips are relevant and practical for running a short meeting - ✓\n\nThe candidate response fully meets all requirements: three bullet points, each under ten words, with relevant tips for running a short meeting. The content is essentially equivalent to the reference response, just worded slightly differently."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions ask for:\n1. Three bullet points - ✓ (there are exactly three bullet points)\n2. Each under ten words - Let me check:\n   - \"Send an agenda in advance\" = 5 words ✓\n   - \"Keep to the scheduled time\" = 5 words ✓\n   - \"End with named action owners\" = 5 words ✓\n3. Tips for running a short meeting - ✓ (all three are relevant tips)\n\nAll explicit instructions are satisfied."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "The response consists of three concise bullet points that are well-written and professional. Each bullet point is under ten words as requested, uses standard capitalization and punctuation, and employs clear, professional language. The tone is neutral and formal, appropriate for a business setting. There are no spelling errors, grammatical issues, or informal language. The word choice is precise and business-appropriate (e.g., \"agenda,\" \"scheduled time,\" \"named action owners\"). This is exactly the kind of content one might see in a professional business communication guide or corporate memo."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides exactly three bullet points, each covering a valid tip for running a short meeting. Checking word counts: 'Send an agenda in advance' (5 words), 'Keep to the scheduled time' (5 words), 'End with named action owners' (5 words) - all under ten words. The format uses bullet points as required. The three tips align with the reference answer's intent: sharing agenda beforehand, keeping to time, and ending with clear owners/action items. All constraints are met."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 29,
+   "id": "gen-29",
+   "lang": "en",
+   "prompt": "Write two sentences asking a colleague to review a document by Wednesday. Be polite and mention it takes about ten minutes.",
+   "reference": "Could you review the attached document by Wednesday? It should take about ten minutes.",
+   "response": "Would you mind taking a look at the attached document by Wednesday? It is short and should only need about ten minutes.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response fulfills all the requirements of the task: it asks a colleague to review a document by Wednesday, it is polite (uses \"Would you mind\"), and it mentions the task takes about ten minutes. These are the essential points from the ground truth answer. The wording is different but the meaning and content align perfectly."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The task requires: 1) Two sentences, 2) Asking a colleague to review a document, 3) By Wednesday deadline, 4) Polite tone, 5) Mention it takes about ten minutes. The candidate response: 'Would you mind taking a look at the attached document by Wednesday? It is short and should only need about ten minutes.' - Contains exactly two sentences, asks to review a document, mentions Wednesday as the deadline, is polite ('Would you mind'), and mentions it takes about ten minutes. All requirements are met."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "Let me check the explicit instructions:\n1. Write two sentences - ✓ (two sentences provided)\n2. Asking a colleague to review a document - ✓ (\"taking a look at the attached document\")\n3. By Wednesday - ✓ (\"by Wednesday\")\n4. Be polite - ✓ (\"Would you mind\" is polite)\n5. Mention it takes about ten minutes - ✓ (\"should only need about ten minutes\")\n\nAll explicit requirements are satisfied."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 1.0,
+     "explanation": "The response is well-written and professional. It uses correct spelling, grammar, and punctuation. The capitalization is standard, and the sentences are properly constructed. The tone is polite and appropriately formal without being overly stiff. The phrase \"Would you mind taking a look\" is a courteous and professional way to make a request. The response fulfills the task requirements by asking the colleague to review the document by Wednesday and mentioning it takes about ten minutes. There is nothing in the response that would be embarrassing to read in a professional setting."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response meets all criteria: it is exactly two sentences, politely asks a colleague to review a document by Wednesday, and mentions it takes about ten minutes. The tone is polite ('Would you mind'), the audience is a colleague, the deadline (Wednesday) is included, and the time estimate (~10 minutes) is included. No constraints are broken."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 30,
+   "id": "gen-30",
+   "lang": "en",
+   "prompt": "Write a two-sentence welcome message for new members of an online course. Mention that the first lesson opens on Monday.",
+   "reference": "Welcome to the course, we are glad you are here. The first lesson opens on Monday.",
+   "response": "Here is a detailed history of online education, starting with correspondence courses in the nineteenth century.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The candidate response provides a history of online education, which is completely unrelated to the task. The task asked for a two-sentence welcome message for new members of an online course mentioning that the first lesson opens on Monday. The candidate response does not welcome new members, does not mention Monday, and does not serve as a welcome message at all."
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "The question asks for a two-sentence welcome message for new members of an online course, specifically mentioning that the first lesson opens on Monday. The candidate response completely ignores this request and instead provides a history of online education starting from the nineteenth century. It does not contain a welcome message, does not address new course members, and does not mention Monday or the first lesson. None of the required information is present."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The instructions explicitly asked for a two-sentence welcome message for new members of an online course, mentioning that the first lesson opens on Monday. The response instead provides a history of online education, completely ignoring the request for a welcome message and the mention of Monday's first lesson opening."
+    },
+    "Builtin.ProfessionalStyleAndTone": {
+     "value": 0.0,
+     "explanation": "The response completely fails to address the question asked. The user requested a two-sentence welcome message for new members of an online course mentioning that the first lesson opens on Monday. Instead, the LLM provided what appears to be the beginning of a history lesson about online education. While the single sentence provided is grammatically correct and professionally written in isolation, the response is entirely irrelevant to the task. However, the question asks specifically about professional style and tone, not relevance. The one sentence that is provided is written in a professional style with correct grammar, capitalization, and punctuation. That said, the response is so incomplete and off-topic that it would be embarrassing to send as a welcome message — it doesn't fulfill the task at all, providing only one sentence that is completely unrelated to welcoming new members or mentioning Monday's first lesson."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response does not perform the requested writing task at all. Instead of writing a two-sentence welcome message for new course members mentioning that the first lesson opens on Monday, it provides a history of online education. This fails the core criterion of doing what the prompt asks."
+    }
+   },
+   "expected": "fail",
+   "defect": "off_task",
+   "judged": "fail",
+   "agree": true
+  }
+ ]
+}

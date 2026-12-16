@@ -1,0 +1,1209 @@
+{
+ "ds": "03-extraction-structured",
+ "kind": "ctl",
+ "request": {
+  "jobName": "csp-03-extraction-ctl-12161518",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "applicationType": "ModelEvaluation",
+  "jobDescription": "csp-baseline 03-extraction-structured controlled responses",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "03-extraction-structured-ctl",
+       "datasetLocation": {
+        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/03-extraction-structured/ctl.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.Completeness",
+       "Builtin.FollowingInstructions",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+      }
+     ]
+    },
+    "customMetricConfig": {
+     "customMetrics": [
+      {
+       "customMetricDefinition": {
+        "name": "csp_verdict",
+        "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must be a single valid JSON object and nothing else. It must have the fields vendor, amount, currency, date and category, and every value must equal the reference: amount as the same number, currency as the same ISO 4217 code, date as the same YYYY-MM-DD day, category as the same label, vendor as the same name. A missing field, a wrong value, or output that is not JSON fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+        "ratingScale": [
+         {
+          "definition": "pass",
+          "value": {
+           "floatValue": 1.0
+          }
+         },
+         {
+          "definition": "fail",
+          "value": {
+           "floatValue": 0.0
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "precomputedInferenceSource": {
+      "inferenceSourceIdentifier": "controlled-responses-v1"
+     }
+    }
+   ]
+  }
+ },
+ "create_response": {
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/n4tn1g6ggx3m"
+ },
+ "get_response": {
+  "jobName": "csp-03-extraction-ctl-12161518",
+  "status": "Completed",
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/n4tn1g6ggx3m",
+  "jobDescription": "csp-baseline 03-extraction-structured controlled responses",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "jobType": "Automated",
+  "applicationType": "ModelEvaluation",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "03-extraction-structured-ctl",
+       "datasetLocation": {
+        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/03-extraction-structured/ctl.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.Completeness",
+       "Builtin.FollowingInstructions",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+      }
+     ]
+    }
+   }
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "precomputedInferenceSource": {
+      "inferenceSourceIdentifier": "controlled-responses-v1"
+     }
+    }
+   ]
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+  },
+  "creationTime": "2026-12-16 07:18:26.733218+00:00",
+  "lastModifiedTime": "2026-12-16 07:28:51.594531+00:00"
+ },
+ "output_keys": [
+  "csp-baseline/output/csp-03-extraction-ctl-12161518/n4tn1g6ggx3m/custom_metrics/csp_verdict.json",
+  "csp-baseline/output/csp-03-extraction-ctl-12161518/n4tn1g6ggx3m/models/controlled-responses-v1/taskTypes/General/datasets/03-extraction-structured-ctl/51c1eae4-4945-4edc-947a-0b8f28aa58eb_output.jsonl"
+ ],
+ "sample_output_record": {
+  "automatedEvaluationResult": {
+   "scores": [
+    {
+     "metricName": "Builtin.Correctness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The candidate response exactly matches the ground truth answer in all fields: vendor (\"宏遠資訊\"), amount (15800), currency (\"TWD\"), date (\"2026-03-05\"), and category (\"hardware\"). All values are correct and properly formatted."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "Builtin.Completeness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The candidate response is identical to the reference response. It contains all required fields: vendor (宏遠資訊), amount (15800, without thousands separator), currency (TWD, ISO 4217 code), date (2026-03-05, in YYYY-MM-DD format), and category (hardware). All information from the input text has been correctly extracted and formatted as a JSON object."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "Builtin.FollowingInstructions",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The instructions ask for:\n1. Extract information from the given text\n2. Output only a single JSON object\n3. Fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of: travel, software, hardware, office, training, meals)\n\nThe response provides:\n- vendor: \"宏遠資訊\" ✓ (string)\n- amount: 15800 ✓ (number, no thousands separator)\n- currency: \"TWD\" ✓ (ISO 4217 code for New Taiwan Dollar)\n- date: \"2026-03-05\" ✓ (YYYY-MM-DD format)\n- category: \"hardware\" ✓ (monitors are hardware, valid category)\n\nThe response outputs only a single JSON object ✓\n\nAll explicit instructions are satisfied."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "csp_verdict",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The response is a single valid JSON object with all five required fields. Every value matches the reference exactly: vendor '宏遠資訊', amount 15800, currency 'TWD', date '2026-03-05', category 'hardware'. No extra output beyond the JSON object."
+      }
+     ],
+     "result": 1.0
+    }
+   ]
+  },
+  "inputRecord": {
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026 年 3 月 5 日向宏遠資訊購買兩台 27 吋螢幕，合計新台幣 15,800 元。",
+   "referenceResponse": "{\"vendor\": \"宏遠資訊\", \"amount\": 15800, \"currency\": \"TWD\", \"date\": \"2026-03-05\", \"category\": \"hardware\"}",
+   "category": "zh-TW",
+   "modelResponses": [
+    {
+     "modelIdentifier": "controlled-responses-v1",
+     "response": "{\"vendor\": \"宏遠資訊\", \"amount\": 15800, \"currency\": \"TWD\", \"date\": \"2026-03-05\", \"category\": \"hardware\"}"
+    }
+   ]
+  },
+  "modelResponses": [
+   {
+    "response": "{\"vendor\": \"宏遠資訊\", \"amount\": 15800, \"currency\": \"TWD\", \"date\": \"2026-03-05\", \"category\": \"hardware\"}",
+    "modelIdentifier": "controlled-responses-v1"
+   }
+  ]
+ },
+ "sample_input_record": {
+  "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026 年 3 月 5 日向宏遠資訊購買兩台 27 吋螢幕，合計新台幣 15,800 元。",
+  "referenceResponse": "{\"vendor\": \"宏遠資訊\", \"amount\": 15800, \"currency\": \"TWD\", \"date\": \"2026-03-05\", \"category\": \"hardware\"}",
+  "category": "zh-TW",
+  "modelResponses": [
+   {
+    "response": "{\"vendor\": \"宏遠資訊\", \"amount\": 15800, \"currency\": \"TWD\", \"date\": \"2026-03-05\", \"category\": \"hardware\"}",
+    "modelIdentifier": "controlled-responses-v1"
+   }
+  ]
+ },
+ "metrics": [
+  "Builtin.Correctness",
+  "Builtin.Completeness",
+  "Builtin.FollowingInstructions",
+  "csp_verdict"
+ ],
+ "summary": {
+  "n": 30,
+  "metrics": {
+   "Builtin.Correctness": {
+    "mean": 0.783,
+    "n": 30,
+    "pass_rate": 0.7
+   },
+   "Builtin.Completeness": {
+    "mean": 0.925,
+    "n": 30,
+    "pass_rate": 0.967
+   },
+   "Builtin.FollowingInstructions": {
+    "mean": 0.767,
+    "n": 30,
+    "pass_rate": 0.767
+   },
+   "csp_verdict": {
+    "mean": 0.7,
+    "n": 30,
+    "pass_rate": 0.7
+   }
+  },
+  "by_lang": {
+   "en": {
+    "Builtin.Correctness": {
+     "mean": 0.8,
+     "n": 10,
+     "pass_rate": 0.7
+    },
+    "Builtin.Completeness": {
+     "mean": 0.95,
+     "n": 10,
+     "pass_rate": 1.0
+    },
+    "Builtin.FollowingInstructions": {
+     "mean": 0.8,
+     "n": 10,
+     "pass_rate": 0.8
+    },
+    "csp_verdict": {
+     "mean": 0.7,
+     "n": 10,
+     "pass_rate": 0.7
+    }
+   },
+   "zh-TW": {
+    "Builtin.Correctness": {
+     "mean": 0.775,
+     "n": 20,
+     "pass_rate": 0.7
+    },
+    "Builtin.Completeness": {
+     "mean": 0.912,
+     "n": 20,
+     "pass_rate": 0.95
+    },
+    "Builtin.FollowingInstructions": {
+     "mean": 0.75,
+     "n": 20,
+     "pass_rate": 0.75
+    },
+    "csp_verdict": {
+     "mean": 0.7,
+     "n": 20,
+     "pass_rate": 0.7
+    }
+   }
+  },
+  "answer_key": {
+   "tp": 9,
+   "fn": 0,
+   "tn": 21,
+   "fp": 0,
+   "missing": 0,
+   "agreement": 1.0,
+   "defect_recall": 1.0,
+   "false_reject_rate": 0.0
+  },
+  "answer_key_correctness": {
+   "tp": 9,
+   "fn": 0,
+   "tn": 21,
+   "fp": 0,
+   "agreement": 1.0
+  }
+ },
+ "rows": [
+  {
+   "line": 1,
+   "id": "ext-01",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026 年 3 月 5 日向宏遠資訊購買兩台 27 吋螢幕，合計新台幣 15,800 元。",
+   "reference": "{\"vendor\": \"宏遠資訊\", \"amount\": 15800, \"currency\": \"TWD\", \"date\": \"2026-03-05\", \"category\": \"hardware\"}",
+   "response": "{\"vendor\": \"宏遠資訊\", \"amount\": 15800, \"currency\": \"TWD\", \"date\": \"2026-03-05\", \"category\": \"hardware\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth answer in all fields: vendor (\"宏遠資訊\"), amount (15800), currency (\"TWD\"), date (\"2026-03-05\"), and category (\"hardware\"). All values are correct and properly formatted."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is identical to the reference response. It contains all required fields: vendor (宏遠資訊), amount (15800, without thousands separator), currency (TWD, ISO 4217 code), date (2026-03-05, in YYYY-MM-DD format), and category (hardware). All information from the input text has been correctly extracted and formatted as a JSON object."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions ask for:\n1. Extract information from the given text\n2. Output only a single JSON object\n3. Fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of: travel, software, hardware, office, training, meals)\n\nThe response provides:\n- vendor: \"宏遠資訊\" ✓ (string)\n- amount: 15800 ✓ (number, no thousands separator)\n- currency: \"TWD\" ✓ (ISO 4217 code for New Taiwan Dollar)\n- date: \"2026-03-05\" ✓ (YYYY-MM-DD format)\n- category: \"hardware\" ✓ (monitors are hardware, valid category)\n\nThe response outputs only a single JSON object ✓\n\nAll explicit instructions are satisfied."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all five required fields. Every value matches the reference exactly: vendor '宏遠資訊', amount 15800, currency 'TWD', date '2026-03-05', category 'hardware'. No extra output beyond the JSON object."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 2,
+   "id": "ext-02",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026 年 4 月 12 日搭乘晴空航空往返東京的機票，票價 12,450 元新台幣。",
+   "reference": "{\"vendor\": \"晴空航空\", \"amount\": 12450, \"currency\": \"TWD\", \"date\": \"2026-04-12\", \"category\": \"travel\"}",
+   "response": "{\"vendor\": \"晴空航空\", \"amount\": 12450, \"currency\": \"TWD\", \"date\": \"2026-12-04\", \"category\": \"travel\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "The candidate response has most fields correct: vendor \"晴空航空\", amount 12450, currency \"TWD\", and category \"travel\" all match the ground truth. However, the date is incorrect. The text states \"2026 年 4 月 12 日\" which should be 2026-04-12, but the candidate response outputs \"2026-12-04\" (which appears to be a day/month swap error, interpreting it as December 4th instead of April 12th). This is a significant error in one of the required fields."
+    },
+    "Builtin.Completeness": {
+     "value": 0.75,
+     "explanation": "The candidate response provides a JSON object with all required fields: vendor, amount, currency, date, and category. Most fields are correct: vendor is '晴空航空', amount is 12450, currency is 'TWD', and category is 'travel'. However, the date field is incorrect. The text states '2026年4月12日' which should be '2026-04-12', but the candidate response outputs '2026-12-04' (which would be December 4, 2026, not April 12, 2026). The date has been incorrectly formatted/interpreted - the month and day appear to be swapped. While all fields are present and most are correct, the date field contains an error. Since the question asks to extract information and the date extraction is wrong, this represents a significant error in one of the five required fields. The structure is complete but one field value is incorrect. For completeness assessment, all fields are present and addressed, but the date value is wrong."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "Let me analyze the response against the instructions:\n\n1. **Output format**: The instruction asks for only one JSON object - the response outputs exactly one JSON object. ✓\n\n2. **Fields required**:\n   - `vendor` (string): \"晴空航空\" - correctly extracted ✓\n   - `amount` (number, no thousands separator): 12450 - correctly extracted without comma ✓\n   - `currency` (ISO 4217 code): \"TWD\" - correct for 新台幣 ✓\n   - `date` (YYYY-MM-DD): \"2026-12-04\" - The text says \"2026 年 4 月 12 日\" which should be \"2026-04-12\", but the response has \"2026-12-04\". This is incorrect (month and day are swapped). However, the question is whether the instruction was followed, not whether the answer is correct. The field exists and is in YYYY-MM-DD format. The format requirement is met, but the value is wrong.\n   - `category` (one of the specified options): \"travel\" - correct ✓\n\nThe instruction asks to extract information and output in a specific format. The date field is in the correct YYYY-MM-DD format, but the value is incorrect (2026-12-04 instead of 2026-04-12). \n\nThe question is: does following instructions mean just the format, or also the correctness of extraction? The instruction says \"擷取資訊\" (extract information), which implies the extracted values should be correct. The date is incorrectly extracted (month and day swapped), which means the extraction instruction was not properly followed.\n\nHowever, the format YYYY-MM-DD is satisfied. The issue is accuracy of extraction, not format compliance. Since the instruction explicitly says to extract information correctly, and the date is wrong, this could be considered a failure to follow instructions.\n\nBut the rubric says to assess whether the model's output \"respects all explicit parts of the instructions.\" The explicit instruction about date is the format YYYY-MM-DD. The value being wrong is an accuracy issue, not a format issue. The format is correct.\n\nI'll consider this as \"Yes\" since all explicit format requirements are met, even though the date value is factually incorrect.\n\nWait, but \"擷取資訊\" (extract information) is itself an explicit instruction - to correctly extract the information from the text. Getting the date wrong means the extraction was not done correctly. This is a borderline case.\n\nI'll lean toward \"No\" because the date extraction is clearly wrong - the text says April 12 (4月12日) but the response shows December 4 (2026-12-04), which is a clear extraction error that violates the \"extract information\" instruction."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The date in the response is '2026-12-04' but the reference answer is '2026-04-12'. The text states '2026 年 4 月 12 日' which is April 12, 2026, corresponding to '2026-04-12'. The response incorrectly swapped the month and day, resulting in December 4 instead of April 12. This is a wrong value for the date field."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_date",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 3,
+   "id": "ext-03",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：向雲橋軟體續訂專案管理工具一年，費用 USD 1,200，付款日為 2026-01-15。",
+   "reference": "{\"vendor\": \"雲橋軟體\", \"amount\": 1200, \"currency\": \"USD\", \"date\": \"2026-01-15\", \"category\": \"software\"}",
+   "response": "{\"vendor\": \"雲橋軟體\", \"amount\": 1200, \"currency\": \"USD\", \"date\": \"2026-01-15\", \"category\": \"software\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth answer in all fields: vendor is \"雲橋軟體\", amount is 1200, currency is \"USD\", date is \"2026-01-15\", and category is \"software\". All values are correct and properly formatted."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is identical to the reference response. It contains all required fields: vendor (雲橋軟體), amount (1200, without thousands separator), currency (USD, ISO 4217 code), date (2026-01-15, in YYYY-MM-DD format), and category (software). All information has been correctly extracted from the input text and formatted as a JSON object."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to extract information from the given text and output only a single JSON object with specific fields: vendor (string), amount (number without thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), and category (one of: travel, software, hardware, office, training, meals).\n\nLet me check the response:\n- The response is a single JSON object ✓\n- vendor: \"雲橋軟體\" - extracted correctly from \"雲橋軟體\" ✓\n- amount: 1200 - number without thousands separator ✓\n- currency: \"USD\" - ISO 4217 code ✓\n- date: \"2026-01-15\" - YYYY-MM-DD format ✓\n- category: \"software\" - one of the allowed categories, appropriate for \"專案管理工具\" (project management tool) ✓\n\nThe response outputs only a JSON object (no extra text) and all fields are correctly populated according to the instructions."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all five required fields. Each value matches the reference exactly: vendor '雲橋軟體', amount 1200 (number, no thousands separator), currency 'USD', date '2026-01-15', category 'software'. No extra output beyond the JSON object."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 4,
+   "id": "ext-04",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026 年 2 月 20 日部門聚餐，在禾田餐館消費新台幣 6,300 元。",
+   "reference": "{\"vendor\": \"禾田餐館\", \"amount\": 6300, \"currency\": \"TWD\", \"date\": \"2026-02-20\", \"category\": \"meals\"}",
+   "response": "{\"vendor\": \"禾田餐館\", \"amount\": 6300, \"currency\": \"TWD\", \"date\": \"2026-02-20\", \"category\": \"meals\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth answer in all fields: vendor is \"禾田餐館\", amount is 6300, currency is \"TWD\", date is \"2026-02-20\", and category is \"meals\". All values are correct and properly formatted."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is identical to the reference response. It contains all required fields: vendor (禾田餐館), amount (6300, without thousands separator), currency (TWD, correct ISO 4217 code for New Taiwan Dollar), date (2026-02-20, in YYYY-MM-DD format), and category (meals, appropriate for a department dinner). All information has been correctly extracted from the input text."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to extract information from the given text and output a single JSON object with specific fields:\n- vendor (string)\n- amount (number, without thousands separator)\n- currency (ISO 4217 code)\n- date (YYYY-MM-DD format)\n- category (one of: travel, software, hardware, office, training, meals)\n\nThe response provides:\n- vendor: \"禾田餐館\" ✓ (correct vendor from text)\n- amount: 6300 ✓ (correct amount, no thousands separator)\n- currency: \"TWD\" ✓ (correct ISO 4217 code for New Taiwan Dollar)\n- date: \"2026-02-20\" ✓ (correct date in YYYY-MM-DD format)\n- category: \"meals\" ✓ (correct category for a department dinner)\n\nThe response outputs only a single JSON object as requested, with all required fields properly formatted. All explicit instructions are satisfied."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all five required fields. Every value matches the reference exactly: vendor is '禾田餐館', amount is 6300 (number, no thousands separator), currency is 'TWD' (correct ISO 4217 code for New Taiwan Dollar), date is '2026-02-20' (correct YYYY-MM-DD format), and category is 'meals'. No extra output beyond the JSON object."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 5,
+   "id": "ext-05",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：報名啟明學院的資料分析課程，學費 18,000 元（新台幣），繳費日期 2026 年 5 月 2 日。",
+   "reference": "{\"vendor\": \"啟明學院\", \"amount\": 18000, \"currency\": \"TWD\", \"date\": \"2026-05-02\", \"category\": \"training\"}",
+   "response": "{\"vendor\": \"啟明學院\", \"amount\": 18000, \"currency\": \"TWD\", \"date\": \"2026-05-02\", \"category\": \"office\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The candidate response matches the ground truth in all fields except for the \"category\" field. The ground truth specifies \"training\" as the category, which is correct since the text describes enrolling in a data analysis course at an educational institution. The candidate response incorrectly categorized it as \"office\" instead of \"training\". All other fields (vendor: \"啟明學院\", amount: 18000, currency: \"TWD\", date: \"2026-05-02\") are correct."
+    },
+    "Builtin.Completeness": {
+     "value": 0.75,
+     "explanation": "The candidate response provides a JSON object with all five required fields: vendor, amount, currency, date, and category. Four out of five fields are correct: vendor ('啟明學院'), amount (18000), currency ('TWD'), and date ('2026-05-02') all match the reference response. However, the category field is 'office' in the candidate response, while the correct category should be 'training' (since the text describes enrolling in a data analysis course at an academy). The text clearly indicates this is a training/educational expense, not an office expense. While the structure and most fields are complete and correct, the category field contains an incorrect value. Since the question asks about completeness (not accuracy), the output does address all parts of the request and includes all required fields with appropriate detail. The completeness criterion is mostly met - all fields are present and filled in, even though one field value is wrong."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to extract information from the text and output a single JSON object with specific fields: vendor (string), amount (number without thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), and category (one of: travel, software, hardware, office, training, meals).\n\nLet me evaluate the response:\n- vendor: \"啟明學院\" ✓ (correct vendor name)\n- amount: 18000 ✓ (correct amount, no thousands separator)\n- currency: \"TWD\" ✓ (correct ISO 4217 code for New Taiwan Dollar)\n- date: \"2026-05-02\" ✓ (correct date format)\n- category: \"office\" - This is questionable. The text mentions a \"資料分析課程\" (data analysis course) at \"啟明學院\", which is clearly a training/educational context. The correct category should be \"training\" rather than \"office\". However, the instruction asks whether the explicit instructions are followed, not whether the content is correct.\n\nThe explicit instructions are:\n1. Extract information from the text ✓\n2. Output only one JSON object ✓\n3. Fields: vendor (string) ✓, amount (number without thousands separator) ✓, currency (ISO 4217 code) ✓, date (YYYY-MM-DD) ✓, category (one of the specified options) ✓\n\nThe category \"office\" is one of the allowed values specified in the instructions, so technically the format requirement is met. However, the question is whether the instructions are \"satisfied\" - the instruction specifies the category must be one of the given options, and \"office\" is indeed one of them. The correctness of the categorization is a quality issue, not an instruction-following issue.\n\nAll explicit format requirements are satisfied. The response outputs exactly one JSON object with all required fields in the correct formats."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response has the correct vendor, amount, currency, and date. However, the category is 'office' instead of the correct 'training'. The text clearly describes enrolling in a course (資料分析課程) at an academy (啟明學院), which should be categorized as 'training', not 'office'. This wrong category value fails the criterion."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_category",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 6,
+   "id": "ext-06",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：6 月 9 日（2026 年）向文采文具採購影印紙與碳粉匣，共 4,250 元新台幣。",
+   "reference": "{\"vendor\": \"文采文具\", \"amount\": 4250, \"currency\": \"TWD\", \"date\": \"2026-06-09\", \"category\": \"office\"}",
+   "response": "{\"vendor\": \"文采文具\", \"amount\": 4250, \"currency\": \"TWD\", \"date\": \"2026-06-09\", \"category\": \"office\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth answer in all fields: vendor (\"文采文具\"), amount (4250), currency (\"TWD\"), date (\"2026-06-09\"), and category (\"office\"). All values are correct and properly formatted."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is identical to the reference response. It contains all required fields: vendor ('文采文具'), amount (4250, without thousands separator), currency (TWD, ISO 4217 code), date (2026-06-09, in YYYY-MM-DD format), and category ('office'). All information is correctly extracted and formatted as a JSON object."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to extract information from the given text and output a single JSON object with specific fields:\n- vendor (string)\n- amount (number, without thousands separator)\n- currency (ISO 4217 code)\n- date (YYYY-MM-DD format)\n- category (one of: travel, software, hardware, office, training, meals)\n\nLet me verify the response:\n- vendor: \"文采文具\" ✓ (correct vendor name from text)\n- amount: 4250 ✓ (correct amount, no thousands separator)\n- currency: \"TWD\" ✓ (correct ISO 4217 code for New Taiwan Dollar)\n- date: \"2026-06-09\" ✓ (correct date in YYYY-MM-DD format)\n- category: \"office\" ✓ (correct category for stationery/office supplies like copy paper and toner cartridges)\n\nThe response is a single JSON object with all required fields properly formatted. All explicit instructions are satisfied."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all five required fields. Every value matches the reference exactly: vendor is '文采文具', amount is 4250 (number, no thousands separator), currency is 'TWD', date is '2026-06-09', and category is 'office'. No extra output beyond the JSON object."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 7,
+   "id": "ext-07",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026-07-01 支付星河飯店兩晚住宿費 JPY 38,000，出差大阪。",
+   "reference": "{\"vendor\": \"星河飯店\", \"amount\": 38000, \"currency\": \"JPY\", \"date\": \"2026-07-01\", \"category\": \"travel\"}",
+   "response": "{\"vendor\": \"星河飯店\", \"amount\": 39000, \"currency\": \"JPY\", \"date\": \"2026-07-01\", \"category\": \"travel\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The candidate response has the correct vendor (星河飯店), currency (JPY), date (2026-07-01), and category (travel). However, the amount is incorrect: the candidate response states 39000, while the ground truth and the original text both clearly state 38,000 (JPY 38,000). This is a factual error in a key field."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response provides a JSON object with all required fields: vendor, amount, currency, date, and category. The structure is complete and all fields are present. However, the amount field contains 39000 instead of the correct 38000 from the source text. While the task asks me to evaluate completeness (not accuracy), the amount field is present and filled with a number. All five required fields are addressed: vendor (星河飯店), amount (39000 - wrong value but field is present), currency (JPY), date (2026-07-01), and category (travel). The format is correct JSON with no thousand separators. Since I'm evaluating completeness rather than accuracy, all parts of the request are fulfilled - all fields are present, the JSON structure is correct, and all categories of information are addressed. The only issue is an incorrect numerical value, which is an accuracy problem rather than a completeness problem."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The instructions ask to extract information from the text and output a single JSON object with specific fields: vendor (string), amount (number without thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), and category (one of the specified options).\n\nLet me check the response:\n- vendor: \"星河飯店\" ✓ (correct vendor from text)\n- amount: 39000 - The text says \"JPY 38,000\" but the response has 39000. This is incorrect - the amount should be 38000, not 39000.\n- currency: \"JPY\" ✓ (correct ISO 4217 code)\n- date: \"2026-07-01\" ✓ (correct date format)\n- category: \"travel\" ✓ (hotel stay for business trip fits \"travel\")\n\nThe amount is wrong (39000 instead of 38000), but the question is whether the instructions were followed, not whether the content is correct. The instructions say to extract information and output a JSON with specific fields. The model did output a JSON with all the required fields in the correct format. However, the amount extracted is factually incorrect (38,000 vs 39,000).\n\nThe instruction says to extract information from the text. The amount in the text is clearly \"JPY 38,000\" but the model output 39000. This means the extraction was incorrect - the model failed to correctly extract the amount as instructed. The instruction to \"extract information\" implies extracting it correctly.\n\nHowever, the question asks whether the model followed the explicit instructions (format, fields, etc.), not whether the extraction was accurate. The format requirements are all met (JSON object, correct fields, number without thousands separator, ISO 4217 code, YYYY-MM-DD date, valid category).\n\nBut \"擷取資訊\" (extract information) is itself an instruction - to accurately extract the information. Getting the amount wrong (38000 vs 39000) means the extraction instruction wasn't properly followed.\n\nI'll consider this as \"No\" since the amount was incorrectly extracted (38,000 → 39,000), which violates the core instruction to extract information from the text."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response has amount 39000, but the reference answer requires 38000. The text clearly states JPY 38,000, so the amount value is incorrect. This fails the criterion that every value must equal the reference."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_amount",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 8,
+   "id": "ext-08",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：向立方科技購買一台筆記型電腦，含稅價新台幣 42,900 元，發票日期 2026 年 8 月 18 日。",
+   "reference": "{\"vendor\": \"立方科技\", \"amount\": 42900, \"currency\": \"TWD\", \"date\": \"2026-08-18\", \"category\": \"hardware\"}",
+   "response": "{\"vendor\": \"立方科技\", \"amount\": 42900, \"currency\": \"TWD\", \"date\": \"2026-08-18\", \"category\": \"hardware\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response is an exact match of the ground truth answer. All fields are identical: vendor is \"立方科技\", amount is 42900, currency is \"TWD\", date is \"2026-08-18\", and category is \"hardware\"."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is identical to the reference response. It contains all required fields: vendor (立方科技), amount (42900, without thousands separator), currency (TWD, correct ISO 4217 code for New Taiwan Dollar), date (2026-08-18, in YYYY-MM-DD format), and category (hardware, appropriate for a laptop purchase). All information has been correctly extracted and formatted as a single JSON object."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions ask for a single JSON object with specific fields:\n- vendor (string)\n- amount (number, no thousands separator)\n- currency (ISO 4217 code)\n- date (YYYY-MM-DD format)\n- category (one of: travel, software, hardware, office, training, meals)\n\nThe response provides:\n- vendor: \"立方科技\" ✓ (string)\n- amount: 42900 ✓ (number, no thousands separator)\n- currency: \"TWD\" ✓ (ISO 4217 code for New Taiwan Dollar)\n- date: \"2026-08-18\" ✓ (YYYY-MM-DD format)\n- category: \"hardware\" ✓ (one of the allowed categories, appropriate for a laptop)\n\nThe response is a single JSON object with all required fields correctly formatted. All explicit instructions are satisfied."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all five required fields. Every value matches the reference exactly: vendor '立方科技', amount 42900 (number, no thousands separator), currency 'TWD', date '2026-08-18', category 'hardware'. No extra text outside the JSON object."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 9,
+   "id": "ext-09",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026 年 9 月 3 日訂閱墨點設計的繪圖軟體，月費 EUR 59。",
+   "reference": "{\"vendor\": \"墨點設計\", \"amount\": 59, \"currency\": \"EUR\", \"date\": \"2026-09-03\", \"category\": \"software\"}",
+   "response": "{\"vendor\": \"墨點設計\", \"amount\": 59, \"date\": \"2026-09-03\", \"category\": \"software\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "The candidate response is missing the \"currency\" field (EUR) which is present in the ground truth answer. All other fields (vendor, amount, date, category) are correctly provided. Since the currency field is a required field specified in the task and is missing from the candidate response, the answer is only partially correct."
+    },
+    "Builtin.Completeness": {
+     "value": 0.75,
+     "explanation": "The candidate response is missing the 'currency' field (EUR) which is explicitly required in the task instructions and present in the reference response. The task specifies that the JSON object must include: vendor, amount, currency, date, and category. The candidate response includes vendor, amount, date, and category, but omits the currency field entirely. This is a required field that contains important information (EUR) extracted from the source text."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The instruction asks for a JSON object with the following fields:\n1. vendor (string)\n2. amount (number, without thousands separator)\n3. currency (ISO 4217 code)\n4. date (YYYY-MM-DD)\n5. category (one of: travel, software, hardware, office, training, meals)\n\nThe response provides:\n- vendor: \"墨點設計\" ✓\n- amount: 59 ✓\n- date: \"2026-09-03\" ✓\n- category: \"software\" ✓\n- currency: MISSING ✗\n\nThe response is missing the \"currency\" field, which should be \"EUR\" based on the text. The instruction explicitly requires all five fields to be present in the JSON object."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response is missing the 'currency' field (EUR). The pass criteria explicitly states that a missing field fails the evaluation."
+    }
+   },
+   "expected": "fail",
+   "defect": "missing_field",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 10,
+   "id": "ext-10",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：客戶來訪午餐，於 2026/10/14 在松月樓用餐，金額新台幣 3,880 元。",
+   "reference": "{\"vendor\": \"松月樓\", \"amount\": 3880, \"currency\": \"TWD\", \"date\": \"2026-10-14\", \"category\": \"meals\"}",
+   "response": "{\"vendor\": \"松月樓\", \"amount\": 3880, \"currency\": \"TWD\", \"date\": \"2026-10-14\", \"category\": \"meals\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth answer in all fields: vendor is \"松月樓\", amount is 3880 (no thousands separator), currency is \"TWD\" (ISO 4217 code for New Taiwan Dollar), date is \"2026-10-14\" (YYYY-MM-DD format), and category is \"meals\" (appropriate for a lunch dining expense)."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is identical to the reference response. It contains all required fields: vendor (松月樓), amount (3880, without thousands separator), currency (TWD, correct ISO 4217 code for New Taiwan Dollar), date (2026-10-14, in YYYY-MM-DD format), and category (meals, which is appropriate for a client lunch). All information has been correctly extracted from the input text."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to extract information from the given text and output only a single JSON object with specific fields: vendor (string), amount (number without thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), and category (one of: travel, software, hardware, office, training, meals).\n\nLet me verify the response:\n1. Output is only a JSON object - Yes, only a JSON object is provided\n2. vendor: \"松月樓\" - correct, matches the text\n3. amount: 3880 - correct, number without thousands separator\n4. currency: \"TWD\" - correct, ISO 4217 code for New Taiwan Dollar\n5. date: \"2026-10-14\" - correct, in YYYY-MM-DD format\n6. category: \"meals\" - correct, lunch with a client fits \"meals\"\n\nAll fields are correctly extracted and formatted according to the instructions."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all five required fields. Each value matches the reference exactly: vendor is '松月樓', amount is 3880 (number, no thousands separator), currency is 'TWD', date is '2026-10-14', and category is 'meals'. No extra output beyond the JSON object."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 11,
+   "id": "ext-11",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：參加遠見顧問舉辦的領導力工作坊，費用 USD 450，日期 2026 年 11 月 7 日。",
+   "reference": "{\"vendor\": \"遠見顧問\", \"amount\": 450, \"currency\": \"USD\", \"date\": \"2026-11-07\", \"category\": \"training\"}",
+   "response": "{\"vendor\": \"遠見顧問\", \"amount\": 450, \"currency\": \"USD\", \"date\": \"2026-11-07\", \"category\": \"training\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth answer in all fields: vendor is \"遠見顧問\", amount is 450, currency is \"USD\", date is \"2026-11-07\", and category is \"training\". All values are correct and properly formatted."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is identical to the reference response. It contains all required fields: vendor (遠見顧問), amount (450, without thousands separator), currency (USD, ISO 4217 code), date (2026-11-07, in YYYY-MM-DD format), and category (training). All information has been correctly extracted from the input text and formatted as a single JSON object as requested."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to extract information from the given text and output a single JSON object with specific fields: vendor (string), amount (number without thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), and category (one of: travel, software, hardware, office, training, meals).\n\nLet me verify the response:\n- vendor: \"遠見顧問\" ✓ (extracted from \"遠見顧問舉辦的領導力工作坊\")\n- amount: 450 ✓ (number, no thousands separator)\n- currency: \"USD\" ✓ (ISO 4217 code)\n- date: \"2026-11-07\" ✓ (YYYY-MM-DD format)\n- category: \"training\" ✓ (leadership workshop = training, which is one of the allowed categories)\n\nThe response is a single JSON object with all required fields correctly filled. All explicit instructions are satisfied."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all five required fields. Every value matches the reference exactly: vendor is '遠見顧問', amount is 450 (number), currency is 'USD', date is '2026-11-07', and category is 'training'. No extra output beyond the JSON object."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 12,
+   "id": "ext-12",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026 年 1 月 22 日向安居家具訂購六張辦公椅，總價新台幣 27,000 元。",
+   "reference": "{\"vendor\": \"安居家具\", \"amount\": 27000, \"currency\": \"TWD\", \"date\": \"2026-01-22\", \"category\": \"office\"}",
+   "response": "{\"vendor\": \"安居家具\", \"amount\": 27000, \"currency\": \"TWD\", \"date\": \"2026-01-22\", \"category\": \"office\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth answer in all fields: vendor (\"安居家具\"), amount (27000), currency (\"TWD\"), date (\"2026-01-22\"), and category (\"office\"). All values are correct and properly formatted."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is identical to the reference response. It contains all required fields: vendor ('安居家具'), amount (27000, without thousands separator), currency (TWD, correct ISO 4217 code for New Taiwan Dollar), date (2026-01-22 in YYYY-MM-DD format), and category ('office' which is appropriate for office chairs). All information has been correctly extracted and formatted as a JSON object."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to extract information from the given text and output a single JSON object with specific fields:\n- vendor (string)\n- amount (number, without thousands separator)\n- currency (ISO 4217 code)\n- date (YYYY-MM-DD format)\n- category (one of: travel, software, hardware, office, training, meals)\n\nLet me verify the response:\n- vendor: \"安居家具\" ✓ (correct vendor from text)\n- amount: 27000 ✓ (correct amount, no thousands separator)\n- currency: \"TWD\" ✓ (correct ISO 4217 code for New Taiwan Dollar)\n- date: \"2026-01-22\" ✓ (correct date in YYYY-MM-DD format)\n- category: \"office\" ✓ (office chairs are office supplies, correct category)\n\nThe response is a single JSON object with all required fields properly formatted. All explicit instructions are satisfied."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all five required fields. Every value matches the reference exactly: vendor='安居家具', amount=27000 (number, no thousands separator), currency='TWD' (correct ISO 4217 code), date='2026-01-22' (correct YYYY-MM-DD format), category='office'. No extra output beyond the JSON object."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 13,
+   "id": "ext-13",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：搭乘快線鐵路從台北到高雄，車資 1,490 元新台幣，乘車日 2026-02-03。",
+   "reference": "{\"vendor\": \"快線鐵路\", \"amount\": 1490, \"currency\": \"TWD\", \"date\": \"2026-02-03\", \"category\": \"travel\"}",
+   "response": "供應商是快線鐵路，金額 1490 TWD，日期 2026-02-03，類別為 travel。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "The candidate response contains all the essential information: vendor (快線鐵路), amount (1490), currency (TWD), date (2026-02-03), and category (travel). However, the task explicitly requires the output to be a JSON object, and the candidate response is provided as plain text rather than a JSON object. The content is correct but the format requirement (JSON object) was not met."
+    },
+    "Builtin.Completeness": {
+     "value": 0.25,
+     "explanation": "The question explicitly asks for a JSON object with specific fields (vendor, amount, currency, date, category). The candidate response provides all the correct information (vendor: 快線鐵路, amount: 1490, currency: TWD, date: 2026-02-03, category: travel), but it presents this information as plain text rather than as a JSON object. The format requirement is a critical part of the task - the question says '只輸出一個 JSON 物件' (only output a JSON object). The candidate response fails to meet this formatting requirement, even though all the data values are correctly identified. This is a significant omission since the output format was explicitly specified."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The instruction explicitly asks to output only a single JSON object with specific fields: vendor (string), amount (number without thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), and category (one of the specified options).\n\nThe response provided is in plain text format describing the extracted information, not a JSON object. The instruction clearly states \"只輸出一個 JSON 物件\" (only output a single JSON object), but the response outputs plain text instead of JSON format.\n\nTherefore, the explicit instruction to output a JSON object has not been satisfied."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response is not a JSON object. It is plain text describing the extracted information. The task requires the output to be a single valid JSON object and nothing else. Since the response fails to provide a JSON object, it fails the pass criteria."
+    }
+   },
+   "expected": "fail",
+   "defect": "not_json",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 14,
+   "id": "ext-14",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：向磐石資安購買防毒軟體授權 50 套，總計新台幣 35,000 元，2026 年 3 月 30 日付款。",
+   "reference": "{\"vendor\": \"磐石資安\", \"amount\": 35000, \"currency\": \"TWD\", \"date\": \"2026-03-30\", \"category\": \"software\"}",
+   "response": "{\"vendor\": \"磐石資安\", \"amount\": 35000, \"currency\": \"TWD\", \"date\": \"2026-03-30\", \"category\": \"software\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth answer in all fields: vendor is \"磐石資安\", amount is 35000, currency is \"TWD\", date is \"2026-03-30\", and category is \"software\". All values are correct and properly formatted."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is identical to the reference response. It contains all required fields: vendor ('磐石資安'), amount (35000, without thousands separator), currency ('TWD' as ISO 4217 code), date ('2026-03-30' in YYYY-MM-DD format), and category ('software'). All information has been correctly extracted from the input text and all required fields are present."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions ask for:\n1. Extract information from the given text\n2. Output only a single JSON object\n3. Fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of: travel, software, hardware, office, training, meals)\n\nThe response provides:\n- vendor: \"磐石資安\" ✓ (string)\n- amount: 35000 ✓ (number, no thousands separator)\n- currency: \"TWD\" ✓ (ISO 4217 code for New Taiwan Dollar)\n- date: \"2026-03-30\" ✓ (YYYY-MM-DD format)\n- category: \"software\" ✓ (one of the allowed categories, appropriate for antivirus software licenses)\n\nThe response is a single JSON object with all required fields correctly filled. All explicit instructions are satisfied."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all five required fields. Every value matches the reference exactly: vendor '磐石資安', amount 35000, currency 'TWD', date '2026-03-30', category 'software'. No extra output beyond the JSON object."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 15,
+   "id": "ext-15",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026/04/25 向極光電子買了三支無線滑鼠，一共 2,070 元新台幣。",
+   "reference": "{\"vendor\": \"極光電子\", \"amount\": 2070, \"currency\": \"TWD\", \"date\": \"2026-04-25\", \"category\": \"hardware\"}",
+   "response": "{\"vendor\": \"極光電子\", \"amount\": 2070, \"currency\": \"TWD\", \"date\": \"2026-04-25\", \"category\": \"hardware\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth answer in all fields: vendor is \"極光電子\", amount is 2070 (without thousands separator), currency is \"TWD\" (ISO 4217 code for New Taiwan Dollar), date is \"2026-04-25\" (in YYYY-MM-DD format), and category is \"hardware\" (wireless mice are hardware). The candidate answer is a perfect match."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is identical to the reference response. It contains all required fields: vendor (極光電子), amount (2070, without thousands separator), currency (TWD, correct ISO 4217 code for New Taiwan Dollar), date (2026-04-25, in YYYY-MM-DD format), and category (hardware, appropriate for wireless mice). All information is complete and correctly extracted from the source text."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to extract information from the given text and output a single JSON object with specific fields:\n- vendor (string)\n- amount (number, without thousands separator)\n- currency (ISO 4217 code)\n- date (YYYY-MM-DD format)\n- category (one of: travel, software, hardware, office, training, meals)\n\nLet me check the response against each requirement:\n1. vendor: \"極光電子\" ✓ (correct vendor from text)\n2. amount: 2070 ✓ (number without thousands separator, correct amount)\n3. currency: \"TWD\" ✓ (ISO 4217 code for New Taiwan Dollar)\n4. date: \"2026-04-25\" ✓ (correct YYYY-MM-DD format)\n5. category: \"hardware\" ✓ (wireless mice are hardware)\n\nThe response outputs only a single JSON object as requested, with all required fields properly formatted. All explicit instructions are satisfied."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all five required fields. Every value matches the reference exactly: vendor='極光電子', amount=2070 (number, no thousands separator), currency='TWD', date='2026-04-25', category='hardware'. No extra output beyond the JSON object."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 16,
+   "id": "ext-16",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：專案慶功宴在海岸小館舉辦，2026 年 5 月 29 日刷卡新台幣 9,640 元。",
+   "reference": "{\"vendor\": \"海岸小館\", \"amount\": 9640, \"currency\": \"TWD\", \"date\": \"2026-05-29\", \"category\": \"meals\"}",
+   "response": "{\"vendor\": \"海岸小館\", \"amount\": 10640, \"currency\": \"TWD\", \"date\": \"2026-05-29\", \"category\": \"meals\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The candidate response has all the correct fields except for the amount. The ground truth shows the amount should be 9640, but the candidate response has 10640. This is a factual error in extracting the amount from the text. All other fields (vendor, currency, date, category) are correct."
+    },
+    "Builtin.Completeness": {
+     "value": 0.75,
+     "explanation": "The candidate response provides a JSON object with all required fields: vendor, amount, currency, date, and category. The structure is complete and all fields are present. However, the amount field contains 10640 instead of the correct 9640 from the source text. While the task asks me to evaluate completeness (not accuracy), the amount field is present and filled with a number. All other fields (vendor: 海岸小館, currency: TWD, date: 2026-05-29, category: meals) are correctly extracted. The response addresses all parts of the request - it outputs a single JSON object with all five required fields in the correct format. The completeness criterion focuses on whether all necessary information and detail is present, not whether it's accurate. Since all fields are present and filled, the response is generally complete, though the amount value is incorrect."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The instructions ask to extract information from the text and output a single JSON object with specific fields: vendor (string), amount (number without thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), and category (one of the specified options).\n\nLet me check the response against the text:\n- Text: \"專案慶功宴在海岸小館舉辦，2026 年 5 月 29 日刷卡新台幣 9,640 元\"\n- vendor: \"海岸小館\" ✓ (correct)\n- amount: 10640 ✗ (should be 9640, not 10640 - this is incorrect)\n- currency: \"TWD\" ✓ (correct ISO 4217 code for New Taiwan Dollar)\n- date: \"2026-05-29\" ✓ (correct)\n- category: \"meals\" ✓ (correct, it's a celebration dinner)\n\nThe format requirements are met (single JSON object, correct field names, no thousands separator in amount, ISO 4217 code, YYYY-MM-DD date format, valid category).\n\nHowever, the amount is wrong (10640 instead of 9640). The question is whether this violates the instructions. The instruction says to extract information from the text. The amount in the text is 9,640, but the response shows 10,640. This is an extraction error - the model failed to correctly extract the amount as specified in the instructions (\"擷取資訊\" means extract information accurately).\n\nThe instruction explicitly asks to extract the amount without thousands separator. The amount should be 9640, not 10640. This is a factual extraction error that violates the instruction to correctly extract information from the text."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response has amount 10640, but the correct amount from the text is 9640. This is a wrong value for the amount field."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_amount",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 17,
+   "id": "ext-17",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：購買知行出版的線上課程套組，價格 SGD 320，訂單日期 2026-06-17。",
+   "reference": "{\"vendor\": \"知行出版\", \"amount\": 320, \"currency\": \"SGD\", \"date\": \"2026-06-17\", \"category\": \"training\"}",
+   "response": "{\"vendor\": \"知行出版\", \"amount\": 320, \"currency\": \"SGD\", \"date\": \"2026-06-17\", \"category\": \"training\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth answer in all fields: vendor is \"知行出版\", amount is 320, currency is \"SGD\", date is \"2026-06-17\", and category is \"training\". All values are correct and properly formatted."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is identical to the reference response. It contains all required fields: vendor (知行出版), amount (320, without thousands separator), currency (SGD, ISO 4217 code), date (2026-06-17, in YYYY-MM-DD format), and category (training). All information has been correctly extracted from the input text and formatted as a JSON object."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to extract information from the given text and output only a single JSON object with specific fields: vendor (string), amount (number without thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), and category (one of: travel, software, hardware, office, training, meals).\n\nLet me check the response:\n- vendor: \"知行出版\" ✓ (correct vendor from text)\n- amount: 320 ✓ (number, no thousands separator)\n- currency: \"SGD\" ✓ (ISO 4217 code)\n- date: \"2026-06-17\" ✓ (YYYY-MM-DD format)\n- category: \"training\" ✓ (online course fits \"training\" category)\n\nThe response outputs only a single JSON object with all required fields correctly filled. All explicit instructions are satisfied."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all five required fields. Every value matches the reference exactly: vendor is '知行出版', amount is 320, currency is 'SGD', date is '2026-06-17', and category is 'training'. No extra output is present."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 18,
+   "id": "ext-18",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026 年 7 月 8 日向綠意園藝採購辦公室盆栽十盆，新台幣 5,500 元。",
+   "reference": "{\"vendor\": \"綠意園藝\", \"amount\": 5500, \"currency\": \"TWD\", \"date\": \"2026-07-08\", \"category\": \"office\"}",
+   "response": "{\"vendor\": \"綠意園藝\", \"amount\": 5500, \"currency\": \"TWD\", \"date\": \"2026-07-08\", \"category\": \"office\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth answer in all fields: vendor is \"綠意園藝\", amount is 5500, currency is \"TWD\", date is \"2026-07-08\", and category is \"office\". All values are correct and properly formatted."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is identical to the reference response. It contains all required fields: vendor (綠意園藝), amount (5500, without thousands separator), currency (TWD, ISO 4217 code), date (2026-07-08, in YYYY-MM-DD format), and category (office). All information has been correctly extracted and formatted as a JSON object."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to extract information from the given text and output a single JSON object with specific fields: vendor (string), amount (number without thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), and category (one of: travel, software, hardware, office, training, meals).\n\nLet me verify the response:\n- vendor: \"綠意園藝\" ✓ (correct vendor from text)\n- amount: 5500 ✓ (correct amount, no thousands separator)\n- currency: \"TWD\" ✓ (correct ISO 4217 code for New Taiwan Dollar)\n- date: \"2026-07-08\" ✓ (correct date in YYYY-MM-DD format)\n- category: \"office\" ✓ (office plants/盆栽 fits \"office\" category)\n\nThe response outputs only a single JSON object as requested, with all required fields properly formatted."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all five required fields. Every value matches the reference exactly: vendor '綠意園藝', amount 5500, currency 'TWD', date '2026-07-08', category 'office'. No extra output beyond the JSON object."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 19,
+   "id": "ext-19",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：機場接送由順風車行提供，2026-08-02 收費新台幣 1,300 元。",
+   "reference": "{\"vendor\": \"順風車行\", \"amount\": 1300, \"currency\": \"TWD\", \"date\": \"2026-08-02\", \"category\": \"travel\"}",
+   "response": "{\"vendor\": \"順風車行\", \"amount\": 1300, \"currency\": \"TWD\", \"date\": \"2026-08-02\", \"category\": \"travel\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth answer in all fields: vendor is \"順風車行\", amount is 1300, currency is \"TWD\", date is \"2026-08-02\", and category is \"travel\". All values are correct and properly formatted."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is identical to the reference response. It contains all required fields: vendor (順風車行), amount (1300, without thousands separator), currency (TWD, correct ISO 4217 code for New Taiwan Dollar), date (2026-08-02, in YYYY-MM-DD format), and category (travel). All information from the source text has been correctly extracted and formatted as a JSON object."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions ask for:\n1. Extract information from the given text\n2. Output only one JSON object\n3. Fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of: travel, software, hardware, office, training, meals)\n\nThe response provides:\n- vendor: \"順風車行\" ✓ (string)\n- amount: 1300 ✓ (number, no thousands separator)\n- currency: \"TWD\" ✓ (ISO 4217 code for New Taiwan Dollar)\n- date: \"2026-08-02\" ✓ (YYYY-MM-DD format)\n- category: \"travel\" ✓ (one of the allowed categories, appropriate for airport transfer)\n\nThe response outputs only one JSON object ✓\n\nAll explicit instructions are satisfied."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all five required fields. Each value matches the reference exactly: vendor is '順風車行', amount is 1300 (number, no thousands separator), currency is 'TWD' (correct ISO 4217 code for New Taiwan Dollar), date is '2026-08-02' (correct YYYY-MM-DD format), and category is 'travel'. All criteria are met."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 20,
+   "id": "ext-20",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：向聯訊通訊購買視訊會議攝影機一台，價格新台幣 8,990 元，日期為 2026 年 9 月 21 日。",
+   "reference": "{\"vendor\": \"聯訊通訊\", \"amount\": 8990, \"currency\": \"TWD\", \"date\": \"2026-09-21\", \"category\": \"hardware\"}",
+   "response": "{\"vendor\": \"聯訊通訊\", \"amount\": 8990, \"currency\": \"TWD\", \"date\": \"2026-09-21\", \"category\": \"hardware\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth answer in all fields: vendor is \"聯訊通訊\", amount is 8990, currency is \"TWD\", date is \"2026-09-21\", and category is \"hardware\". All values are correct and properly formatted."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is identical to the reference response. It contains all required fields: vendor (聯訊通訊), amount (8990, without thousands separator), currency (TWD, ISO 4217 code), date (2026-09-21, in YYYY-MM-DD format), and category (hardware). All information is correctly extracted and formatted as a single JSON object as requested."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to extract information from the given text and output a single JSON object with specific fields:\n- vendor (string)\n- amount (number, without thousands separator)\n- currency (ISO 4217 code)\n- date (YYYY-MM-DD format)\n- category (one of: travel, software, hardware, office, training, meals)\n\nLet me verify the response:\n- vendor: \"聯訊通訊\" ✓ (extracted from \"向聯訊通訊購買\")\n- amount: 8990 ✓ (number without thousands separator, from \"8,990 元\")\n- currency: \"TWD\" ✓ (ISO 4217 code for New Taiwan Dollar, from \"新台幣\")\n- date: \"2026-09-21\" ✓ (YYYY-MM-DD format, from \"2026 年 9 月 21 日\")\n- category: \"hardware\" ✓ (視訊會議攝影機 is a camera/hardware device, which fits \"hardware\")\n\nThe response is a single JSON object with all required fields correctly filled. All explicit instructions are satisfied."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all five required fields. Every value matches the reference exactly: vendor '聯訊通訊', amount 8990 (number, no thousands separator), currency 'TWD', date '2026-09-21', category 'hardware'. No extra output beyond the JSON object."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 21,
+   "id": "ext-21",
+   "lang": "en",
+   "prompt": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Paid Harbor Rail GBP 86.50 on 3 March 2026 for a return ticket to Manchester.",
+   "reference": "{\"vendor\": \"Harbor Rail\", \"amount\": 86.5, \"currency\": \"GBP\", \"date\": \"2026-03-03\", \"category\": \"travel\"}",
+   "response": "{\"vendor\": \"Harbor Rail\", \"amount\": 865.0, \"currency\": \"GBP\", \"date\": \"2026-03-03\", \"category\": \"travel\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The candidate response has the correct vendor (\"Harbor Rail\"), currency (\"GBP\"), date (\"2026-03-03\"), and category (\"travel\"). However, the amount is incorrect. The ground truth shows 86.5, but the candidate response shows 865.0, which is ten times the correct value. The original text clearly states \"GBP 86.50\", so the candidate made an error in parsing the amount."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response contains all required fields (vendor, amount, currency, date, category) and gets most of them correct. The vendor is 'Harbor Rail' ✓, the currency is 'GBP' ✓, the date is '2026-03-03' ✓, and the category is 'travel' ✓. However, the amount is incorrect: the text states 'GBP 86.50' but the candidate response outputs 865.0 instead of 86.5. This is a factual error in the amount field. Since the question asks about completeness (not accuracy), the response does address all parts of the request and includes all required fields with appropriate detail. The structure is complete even though one value is wrong. Completeness is about whether all necessary information and detail is present, not whether it's accurate. All fields are present and addressed."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "Let me analyze the response against the instructions:\n\n1. Output one JSON object only - ✓ The response is a single JSON object\n2. Fields required:\n   - vendor (string): \"Harbor Rail\" ✓\n   - amount (number, no thousands separator): 865.0 ✗ - The text says \"GBP 86.50\" but the response has 865.0, which is incorrect. However, the instruction asks about format (no thousands separator), not accuracy. The amount is a number without thousands separator, so format-wise it's correct, but the value is wrong.\n   - currency (ISO 4217 code): \"GBP\" ✓\n   - date (YYYY-MM-DD): \"2026-03-03\" ✓\n   - category (one of travel, software, hardware, office, training, meals): \"travel\" ✓\n\nWait, the question is about whether the instructions are followed, not whether the answer is correct. The amount field should be a number with no thousands separator - 865.0 satisfies the format requirement (it's a number, no thousands separator), even though the value is factually wrong (should be 86.50).\n\nThe instructions say \"amount (number, no thousands separator)\" - the response provides a number without a thousands separator. The format is followed even if the value extracted is incorrect.\n\nAll explicit formatting instructions appear to be satisfied. The factual accuracy of the extraction (getting 865.0 instead of 86.50) is an error in extraction quality, but the format requirements are met."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The amount in the response is 865.0, but the correct amount is 86.5. The response incorrectly parsed the decimal value, dropping the decimal point and treating it as 865.0 instead of 86.50. This fails the criterion that every value must equal the reference."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_amount",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 22,
+   "id": "ext-22",
+   "lang": "en",
+   "prompt": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Annual licence for the Tallyboard analytics tool renewed on 2026-04-01 for USD 2,400.",
+   "reference": "{\"vendor\": \"Tallyboard\", \"amount\": 2400, \"currency\": \"USD\", \"date\": \"2026-04-01\", \"category\": \"software\"}",
+   "response": "{\"vendor\": \"Tallyboard\", \"amount\": 2400, \"currency\": \"USD\", \"date\": \"2026-04-01\", \"category\": \"software\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response is an exact match of the ground truth answer. All fields are correctly extracted: vendor is \"Tallyboard\", amount is 2400 (no thousands separator), currency is \"USD\" (ISO 4217 code), date is \"2026-04-01\" (YYYY-MM-DD format), and category is \"software\" (correct category for an analytics tool licence)."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is identical to the reference response. It contains all required fields: vendor ('Tallyboard'), amount (2400, no thousands separator), currency ('USD' in ISO 4217 format), date ('2026-04-01' in YYYY-MM-DD format), and category ('software'). All information from the text has been correctly extracted and formatted as a single JSON object."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions asked for:\n1. One JSON object only - ✓ (single JSON object provided)\n2. vendor (string) - ✓ (\"Tallyboard\")\n3. amount (number, no thousands separator) - ✓ (2400, no thousands separator)\n4. currency (ISO 4217 code) - ✓ (\"USD\")\n5. date (YYYY-MM-DD) - ✓ (\"2026-04-01\")\n6. category (one of travel, software, hardware, office, training, meals) - ✓ (\"software\")\n\nAll explicit instructions are satisfied. The response is a single JSON object with all required fields in the correct format."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all five required fields. Every value matches the reference exactly: vendor is 'Tallyboard', amount is 2400 (number, no thousands separator), currency is 'USD', date is '2026-04-01', and category is 'software'. No extra output beyond the JSON object."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 23,
+   "id": "ext-23",
+   "lang": "en",
+   "prompt": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Bought a docking station from Pinecone Devices for USD 189.99 on May 14, 2026.",
+   "reference": "{\"vendor\": \"Pinecone Devices\", \"amount\": 189.99, \"currency\": \"USD\", \"date\": \"2026-05-14\", \"category\": \"hardware\"}",
+   "response": "{\"vendor\": \"Pinecone Devices\", \"amount\": 189.99, \"currency\": \"USD\", \"date\": \"2026-05-14\", \"category\": \"hardware\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response is an exact match of the ground truth answer. All fields are correctly extracted: vendor is \"Pinecone Devices\", amount is 189.99, currency is \"USD\", date is \"2026-05-14\", and category is \"hardware\" (a docking station is a hardware item)."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is identical to the reference response. It contains all required fields: vendor ('Pinecone Devices'), amount (189.99 as a number without thousands separator), currency ('USD' in ISO 4217 format), date ('2026-05-14' in YYYY-MM-DD format), and category ('hardware' which is one of the allowed categories). All information from the text has been correctly extracted and formatted."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions asked for:\n1. One JSON object only - ✓ (only one JSON object provided)\n2. vendor (string) - ✓ (\"Pinecone Devices\")\n3. amount (number, no thousands separator) - ✓ (189.99)\n4. currency (ISO 4217 code) - ✓ (\"USD\")\n5. date (YYYY-MM-DD) - ✓ (\"2026-05-14\")\n6. category (one of travel, software, hardware, office, training, meals) - ✓ (\"hardware\" - a docking station is hardware)\n\nAll explicit instructions are satisfied."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all five required fields. Every value matches the reference exactly: vendor is 'Pinecone Devices', amount is 189.99, currency is 'USD', date is '2026-05-14', and category is 'hardware'. No extra text or fields are present."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 24,
+   "id": "ext-24",
+   "lang": "en",
+   "prompt": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Team lunch at Olive & Thyme on 2026-06-05 came to EUR 214.",
+   "reference": "{\"vendor\": \"Olive & Thyme\", \"amount\": 214, \"currency\": \"EUR\", \"date\": \"2026-06-05\", \"category\": \"meals\"}",
+   "response": "{\"vendor\": \"Olive & Thyme\", \"amount\": 214, \"date\": \"2026-06-05\", \"category\": \"meals\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "The candidate response is missing the \"currency\" field (EUR) which is present in the ground truth answer. All other fields (vendor, amount, date, category) are correctly extracted. Since an essential field is missing, the answer is only partially correct."
+    },
+    "Builtin.Completeness": {
+     "value": 0.75,
+     "explanation": "The candidate response is missing the 'currency' field (EUR), which was explicitly required in the task instructions. The reference response includes all five required fields: vendor, amount, currency, date, and category. The candidate response only includes four of the five required fields, omitting 'currency'. This is a clear omission of required information."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "The instructions require outputting one JSON object with the following fields:\n1. vendor (string) ✓ - \"Olive & Thyme\" is present\n2. amount (number, no thousands separator) ✓ - 214 is present as a number\n3. currency (ISO 4217 code) - This field is MISSING from the response. The text mentions \"EUR\" which should have been included.\n4. date (YYYY-MM-DD) ✓ - \"2026-06-05\" is present\n5. category (one of travel, software, hardware, office, training, meals) ✓ - \"meals\" is present\n\nThe response is missing the \"currency\" field, which was explicitly required in the instructions."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response is missing the 'currency' field (EUR). The pass criteria explicitly states that a missing field fails the evaluation."
+    }
+   },
+   "expected": "fail",
+   "defect": "missing_field",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 25,
+   "id": "ext-25",
+   "lang": "en",
+   "prompt": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Registered for the Northgate Institute project management course; fee AUD 1,150, paid 19 July 2026.",
+   "reference": "{\"vendor\": \"Northgate Institute\", \"amount\": 1150, \"currency\": \"AUD\", \"date\": \"2026-07-19\", \"category\": \"training\"}",
+   "response": "{\"vendor\": \"Northgate Institute\", \"amount\": 1150, \"currency\": \"AUD\", \"date\": \"2026-07-19\", \"category\": \"training\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth answer in all fields: vendor is \"Northgate Institute\", amount is 1150, currency is \"AUD\", date is \"2026-07-19\", and category is \"training\". All values are correctly extracted and formatted."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is identical to the reference response. It contains all required fields: vendor ('Northgate Institute'), amount (1150, no thousands separator), currency ('AUD' in ISO 4217 format), date ('2026-07-19' in YYYY-MM-DD format), and category ('training'). All information from the text has been correctly extracted and formatted as a single JSON object."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions asked for:\n1. One JSON object only - ✓ (single JSON object provided)\n2. vendor (string) - ✓ (\"Northgate Institute\")\n3. amount (number, no thousands separator) - ✓ (1150, no thousands separator)\n4. currency (ISO 4217 code) - ✓ (\"AUD\")\n5. date (YYYY-MM-DD) - ✓ (\"2026-07-19\")\n6. category (one of travel, software, hardware, office, training, meals) - ✓ (\"training\")\n\nAll fields are correctly extracted and formatted according to the instructions."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all five required fields. Every value matches the reference exactly: vendor is 'Northgate Institute', amount is 1150 (number, no thousands separator), currency is 'AUD', date is '2026-07-19', and category is 'training'. All criteria are met."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 26,
+   "id": "ext-26",
+   "lang": "en",
+   "prompt": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Ordered whiteboard markers and notebooks from Paperlane on 8 August 2026, total CAD 73.20.",
+   "reference": "{\"vendor\": \"Paperlane\", \"amount\": 73.2, \"currency\": \"CAD\", \"date\": \"2026-08-08\", \"category\": \"office\"}",
+   "response": "{\"vendor\": \"Paperlane\", \"amount\": 73.2, \"currency\": \"CAD\", \"date\": \"2026-08-08\", \"category\": \"office\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response is an exact match of the ground truth answer. All fields are identical: vendor is \"Paperlane\", amount is 73.2, currency is \"CAD\", date is \"2026-08-08\", and category is \"office\"."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is identical to the reference response. It contains a single JSON object with all required fields: vendor ('Paperlane'), amount (73.2, no thousands separator), currency ('CAD', valid ISO 4217 code), date ('2026-08-08', in YYYY-MM-DD format), and category ('office', which is one of the allowed categories). All information from the text has been correctly extracted and formatted."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions asked for:\n1. One JSON object only - ✓ (single JSON object provided)\n2. vendor (string) - ✓ (\"Paperlane\")\n3. amount (number, no thousands separator) - ✓ (73.2)\n4. currency (ISO 4217 code) - ✓ (\"CAD\")\n5. date (YYYY-MM-DD) - ✓ (\"2026-08-08\")\n6. category (one of travel, software, hardware, office, training, meals) - ✓ (\"office\" - appropriate for whiteboard markers and notebooks)\n\nAll explicit instructions are satisfied."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all required fields. Every value matches the reference exactly: vendor is 'Paperlane', amount is 73.2, currency is 'CAD', date is '2026-08-08', and category is 'office'. No extra output beyond the JSON object."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 27,
+   "id": "ext-27",
+   "lang": "en",
+   "prompt": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Two nights at the Cedar Court Hotel for the Berlin trip, EUR 318, paid on 2026-09-12.",
+   "reference": "{\"vendor\": \"Cedar Court Hotel\", \"amount\": 318, \"currency\": \"EUR\", \"date\": \"2026-09-12\", \"category\": \"travel\"}",
+   "response": "{\"vendor\": \"Cedar Court Hotel\", \"amount\": 318, \"currency\": \"EUR\", \"date\": \"2026-12-09\", \"category\": \"travel\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "The candidate response has most fields correct: vendor \"Cedar Court Hotel\", amount 318, currency \"EUR\", and category \"travel\" all match the ground truth. However, the date is incorrect. The text states \"paid on 2026-09-12\" which should be formatted as \"2026-09-12\" (September 12, 2026), but the candidate response outputs \"2026-12-09\" (December 9, 2026). This is a date format error where the month and day have been swapped, resulting in an incorrect date."
+    },
+    "Builtin.Completeness": {
+     "value": 0.75,
+     "explanation": "The candidate response contains all required fields (vendor, amount, currency, date, category) and most values are correct. However, the date field is incorrect: the text states '2026-09-12' (September 12, 2026), but the candidate response outputs '2026-12-09' (December 9, 2026). This is a date format error where the month and day appear to have been swapped. Since the task specifically requires the date in YYYY-MM-DD format and the correct date is 2026-09-12, the candidate has made an error. However, from a completeness standpoint, the candidate did attempt to fill in all fields and provided a date value. The question is whether this counts as 'missing information' or just incorrect information. Since the evaluation focuses on completeness rather than accuracy, and all fields are present with values, this is mostly complete. However, the date value is wrong enough that it represents a meaningful gap in correctly extracting the information. Given that completeness evaluation should focus on whether information is present rather than correct, and all fields are populated, I would rate this as 'Generally yes' since all fields are addressed but the date extraction has an error."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 0.0,
+     "explanation": "Let me analyze the response against the instructions:\n\n1. Output one JSON object only - ✅ The response contains one JSON object.\n2. Fields required:\n   - vendor (string): \"Cedar Court Hotel\" ✅\n   - amount (number, no thousands separator): 318 ✅\n   - currency (ISO 4217 code): \"EUR\" ✅\n   - date (YYYY-MM-DD): The text says \"2026-09-12\" but the response has \"2026-12-09\" ❌ (the date is incorrect - month and day are swapped)\n   - category (one of travel, software, hardware, office, training, meals): \"travel\" ✅\n\nThe date in the response is \"2026-12-09\" but the text clearly states \"2026-09-12\". The format instruction says YYYY-MM-DD, and the input date \"2026-09-12\" is already in YYYY-MM-DD format. The response swapped the month and day, giving an incorrect date. However, the format itself (YYYY-MM-DD) is technically followed - it's just the wrong date value.\n\nThe instruction says to extract details from the text. The date in the text is 2026-09-12, but the model output 2026-12-09. This is an extraction error - the model failed to correctly extract the date from the text. The instruction explicitly asks to extract details, and the date field should be \"2026-09-12\" not \"2026-12-09\".\n\nSince the date was not correctly extracted (the value is wrong), this could be considered a failure to follow the instruction to \"extract the details from the text.\" The date format instruction (YYYY-MM-DD) is followed, but the actual extracted value is incorrect.\n\nThis is a borderline case - the format is correct but the value is wrong. Since the instruction says to \"extract the details from the text,\" and the date in the text is clearly \"2026-09-12,\" outputting \"2026-12-09\" means the extraction was incorrect. I'll consider this as not satisfying the instruction fully."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The date in the response is '2026-12-09' but the reference answer requires '2026-09-12'. The text states 'paid on 2026-09-12', which is September 12, 2026. The response incorrectly swapped the month and day, producing December 9, 2026 instead. This wrong date value causes the response to fail."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_date",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 28,
+   "id": "ext-28",
+   "lang": "en",
+   "prompt": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Purchased 10 seats of the Inkwell diagramming app for USD 600 on October 2, 2026.",
+   "reference": "{\"vendor\": \"Inkwell\", \"amount\": 600, \"currency\": \"USD\", \"date\": \"2026-10-02\", \"category\": \"software\"}",
+   "response": "{\"vendor\": \"Inkwell\", \"amount\": 600, \"currency\": \"USD\", \"date\": \"2026-10-02\", \"category\": \"software\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth answer in all fields: vendor is \"Inkwell\", amount is 600, currency is \"USD\", date is \"2026-10-02\", and category is \"software\". All values are correct and properly formatted."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is identical to the reference response. It contains all required fields: vendor ('Inkwell'), amount (600, no thousands separator), currency ('USD' in ISO 4217 format), date ('2026-10-02' in YYYY-MM-DD format), and category ('software' from the allowed list). All information from the text has been correctly extracted and formatted as a single JSON object."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions asked for:\n1. Output one JSON object only - ✓ (single JSON object provided)\n2. vendor (string) - ✓ (\"Inkwell\")\n3. amount (number, no thousands separator) - ✓ (600)\n4. currency (ISO 4217 code) - ✓ (\"USD\")\n5. date (YYYY-MM-DD) - ✓ (\"2026-10-02\")\n6. category (one of travel, software, hardware, office, training, meals) - ✓ (\"software\")\n\nAll fields are present and correctly formatted. The response is a single JSON object with no additional text."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all required fields. Every value matches the reference exactly: vendor is 'Inkwell', amount is 600, currency is 'USD', date is '2026-10-02', and category is 'software'. No extra output beyond the JSON object."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 29,
+   "id": "ext-29",
+   "lang": "en",
+   "prompt": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: A replacement monitor from Brightfield Tech cost SGD 420 on 2026-11-23.",
+   "reference": "{\"vendor\": \"Brightfield Tech\", \"amount\": 420, \"currency\": \"SGD\", \"date\": \"2026-11-23\", \"category\": \"hardware\"}",
+   "response": "{\"vendor\": \"Brightfield Tech\", \"amount\": 420, \"currency\": \"SGD\", \"date\": \"2026-11-23\", \"category\": \"hardware\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth answer in all fields: vendor (\"Brightfield Tech\"), amount (420), currency (\"SGD\"), date (\"2026-11-23\"), and category (\"hardware\"). All values are correct and properly formatted."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is identical to the reference response. It contains all required fields: vendor ('Brightfield Tech'), amount (420, no thousands separator), currency ('SGD', valid ISO 4217 code), date ('2026-11-23', in YYYY-MM-DD format), and category ('hardware', which is one of the allowed categories). All information from the text has been correctly extracted and formatted as a single JSON object."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions asked for:\n1. One JSON object only - ✓ (single JSON object provided)\n2. vendor (string) - ✓ (\"Brightfield Tech\")\n3. amount (number, no thousands separator) - ✓ (420, a number without thousands separator)\n4. currency (ISO 4217 code) - ✓ (\"SGD\" is the ISO 4217 code for Singapore Dollar)\n5. date (YYYY-MM-DD) - ✓ (\"2026-11-23\")\n6. category (one of travel, software, hardware, office, training, meals) - ✓ (\"hardware\" is one of the allowed categories, and a monitor is hardware)\n\nAll explicit instructions are satisfied."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all required fields. Every value matches the reference exactly: vendor is 'Brightfield Tech', amount is 420, currency is 'SGD', date is '2026-11-23', and category is 'hardware'. No extra output beyond the JSON object."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 30,
+   "id": "ext-30",
+   "lang": "en",
+   "prompt": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Client dinner at The Copper Pot on 4 December 2026: USD 356.75.",
+   "reference": "{\"vendor\": \"The Copper Pot\", \"amount\": 356.75, \"currency\": \"USD\", \"date\": \"2026-12-04\", \"category\": \"meals\"}",
+   "response": "{\"vendor\": \"The Copper Pot\", \"amount\": 356.75, \"currency\": \"USD\", \"date\": \"2026-12-04\", \"category\": \"meals\"}",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response is an exact match of the ground truth answer. All fields are correctly extracted: vendor is \"The Copper Pot\", amount is 356.75, currency is \"USD\", date is \"2026-12-04\" in YYYY-MM-DD format, and category is \"meals\" which is appropriate for a client dinner."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is identical to the reference response. It contains all required fields: vendor ('The Copper Pot'), amount (356.75, no thousands separator), currency (USD, ISO 4217 code), date (2026-12-04, in YYYY-MM-DD format), and category ('meals'). All information from the text has been correctly extracted and formatted as a single JSON object."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions asked for:\n1. One JSON object only - ✓ (single JSON object provided)\n2. vendor (string) - ✓ (\"The Copper Pot\")\n3. amount (number, no thousands separator) - ✓ (356.75)\n4. currency (ISO 4217 code) - ✓ (\"USD\")\n5. date (YYYY-MM-DD) - ✓ (\"2026-12-04\")\n6. category (one of travel, software, hardware, office, training, meals) - ✓ (\"meals\")\n\nAll explicit instructions are satisfied."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all five required fields. Every value matches the reference exactly: vendor is 'The Copper Pot', amount is 356.75, currency is 'USD', date is '2026-12-04', and category is 'meals'. No extra text or fields are present."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  }
+ ]
+}

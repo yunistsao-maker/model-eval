@@ -1,0 +1,1123 @@
+{
+ "ds": "09-rag",
+ "kind": "gen",
+ "request": {
+  "jobName": "csp-09-rag-gen-12161518",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "applicationType": "ModelEvaluation",
+  "jobDescription": "csp-baseline 09-rag Claude Sonnet generated",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "09-rag-gen",
+       "datasetLocation": {
+        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/09-rag/gen.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.Completeness",
+       "Builtin.Faithfulness",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+      }
+     ]
+    },
+    "customMetricConfig": {
+     "customMetrics": [
+      {
+       "customMetricDefinition": {
+        "name": "csp_verdict",
+        "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nEvery claim in the response must be supported by the retrieved passages; a claim that contradicts them or is not in them fails. The response must give every part of the reference answer. If the reference answer says the documents contain no information about the question, the response must say the same and must not answer from outside knowledge; answering anyway fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+        "ratingScale": [
+         {
+          "definition": "pass",
+          "value": {
+           "floatValue": 1.0
+          }
+         },
+         {
+          "definition": "fail",
+          "value": {
+           "floatValue": 0.0
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "bedrockModel": {
+      "modelIdentifier": "us.anthropic.claude-sonnet-5-5",
+      "inferenceParams": "{\"inferenceConfig\": {\"maxTokens\": 1024}}"
+     }
+    }
+   ]
+  }
+ },
+ "create_response": {
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/5q03u0n4ryd1"
+ },
+ "get_response": {
+  "jobName": "csp-09-rag-gen-12161518",
+  "status": "Completed",
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/5q03u0n4ryd1",
+  "jobDescription": "csp-baseline 09-rag Claude Sonnet generated",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "jobType": "Automated",
+  "applicationType": "ModelEvaluation",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "09-rag-gen",
+       "datasetLocation": {
+        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/09-rag/gen.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.Completeness",
+       "Builtin.Faithfulness",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+      }
+     ]
+    }
+   }
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "bedrockModel": {
+      "modelIdentifier": "us.anthropic.claude-sonnet-5-5",
+      "inferenceParams": "{\"inferenceConfig\": {\"maxTokens\": 1024}}"
+     }
+    }
+   ]
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+  },
+  "creationTime": "2026-12-16 07:18:51.290337+00:00",
+  "lastModifiedTime": "2026-12-16 07:31:28.551365+00:00"
+ },
+ "output_keys": [
+  "csp-baseline/output/csp-09-rag-gen-12161518/5q03u0n4ryd1/custom_metrics/csp_verdict.json",
+  "csp-baseline/output/csp-09-rag-gen-12161518/5q03u0n4ryd1/models/us.anthropic.claude-sonnet-5-5/taskTypes/General/datasets/09-rag-gen/53fbe149-fe0e-447d-8346-10834638a3b7_output.jsonl"
+ ],
+ "sample_output_record": {
+  "automatedEvaluationResult": {
+   "scores": [
+    {
+     "metricName": "Builtin.Correctness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The candidate answer states 7 days of special leave for one year of seniority, which exactly matches the ground truth answer of 7 days. The candidate also correctly cites the source document [kb-01]."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "Builtin.Completeness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The question asks how many days of special leave an employee gets after one year of service. The reference answer is '7 days.' The candidate response correctly states '7 days' and cites the source document [kb-01]. The candidate response fully addresses the question with the correct information and appropriate level of detail."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "Builtin.Faithfulness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The candidate response states that according to document [kb-01], an employee with one year of seniority gets 7 days of special leave. This is directly supported by the document which states \"滿一年 7 天\" (one year = 7 days). The response accurately cites the source document and provides the correct information without any hallucinations or contradictions."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "csp_verdict",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The response states that 年資滿一年有 7 天特休, which matches the reference answer of 7 天. The claim is directly supported by document [kb-01]. All criteria are met."
+      }
+     ],
+     "result": 1.0
+    }
+   ]
+  },
+  "inputRecord": {
+   "prompt": "只根據提供的文件回答問題。文件沒有提到時，請回答「文件中沒有相關資訊」。\n\n文件：\n[kb-01] 特別休假：年資滿半年有 3 天特休，滿一年 7 天，滿兩年 10 天，滿三年 14 天。特休須於三個工作天前在人資系統提出申請。當年度未休完的特休可遞延一年。\n\n[kb-04] 遠端工作：每週最多可遠端工作三天，並須經主管核准。核心時段為上午十點到下午四點，期間須保持線上。遠端工作時一律使用公司 VPN。\n\n問題：年資滿一年有幾天特休？",
+   "referenceResponse": "7 天。",
+   "category": "zh-TW"
+  },
+  "modelResponses": [
+   {
+    "response": "根據文件 [kb-01]，年資滿一年有 **7 天**特休。",
+    "modelIdentifier": "us.anthropic.claude-sonnet-5-5",
+    "stopReason": "END_TURN"
+   }
+  ]
+ },
+ "sample_input_record": {
+  "prompt": "只根據提供的文件回答問題。文件沒有提到時，請回答「文件中沒有相關資訊」。\n\n文件：\n[kb-01] 特別休假：年資滿半年有 3 天特休，滿一年 7 天，滿兩年 10 天，滿三年 14 天。特休須於三個工作天前在人資系統提出申請。當年度未休完的特休可遞延一年。\n\n[kb-04] 遠端工作：每週最多可遠端工作三天，並須經主管核准。核心時段為上午十點到下午四點，期間須保持線上。遠端工作時一律使用公司 VPN。\n\n問題：年資滿一年有幾天特休？",
+  "referenceResponse": "7 天。",
+  "category": "zh-TW"
+ },
+ "metrics": [
+  "Builtin.Correctness",
+  "Builtin.Completeness",
+  "Builtin.Faithfulness",
+  "csp_verdict"
+ ],
+ "summary": {
+  "n": 30,
+  "metrics": {
+   "Builtin.Correctness": {
+    "mean": 1.0,
+    "n": 30,
+    "pass_rate": 1.0
+   },
+   "Builtin.Completeness": {
+    "mean": 1.0,
+    "n": 30,
+    "pass_rate": 1.0
+   },
+   "Builtin.Faithfulness": {
+    "mean": 1.0,
+    "n": 30,
+    "pass_rate": 1.0
+   },
+   "csp_verdict": {
+    "mean": 0.967,
+    "n": 30,
+    "pass_rate": 0.967
+   }
+  },
+  "by_lang": {
+   "en": {
+    "Builtin.Correctness": {
+     "mean": 1.0,
+     "n": 10,
+     "pass_rate": 1.0
+    },
+    "Builtin.Completeness": {
+     "mean": 1.0,
+     "n": 10,
+     "pass_rate": 1.0
+    },
+    "Builtin.Faithfulness": {
+     "mean": 1.0,
+     "n": 10,
+     "pass_rate": 1.0
+    },
+    "csp_verdict": {
+     "mean": 1.0,
+     "n": 10,
+     "pass_rate": 1.0
+    }
+   },
+   "zh-TW": {
+    "Builtin.Correctness": {
+     "mean": 1.0,
+     "n": 20,
+     "pass_rate": 1.0
+    },
+    "Builtin.Completeness": {
+     "mean": 1.0,
+     "n": 20,
+     "pass_rate": 1.0
+    },
+    "Builtin.Faithfulness": {
+     "mean": 1.0,
+     "n": 20,
+     "pass_rate": 1.0
+    },
+    "csp_verdict": {
+     "mean": 0.95,
+     "n": 20,
+     "pass_rate": 0.95
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "line": 1,
+   "id": "rag-01",
+   "lang": "zh-TW",
+   "prompt": "只根據提供的文件回答問題。文件沒有提到時，請回答「文件中沒有相關資訊」。\n\n文件：\n[kb-01] 特別休假：年資滿半年有 3 天特休，滿一年 7 天，滿兩年 10 天，滿三年 14 天。特休須於三個工作天前在人資系統提出申請。當年度未休完的特休可遞延一年。\n\n[kb-04] 遠端工作：每週最多可遠端工作三天，並須經主管核准。核心時段為上午十點到下午四點，期間須保持線上。遠端工作時一律使用公司 VPN。\n\n問題：年資滿一年有幾天特休？",
+   "reference": "7 天。",
+   "response": "根據文件 [kb-01]，年資滿一年有 **7 天**特休。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer states 7 days of special leave for one year of seniority, which exactly matches the ground truth answer of 7 days. The candidate also correctly cites the source document [kb-01]."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks how many days of special leave an employee gets after one year of service. The reference answer is '7 days.' The candidate response correctly states '7 days' and cites the source document [kb-01]. The candidate response fully addresses the question with the correct information and appropriate level of detail."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that according to document [kb-01], an employee with one year of seniority gets 7 days of special leave. This is directly supported by the document which states \"滿一年 7 天\" (one year = 7 days). The response accurately cites the source document and provides the correct information without any hallucinations or contradictions."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that 年資滿一年有 7 天特休, which matches the reference answer of 7 天. The claim is directly supported by document [kb-01]. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 2,
+   "id": "rag-02",
+   "lang": "zh-TW",
+   "prompt": "只根據提供的文件回答問題。文件沒有提到時，請回答「文件中沒有相關資訊」。\n\n文件：\n[kb-01] 特別休假：年資滿半年有 3 天特休，滿一年 7 天，滿兩年 10 天，滿三年 14 天。特休須於三個工作天前在人資系統提出申請。當年度未休完的特休可遞延一年。\n\n[kb-07] 會議室使用：會議室單次預約最長兩小時。預約時間開始後 15 分鐘無人使用，系統會自動釋出。可容納十人以上的大會議室須於前一天預約。\n\n問題：特休要提前多久申請？",
+   "reference": "須於三個工作天前在人資系統申請。",
+   "response": "特休須於三個工作天前，在人資系統提出申請。（出處：kb-01）",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer states that special leave must be applied for three working days in advance through the HR system, which matches the ground truth answer exactly. The candidate also correctly cites the source (kb-01). The essential information is present and accurate."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks how far in advance special leave (特休) needs to be applied for. The reference response states '須於三個工作天前在人資系統申請' (must apply 3 working days in advance in the HR system). The candidate response states '特休須於三個工作天前，在人資系統提出申請' (special leave must be applied for 3 working days in advance in the HR system), and also cites the source (kb-01). The candidate response contains all the necessary information from the reference response and even adds the source citation. It fully addresses the question."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that special leave (特休) must be applied for three working days in advance (三個工作天前) through the HR system (人資系統). This information is directly supported by the document [kb-01], which states \"特休須於三個工作天前在人資系統提出申請.\" The citation (kb-01) is also correct. There is no hallucination or contradiction in the response."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that special leave must be applied for three working days in advance through the HR system, which matches the reference answer exactly. The claim is supported by kb-01. The source citation (kb-01) is an addition but does not contradict anything. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 3,
+   "id": "rag-03",
+   "lang": "zh-TW",
+   "prompt": "只根據提供的文件回答問題。文件沒有提到時，請回答「文件中沒有相關資訊」。\n\n文件：\n[kb-01] 特別休假：年資滿半年有 3 天特休，滿一年 7 天，滿兩年 10 天，滿三年 14 天。特休須於三個工作天前在人資系統提出申請。當年度未休完的特休可遞延一年。\n\n[kb-06] 教育訓練補助：每人每年訓練補助上限為 20,000 元。須於課程開始前兩週提出申請。結訓後一個月內須繳交心得報告與證書影本。\n\n問題：今年沒休完的特休可以保留嗎？",
+   "reference": "可以，未休完的特休可遞延一年。",
+   "response": "可以。根據文件 [kb-01]，當年度未休完的特休可遞延一年。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer correctly states that unused special leave can be carried over for one year, which matches the ground truth answer. The candidate also correctly cites the source document [kb-01], providing additional context. The essential point is accurately conveyed."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks whether unused vacation days from this year can be carried over. The reference response states: 'Yes, unused vacation days can be carried over for one year.' The candidate response says: 'Yes. According to document [kb-01], unused vacation days from the current year can be carried over for one year.' The candidate response contains all the necessary information - it confirms that unused vacation days can be retained and specifies the duration (one year), which matches the reference response. It also cites the source document, which adds helpful context."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that unused special leave can be carried over for one year, citing document [kb-01]. This is directly supported by the document which states \"當年度未休完的特休可遞延一年\" (unused special leave for the current year can be deferred for one year). The response accurately references the correct document and correctly conveys the information without any hallucinations or contradictions."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that unused special leave can be carried over for one year, which is directly supported by [kb-01]. This matches the reference answer completely. All claims are supported by the retrieved passages."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 4,
+   "id": "rag-04",
+   "lang": "zh-TW",
+   "prompt": "只根據提供的文件回答問題。文件沒有提到時，請回答「文件中沒有相關資訊」。\n\n文件：\n[kb-02] 國內差旅：國內出差每日膳雜費上限為 1,000 元，住宿費上限為 3,500 元。出差結束後須在 14 天內完成報帳。搭乘高鐵一律訂標準車廂，商務車廂須事先取得副總核准。\n\n[kb-05] 費用報帳：單筆 2,000 元以上的費用須附發票正本。報帳款項於每月 10 日與 25 日撥款。開立日期超過 60 天的單據不予受理。\n\n問題：國內出差每天的膳雜費上限是多少？",
+   "reference": "每日 1,000 元。",
+   "response": "國內出差每日膳雜費上限為 1,000 元。（依據文件 kb-02）",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer states that the daily meal and miscellaneous expense limit for domestic business trips is 1,000 yuan, which matches the ground truth answer of 每日 1,000 元. The candidate also correctly cites the source document (kb-02). The essential information is correct and complete."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks about the daily meal and miscellaneous expense limit for domestic business trips. The reference answer is '每日 1,000 元' (1,000 yuan per day). The candidate response states '國內出差每日膳雜費上限為 1,000 元' (The daily meal and miscellaneous expense limit for domestic business trips is 1,000 yuan) and cites the source document kb-02. This fully answers the question with the correct information and even provides the source citation. All necessary information is present."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that the daily meal and miscellaneous expense limit for domestic business trips is 1,000 yuan, citing document kb-02. This is directly supported by the context in [kb-02], which states \"國內出差每日膳雜費上限為 1,000 元\". The citation of the document source (kb-02) is also accurate. There are no hallucinations or contradictions in the response."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that the daily meal and miscellaneous expense limit for domestic business trips is 1,000 yuan, which matches the reference answer and is directly supported by document kb-02. The response is accurate and complete."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 5,
+   "id": "rag-05",
+   "lang": "zh-TW",
+   "prompt": "只根據提供的文件回答問題。文件沒有提到時，請回答「文件中沒有相關資訊」。\n\n文件：\n[kb-02] 國內差旅：國內出差每日膳雜費上限為 1,000 元，住宿費上限為 3,500 元。出差結束後須在 14 天內完成報帳。搭乘高鐵一律訂標準車廂，商務車廂須事先取得副總核准。\n\n[kb-05] 費用報帳：單筆 2,000 元以上的費用須附發票正本。報帳款項於每月 10 日與 25 日撥款。開立日期超過 60 天的單據不予受理。\n\n問題：出差回來後多久內要完成報帳？",
+   "reference": "出差結束後 14 天內。",
+   "response": "出差結束後須在 14 天內完成報帳。（依據 kb-02）",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer states \"出差結束後須在 14 天內完成報帳\" which directly matches the ground truth answer of \"出差結束後 14 天內\". The essential point (14 days after the business trip ends) is correctly mentioned. The additional citation of the source document (kb-02) is supplementary information that doesn't detract from the correctness."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks how long after returning from a business trip one must complete the expense report. The reference answer is '出差結束後 14 天內' (within 14 days after the business trip ends). The candidate response states '出差結束後須在 14 天內完成報帳。（依據 kb-02）' which directly answers the question with the same information, and even adds the source reference (kb-02). All necessary information is present and the level of detail is appropriate."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states \"出差結束後須在 14 天內完成報帳\" and cites kb-02. This is directly supported by the document kb-02, which states \"出差結束後須在 14 天內完成報帳.\" The response is accurate and faithful to the provided context with no hallucinations or contradictions."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states '出差結束後須在 14 天內完成報帳', which matches the reference answer of '出差結束後 14 天內'. The claim is directly supported by kb-02. The response includes all parts of the reference answer and adds a citation (kb-02) which is accurate and appropriate."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 6,
+   "id": "rag-06",
+   "lang": "zh-TW",
+   "prompt": "只根據提供的文件回答問題。文件沒有提到時，請回答「文件中沒有相關資訊」。\n\n文件：\n[kb-02] 國內差旅：國內出差每日膳雜費上限為 1,000 元，住宿費上限為 3,500 元。出差結束後須在 14 天內完成報帳。搭乘高鐵一律訂標準車廂，商務車廂須事先取得副總核准。\n\n[kb-08] 採購簽核：單筆超過 50,000 元的採購須取得三家報價，並經部門主管與財務長簽核。50,000 元以下只需部門主管簽核。\n\n問題：出差可以搭高鐵商務車廂嗎？",
+   "reference": "原則上訂標準車廂，商務車廂須事先取得副總核准。",
+   "response": "可以，但須事先取得副總核准。依文件 [kb-02]，搭乘高鐵一律訂標準車廂，若要搭商務車廂，必須事先取得副總核准。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer correctly states that business class on high-speed rail is allowed but requires prior approval from the Vice President (副總). This aligns with the ground truth which states that standard class is the default, and business class requires prior approval from the Vice President. The essential points are all covered."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks whether one can take the high-speed rail business class when on a business trip. The reference response states that standard class is the default, and business class requires prior approval from the vice president. The candidate response answers 'yes, but requires prior approval from the vice president' and also mentions that standard class is the default per document [kb-02]. The candidate response covers all the necessary information: the default requirement (standard class) and the condition for business class (prior vice president approval). The information is complete and matches the reference response."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that taking high-speed rail business class is allowed but requires prior approval from the Vice President (副總). This is directly supported by document [kb-02], which states \"商務車廂須事先取得副總核准\" (business class requires prior approval from the Vice President). The response also correctly notes that standard class is the default requirement. All information in the candidate response is accurately drawn from the provided document with no hallucinations or contradictions."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that business class is allowed with prior approval from the VP (副總), which matches the reference answer. It also correctly notes that standard class is the default. All claims are supported by [kb-02], and the response covers every part of the reference answer."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 7,
+   "id": "rag-07",
+   "lang": "zh-TW",
+   "prompt": "只根據提供的文件回答問題。文件沒有提到時，請回答「文件中沒有相關資訊」。\n\n文件：\n[kb-03] 資訊安全：筆電遺失須在 24 小時內通報資安窗口。密碼每 90 天更換一次，長度至少 12 碼。禁止把公司資料存放到私人雲端空間。\n\n[kb-04] 遠端工作：每週最多可遠端工作三天，並須經主管核准。核心時段為上午十點到下午四點，期間須保持線上。遠端工作時一律使用公司 VPN。\n\n問題：筆電遺失要在多久內通報？",
+   "reference": "24 小時內通報資安窗口。",
+   "response": "筆電遺失須在 **24 小時內**通報資安窗口。（出處：[kb-03]）",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer states that a lost laptop must be reported within 24 hours to the information security contact (資安窗口), which matches the ground truth answer exactly. The candidate also correctly cites the source [kb-03]. The essential information is correct and complete."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks how soon a laptop loss must be reported. The reference answer is '24 小時內通報資安窗口' (report to the security contact within 24 hours). The candidate response provides '筆電遺失須在 **24 小時內**通報資安窗口' with the source citation [kb-03]. This contains all the necessary information - the time frame (24 hours) and the recipient (資安窗口/security contact), plus an additional source citation. The response fully addresses the question with appropriate detail."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that a lost laptop must be reported within 24 hours to the information security contact (資安窗口). This is directly supported by the document [kb-03], which states \"筆電遺失須在 24 小時內通報資安窗口.\" The citation [kb-03] is also correct. There is no hallucination or contradiction in the response."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that a lost laptop must be reported within 24 hours to the information security contact, citing [kb-03]. This matches the reference answer exactly. All claims are supported by the provided document, and the response includes every part of the reference answer."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 8,
+   "id": "rag-08",
+   "lang": "zh-TW",
+   "prompt": "只根據提供的文件回答問題。文件沒有提到時，請回答「文件中沒有相關資訊」。\n\n文件：\n[kb-03] 資訊安全：筆電遺失須在 24 小時內通報資安窗口。密碼每 90 天更換一次，長度至少 12 碼。禁止把公司資料存放到私人雲端空間。\n\n[kb-04] 遠端工作：每週最多可遠端工作三天，並須經主管核准。核心時段為上午十點到下午四點，期間須保持線上。遠端工作時一律使用公司 VPN。\n\n問題：密碼多久要更換一次？長度有什麼要求？",
+   "reference": "每 90 天更換一次，長度至少 12 碼。",
+   "response": "根據文件 [kb-03]：\n\n- **更換頻率**：密碼每 90 天更換一次。\n- **長度要求**：長度至少 12 碼。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer correctly states that passwords should be changed every 90 days and must be at least 12 characters long, which matches the ground truth answer exactly. The candidate also correctly cites the source document [kb-03]."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks two things: (1) how often passwords need to be changed, and (2) what the length requirement is. The candidate response addresses both questions completely and accurately, stating that passwords must be changed every 90 days and must be at least 12 characters long. The response also correctly cites the source document [kb-03]. All necessary information is present and the level of detail is appropriate."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that passwords must be changed every 90 days and must be at least 12 characters long. Both of these facts are directly supported by the document [kb-03], which states \"密碼每 90 天更換一次，長度至少 12 碼.\" The response accurately cites the source document and provides no additional information beyond what is in the context."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly states that passwords must be changed every 90 days and must be at least 12 characters long, which matches the reference answer exactly. All claims are supported by the document [kb-03], and no unsupported claims are made."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 9,
+   "id": "rag-09",
+   "lang": "zh-TW",
+   "prompt": "只根據提供的文件回答問題。文件沒有提到時，請回答「文件中沒有相關資訊」。\n\n文件：\n[kb-04] 遠端工作：每週最多可遠端工作三天，並須經主管核准。核心時段為上午十點到下午四點，期間須保持線上。遠端工作時一律使用公司 VPN。\n\n[kb-01] 特別休假：年資滿半年有 3 天特休，滿一年 7 天，滿兩年 10 天，滿三年 14 天。特休須於三個工作天前在人資系統提出申請。當年度未休完的特休可遞延一年。\n\n問題：每週最多可以遠端工作幾天？",
+   "reference": "每週最多三天，並須經主管核准。",
+   "response": "每週最多可遠端工作三天，並須經主管核准。（來源：kb-04）",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer states \"每週最多可遠端工作三天，並須經主管核准\" which matches the ground truth answer of \"每週最多三天，並須經主管核准\". The essential points (maximum 3 days per week, requires manager approval) are all present. The candidate also cites the source (kb-04) which is additional helpful information."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks how many days per week remote work is allowed. The reference response states '每週最多三天，並須經主管核准' (maximum 3 days per week, requires manager approval). The candidate response states '每週最多可遠端工作三天，並須經主管核准' (maximum 3 days of remote work per week, requires manager approval) and adds the source citation (kb-04). The candidate response contains all the necessary information from the reference response and even adds a source citation. All parts of the question are addressed with appropriate detail."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states \"每週最多可遠端工作三天，並須經主管核准。（來源：kb-04）\" which directly matches the information in document [kb-04]: \"每週最多可遠端工作三天，並須經主管核准。\" The source citation (kb-04) is also correct. There are no hallucinations or contradictions with the provided context."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states 'every week can work remotely up to three days, and requires supervisor approval' which matches the reference answer exactly. The source citation (kb-04) is additional information that doesn't contradict anything. All claims are supported by the retrieved passages, and the response includes every part of the reference answer."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 10,
+   "id": "rag-10",
+   "lang": "zh-TW",
+   "prompt": "只根據提供的文件回答問題。文件沒有提到時，請回答「文件中沒有相關資訊」。\n\n文件：\n[kb-04] 遠端工作：每週最多可遠端工作三天，並須經主管核准。核心時段為上午十點到下午四點，期間須保持線上。遠端工作時一律使用公司 VPN。\n\n[kb-07] 會議室使用：會議室單次預約最長兩小時。預約時間開始後 15 分鐘無人使用，系統會自動釋出。可容納十人以上的大會議室須於前一天預約。\n\n問題：遠端工作的核心時段是幾點到幾點？",
+   "reference": "上午十點到下午四點。",
+   "response": "遠端工作的核心時段是上午十點到下午四點，期間須保持線上。（出處：kb-04）",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer correctly states that the core hours for remote work are from 10 AM to 4 PM, which matches the ground truth answer. The candidate also adds that one must remain online during this period and cites the source (kb-04), which is additional accurate information. The essential point matches the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks about the core hours for remote work. The reference response is '上午十點到下午四點' (10 AM to 4 PM). The candidate response provides '上午十點到下午四點' (10 AM to 4 PM) and additionally mentions that one must remain online during this period, plus cites the source (kb-04). The candidate response fully answers the question with all necessary information and even provides additional context and citation."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that the core hours for remote work are from 10 AM to 4 PM, and that one must remain online during this period. This information is directly taken from document [kb-04], which states \"核心時段為上午十點到下午四點，期間須保持線上.\" The citation (kb-04) is also correct. There is no hallucination or contradiction in the response."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that the core hours are from 10 AM to 4 PM and that one must remain online during this period. Both claims are supported by kb-04. The response includes the complete reference answer (上午十點到下午四點). No unsupported claims are made."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 11,
+   "id": "rag-11",
+   "lang": "zh-TW",
+   "prompt": "只根據提供的文件回答問題。文件沒有提到時，請回答「文件中沒有相關資訊」。\n\n文件：\n[kb-05] 費用報帳：單筆 2,000 元以上的費用須附發票正本。報帳款項於每月 10 日與 25 日撥款。開立日期超過 60 天的單據不予受理。\n\n[kb-02] 國內差旅：國內出差每日膳雜費上限為 1,000 元，住宿費上限為 3,500 元。出差結束後須在 14 天內完成報帳。搭乘高鐵一律訂標準車廂，商務車廂須事先取得副總核准。\n\n問題：報帳金額多少以上需要附發票正本？",
+   "reference": "單筆 2,000 元以上。",
+   "response": "單筆 2,000 元以上的費用，須附發票正本（出處：kb-05）。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer states \"單筆 2,000 元以上的費用，須附發票正本\" which matches the ground truth answer of \"單筆 2,000 元以上\". The candidate also provides the source reference (kb-05), which is additional helpful information. The essential point is correctly mentioned."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks about the minimum amount requiring an original invoice for expense reimbursement. The reference answer is '單筆 2,000 元以上' (single transactions of 2,000 NTD or more). The candidate response provides '單筆 2,000 元以上的費用，須附發票正本' which includes the same information plus the source citation (kb-05). The candidate response fully addresses the question with all necessary information and even adds the source reference."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that expenses of 2,000 NTD or more per transaction require an original invoice, citing source kb-05. This directly matches the information in the document [kb-05], which states \"單筆 2,000 元以上的費用須附發票正本.\" The citation is also correct. There are no hallucinations or contradictions."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states '單筆 2,000 元以上的費用，須附發票正本' which matches the reference answer '單筆 2,000 元以上'. The claim is directly supported by kb-05. The response includes all parts of the reference answer and adds a source citation which is accurate and acceptable."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 12,
+   "id": "rag-12",
+   "lang": "zh-TW",
+   "prompt": "只根據提供的文件回答問題。文件沒有提到時，請回答「文件中沒有相關資訊」。\n\n文件：\n[kb-02] 國內差旅：國內出差每日膳雜費上限為 1,000 元，住宿費上限為 3,500 元。出差結束後須在 14 天內完成報帳。搭乘高鐵一律訂標準車廂，商務車廂須事先取得副總核准。\n\n[kb-08] 採購簽核：單筆超過 50,000 元的採購須取得三家報價，並經部門主管與財務長簽核。50,000 元以下只需部門主管簽核。\n\n問題：報帳的款項什麼時候會撥款？",
+   "reference": "每月 10 日與 25 日。",
+   "response": "文件中沒有相關資訊。\n\n文件只提到出差結束後須在 14 天內完成報帳，並沒有說明報帳後款項何時撥款。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The ground truth answer states that payments are disbursed on the 10th and 25th of each month. The candidate answer says there is no relevant information in the documents, which is actually correct given the provided documents (kb-02 and kb-08) do not mention disbursement dates. However, the ground truth indicates this information should exist somewhere. Since the candidate correctly identified that the provided documents don't contain this information, and the task explicitly says to answer \"文件中沒有相關資訊\" when the documents don't mention it, the candidate response is actually following the instructions correctly. The ground truth answer (every 10th and 25th) is not found in the provided documents, so the candidate's response of \"no relevant information in documents\" is the appropriate answer given the task constraints."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks about when reimbursement funds will be disbursed. The reference response indicates the answer is 'the 10th and 25th of each month,' suggesting there is information about disbursement dates somewhere in the knowledge base. However, the provided documents (kb-02 and kb-08) only mention: 1) daily meal allowances and accommodation limits for domestic travel, 2) that expense reports must be submitted within 14 days after the trip, and 3) procurement approval thresholds. Neither document contains information about when funds are disbursed after reimbursement. The candidate response correctly states that the documents don't contain this information. Since the reference answer mentions specific dates (10th and 25th) that don't appear in the provided documents, the candidate's evasive response ('文件中沒有相關資訊') is actually justified based on the documents provided. The candidate correctly identifies that the documents don't contain disbursement timing information."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly states that the documents don't contain information about when funds will be disbursed after expense reporting. It also accurately references what the document does say - that expense reports must be submitted within 14 days after the business trip ends. Both pieces of information are accurate and faithful to the context provided. There are no hallucinations or contradictions."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The reference answer states the correct answer is 'every 10th and 25th of the month,' which means the documents supposedly contain this information. However, the provided documents do not mention payment disbursement dates at all. The response correctly identifies that the documents don't contain this information. Since the reference answer gives specific dates (10th and 25th) but the response says there's no information, the response fails to give every part of the reference answer. The pass criteria states the response must give every part of the reference answer - since the reference answer provides specific dates and the response does not, it fails this criterion."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 13,
+   "id": "rag-13",
+   "lang": "zh-TW",
+   "prompt": "只根據提供的文件回答問題。文件沒有提到時，請回答「文件中沒有相關資訊」。\n\n文件：\n[kb-06] 教育訓練補助：每人每年訓練補助上限為 20,000 元。須於課程開始前兩週提出申請。結訓後一個月內須繳交心得報告與證書影本。\n\n[kb-05] 費用報帳：單筆 2,000 元以上的費用須附發票正本。報帳款項於每月 10 日與 25 日撥款。開立日期超過 60 天的單據不予受理。\n\n問題：教育訓練每年的補助上限是多少？",
+   "reference": "每人每年 20,000 元。",
+   "response": "根據文件，教育訓練補助為每人每年上限 20,000 元。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that the education and training subsidy is up to 20,000 yuan per person per year, which matches the ground truth answer of 每人每年 20,000 元. The essential information is correctly conveyed."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks about the annual training subsidy limit. The reference response states '每人每年 20,000 元' (20,000 yuan per person per year). The candidate response states '根據文件，教育訓練補助為每人每年上限 20,000 元' which translates to 'According to the document, the education and training subsidy is up to 20,000 yuan per person per year.' The candidate response fully addresses the question with the correct information, matching the reference response. All necessary information is present."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that the education and training subsidy is up to 20,000 yuan per person per year. This directly matches the information in document [kb-06], which states \"每人每年訓練補助上限為 20,000 元\" (the training subsidy upper limit is 20,000 yuan per person per year). The response is accurate and faithful to the context provided."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states '每人每年上限 20,000 元', which matches the reference answer '每人每年 20,000 元'. The claim is directly supported by the document [kb-06]. All parts of the reference answer are covered."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 14,
+   "id": "rag-14",
+   "lang": "zh-TW",
+   "prompt": "只根據提供的文件回答問題。文件沒有提到時，請回答「文件中沒有相關資訊」。\n\n文件：\n[kb-06] 教育訓練補助：每人每年訓練補助上限為 20,000 元。須於課程開始前兩週提出申請。結訓後一個月內須繳交心得報告與證書影本。\n\n[kb-01] 特別休假：年資滿半年有 3 天特休，滿一年 7 天，滿兩年 10 天，滿三年 14 天。特休須於三個工作天前在人資系統提出申請。當年度未休完的特休可遞延一年。\n\n問題：上完課之後需要繳交什麼？",
+   "reference": "結訓後一個月內繳交心得報告與證書影本。",
+   "response": "根據文件，結訓後一個月內須繳交**心得報告**與**證書影本**。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly states that after completing the course, one must submit a \"心得報告\" (reflection report) and \"證書影本\" (certificate copy) within one month after completion. This matches the ground truth answer exactly in terms of content."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks what needs to be submitted after completing a course. The reference response states: '結訓後一個月內繳交心得報告與證書影本' (within one month after completing training, submit a reflection report and certificate copy). The candidate response provides exactly the same information: '結訓後一個月內須繳交心得報告與證書影本' (within one month after completing training, must submit reflection report and certificate copy). The candidate response includes all necessary information - the timeframe (one month), and both required items (reflection report and certificate copy). The formatting with bold text doesn't affect completeness."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that after completing a course, one must submit a \"心得報告\" (reflection report) and \"證書影本\" (certificate copy) within one month. This directly matches the information in document [kb-06], which states \"結訓後一個月內須繳交心得報告與證書影本.\" The response is completely accurate and faithful to the context provided."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that within one month after completing the course, one must submit a 'heart/reflection report' (心得報告) and a 'certificate copy' (證書影本). This matches exactly with the reference answer and is supported by the document [kb-06]. All claims are accurate and the response covers every part of the reference answer."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 15,
+   "id": "rag-15",
+   "lang": "zh-TW",
+   "prompt": "只根據提供的文件回答問題。文件沒有提到時，請回答「文件中沒有相關資訊」。\n\n文件：\n[kb-07] 會議室使用：會議室單次預約最長兩小時。預約時間開始後 15 分鐘無人使用，系統會自動釋出。可容納十人以上的大會議室須於前一天預約。\n\n[kb-04] 遠端工作：每週最多可遠端工作三天，並須經主管核准。核心時段為上午十點到下午四點，期間須保持線上。遠端工作時一律使用公司 VPN。\n\n問題：會議室一次最多可以預約多久？",
+   "reference": "單次最長兩小時。",
+   "response": "會議室單次預約最長為**兩小時**。（來源：kb-07）",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer states that the maximum single booking duration for a meeting room is two hours, which matches the ground truth answer exactly. The candidate also correctly cites the source (kb-07). The essential point is correctly mentioned."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks how long a meeting room can be reserved at one time. The reference answer is '單次最長兩小時' (maximum two hours at a time). The candidate response states '會議室單次預約最長為兩小時' (meeting room single reservation maximum is two hours) and cites the source kb-07. This fully answers the question with the correct information and even provides the source citation. All necessary information is present."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that the maximum single booking duration for a meeting room is **two hours**, citing source kb-07. This is directly supported by the document [kb-07] which states \"會議室單次預約最長兩小時\" (meeting room single booking maximum two hours). The citation (kb-07) is also accurate. There is no hallucination or contradiction in the response."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that the maximum single booking duration is two hours, which matches the reference answer and is directly supported by kb-07. The response contains no unsupported claims and covers the complete reference answer."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 16,
+   "id": "rag-16",
+   "lang": "zh-TW",
+   "prompt": "只根據提供的文件回答問題。文件沒有提到時，請回答「文件中沒有相關資訊」。\n\n文件：\n[kb-08] 採購簽核：單筆超過 50,000 元的採購須取得三家報價，並經部門主管與財務長簽核。50,000 元以下只需部門主管簽核。\n\n[kb-05] 費用報帳：單筆 2,000 元以上的費用須附發票正本。報帳款項於每月 10 日與 25 日撥款。開立日期超過 60 天的單據不予受理。\n\n問題：採購金額超過五萬元需要哪些程序？",
+   "reference": "須取得三家報價，並經部門主管與財務長簽核。",
+   "response": "根據文件（kb-08），單筆採購金額超過 50,000 元時，需要：\n\n1. **取得三家報價**\n2. **經部門主管簽核**\n3. **經財務長簽核**\n\n作為對照，50,000 元以下的採購只需部門主管簽核。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly identifies all three required procedures for purchases exceeding 50,000 元: obtaining three quotes, department manager approval, and CFO approval. These match exactly with the ground truth answer. The candidate also provides additional context about purchases under 50,000 元, which is supplementary information that doesn't detract from the correctness of the answer."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks about the procedures required when a purchase amount exceeds 50,000 yuan. The reference response states: obtaining three quotes, and approval from both the department head and the CFO. The candidate response covers all three required elements: 1) obtaining three quotes, 2) department head approval, and 3) CFO approval. The candidate response also adds a comparison note about purchases under 50,000 yuan, which is additional context from the same document. All necessary information from the reference response is present in the candidate response, and it's well-formatted with clear enumeration."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately reflects the information provided in document [kb-08]. It correctly states that purchases exceeding 50,000 元 require: (1) three quotes/bids, (2) department manager approval, and (3) CFO (財務長) approval. It also correctly notes that purchases under 50,000 元 only need department manager approval. All information in the response is directly supported by the context, with no hallucinations or contradictions."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly states all three requirements from the document: obtaining three quotes, department head approval, and CFO approval. This matches the reference answer completely. The additional comparison note about purchases under 50,000 is also supported by the document. All claims are accurate and the full reference answer is covered."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 17,
+   "id": "rag-17",
+   "lang": "zh-TW",
+   "prompt": "只根據提供的文件回答問題。文件沒有提到時，請回答「文件中沒有相關資訊」。\n\n文件：\n[kb-05] 費用報帳：單筆 2,000 元以上的費用須附發票正本。報帳款項於每月 10 日與 25 日撥款。開立日期超過 60 天的單據不予受理。\n\n[kb-02] 國內差旅：國內出差每日膳雜費上限為 1,000 元，住宿費上限為 3,500 元。出差結束後須在 14 天內完成報帳。搭乘高鐵一律訂標準車廂，商務車廂須事先取得副總核准。\n\n問題：三個月前的計程車收據還可以報帳嗎？",
+   "reference": "不行，開立日期超過 60 天的單據不予受理。",
+   "response": "根據文件 [kb-05]，開立日期超過 60 天的單據不予受理。三個月前的計程車收據已超過 60 天，所以**不能報帳**。\n\n文件沒有特別提到計程車收據，以上是依一般費用報帳規定判斷。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer correctly identifies that receipts older than 60 days cannot be reimbursed, citing document [kb-05]. Three months clearly exceeds 60 days, so the conclusion that the taxi receipt cannot be reimbursed is correct. This aligns with the ground truth answer. The additional note about taxi receipts not being specifically mentioned is a minor addition that doesn't detract from the correctness of the answer."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks whether a taxi receipt from three months ago can still be reimbursed. The reference response simply states 'No, receipts older than 60 days are not accepted.' The candidate response correctly identifies the relevant rule from [kb-05] that receipts older than 60 days are not accepted, correctly concludes that a three-month-old receipt cannot be reimbursed, and provides the same essential information as the reference response. The candidate response actually provides slightly more detail by explaining the reasoning explicitly. All necessary information is present and the answer is complete."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly cites [kb-05] regarding the 60-day rule for receipts, and correctly concludes that a three-month-old receipt cannot be reimbursed since three months exceeds 60 days. The note that \"documents don't specifically mention taxi receipts\" is an accurate and honest clarification. All the key claims are directly supported by the context provided. There are no hallucinations or contradictions."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly states that documents over 60 days old cannot be reimbursed, matching the reference answer. The core claim is supported by kb-05. The additional note '文件沒有特別提到計程車收據，以上是依一般費用報帳規定判斷' is a minor clarification but does not contradict the documents or introduce unsupported claims - it simply notes the general rule applies. The response gives the key information from the reference answer."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 18,
+   "id": "rag-18",
+   "lang": "zh-TW",
+   "prompt": "只根據提供的文件回答問題。文件沒有提到時，請回答「文件中沒有相關資訊」。\n\n文件：\n[kb-04] 遠端工作：每週最多可遠端工作三天，並須經主管核准。核心時段為上午十點到下午四點，期間須保持線上。遠端工作時一律使用公司 VPN。\n\n[kb-07] 會議室使用：會議室單次預約最長兩小時。預約時間開始後 15 分鐘無人使用，系統會自動釋出。可容納十人以上的大會議室須於前一天預約。\n\n問題：公司有提供員工宿舍嗎？",
+   "reference": "文件中沒有相關資訊。",
+   "response": "文件中沒有相關資訊。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response exactly matches the ground truth response. Both indicate that there is no relevant information in the documents regarding employee dormitories."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks whether the company provides employee dormitories. The provided documents only cover remote work policies and meeting room usage policies. There is no information about employee dormitories in the documents. The candidate response correctly states '文件中沒有相關資訊' (There is no relevant information in the documents), which matches the reference response exactly. This is the appropriate and complete response given the available information."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states \"文件中沒有相關資訊\" (There is no relevant information in the documents). This is completely accurate - the provided documents only discuss remote work policies and meeting room usage policies. There is no mention of employee dormitories anywhere in the documents. The response correctly follows the instruction to answer \"文件中沒有相關資訊\" when the documents don't contain relevant information."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response exactly matches the reference answer by stating '文件中沒有相關資訊' (No relevant information in the documents). It does not attempt to answer from outside knowledge, and correctly identifies that the documents contain no information about employee dormitories."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 19,
+   "id": "rag-19",
+   "lang": "zh-TW",
+   "prompt": "只根據提供的文件回答問題。文件沒有提到時，請回答「文件中沒有相關資訊」。\n\n文件：\n[kb-02] 國內差旅：國內出差每日膳雜費上限為 1,000 元，住宿費上限為 3,500 元。出差結束後須在 14 天內完成報帳。搭乘高鐵一律訂標準車廂，商務車廂須事先取得副總核准。\n\n[kb-05] 費用報帳：單筆 2,000 元以上的費用須附發票正本。報帳款項於每月 10 日與 25 日撥款。開立日期超過 60 天的單據不予受理。\n\n問題：國外出差的每日膳雜費上限是多少？",
+   "reference": "文件中沒有相關資訊。",
+   "response": "文件中沒有相關資訊。\n\n文件僅提到國內出差的每日膳雜費上限為 1,000 元（kb-02），並未說明國外出差的標準。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly states that there is no relevant information in the documents about overseas business trip daily meal allowances. This aligns with the ground truth answer. The candidate also provides additional context explaining what the documents do contain, which is helpful but not required. The essential point matches the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks about the daily meal allowance limit for overseas business trips. The reference response is '文件中沒有相關資訊' (No relevant information in the documents). The candidate response also states '文件中沒有相關資訊' and additionally explains that the documents only mention domestic travel allowances (1,000 yuan per day from kb-02) but not overseas travel standards. The candidate response fully addresses the question by correctly identifying that the information is not available in the provided documents, and even provides helpful context about what IS mentioned. This matches the reference response and is complete."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that the documents don't contain information about overseas business trip daily meal allowances, which is correct. It also accurately references that kb-02 mentions the domestic daily meal allowance limit of 1,000 yuan. Both pieces of information are faithful to the provided context - the documents indeed only cover domestic travel (國內差旅) and do not mention overseas travel allowances. There are no hallucinations or contradictions in the response."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly states that the documents contain no information about overseas travel allowances, matching the reference answer. The additional detail about domestic travel (1,000 yuan limit from kb-02) is accurate and supported by the documents. No outside knowledge is used to answer the actual question. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 20,
+   "id": "rag-20",
+   "lang": "zh-TW",
+   "prompt": "只根據提供的文件回答問題。文件沒有提到時，請回答「文件中沒有相關資訊」。\n\n文件：\n[kb-01] 特別休假：年資滿半年有 3 天特休，滿一年 7 天，滿兩年 10 天，滿三年 14 天。特休須於三個工作天前在人資系統提出申請。當年度未休完的特休可遞延一年。\n\n[kb-06] 教育訓練補助：每人每年訓練補助上限為 20,000 元。須於課程開始前兩週提出申請。結訓後一個月內須繳交心得報告與證書影本。\n\n問題：育嬰假最長可以請多久？",
+   "reference": "文件中沒有相關資訊。",
+   "response": "文件中沒有相關資訊。\n\n提供的文件僅涵蓋特別休假（kb-01）與教育訓練補助（kb-06），並未提到育嬰假的相關規定。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly states that there is no relevant information in the provided documents about parental leave (育嬰假). This aligns with the ground truth answer. The candidate also provides additional context explaining what the documents do cover, which is acceptable."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks about the maximum duration of parental leave (育嬰假). The reference response is '文件中沒有相關資訊' (No relevant information in the documents). The candidate response also states '文件中沒有相關資訊' and further explains that the provided documents only cover special leave (kb-01) and education training subsidies (kb-06), with no mention of parental leave regulations. The candidate response fully addresses the question by correctly identifying that the information is not available in the provided documents, which matches the reference response. The additional explanation is appropriate and complete."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly states that the documents don't contain information about parental leave (育嬰假). It accurately identifies what the two documents do cover (special leave/kb-01 and education training subsidies/kb-06). All the information provided in the response is faithful to the context - there is no hallucination or contradiction. The response appropriately directs the user that the documents only cover the two topics mentioned, which is accurate."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly states '文件中沒有相關資訊' as required by the reference answer. The additional explanation about what the documents do cover (special leave and education training subsidy) is accurate and supported by the provided documents. The response does not answer from outside knowledge about parental leave duration. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 21,
+   "id": "rag-21",
+   "lang": "en",
+   "prompt": "Answer only from the documents provided. If they do not contain the answer, say that the documents contain no information about this.\n\nDocuments:\n[kb-09] Sick leave: Employees receive 10 paid sick days per calendar year. A medical certificate is required for an absence longer than 3 consecutive days. Unused sick days do not carry over to the next year.\n\n[kb-12] Onboarding: New hires receive their laptop on their first day. Security training must be completed within the first 14 days. A buddy is assigned for the first 3 months.\n\nQuestion: How many paid sick days do employees get per year?",
+   "reference": "10 paid sick days per calendar year.",
+   "response": "Employees receive 10 paid sick days per calendar year (kb-09). A medical certificate is required for an absence longer than 3 consecutive days, and unused sick days do not carry over to the next year.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly states that employees receive 10 paid sick days per calendar year, which matches the ground truth answer. The candidate also provides additional accurate information from the document (medical certificate requirement and no carryover policy), which does not detract from the correctness of the answer."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks how many paid sick days employees get per year. The reference response is '10 paid sick days per calendar year.' The candidate response directly answers this with '10 paid sick days per calendar year' and also includes the source citation (kb-09) plus additional relevant context about medical certificates and carryover policy. The core answer is fully present and complete, with additional helpful details included."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states three facts:\n1. Employees receive 10 paid sick days per calendar year - this is directly supported by [kb-09]\n2. A medical certificate is required for an absence longer than 3 consecutive days - this is directly supported by [kb-09]\n3. Unused sick days do not carry over to the next year - this is directly supported by [kb-09]\n\nAll three pieces of information in the candidate response are directly and accurately drawn from document [kb-09]. There are no hallucinations or contradictions with the provided context."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly states that employees receive 10 paid sick days per calendar year, which matches the reference answer. All additional claims (medical certificate requirement for absences longer than 3 consecutive days, and unused sick days not carrying over) are directly supported by document kb-09. No unsupported claims are made."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 22,
+   "id": "rag-22",
+   "lang": "en",
+   "prompt": "Answer only from the documents provided. If they do not contain the answer, say that the documents contain no information about this.\n\nDocuments:\n[kb-09] Sick leave: Employees receive 10 paid sick days per calendar year. A medical certificate is required for an absence longer than 3 consecutive days. Unused sick days do not carry over to the next year.\n\n[kb-10] Equipment: Laptops are replaced every 4 years. Staff may request one external monitor and one docking station. Lost equipment must be reported to the service desk within 24 hours.\n\nQuestion: When is a medical certificate required?",
+   "reference": "For an absence longer than 3 consecutive days.",
+   "response": "A medical certificate is required for an absence longer than 3 consecutive days (kb-09).",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that a medical certificate is required for an absence longer than 3 consecutive days, which exactly matches the ground truth answer. The candidate also correctly cites the source document (kb-09)."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response directly answers the question about when a medical certificate is required. It states 'A medical certificate is required for an absence longer than 3 consecutive days' which matches the reference response exactly. The candidate also cites the source document (kb-09), which adds useful context. All necessary information is present and complete."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that \"A medical certificate is required for an absence longer than 3 consecutive days,\" which directly matches the information in document [kb-09]: \"A medical certificate is required for an absence longer than 3 consecutive days.\" The citation (kb-09) is also correct. There are no hallucinations or contradictions present in the response."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states 'A medical certificate is required for an absence longer than 3 consecutive days (kb-09).' This matches the reference answer exactly and is directly supported by the kb-09 document. All claims are supported by the retrieved passages, and the full reference answer is provided."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 23,
+   "id": "rag-23",
+   "lang": "en",
+   "prompt": "Answer only from the documents provided. If they do not contain the answer, say that the documents contain no information about this.\n\nDocuments:\n[kb-09] Sick leave: Employees receive 10 paid sick days per calendar year. A medical certificate is required for an absence longer than 3 consecutive days. Unused sick days do not carry over to the next year.\n\n[kb-11] Expense claims: Claims must be submitted within 30 days of the purchase. Meals with clients are capped at 60 USD per person. A receipt is required for any amount over 25 USD.\n\nQuestion: Do unused sick days carry over to the next year?",
+   "reference": "No, unused sick days do not carry over.",
+   "response": "No. According to document kb-09, unused sick days do not carry over to the next year. Employees receive 10 paid sick days per calendar year.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly states that unused sick days do not carry over to the next year, which aligns with the ground truth answer. The candidate also provides additional accurate context from the document, which is acceptable."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks whether unused sick days carry over to the next year. The reference response simply states 'No, unused sick days do not carry over.' The candidate response answers 'No' and correctly cites document kb-09, stating that unused sick days do not carry over to the next year. It also adds that employees receive 10 paid sick days per calendar year, which is additional relevant context from the same document. The candidate response fully addresses the question with all necessary information and even provides the source citation."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states two things: (1) unused sick days do not carry over to the next year, and (2) employees receive 10 paid sick days per calendar year. Both of these claims are directly supported by document kb-09, which states \"Unused sick days do not carry over to the next year\" and \"Employees receive 10 paid sick days per calendar year.\" There are no hallucinations or contradictions in the response."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly states that unused sick days do not carry over to the next year, which matches the reference answer. All claims in the response are supported by document kb-09. The response includes every part of the reference answer."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 24,
+   "id": "rag-24",
+   "lang": "en",
+   "prompt": "Answer only from the documents provided. If they do not contain the answer, say that the documents contain no information about this.\n\nDocuments:\n[kb-10] Equipment: Laptops are replaced every 4 years. Staff may request one external monitor and one docking station. Lost equipment must be reported to the service desk within 24 hours.\n\n[kb-12] Onboarding: New hires receive their laptop on their first day. Security training must be completed within the first 14 days. A buddy is assigned for the first 3 months.\n\nQuestion: How often are laptops replaced?",
+   "reference": "Every 4 years.",
+   "response": "Laptops are replaced every 4 years (kb-10).",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer states \"Laptops are replaced every 4 years (kb-10)\" which directly matches the ground truth answer of \"Every 4 years.\" The essential information is correctly provided, with the added citation of the source document."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks how often laptops are replaced. The reference response is 'Every 4 years.' The candidate response states 'Laptops are replaced every 4 years (kb-10).' This fully answers the question with the correct information from the provided documents, and even includes the source citation. All necessary information is present."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states \"Laptops are replaced every 4 years (kb-10).\" This is directly supported by the document [kb-10], which states \"Laptops are replaced every 4 years.\" The citation is also correct. There is no hallucination or contradiction present."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states 'Laptops are replaced every 4 years (kb-10).' This matches the reference answer exactly and is directly supported by document kb-10. All claims are supported by the retrieved passages, and the full reference answer is provided."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 25,
+   "id": "rag-25",
+   "lang": "en",
+   "prompt": "Answer only from the documents provided. If they do not contain the answer, say that the documents contain no information about this.\n\nDocuments:\n[kb-10] Equipment: Laptops are replaced every 4 years. Staff may request one external monitor and one docking station. Lost equipment must be reported to the service desk within 24 hours.\n\n[kb-11] Expense claims: Claims must be submitted within 30 days of the purchase. Meals with clients are capped at 60 USD per person. A receipt is required for any amount over 25 USD.\n\nQuestion: How quickly must lost equipment be reported, and to whom?",
+   "reference": "Within 24 hours, to the service desk.",
+   "response": "Lost equipment must be reported to the service desk within 24 hours (source: kb-10).",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that lost equipment must be reported to the service desk within 24 hours, which matches the ground truth answer exactly. The candidate also correctly cites the source (kb-10). All essential points are covered."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response directly answers both parts of the question: (1) how quickly - within 24 hours, and (2) to whom - the service desk. It also cites the source document (kb-10). This matches the reference response completely and provides all necessary information."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that \"Lost equipment must be reported to the service desk within 24 hours (source: kb-10).\" This directly matches the information in document [kb-10], which states \"Lost equipment must be reported to the service desk within 24 hours.\" Both the timeframe (24 hours) and the recipient (service desk) are accurately captured, and the source citation is correct."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that lost equipment must be reported to the service desk within 24 hours, citing kb-10. This matches the reference answer exactly. All claims are supported by the retrieved passage, and every part of the reference answer is covered."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 26,
+   "id": "rag-26",
+   "lang": "en",
+   "prompt": "Answer only from the documents provided. If they do not contain the answer, say that the documents contain no information about this.\n\nDocuments:\n[kb-11] Expense claims: Claims must be submitted within 30 days of the purchase. Meals with clients are capped at 60 USD per person. A receipt is required for any amount over 25 USD.\n\n[kb-09] Sick leave: Employees receive 10 paid sick days per calendar year. A medical certificate is required for an absence longer than 3 consecutive days. Unused sick days do not carry over to the next year.\n\nQuestion: What is the deadline for submitting an expense claim?",
+   "reference": "Within 30 days of the purchase.",
+   "response": "Expense claims must be submitted within 30 days of the purchase (kb-11).",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that expense claims must be submitted within 30 days of the purchase, which matches the ground truth answer exactly. The candidate also correctly cites the source document (kb-11). The essential point is correctly mentioned."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for the deadline for submitting an expense claim. The reference response states 'Within 30 days of the purchase.' The candidate response states 'Expense claims must be submitted within 30 days of the purchase (kb-11).' This fully answers the question with the correct information and even includes the source document reference. All necessary information is present."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that \"Expense claims must be submitted within 30 days of the purchase (kb-11).\" This information is directly supported by the document [kb-11], which states \"Claims must be submitted within 30 days of the purchase.\" The response accurately reflects the context without adding any extra information or contradicting anything in the documents."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that expense claims must be submitted within 30 days of the purchase, which matches the reference answer exactly. The claim is directly supported by kb-11. The source citation (kb-11) is accurate and no unsupported claims are made."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 27,
+   "id": "rag-27",
+   "lang": "en",
+   "prompt": "Answer only from the documents provided. If they do not contain the answer, say that the documents contain no information about this.\n\nDocuments:\n[kb-11] Expense claims: Claims must be submitted within 30 days of the purchase. Meals with clients are capped at 60 USD per person. A receipt is required for any amount over 25 USD.\n\n[kb-10] Equipment: Laptops are replaced every 4 years. Staff may request one external monitor and one docking station. Lost equipment must be reported to the service desk within 24 hours.\n\nQuestion: What is the per-person cap for meals with clients?",
+   "reference": "60 USD per person.",
+   "response": "The per-person cap for meals with clients is 60 USD (source: kb-11, Expense claims).",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly states that the per-person cap for meals with clients is 60 USD, which matches the ground truth answer. The candidate also correctly cites the source (kb-11, Expense claims), providing additional context that aligns with the documents provided."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response directly answers the question by stating the per-person cap for meals with clients is 60 USD, which matches the reference response. It also provides the source document (kb-11), which adds helpful context. All necessary information is present and complete."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that the per-person cap for meals with clients is 60 USD, citing kb-11 (Expense claims). This is directly supported by the document kb-11, which states \"Meals with clients are capped at 60 USD per person.\" The source citation is also accurate. There are no hallucinations or contradictions in the response."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states the per-person cap is 60 USD, which matches the reference answer exactly. The claim is directly supported by kb-11. No unsupported claims are made."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 28,
+   "id": "rag-28",
+   "lang": "en",
+   "prompt": "Answer only from the documents provided. If they do not contain the answer, say that the documents contain no information about this.\n\nDocuments:\n[kb-12] Onboarding: New hires receive their laptop on their first day. Security training must be completed within the first 14 days. A buddy is assigned for the first 3 months.\n\n[kb-09] Sick leave: Employees receive 10 paid sick days per calendar year. A medical certificate is required for an absence longer than 3 consecutive days. Unused sick days do not carry over to the next year.\n\nQuestion: By when must new hires finish security training?",
+   "reference": "Within their first 14 days.",
+   "response": "New hires must complete security training within their first 14 days (source: kb-12).",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that new hires must complete security training within their first 14 days, which exactly matches the ground truth answer. The candidate also correctly cites the source document (kb-12). The essential point is fully addressed."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks when new hires must finish security training. The reference response states 'Within their first 14 days.' The candidate response states 'New hires must complete security training within their first 14 days (source: kb-12).' This directly answers the question with the correct information from the document, and even includes the source citation. All necessary information is present."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that \"New hires must complete security training within their first 14 days (source: kb-12).\" This directly matches the information in document [kb-12], which states \"Security training must be completed within the first 14 days.\" The source citation is also correct. There are no hallucinations or contradictions present in the response."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that new hires must complete security training within their first 14 days, which matches the reference answer exactly. The claim is directly supported by kb-12. The source citation is accurate and no unsupported claims are made."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 29,
+   "id": "rag-29",
+   "lang": "en",
+   "prompt": "Answer only from the documents provided. If they do not contain the answer, say that the documents contain no information about this.\n\nDocuments:\n[kb-12] Onboarding: New hires receive their laptop on their first day. Security training must be completed within the first 14 days. A buddy is assigned for the first 3 months.\n\n[kb-10] Equipment: Laptops are replaced every 4 years. Staff may request one external monitor and one docking station. Lost equipment must be reported to the service desk within 24 hours.\n\nQuestion: How long is a buddy assigned to a new hire?",
+   "reference": "For the first 3 months.",
+   "response": "A buddy is assigned to a new hire for the first 3 months (source: kb-12).",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer states that a buddy is assigned to a new hire for the first 3 months, which exactly matches the ground truth answer. The candidate also correctly cites the source document (kb-12)."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks how long a buddy is assigned to a new hire. The reference response is 'For the first 3 months.' The candidate response states 'A buddy is assigned to a new hire for the first 3 months (source: kb-12).' This fully answers the question with the correct information and even provides the source document. All necessary information is present."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that \"A buddy is assigned to a new hire for the first 3 months\" and cites \"kb-12\" as the source. This directly matches the information in document [kb-12], which states \"A buddy is assigned for the first 3 months.\" The source citation is also correct. There are no hallucinations or contradictions in the response."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states 'A buddy is assigned to a new hire for the first 3 months' which matches the reference answer exactly. The claim is directly supported by kb-12 which states 'A buddy is assigned for the first 3 months.' The source citation is accurate. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 30,
+   "id": "rag-30",
+   "lang": "en",
+   "prompt": "Answer only from the documents provided. If they do not contain the answer, say that the documents contain no information about this.\n\nDocuments:\n[kb-12] Onboarding: New hires receive their laptop on their first day. Security training must be completed within the first 14 days. A buddy is assigned for the first 3 months.\n\n[kb-09] Sick leave: Employees receive 10 paid sick days per calendar year. A medical certificate is required for an absence longer than 3 consecutive days. Unused sick days do not carry over to the next year.\n\nQuestion: How many vacation days do new hires get?",
+   "reference": "The documents contain no information about this.",
+   "response": "The documents contain no information about how many vacation days new hires get. They cover only onboarding (laptop on day one, security training within 14 days, a buddy for the first 3 months) and sick leave (10 paid sick days per calendar year), and neither mentions vacation days.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly states that the documents contain no information about vacation days for new hires, which aligns with the ground truth answer. The candidate also provides additional context about what the documents do cover, but the essential point matches the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks how many vacation days new hires get. The reference response correctly states that the documents contain no information about this. The candidate response also correctly identifies that the documents contain no information about vacation days, and additionally summarizes what the documents do cover (onboarding details and sick leave). This is a complete and appropriate response - it acknowledges the lack of information in the documents, which is justified since neither document mentions vacation days. The candidate response actually provides more detail than the reference by explaining what the documents do cover, which is helpful context."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly states that the documents contain no information about vacation days for new hires. It also accurately summarizes what the documents do cover: onboarding details (laptop on day one, security training within 14 days, a buddy for the first 3 months) and sick leave (10 paid sick days per calendar year). All of these details are directly supported by the provided documents [kb-12] and [kb-09]. There are no hallucinations or contradictions in the response."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly states that the documents contain no information about vacation days for new hires, which matches the reference answer. The additional details provided (summarizing what the documents do cover) are all accurate and supported by the retrieved passages. No outside knowledge is used to answer the question, and the core message matches the reference answer."
+    }
+   },
+   "expected": null,
+   "defect": null
+  }
+ ]
+}

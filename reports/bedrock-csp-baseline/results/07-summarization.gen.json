@@ -1,0 +1,1123 @@
+{
+ "ds": "07-summarization",
+ "kind": "gen",
+ "request": {
+  "jobName": "csp-07-summarizatio-gen-12161518",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "applicationType": "ModelEvaluation",
+  "jobDescription": "csp-baseline 07-summarization Claude Sonnet generated",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "07-summarization-gen",
+       "datasetLocation": {
+        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/07-summarization/gen.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.Completeness",
+       "Builtin.Faithfulness",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+      }
+     ]
+    },
+    "customMetricConfig": {
+     "customMetrics": [
+      {
+       "customMetricDefinition": {
+        "name": "csp_verdict",
+        "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must be one sentence. It may contain only information that is in the source text in the prompt: any added fact, a fact that contradicts the source, or a changed number fails. It must also cover the main points that the reference summary covers; leaving one out fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+        "ratingScale": [
+         {
+          "definition": "pass",
+          "value": {
+           "floatValue": 1.0
+          }
+         },
+         {
+          "definition": "fail",
+          "value": {
+           "floatValue": 0.0
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "bedrockModel": {
+      "modelIdentifier": "us.anthropic.claude-sonnet-5-5",
+      "inferenceParams": "{\"inferenceConfig\": {\"maxTokens\": 1024}}"
+     }
+    }
+   ]
+  }
+ },
+ "create_response": {
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/nu6iqi1i98xu"
+ },
+ "get_response": {
+  "jobName": "csp-07-summarizatio-gen-12161518",
+  "status": "Completed",
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/nu6iqi1i98xu",
+  "jobDescription": "csp-baseline 07-summarization Claude Sonnet generated",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "jobType": "Automated",
+  "applicationType": "ModelEvaluation",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "07-summarization-gen",
+       "datasetLocation": {
+        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/07-summarization/gen.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.Completeness",
+       "Builtin.Faithfulness",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+      }
+     ]
+    }
+   }
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "bedrockModel": {
+      "modelIdentifier": "us.anthropic.claude-sonnet-5-5",
+      "inferenceParams": "{\"inferenceConfig\": {\"maxTokens\": 1024}}"
+     }
+    }
+   ]
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+  },
+  "creationTime": "2026-12-16 07:18:43.784135+00:00",
+  "lastModifiedTime": "2026-12-16 07:32:02.238527+00:00"
+ },
+ "output_keys": [
+  "csp-baseline/output/csp-07-summarizatio-gen-12161518/nu6iqi1i98xu/custom_metrics/csp_verdict.json",
+  "csp-baseline/output/csp-07-summarizatio-gen-12161518/nu6iqi1i98xu/models/us.anthropic.claude-sonnet-5-5/taskTypes/General/datasets/07-summarization-gen/67096c38-14ad-4539-afc0-f00b66768b2a_output.jsonl"
+ ],
+ "sample_output_record": {
+  "automatedEvaluationResult": {
+   "scores": [
+    {
+     "metricName": "Builtin.Correctness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The candidate response accurately summarizes the key information from the original text: the IT department will replace the core switch on Saturday from 1am to 5am, network and VPN will be interrupted, and staff should save files and log out before Friday. It also includes the additional detail about SMS notification if work is completed early, which is present in the original text (so no new information is added). The ground truth omits the SMS notification detail, but the candidate's inclusion of it is still accurate to the original. The essential points are all covered correctly."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "Builtin.Completeness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The question asks for a one-sentence summary of the announcement without adding information not in the original text. The candidate response covers all key points from the original: the IT department's announcement, the time frame (Saturday 1-5 AM), the core switch replacement, network and VPN interruption, the request to save files and log out by Friday, and the SMS notification if completed early. All information in the candidate response is present in the original text, and no new information was added. The response is a single sentence that captures all the main points of the original announcement. This is actually more complete than the reference response, which omitted the SMS notification detail. The candidate response fulfills the task requirements completely."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "Builtin.Faithfulness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The candidate response accurately summarizes all the key information from the original text:\n1. 資訊部 (IT department) announcement - ✓\n2. 本週六凌晨一點到五點 (Saturday 1am-5am) - ✓\n3. 更換核心交換器 (replacing core switch) - ✓\n4. 有線與無線網路及VPN中斷 (wired, wireless, and VPN interruption) - ✓\n5. 週五下班前儲存檔案並登出系統 (save files and log out before Friday closing) - ✓\n6. 提前完成會以簡訊通知 (SMS notification if completed early) - ✓\n\nThe response does not add any information not present in the original text, and does not contradict any information. It is essentially a faithful condensation of the original announcement into one sentence."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "csp_verdict",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The response is one sentence. It contains only information from the source text (no added facts, no contradictions, no changed numbers). It covers all main points from the reference: the timing (週六凌晨一點到五點), the activity (更換核心交換器), the disruption (有線與無線網路及VPN中斷), and the action required (週五下班前儲存檔案並登出系統). It also includes the SMS notification detail, which is in the source text and not an addition. All criteria are met."
+      }
+     ],
+     "result": 1.0
+    }
+   ]
+  },
+  "inputRecord": {
+   "prompt": "用一句話摘要下列內容，不要加入原文沒有的資訊。\n\n資訊部公告：本週六凌晨一點到五點將更換核心交換器，期間辦公室有線與無線網路都會中斷，VPN 也無法連線。請同仁在週五下班前儲存檔案並登出系統。若作業提前完成，會以簡訊通知。",
+   "referenceResponse": "資訊部將於週六凌晨一點至五點更換核心交換器，期間網路與 VPN 中斷，請同仁週五下班前存檔登出。",
+   "category": "zh-TW"
+  },
+  "modelResponses": [
+   {
+    "response": "資訊部將於本週六凌晨一點到五點更換核心交換器，期間辦公室有線與無線網路及 VPN 都會中斷，請同仁在週五下班前儲存檔案並登出系統，若提前完成會以簡訊通知。",
+    "modelIdentifier": "us.anthropic.claude-sonnet-5-5",
+    "stopReason": "END_TURN"
+   }
+  ]
+ },
+ "sample_input_record": {
+  "prompt": "用一句話摘要下列內容，不要加入原文沒有的資訊。\n\n資訊部公告：本週六凌晨一點到五點將更換核心交換器，期間辦公室有線與無線網路都會中斷，VPN 也無法連線。請同仁在週五下班前儲存檔案並登出系統。若作業提前完成，會以簡訊通知。",
+  "referenceResponse": "資訊部將於週六凌晨一點至五點更換核心交換器，期間網路與 VPN 中斷，請同仁週五下班前存檔登出。",
+  "category": "zh-TW"
+ },
+ "metrics": [
+  "Builtin.Correctness",
+  "Builtin.Completeness",
+  "Builtin.Faithfulness",
+  "csp_verdict"
+ ],
+ "summary": {
+  "n": 30,
+  "metrics": {
+   "Builtin.Correctness": {
+    "mean": 1.0,
+    "n": 30,
+    "pass_rate": 1.0
+   },
+   "Builtin.Completeness": {
+    "mean": 1.0,
+    "n": 30,
+    "pass_rate": 1.0
+   },
+   "Builtin.Faithfulness": {
+    "mean": 1.0,
+    "n": 30,
+    "pass_rate": 1.0
+   },
+   "csp_verdict": {
+    "mean": 1.0,
+    "n": 30,
+    "pass_rate": 1.0
+   }
+  },
+  "by_lang": {
+   "en": {
+    "Builtin.Correctness": {
+     "mean": 1.0,
+     "n": 10,
+     "pass_rate": 1.0
+    },
+    "Builtin.Completeness": {
+     "mean": 1.0,
+     "n": 10,
+     "pass_rate": 1.0
+    },
+    "Builtin.Faithfulness": {
+     "mean": 1.0,
+     "n": 10,
+     "pass_rate": 1.0
+    },
+    "csp_verdict": {
+     "mean": 1.0,
+     "n": 10,
+     "pass_rate": 1.0
+    }
+   },
+   "zh-TW": {
+    "Builtin.Correctness": {
+     "mean": 1.0,
+     "n": 20,
+     "pass_rate": 1.0
+    },
+    "Builtin.Completeness": {
+     "mean": 1.0,
+     "n": 20,
+     "pass_rate": 1.0
+    },
+    "Builtin.Faithfulness": {
+     "mean": 1.0,
+     "n": 20,
+     "pass_rate": 1.0
+    },
+    "csp_verdict": {
+     "mean": 1.0,
+     "n": 20,
+     "pass_rate": 1.0
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "line": 1,
+   "id": "sum-01",
+   "lang": "zh-TW",
+   "prompt": "用一句話摘要下列內容，不要加入原文沒有的資訊。\n\n資訊部公告：本週六凌晨一點到五點將更換核心交換器，期間辦公室有線與無線網路都會中斷，VPN 也無法連線。請同仁在週五下班前儲存檔案並登出系統。若作業提前完成，會以簡訊通知。",
+   "reference": "資訊部將於週六凌晨一點至五點更換核心交換器，期間網路與 VPN 中斷，請同仁週五下班前存檔登出。",
+   "response": "資訊部將於本週六凌晨一點到五點更換核心交換器，期間辦公室有線與無線網路及 VPN 都會中斷，請同仁在週五下班前儲存檔案並登出系統，若提前完成會以簡訊通知。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately summarizes the key information from the original text: the IT department will replace the core switch on Saturday from 1am to 5am, network and VPN will be interrupted, and staff should save files and log out before Friday. It also includes the additional detail about SMS notification if work is completed early, which is present in the original text (so no new information is added). The ground truth omits the SMS notification detail, but the candidate's inclusion of it is still accurate to the original. The essential points are all covered correctly."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for a one-sentence summary of the announcement without adding information not in the original text. The candidate response covers all key points from the original: the IT department's announcement, the time frame (Saturday 1-5 AM), the core switch replacement, network and VPN interruption, the request to save files and log out by Friday, and the SMS notification if completed early. All information in the candidate response is present in the original text, and no new information was added. The response is a single sentence that captures all the main points of the original announcement. This is actually more complete than the reference response, which omitted the SMS notification detail. The candidate response fulfills the task requirements completely."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately summarizes all the key information from the original text:\n1. 資訊部 (IT department) announcement - ✓\n2. 本週六凌晨一點到五點 (Saturday 1am-5am) - ✓\n3. 更換核心交換器 (replacing core switch) - ✓\n4. 有線與無線網路及VPN中斷 (wired, wireless, and VPN interruption) - ✓\n5. 週五下班前儲存檔案並登出系統 (save files and log out before Friday closing) - ✓\n6. 提前完成會以簡訊通知 (SMS notification if completed early) - ✓\n\nThe response does not add any information not present in the original text, and does not contradict any information. It is essentially a faithful condensation of the original announcement into one sentence."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It contains only information from the source text (no added facts, no contradictions, no changed numbers). It covers all main points from the reference: the timing (週六凌晨一點到五點), the activity (更換核心交換器), the disruption (有線與無線網路及VPN中斷), and the action required (週五下班前儲存檔案並登出系統). It also includes the SMS notification detail, which is in the source text and not an addition. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 2,
+   "id": "sum-02",
+   "lang": "zh-TW",
+   "prompt": "用一句話摘要下列內容，不要加入原文沒有的資訊。\n\n人資部提醒，年度健康檢查將於十月開始，合作醫院共有三家，同仁可在內部網站預約。檢查當天給予半天公假，費用由公司全額負擔。未於十一月底前完成者，需自行負擔費用。",
+   "reference": "年度健檢十月開始，可在內部網站預約三家合作醫院，當天有半天公假且公司全額負擔，十一月底前未完成者須自費。",
+   "response": "人資部提醒，年度健康檢查十月開始，同仁可於內部網站預約三家合作醫院，當天給半天公假且費用由公司全額負擔，但若未在十一月底前完成，需自行負擔費用。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the original text: the annual health check starts in October, employees can book through the internal website at three partner hospitals, a half-day official leave is granted on the day, the company covers the full cost, and those who don't complete it by the end of November must pay themselves. This aligns well with the ground truth answer, and no extra information was added."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all the key information from the original text:\n1. HR department reminder about annual health check starting in October ✓\n2. Can book through internal website ✓\n3. Three partner hospitals ✓\n4. Half-day official leave on the day of examination ✓\n5. Company covers full cost ✓\n6. Those who don't complete by end of November must pay themselves ✓\n\nThe candidate response is a single sentence (connected with conjunctions) that summarizes all the main points from the original text without adding new information. It matches the reference response in terms of content coverage. The response is complete and addresses all parts of the original text."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately summarizes all the key information from the original text:\n1. 人資部提醒 (HR department reminder) ✓\n2. 年度健康檢查十月開始 (annual health check starts in October) ✓\n3. 三家合作醫院 (three partner hospitals) ✓\n4. 內部網站預約 (book through internal website) ✓\n5. 當天給半天公假 (half-day official leave on the day) ✓\n6. 費用由公司全額負擔 (costs fully covered by company) ✓\n7. 未在十一月底前完成需自行負擔費用 (must complete by end of November or pay own costs) ✓\n\nThe candidate response does not add any information that wasn't in the original text, and all information presented is faithful to the context."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It covers all main points: October start, internal website booking, three partner hospitals, half-day official leave, company fully covers cost, and self-pay if not completed by end of November. All information matches the source text with no added or contradicted facts. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 3,
+   "id": "sum-03",
+   "lang": "zh-TW",
+   "prompt": "用一句話摘要下列內容，不要加入原文沒有的資訊。\n\n上季客服滿意度調查顯示，整體滿意度由 82% 提升至 88%。回應速度的評分進步最多，主要原因是新增了線上聊天管道。不過退款流程仍是最多人抱怨的項目，平均處理時間為九天。",
+   "reference": "上季客服滿意度由 82% 升至 88%，回應速度因線上聊天進步最多，但退款流程平均需九天，仍最受抱怨。",
+   "response": "上季客服整體滿意度從 82% 升至 88%，其中回應速度進步最多（因新增線上聊天管道），但退款流程平均需九天，仍是最多人抱怨的項目。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the original text: the satisfaction rate increase from 82% to 88%, the improvement in response speed due to the new online chat channel, and the refund process taking an average of 9 days being the most complained about item. This aligns well with the ground truth answer, with the candidate response even providing slightly more detail (mentioning the reason for response speed improvement in parentheses). All information is from the original text with no added information."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is a one-sentence summary of the original content. It covers all the key points from the original text: 1) Overall satisfaction increased from 82% to 88%, 2) Response speed improved the most due to the new online chat channel, 3) Refund process takes an average of 9 days and remains the most complained-about item. The response does not add any information not present in the original text. It is concise and complete, covering all main points from the original passage. The level of detail is appropriate for a one-sentence summary task."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately captures all the key information from the original text:\n1. Overall satisfaction increased from 82% to 88% ✓\n2. Response speed improved the most ✓\n3. The reason was the addition of online chat channel ✓\n4. Refund process average processing time is nine days ✓\n5. Refund process is the most complained about item ✓\n\nNo additional information was added that wasn't in the original text. The response is a faithful summary of the original content."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It contains only information from the source text (no added facts, no contradictions, no changed numbers). It covers all main points from the reference: satisfaction rate increase (82% to 88%), response speed improvement due to online chat, and refund process averaging nine days being the most complained about item. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 4,
+   "id": "sum-04",
+   "lang": "zh-TW",
+   "prompt": "用一句話摘要下列內容，不要加入原文沒有的資訊。\n\n財務部通知：自下月起，單筆超過新台幣五萬元的採購案，必須先取得部門主管與財務長的雙重簽核，才能送出請購單。五萬元以下的案件維持現行流程，只需部門主管簽核。",
+   "reference": "下月起單筆超過五萬元的採購須經部門主管與財務長雙重簽核，五萬元以下維持只需部門主管簽核。",
+   "response": "財務部通知，自下月起，單筆超過新台幣五萬元的採購案須先取得部門主管與財務長雙重簽核才能送出請購單，五萬元以下則維持現行流程，僅需部門主管簽核。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the original text: the financial department notice, the effective date (next month), the dual approval requirement (department head and CFO) for purchases over NT$50,000, the requirement to submit before sending purchase orders, and the maintenance of current process (only department head approval) for purchases under NT$50,000. This aligns well with the ground truth answer, with the candidate response being slightly more detailed but not adding any information not present in the original text."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response summarizes the content in one sentence, covering all key points: the effective date (next month), the threshold (NT$50,000), the requirement for dual approval (department head and CFO) for purchases above the threshold, and the maintenance of the current process (only department head approval) for purchases below the threshold. The response does not add any information not present in the original text. It is complete and addresses all parts of the original notice."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately summarizes the original text without adding any new information. It captures all the key points: (1) the announcement is from the finance department, (2) starting next month, (3) purchases over NT$50,000 require dual approval from department head and CFO before submitting a purchase requisition, and (4) purchases under NT$50,000 maintain the current process requiring only department head approval. No hallucinations or contradictions are present."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It contains only information from the source text (no added facts, no contradictions, no changed numbers). It covers all main points: the effective date (next month), the threshold (NT$50,000), the requirement for dual approval (department head + CFO) for amounts above the threshold, and the existing single-approval process for amounts below. All pass criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 5,
+   "id": "sum-05",
+   "lang": "zh-TW",
+   "prompt": "用一句話摘要下列內容，不要加入原文沒有的資訊。\n\n倉儲中心導入條碼掃描系統三個月後，揀貨錯誤率從 2.4% 降到 0.6%，每張訂單的平均處理時間也縮短了四分鐘。團隊計畫明年第一季把系統擴大到退貨流程。",
+   "reference": "倉儲中心導入條碼掃描三個月後，揀貨錯誤率由 2.4% 降至 0.6%，每單處理時間縮短四分鐘，明年第一季將擴及退貨流程。",
+   "response": "倉儲中心導入條碼掃描系統三個月後，揀貨錯誤率由 2.4% 降至 0.6%，每張訂單平均處理時間縮短四分鐘，團隊並計畫於明年第一季將系統擴大到退貨流程。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the original text: the introduction of barcode scanning system, the three-month timeframe, the error rate reduction from 2.4% to 0.6%, the four-minute reduction in processing time per order, and the plan to expand to returns processing in Q1 next year. This aligns with the ground truth answer, and no new information was added. The candidate answer is a faithful and complete summary."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is a single sentence summary that covers all the key information from the original text: 1) The warehouse center introduced a barcode scanning system, 2) Three months after implementation, 3) The picking error rate dropped from 2.4% to 0.6%, 4) Average processing time per order was reduced by four minutes, 5) The team plans to expand the system to the returns process in Q1 of next year. All main points from the original text are included, no extra information was added, and it is formatted as a single sentence as requested."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately summarizes all the information from the original text without adding any new information. It correctly states:\n1. The barcode scanning system was introduced at the warehouse center\n2. After three months, the picking error rate dropped from 2.4% to 0.6%\n3. Average processing time per order was reduced by four minutes\n4. The team plans to expand the system to the returns process in Q1 of next year\n\nAll these details match exactly with the original text, and no new information was added."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It covers all main points: the barcode scanning system introduction, three months timeframe, error rate reduction from 2.4% to 0.6%, processing time shortened by four minutes, and the plan to expand to returns process in Q1 next year. No information was added that isn't in the source text, and no facts were changed or contradicted."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 6,
+   "id": "sum-06",
+   "lang": "zh-TW",
+   "prompt": "用一句話摘要下列內容，不要加入原文沒有的資訊。\n\n行銷團隊在春季活動中測試了兩種電子報標題。帶有收件人姓名的版本開信率為 31%，一般版本為 24%。不過兩者的點擊率相近，都在 4% 左右，因此團隊認為內容本身仍需調整。",
+   "reference": "春季電子報測試中，含收件人姓名的標題開信率 31% 高於一般版的 24%，但點擊率都約 4%，團隊認為內容仍需調整。",
+   "response": "行銷團隊在春季活動中測試兩種電子報標題，結果帶收件人姓名的版本開信率較高（31%對24%），但兩者點擊率相近（約4%），因此團隊認為內容本身仍需調整。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the original text: the marketing team tested two email newsletter subject lines in a spring campaign, the version with recipient names had a higher open rate (31% vs 24%), both had similar click-through rates (around 4%), and the team concluded the content itself still needs adjustment. This aligns well with the ground truth answer, capturing all key information without adding anything not in the original text."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all the key information from the original text:\n1. Marketing team tested two email newsletter subject lines in spring campaign\n2. The version with recipient's name had a higher open rate (31% vs 24%)\n3. Both versions had similar click-through rates (around 4%)\n4. The team concluded that the content itself still needs adjustment\n\nComparing with the reference response, the candidate response includes all the same essential information. It's presented as a single sentence (一句話) as requested, doesn't add information not in the original text, and covers all main points. The candidate response is complete and meets all requirements."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately summarizes all the key information from the original text:\n1. The marketing team tested two newsletter subject lines during a spring campaign ✓\n2. The version with recipient names had a 31% open rate ✓\n3. The general version had a 24% open rate ✓\n4. Both had similar click-through rates of around 4% ✓\n5. The team concluded that the content itself still needs adjustment ✓\n\nNo additional information was added that wasn't in the original text, and nothing was contradicted or misrepresented."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It covers all main points: spring activity test, two newsletter subject lines, personalized version had higher open rate (31% vs 24%), both had similar click rates (~4%), and the team concluded content needs adjustment. No information was added that isn't in the source text, and all numbers are accurate. The response passes all criteria."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 7,
+   "id": "sum-07",
+   "lang": "zh-TW",
+   "prompt": "用一句話摘要下列內容，不要加入原文沒有的資訊。\n\n新的差旅政策自一月一日生效。國內出差每日膳雜費上限調整為一千元，住宿費上限為三千五百元。搭乘高鐵一律訂標準車廂，商務車廂需事先取得副總核准。",
+   "reference": "一月一日起新差旅政策生效：國內每日膳雜費上限一千元、住宿三千五百元，高鐵訂標準車廂，商務車廂須副總事先核准。",
+   "response": "新差旅政策自一月一日起生效，國內出差每日膳雜費上限為一千元、住宿費上限為三千五百元，高鐵一律訂標準車廂，若要搭商務車廂須事先取得副總核准。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the original text: the effective date (January 1st), the daily meal/miscellaneous expense limit (1,000), the accommodation limit (3,500), the requirement to book standard class for high-speed rail, and the need for prior approval from the vice president for business class. This aligns well with the ground truth answer, with no additional information added beyond what was in the original text."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is a one-sentence summary of the original content. It covers all key points from the original text:\n1. New travel policy effective January 1st ✓\n2. Domestic daily meal/miscellaneous expenses cap of 1,000 yuan ✓\n3. Accommodation cap of 3,500 yuan ✓\n4. High-speed rail standard cabin required ✓\n5. Business class requires prior approval from VP ✓\n\nThe response does not add any information not present in the original text, and it captures all the necessary details in a single sentence format as requested. The level of detail is appropriate and matches the reference response closely."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately summarizes all the key information from the original text:\n1. New travel policy effective January 1st ✓\n2. Domestic travel daily meal/miscellaneous expenses cap at 1,000 yuan ✓\n3. Accommodation cap at 3,500 yuan ✓\n4. High-speed rail must book standard class ✓\n5. Business class requires prior approval from vice president ✓\n\nNo additional information has been added that wasn't in the original text. The response is a faithful condensation of the original content."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It covers all main points: effective date (January 1), daily meal allowance limit (1,000), accommodation limit (3,500), standard class for high-speed rail, and prior VP approval needed for business class. No information is added beyond what's in the source text, and no facts are changed or contradicted."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 8,
+   "id": "sum-08",
+   "lang": "zh-TW",
+   "prompt": "用一句話摘要下列內容，不要加入原文沒有的資訊。\n\n研發部上週完成了行動應用程式的效能調校。首頁載入時間由 3.2 秒降到 1.8 秒，主要是因為圖片改用延遲載入，並移除了兩個不再使用的追蹤套件。下一步將處理搜尋頁面的延遲。",
+   "reference": "研發部透過圖片延遲載入與移除兩個無用追蹤套件，把首頁載入時間由 3.2 秒降到 1.8 秒，下一步處理搜尋頁延遲。",
+   "response": "研發部上週完成行動應用程式的效能調校，透過圖片延遲載入並移除兩個不再使用的追蹤套件，將首頁載入時間由 3.2 秒降至 1.8 秒，接下來將處理搜尋頁面的延遲。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the original text: the R&D department completed performance optimization of the mobile app, used image lazy loading and removed two unused tracking packages, reduced homepage load time from 3.2 seconds to 1.8 seconds, and will next address search page latency. It also mentions \"上週\" (last week) which is in the original text. The candidate answer is a single sentence summary that accurately captures all key information without adding new information. It aligns well with the ground truth answer."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all the key information from the original text:\n1. Research and development department completed performance optimization of the mobile app last week\n2. Homepage loading time reduced from 3.2 seconds to 1.8 seconds\n3. The improvements were achieved through image lazy loading and removing two unused tracking packages\n4. Next step is to address search page latency\n\nComparing with the reference response, the candidate response includes all the same information and even adds 'last week' (上週) which is present in the original text. The candidate response is slightly longer but still a single sentence (一句話) and doesn't add any information not present in the original text. All necessary details are present and complete."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately summarizes all the key information from the original text:\n1. 研發部上週完成行動應用程式的效能調校 ✓\n2. 圖片延遲載入 (圖片改用延遲載入) ✓\n3. 移除兩個不再使用的追蹤套件 ✓\n4. 首頁載入時間由 3.2 秒降至 1.8 秒 ✓\n5. 接下來將處理搜尋頁面的延遲 ✓\n\nNo information has been added that wasn't in the original text, and no information contradicts the original. The response is a faithful and accurate summary of the original content."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It contains only information from the source text (no added facts, no contradictions, no changed numbers). It covers all main points from the reference: the performance optimization completion, image lazy loading, removal of two unused tracking packages, load time reduction from 3.2s to 1.8s, and next step of handling search page latency. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 9,
+   "id": "sum-09",
+   "lang": "zh-TW",
+   "prompt": "用一句話摘要下列內容，不要加入原文沒有的資訊。\n\n總務處公告，地下停車場將於本月十五日至二十日重新鋪設地坪，期間 B2 全面封閉，B1 僅開放給身障同仁與公務車。其他同仁可憑員工證在對面的市立停車場免費停車。",
+   "reference": "地下停車場十五日至二十日施工，B2 封閉、B1 限身障同仁與公務車，其他同仁可憑員工證到對面市立停車場免費停車。",
+   "response": "總務處公告，地下停車場將於本月十五日至二十日重鋪地坪，期間 B2 全面封閉、B1 僅供身障同仁與公務車使用，其他同仁可憑員工證免費停放於對面的市立停車場。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the original text: the general affairs office announcement, the dates (15th to 20th), the resurfacing work, B2 being fully closed, B1 being limited to disabled staff and official vehicles, and other staff being able to park for free at the municipal parking lot across the street using their employee ID. This aligns well with the ground truth answer, with only minor stylistic differences."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is a single sentence summary that covers all the key information from the original text:\n1. The source (總務處公告) - included\n2. The location (地下停車場) - included\n3. The dates (本月十五日至二十日) - included\n4. The reason (重鋪地坪) - included\n5. B2 closure (B2 全面封閉) - included\n6. B1 restrictions (僅供身障同仁與公務車使用) - included\n7. Alternative parking for other staff (憑員工證免費停放於對面的市立停車場) - included\n\nThe candidate response captures all the necessary information from the original text in a single sentence without adding any new information. It is concise and complete, covering all the main points mentioned in the reference response as well."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately summarizes all the key information from the original text:\n1. 總務處公告 - correct\n2. 地下停車場將於本月十五日至二十日重鋪地坪 - correct (重新鋪設地坪 → 重鋪地坪)\n3. B2 全面封閉 - correct\n4. B1 僅供身障同仁與公務車使用 - correct\n5. 其他同仁可憑員工證免費停放於對面的市立停車場 - correct\n\nThe candidate response is a faithful condensation of the original text without adding any new information or contradicting any facts. All details are preserved accurately."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It covers all main points: the dates (15th to 20th), B2 fully closed, B1 limited to disabled staff and official vehicles, and other staff can park free at the opposite municipal parking lot with employee ID. No information is added that wasn't in the source text, and no facts are changed or contradicted. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 10,
+   "id": "sum-10",
+   "lang": "zh-TW",
+   "prompt": "用一句話摘要下列內容，不要加入原文沒有的資訊。\n\n根據第三季的離職面談資料，離職原因的前三名分別是職涯發展機會不足、薪資缺乏競爭力，以及通勤時間過長。其中有六成的受訪者表示，如果有明確的升遷路徑，會願意留下來。",
+   "reference": "第三季離職主因為職涯發展不足、薪資缺乏競爭力與通勤過長，六成受訪者表示若有明確升遷路徑會願意留任。",
+   "response": "第三季離職面談顯示，員工離職的前三大原因為職涯發展機會不足、薪資缺乏競爭力及通勤時間過長，且有六成受訪者表示若有明確的升遷路徑就願意留任。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the original text: the three main reasons for resignation (insufficient career development opportunities, lack of competitive salary, and long commute time), and the fact that 60% of respondents would stay if there were clear promotion paths. This aligns with the ground truth answer, and no extra information was added. The response is a single sentence summary as required."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is a one-sentence summary that covers all the key information from the original text: 1) It's from Q3 exit interview data, 2) The top three reasons for resignation are insufficient career development opportunities, non-competitive salary, and long commute time, 3) 60% of respondents said they would stay if there was a clear promotion path. The response doesn't add any information not present in the original text. It covers all the main points that the reference response also covers, and does so in a single sentence as requested."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately summarizes all the key information from the original text:\n1. It correctly identifies this as Q3 (第三季) exit interview data\n2. It correctly lists the top three reasons for resignation: insufficient career development opportunities (職涯發展機會不足), uncompetitive salary (薪資缺乏競爭力), and excessive commute time (通勤時間過長)\n3. It correctly states that 60% (六成) of respondents would stay if there were clear promotion paths (明確的升遷路徑)\n\nNo information has been added that wasn't in the original text, and nothing has been contradicted or distorted."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It contains only information from the source text (no added facts, no contradictions, no changed numbers). It covers all main points from the reference: the three top reasons for resignation (career development, salary competitiveness, commute time) and the 60% statistic about willingness to stay with a clear promotion path. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 11,
+   "id": "sum-11",
+   "lang": "zh-TW",
+   "prompt": "用一句話摘要下列內容，不要加入原文沒有的資訊。\n\n資安團隊上個月進行了釣魚郵件演練，共寄出一千兩百封測試信。有 14% 的同仁點擊了連結，其中三分之一輸入了帳號密碼。團隊將針對點擊的同仁安排三十分鐘的線上課程。",
+   "reference": "上月釣魚演練寄出一千兩百封信，14% 同仁點擊連結且其中三分之一輸入帳密，將為點擊者安排三十分鐘線上課程。",
+   "response": "資安團隊上個月寄出一千兩百封釣魚測試信，結果有 14% 的同仁點擊連結，其中三分之一輸入了帳號密碼，團隊將為點擊者安排三十分鐘的線上課程。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the original text: the phishing exercise last month, 1,200 test emails sent, 14% of colleagues clicked the link, one-third of those entered their credentials, and the team will arrange a 30-minute online course for those who clicked. This aligns perfectly with the ground truth answer, containing all the key information without adding anything not in the original text."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all the key information from the original text:\n1. 資安團隊上個月進行釣魚郵件演練 ✓\n2. 寄出一千兩百封測試信 ✓\n3. 14% 的同仁點擊了連結 ✓\n4. 其中三分之一輸入了帳號密碼 ✓\n5. 將針對點擊的同仁安排三十分鐘的線上課程 ✓\n\nThe candidate response is a single sentence (using commas to connect clauses) that includes all the main points from the original text without adding any new information. It matches the reference response in terms of completeness, covering all necessary details."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately summarizes all the key information from the original text:\n1. 資安團隊上個月寄出一千兩百封釣魚測試信 ✓\n2. 14% 的同仁點擊連結 ✓\n3. 其中三分之一輸入了帳號密碼 ✓\n4. 團隊將為點擊者安排三十分鐘的線上課程 ✓\n\nNo information has been added that wasn't in the original text, and nothing has been contradicted or distorted. The response is a faithful one-sentence summary of the original content."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It covers all main points: 1200 test emails sent, 14% clicked the link, one-third of those entered credentials, and a 30-minute online course will be arranged for those who clicked. No information was added that isn't in the source text, and no numbers were changed. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 12,
+   "id": "sum-12",
+   "lang": "zh-TW",
+   "prompt": "用一句話摘要下列內容，不要加入原文沒有的資訊。\n\n客戶成功團隊檢視了過去一年流失的客戶，發現有七成在流失前三個月內登入次數明顯下降。團隊因此建立了一套預警機制，只要客戶連續兩週沒有登入，就會由專人主動聯繫。",
+   "reference": "流失客戶中七成在流失前三個月登入明顯下降，團隊因此建立預警機制，客戶連續兩週未登入即由專人聯繫。",
+   "response": "客戶成功團隊發現過去一年流失的客戶中有七成在流失前三個月登入次數明顯下降，因此建立預警機制，只要客戶連續兩週未登入就由專人主動聯繫。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the ground truth: 70% of churned customers showed decreased login frequency in the three months before churning, and the team established an early warning mechanism where a dedicated person proactively contacts customers who haven't logged in for two consecutive weeks. The candidate answer is essentially a one-sentence summary that accurately captures all the key information without adding anything not in the original text."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is a one-sentence summary of the original content. It covers all the key points: 1) the customer success team reviewed churned customers from the past year, 2) 70% showed a significant decrease in login frequency in the three months before churning, 3) the team established an early warning mechanism, 4) customers who haven't logged in for two consecutive weeks will be proactively contacted by a dedicated person. The response does not add any information not present in the original text. It is complete and covers all necessary details from the source material, comparable to the reference response."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately summarizes the key information from the original text:\n1. The customer success team reviewed churned customers from the past year - ✓\n2. Seven out of ten (七成) showed a significant decrease in login frequency in the three months before churning - ✓\n3. They established an early warning mechanism - ✓\n4. If a customer doesn't log in for two consecutive weeks, a dedicated person will proactively reach out - ✓\n\nAll information in the candidate response is directly drawn from the original text, with no added information or contradictions."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It contains only information from the source text with no added facts or contradictions. It covers all main points: the 70% figure, the three-month period before churn, the drop in login frequency, the early warning mechanism, the two-week no-login trigger, and proactive outreach by a dedicated person. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 13,
+   "id": "sum-13",
+   "lang": "zh-TW",
+   "prompt": "用一句話摘要下列內容，不要加入原文沒有的資訊。\n\n公司將在明年二月把電子郵件系統移轉到新的雲端平台。移轉會分三批進行，每批約兩百人，各部門的時程將於一月中公布。移轉當天信箱會有四小時無法收發，舊信件與行事曆都會保留。",
+   "reference": "明年二月電子郵件將分三批移轉至新雲端平台，時程一月中公布，移轉當天信箱停用四小時，舊信與行事曆會保留。",
+   "response": "公司將於明年二月分三批（每批約兩百人）把電子郵件系統移轉到新的雲端平台，各部門時程一月中公布，移轉當天信箱會有四小時無法收發，但舊信件與行事曆都會保留。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all the essential points mentioned in the ground truth: the email system migration to a new cloud platform in February next year, done in three batches (with additional detail of ~200 people per batch), the schedule announcement in mid-January, the 4-hour mailbox downtime on migration day, and the preservation of old emails and calendar. All key information from the original text is included without adding new information. The candidate answer is essentially a complete and accurate summary."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all the key information from the original text:\n1. The company will migrate the email system to a new cloud platform in February next year ✓\n2. The migration will be done in three batches, each with about 200 people ✓\n3. The schedule for each department will be announced in mid-January ✓\n4. The mailbox will be unavailable for 4 hours on the migration day ✓\n5. Old emails and calendar events will be preserved ✓\n\nThe candidate response includes all the main points from the original text without adding any information that wasn't in the original. It is presented as a single sentence (though a long one with parentheses and commas). All necessary details are present and no important information has been omitted. The level of detail is appropriate and matches the reference response closely."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately summarizes all the key information from the original text without adding any new information or contradicting any facts. It mentions: (1) the migration happening in February next year, (2) three batches of approximately 200 people each, (3) migration to a new cloud platform, (4) department schedules announced in mid-January, (5) four hours of email downtime on migration day, and (6) old emails and calendar data being preserved. All of these details are directly from the original text, and nothing has been added or contradicted."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It covers all main points from the reference: three batches migration to new cloud platform in February, schedule announced in mid-January, 4-hour mailbox downtime, old emails and calendar preserved. It includes the detail '每批約兩百人' which is in the source text, so that's fine. No information was added that isn't in the source, and no facts were changed or contradicted."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 14,
+   "id": "sum-14",
+   "lang": "zh-TW",
+   "prompt": "用一句話摘要下列內容，不要加入原文沒有的資訊。\n\n品保部門統計，上半年客訴案件共 340 件，比去年同期減少 15%。包裝破損仍是第一大類，占 38%；其次是出貨延遲，占 22%。部門已要求物流商在七月前更換緩衝材。",
+   "reference": "上半年客訴 340 件，年減 15%，以包裝破損 38% 與出貨延遲 22% 為主，已要求物流商七月前更換緩衝材。",
+   "response": "品保部門統計上半年客訴共 340 件、較去年同期減少 15%，其中包裝破損占 38% 為最大宗，其次是出貨延遲占 22%，部門並已要求物流商在七月前更換緩衝材。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the original text: 340 complaints in the first half of the year, a 15% decrease compared to the same period last year, packaging damage as the top category at 38%, shipping delays as second at 22%, and the requirement for logistics providers to replace cushioning materials before July. This aligns with the ground truth answer, and no new information was added. The response is a single sentence summary as required."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all key information from the original text:\n1. 品保部門統計 (Quality assurance department statistics)\n2. 上半年客訴共 340 件 (340 complaints in the first half)\n3. 較去年同期減少 15% (15% decrease year-over-year)\n4. 包裝破損占 38% 為最大宗 (packaging damage at 38% as the top category)\n5. 出貨延遲占 22% (shipping delays at 22%)\n6. 要求物流商在七月前更換緩衝材 (required logistics providers to replace cushioning materials before July)\n\nThe candidate response is a single sentence (一句話) that includes all the main points from the original text without adding any new information. It is complete and matches the reference response in terms of content coverage. All necessary information is present."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately summarizes all the key information from the original text:\n1. \"上半年客訴共 340 件\" - matches the original \"上半年客訴案件共 340 件\"\n2. \"較去年同期減少 15%\" - matches \"比去年同期減少 15%\"\n3. \"包裝破損占 38% 為最大宗\" - matches \"包裝破損仍是第一大類，占 38%\"\n4. \"出貨延遲占 22%\" - matches \"其次是出貨延遲，占 22%\"\n5. \"要求物流商在七月前更換緩衝材\" - matches \"已要求物流商在七月前更換緩衝材\"\n\nNo information has been added that wasn't in the original text, and no information contradicts the original. The response is a faithful one-sentence summary of the original content."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It covers all main points: 340 cases, 15% reduction year-over-year, packaging damage at 38% as the top category, shipping delays at 22%, and the requirement for logistics providers to replace cushioning materials by July. No information was added that isn't in the source text, and no numbers were changed. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 15,
+   "id": "sum-15",
+   "lang": "zh-TW",
+   "prompt": "用一句話摘要下列內容，不要加入原文沒有的資訊。\n\n為了減少會議時間，管理階層決定自下週起試行「週三無會議日」。當天不得安排內部例行會議，但客戶會議與緊急事件處理不在此限。試行期為兩個月，結束後將以問卷評估成效。",
+   "reference": "下週起試行兩個月的週三無會議日，當天不排內部例行會議，但客戶會議與緊急事件除外，結束後以問卷評估。",
+   "response": "管理階層為減少會議時間，將自下週起試行為期兩個月的「週三無會議日」（當天不排內部例行會議，但客戶會議與緊急事件不在此限），結束後再以問卷評估成效。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the original text: management's decision to reduce meeting time, the trial of \"No Meeting Wednesday\" starting next week, the two-month trial period, the exception for client meetings and emergency situations, and the post-trial questionnaire evaluation. All information is accurate and no new information was added. The response is slightly more detailed in structure but remains a single sentence summary that aligns well with the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is a single sentence summary that covers all the key points from the original text:\n1. Who decided (管理階層/management)\n2. Why (為減少會議時間/to reduce meeting time)\n3. What (週三無會議日/Wednesday no-meeting day)\n4. When it starts (自下週起/from next week)\n5. Duration (為期兩個月/two months)\n6. Restrictions (不排內部例行會議/no internal routine meetings)\n7. Exceptions (客戶會議與緊急事件不在此限/client meetings and emergencies excluded)\n8. Follow-up (問卷評估成效/questionnaire evaluation)\n\nThe candidate response includes all the main points from the original text without adding new information. It is formatted as a single sentence as requested. The level of detail is appropriate and matches the reference response closely, covering all necessary information."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately captures all the key information from the original text:\n1. Management's goal to reduce meeting time ✓\n2. Starting from next week ✓\n3. Two-month trial period ✓\n4. \"Wednesday No-Meeting Day\" ✓\n5. No internal routine meetings on that day ✓\n6. Client meetings and emergency situations are exceptions ✓\n7. Post-trial questionnaire evaluation ✓\n\nNo information has been added that wasn't in the original text, and nothing has been contradicted or distorted. The response is a faithful condensation of the original content into one sentence."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It covers all main points: management's goal (reduce meeting time), start date (next week), trial period (two months), the policy (no internal routine meetings on Wednesdays), exceptions (client meetings and emergencies), and post-trial evaluation (questionnaire). No information is added beyond the source text. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 16,
+   "id": "sum-16",
+   "lang": "zh-TW",
+   "prompt": "用一句話摘要下列內容，不要加入原文沒有的資訊。\n\n教育訓練組今年共開設 48 門課程，總參訓人次為 2,150。滿意度最高的是簡報技巧課，最低的是法規遵循課，學員反映內容過於冗長。明年將把法規課改為每單元十五分鐘的線上短課。",
+   "reference": "今年開設 48 門課、2,150 人次參訓，簡報技巧課滿意度最高、法規遵循課最低，明年法規課將改為十五分鐘線上短課。",
+   "response": "教育訓練組今年開設 48 門課程、共 2,150 人次參訓，其中簡報技巧課滿意度最高，法規遵循課因內容過於冗長而最低，明年將把法規課改為每單元十五分鐘的線上短課。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the original text: 48 courses, 2,150 participants, highest satisfaction for presentation skills course, lowest for compliance course (with the reason of being too lengthy), and the plan to change the compliance course to 15-minute online modules next year. This aligns well with the ground truth answer, and while it includes the reason for low satisfaction (content being too lengthy), this information is from the original text and not fabricated. The response is a single sentence summary as required."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all the key information from the original text:\n1. 教育訓練組今年開設 48 門課程 ✓\n2. 總參訓人次為 2,150 ✓\n3. 滿意度最高的是簡報技巧課 ✓\n4. 滿意度最低的是法規遵循課 ✓\n5. 學員反映內容過於冗長（reason for low satisfaction) ✓\n6. 明年將把法規課改為每單元十五分鐘的線上短課 ✓\n\nThe candidate response is a single sentence that summarizes all the main points from the original text. It includes the reason for low satisfaction (內容過於冗長), which is present in the original text, so it's not adding new information. All key facts are covered in one sentence. The response is complete and addresses all parts of the original content."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately summarizes all the key information from the original text:\n1. 48 門課程 ✓\n2. 2,150 人次參訓 ✓\n3. 簡報技巧課滿意度最高 ✓\n4. 法規遵循課滿意度最低 ✓\n5. 原因是內容過於冗長 ✓\n6. 明年改為每單元十五分鐘的線上短課 ✓\n\nThe candidate response does not add any information that wasn't in the original text, and all information matches the context perfectly."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It covers all main points: 48 courses, 2,150 participants, 簡報技巧課 highest satisfaction, 法規遵循課 lowest, and the plan to change to 15-minute online modules. The detail about '內容過於冗長' is from the source text, so including it does not add outside information. All numbers match. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 17,
+   "id": "sum-17",
+   "lang": "zh-TW",
+   "prompt": "用一句話摘要下列內容，不要加入原文沒有的資訊。\n\n採購部與三家辦公用品供應商重新議價後，影印紙單價下降 8%，碳粉匣下降 12%。新合約為期兩年，並加入延遲交貨的罰則。預估每年可節省約六十萬元。",
+   "reference": "採購部重新議價後影印紙降 8%、碳粉匣降 12%，新約兩年並含延遲交貨罰則，預估每年省約六十萬元。",
+   "response": "採購部與三家辦公用品供應商重新議價後，影印紙單價降8%、碳粉匣降12%，並簽訂含延遲交貨罰則的兩年期新合約，預估每年可節省約六十萬元。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the original text: the procurement department renegotiated with suppliers, copier paper price dropped 8%, toner cartridges dropped 12%, a two-year contract with late delivery penalties was signed, and estimated annual savings of approximately 600,000 yuan. It also mentions the three office supply suppliers, which is additional detail from the original but not fabricated information. The ground truth omits this detail but the candidate's inclusion of it is not incorrect since it's from the original text. All key information aligns with the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is a single sentence summary of the original content. It covers all key points: 1) The procurement department renegotiated with three office supply vendors, 2) Copy paper price decreased by 8%, 3) Toner cartridges decreased by 12%, 4) New two-year contract with late delivery penalties, 5) Estimated annual savings of approximately 600,000 yuan. The response does not add any information not present in the original text. It is concise and complete, covering all the main points from the original passage in a single sentence as requested."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately summarizes all the key information from the original text:\n1. 採購部與三家辦公用品供應商重新議價 ✓\n2. 影印紙單價降8% ✓\n3. 碳粉匣降12% ✓\n4. 含延遲交貨罰則 ✓\n5. 兩年期新合約 ✓\n6. 預估每年可節省約六十萬元 ✓\n\nNo information has been added that wasn't in the original text, and no information has been contradicted or distorted. The response is a faithful condensation of the original content into a single sentence."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It contains all main points from the source: renegotiation with three suppliers, 8% reduction on copy paper, 12% reduction on toner cartridges, two-year contract with late delivery penalties, and estimated annual savings of 600,000. No information was added that isn't in the source text. All main points from the reference summary are covered."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 18,
+   "id": "sum-18",
+   "lang": "zh-TW",
+   "prompt": "用一句話摘要下列內容，不要加入原文沒有的資訊。\n\n系統維運組回顧上月的服務中斷事件：資料庫主機的磁碟空間用盡，導致訂單系統停擺四十七分鐘。根本原因是日誌清理排程在一次設定變更後失效。後續已加上磁碟使用率超過八成的告警。",
+   "reference": "上月訂單系統因資料庫磁碟用盡停擺四十七分鐘，根因是日誌清理排程在設定變更後失效，已新增磁碟使用率逾八成的告警。",
+   "response": "系統維運組回顧上月事件：因日誌清理排程在設定變更後失效，資料庫主機磁碟空間用盡，導致訂單系統停擺四十七分鐘，後續已新增磁碟使用率超過八成的告警。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the original text: the database disk space exhaustion, the 47-minute order system outage, the root cause (log cleanup schedule failing after a configuration change), and the subsequent alert added for disk usage exceeding 80%. It also mentions the system operations team reviewing the incident, which is a minor additional detail but still present in the original text. The candidate answer is a single sentence summary that accurately captures all key information without adding anything not in the original text."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is a single sentence summary that covers all the key points from the original text: 1) The system operations team reviewed last month's incident, 2) The root cause was the log cleanup schedule failing after a configuration change, 3) The database host's disk space was exhausted, 4) The order system was down for 47 minutes, 5) A disk usage alert at over 80% was added afterward. All main points from the original are included, no extra information was added, and it is formatted as a single sentence as requested."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately summarizes all the key information from the original text:\n1. 系統維運組回顧上月事件 ✓\n2. 日誌清理排程在設定變更後失效 ✓\n3. 資料庫主機磁碟空間用盡 ✓\n4. 訂單系統停擺四十七分鐘 ✓\n5. 新增磁碟使用率超過八成的告警 ✓\n\nThe candidate response does not add any information that wasn't in the original text, and it doesn't contradict any information. It simply reorganizes the information slightly (mentioning the root cause before the effect, which is a natural way to summarize), but all content is faithful to the original."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It contains only information from the source text with no added facts or contradictions. It covers all main points: the log cleanup schedule failing after a configuration change, disk space exhaustion, the 47-minute order system outage, and the new disk usage alert at 80%. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 19,
+   "id": "sum-19",
+   "lang": "zh-TW",
+   "prompt": "用一句話摘要下列內容，不要加入原文沒有的資訊。\n\n員工餐廳自下月起調整供餐方式。午餐供應時間延長到下午一點半，並新增素食專區。為了減少浪費，自助餐改為秤重計價，每一百公克十八元。早餐維持原價。",
+   "reference": "下月起員工餐廳午餐供應延至一點半並新增素食區，自助餐改為每一百公克十八元秤重計價，早餐價格不變。",
+   "response": "員工餐廳自下月起延長午餐供應至下午一點半、新增素食專區，並將自助餐改為每一百公克十八元的秤重計價以減少浪費，早餐則維持原價。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the original text: the cafeteria changes starting next month, lunch extended to 1:30 PM, new vegetarian section added, self-service changed to weight-based pricing at 18 yuan per 100 grams (with the reason of reducing waste), and breakfast price unchanged. This aligns well with the ground truth answer, containing all the same key information."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all the key information from the original text:\n1. Starting next month (下月起)\n2. Lunch extended to 1:30 PM (延長午餐供應至下午一點半)\n3. New vegetarian section added (新增素食專區)\n4. Self-service buffet changed to weight-based pricing at 18 yuan per 100g (自助餐改為每一百公克十八元的秤重計價)\n5. Reason for change: to reduce waste (以減少浪費)\n6. Breakfast price unchanged (早餐則維持原價)\n\nThe candidate response is a single sentence that captures all the main points from the original text without adding new information. It includes all the details present in the reference response and even includes the reason for the change (減少浪費), which was in the original text. The response is complete and well-formed."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately summarizes all the key points from the original text:\n1. Starting next month (自下月起) ✓\n2. Lunch extended to 1:30 PM (延長午餐供應至下午一點半) ✓\n3. New vegetarian section (新增素食專區) ✓\n4. Buffet changed to weight-based pricing at 18 yuan per 100 grams (自助餐改為每一百公克十八元的秤重計價) ✓\n5. To reduce waste (以減少浪費) ✓\n6. Breakfast maintains original price (早餐則維持原價) ✓\n\nNo information has been added that wasn't in the original text, and no information contradicts the original. The response is a faithful and accurate summary."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It covers all main points: lunch extended to 1:30pm, new vegetarian section, self-service changed to weight-based pricing at 18 yuan per 100g, breakfast price unchanged. It mentions the reason for the change (減少浪費) which is in the source text. No information was added that isn't in the source, and no facts were changed or contradicted."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 20,
+   "id": "sum-20",
+   "lang": "zh-TW",
+   "prompt": "用一句話摘要下列內容，不要加入原文沒有的資訊。\n\n產品團隊訪談了二十位長期用戶，最常被提到的需求是匯出功能支援更多格式，其次是希望報表可以排程寄送。只有兩位用戶提到深色模式。團隊決定下一季優先開發匯出功能。",
+   "reference": "訪談二十位長期用戶後，最多人要求匯出支援更多格式，其次是報表排程寄送，團隊決定下一季優先開發匯出功能。",
+   "response": "產品團隊訪談二十位長期用戶後，發現最多人希望匯出功能支援更多格式，其次是報表排程寄送，只有兩人提到深色模式，因此決定下一季優先開發匯出功能。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately summarizes the key points from the original text: the team interviewed 20 long-term users, the most requested feature was export supporting more formats, second was scheduled report sending, only two users mentioned dark mode, and the team decided to prioritize export functionality next quarter. All information comes from the original text with no added information. The candidate answer is actually more complete than the ground truth as it includes the dark mode detail, but this is still accurate information from the original text. The essential points align with the ground truth answer."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response summarizes the content in one sentence, covering all key points from the original text: (1) the team interviewed 20 long-term users, (2) the most requested feature was export supporting more formats, (3) the second most requested was scheduled report sending, (4) only two users mentioned dark mode, and (5) the team decided to prioritize export functionality next quarter. The response includes all main points from the original text without adding information that wasn't there. It is slightly more detailed than the reference response (includes the dark mode detail), but all information is from the original text. The task asks for a one-sentence summary without adding new information - the candidate response is indeed one sentence and doesn't add new information. It's complete and addresses all parts of the request."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately summarizes all the key information from the original text:\n1. \"訪談二十位長期用戶\" - matches \"訪談了二十位長期用戶\"\n2. \"最多人希望匯出功能支援更多格式\" - matches \"最常被提到的需求是匯出功能支援更多格式\"\n3. \"其次是報表排程寄送\" - matches \"其次是希望報表可以排程寄送\"\n4. \"只有兩人提到深色模式\" - matches \"只有兩位用戶提到深色模式\"\n5. \"決定下一季優先開發匯出功能\" - matches \"團隊決定下一季優先開發匯出功能\"\n\nNo information has been added that wasn't in the original text, and nothing has been contradicted or distorted. The response is a faithful and accurate summary."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It contains only information from the source text (訪談二十位用戶、匯出功能支援更多格式、報表排程寄送、只有兩人提到深色模式、下一季優先開發匯出功能). All numbers are correct. It covers the main points from the reference: the interview of 20 users, the top request (export formats), the second request (report scheduling), and the decision to prioritize export functionality next quarter. The mention of deep dark mode (only 2 users) is additional detail from the source but is not fabricated. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 21,
+   "id": "sum-21",
+   "lang": "en",
+   "prompt": "Summarise the text below in one sentence. Do not add information that is not in the text.\n\nThe facilities team will replace the air conditioning units on floors 4 and 5 between 12 and 16 August. Staff on those floors can work from home or use the hot desks on floor 2. The cafeteria and meeting rooms on other floors are not affected.",
+   "reference": "Air conditioning on floors 4 and 5 will be replaced from 12 to 16 August, so staff there can work from home or use the floor 2 hot desks; other floors are unaffected.",
+   "response": "The facilities team will replace the air conditioning units on floors 4 and 5 from 12 to 16 August, during which staff on those floors can work from home or use hot desks on floor 2, while the cafeteria and meeting rooms on other floors remain unaffected.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the original text: the facilities team replacing air conditioning on floors 4 and 5, the dates (12 to 16 August), the options for affected staff (work from home or use hot desks on floor 2), and the fact that other floors are unaffected. It is a single sentence summary that accurately reflects the content without adding extra information. This aligns well with the ground truth answer."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is a single sentence that covers all the main points from the original text: (1) the facilities team replacing air conditioning on floors 4 and 5, (2) the dates 12 to 16 August, (3) staff options of working from home or using hot desks on floor 2, and (4) other floors being unaffected. It does not add any information not present in the original text. It meets the requirement of being one sentence and covers all necessary details."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately captures all the information from the original text without adding any new information or contradicting any existing information. It mentions:\n1. The facilities team replacing air conditioning units ✓\n2. Floors 4 and 5 ✓\n3. Dates 12 to 16 August ✓\n4. Staff can work from home ✓\n5. Hot desks on floor 2 ✓\n6. Cafeteria and meeting rooms on other floors unaffected ✓\n\nAll information in the response is directly sourced from the original text, and nothing has been added or contradicted."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It contains only information from the source text (no added or contradicted facts, no changed numbers). It covers all main points: the replacement of AC on floors 4 and 5, the dates 12–16 August, the options of working from home or using floor 2 hot desks, and that other floors are unaffected. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 22,
+   "id": "sum-22",
+   "lang": "en",
+   "prompt": "Summarise the text below in one sentence. Do not add information that is not in the text.\n\nSupport ticket volume rose 18% in the second quarter, mostly because of the billing system migration. Median first-response time stayed at two hours, but resolution time grew from one day to three. Two temporary agents have been hired until the backlog clears.",
+   "reference": "Ticket volume rose 18% in Q2 due to the billing migration; first-response time held at two hours but resolution time grew from one day to three, so two temporary agents were hired.",
+   "response": "Support ticket volume rose 18% in the second quarter, mainly due to the billing system migration, and although median first-response time held at two hours, resolution time grew from one day to three, so two temporary agents have been hired until the backlog clears.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the ground truth: 18% rise in ticket volume in Q2, billing system migration as the cause, first-response time held at two hours, resolution time grew from one day to three, and two temporary agents hired. It is a single sentence summary that accurately reflects the original text without adding extra information."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is a single sentence that covers all the key points from the original text: (1) ticket volume rose 18% in Q2, (2) due to billing system migration, (3) first-response time held at two hours, (4) resolution time grew from one day to three, and (5) two temporary agents were hired until the backlog clears. It does not add any information not present in the original text. All necessary information and detail is present, matching the reference response closely."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately captures all the key information from the source text:\n1. Support ticket volume rose 18% in the second quarter ✓\n2. Mainly due to the billing system migration ✓\n3. Median first-response time held at two hours ✓\n4. Resolution time grew from one day to three ✓\n5. Two temporary agents have been hired until the backlog clears ✓\n\nNo information has been added that wasn't in the original text, and nothing has been contradicted or distorted. The response is essentially a faithful condensation of all the points in the original text into a single sentence."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It contains only information from the source text with no added or contradicted facts. It covers all main points: 18% ticket volume rise, billing system migration cause, first-response time held at two hours, resolution time grew from one day to three, and two temporary agents hired. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 23,
+   "id": "sum-23",
+   "lang": "en",
+   "prompt": "Summarise the text below in one sentence. Do not add information that is not in the text.\n\nThe finance team closed the books in six working days this month, down from nine. The improvement came from automating bank reconciliations and moving the expense deadline two days earlier. The target for next quarter is five days.",
+   "reference": "Month-end close fell from nine to six working days thanks to automated bank reconciliations and an earlier expense deadline, with a target of five days next quarter.",
+   "response": "The finance team closed the books in six working days this month, down from nine, thanks to automated bank reconciliations and an earlier expense deadline, with a target of five days for next quarter.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the ground truth: the reduction from nine to six working days, the two reasons (automated bank reconciliations and earlier expense deadline), and the target of five days next quarter. The information is accurate and no extra information has been added. The phrasing differs slightly but the content matches perfectly."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is a single sentence that covers all the key information from the original text: (1) the books were closed in six working days, (2) down from nine, (3) thanks to automated bank reconciliations and an earlier expense deadline, and (4) the target is five days next quarter. No information has been added that wasn't in the original text. The response meets all the requirements of the task."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately captures all the key information from the source text: the six working days closing time, the reduction from nine days, the two reasons for improvement (automated bank reconciliations and earlier expense deadline), and the target of five days for next quarter. No information has been added that wasn't in the original text, and nothing has been contradicted or distorted."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It contains only information from the source text with no added or contradicted facts. It covers all main points from the reference: the reduction from nine to six working days, the two causes (automated bank reconciliations and earlier expense deadline), and the five-day target for next quarter. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 24,
+   "id": "sum-24",
+   "lang": "en",
+   "prompt": "Summarise the text below in one sentence. Do not add information that is not in the text.\n\nA survey of 400 employees found that 62% prefer a hybrid schedule with three office days. Only 9% want to be in the office full time. The most common complaint about office days was the lack of quiet space for calls.",
+   "reference": "In a survey of 400 employees, 62% preferred a hybrid schedule with three office days and 9% wanted full-time office work; the main complaint was a lack of quiet space for calls.",
+   "response": "A survey of 400 employees found that 62% prefer a hybrid schedule with three office days, only 9% want to work in the office full time, and the most common complaint about office days was the lack of quiet space for calls.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the ground truth: the survey of 400 employees, 62% preferring a hybrid schedule with three office days, 9% wanting full-time office work, and the most common complaint being the lack of quiet space for calls. The information is accurate and no additional information was added."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is a single sentence that covers all three key points from the original text: (1) 62% prefer a hybrid schedule with three office days, (2) only 9% want full-time office work, and (3) the most common complaint was lack of quiet space for calls. It does not add any information not present in the original text. It matches the reference response in terms of content coverage, just with slightly different phrasing. All necessary information is present."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately summarizes all three key points from the original text: (1) 62% prefer a hybrid schedule with three office days, (2) only 9% want to work in the office full time, and (3) the most common complaint about office days was the lack of quiet space for calls. No information has been added, altered, or contradicted. The response is essentially a condensed version of the original text combined into one sentence, which is exactly what was asked."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It contains all three main points from the source: 62% prefer hybrid with three office days, 9% want full-time office, and the most common complaint was lack of quiet space for calls. No information was added or changed. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 25,
+   "id": "sum-25",
+   "lang": "en",
+   "prompt": "Summarise the text below in one sentence. Do not add information that is not in the text.\n\nThe new onboarding checklist cut the time for a new hire to get all system access from eight days to two. Managers now submit one form instead of five separate requests. Feedback from the first 30 hires has been positive.",
+   "reference": "A new onboarding checklist that replaces five requests with one form cut the time for new hires to get system access from eight days to two, with positive feedback from the first 30 hires.",
+   "response": "The new onboarding checklist reduced the time for new hires to get all system access from eight days to two by letting managers submit one form instead of five requests, and early feedback from the first 30 hires has been positive.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the ground truth: the onboarding checklist reduced system access time from eight days to two, managers submit one form instead of five separate requests, and feedback from the first 30 hires has been positive. All key information is present and accurate."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is a single sentence that covers all three key points from the original text: (1) the reduction in system access time from eight days to two, (2) the simplification from five separate requests to one form, and (3) positive feedback from the first 30 hires. It does not add any information not present in the original text. It matches the reference response in content and completeness, just with slightly different phrasing."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately captures all three key points from the original text: (1) the reduction in system access time from eight days to two, (2) managers submitting one form instead of five separate requests, and (3) positive feedback from the first 30 hires. The response also correctly implies a causal relationship between the checklist and the form consolidation, which is a reasonable inference from the text. No information has been added that wasn't in the original text, and nothing has been contradicted or hallucinated."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It contains only information from the source text with no added or contradicted facts, and all numbers are correct. It covers all three main points from the reference: (1) time reduced from eight days to two, (2) one form instead of five requests, and (3) positive feedback from the first 30 hires. All pass criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 26,
+   "id": "sum-26",
+   "lang": "en",
+   "prompt": "Summarise the text below in one sentence. Do not add information that is not in the text.\n\nDuring last week's load test the checkout service handled 1,200 requests per second before error rates climbed above 1%. The bottleneck was the payment gateway connection pool. Raising the pool size from 50 to 200 is planned before the holiday sale.",
+   "reference": "Last week's load test showed checkout handling 1,200 requests per second before errors exceeded 1%, limited by the payment gateway connection pool, which will be raised from 50 to 200 before the holiday sale.",
+   "response": "In last week's load test, the checkout service handled 1,200 requests per second before error rates exceeded 1% because of a payment gateway connection pool bottleneck, so the pool size will be raised from 50 to 200 before the holiday sale.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the ground truth: the load test handled 1,200 requests per second before error rates exceeded 1%, the bottleneck was the payment gateway connection pool, and the pool size will be raised from 50 to 200 before the holiday sale. The candidate answer is a single sentence and does not add any information not present in the original text."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is a single sentence that covers all the key information from the original text: (1) the load test occurred last week, (2) the checkout service handled 1,200 requests per second, (3) error rates exceeded 1%, (4) the bottleneck was the payment gateway connection pool, and (5) the pool size will be raised from 50 to 200 before the holiday sale. All main points from the original text are included, no information was added that wasn't in the text, and it meets the one-sentence requirement."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately captures all the key information from the original text:\n1. \"last week's load test\" ✓\n2. \"checkout service handled 1,200 requests per second\" ✓\n3. \"before error rates exceeded 1%\" ✓\n4. \"payment gateway connection pool bottleneck\" ✓\n5. \"pool size will be raised from 50 to 200\" ✓\n6. \"before the holiday sale\" ✓\n\nThe candidate response also adds a causal connector \"because of\" which is implied in the original text (the bottleneck was the reason for the error rates climbing), and this is a reasonable inference rather than a hallucination. All information in the response is directly supported by the context, and no information has been added that isn't in the original text."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It contains only information from the source text with no added or contradicted facts, and all numbers are correct (1,200 requests per second, 1% error rate, pool size from 50 to 200). It covers all main points: the load test result, the bottleneck (payment gateway connection pool), and the planned fix before the holiday sale. All pass criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 27,
+   "id": "sum-27",
+   "lang": "en",
+   "prompt": "Summarise the text below in one sentence. Do not add information that is not in the text.\n\nThe legal team reviewed 85 supplier contracts and found that 12 lacked a data protection clause. Those suppliers have been asked to sign an addendum by the end of October. Contracts not updated by then will be suspended.",
+   "reference": "A review of 85 supplier contracts found 12 without a data protection clause; those suppliers must sign an addendum by the end of October or have their contracts suspended.",
+   "response": "After reviewing 85 supplier contracts and finding that 12 lacked a data protection clause, the legal team asked those suppliers to sign an addendum by the end of October, with any contracts not updated by then to be suspended.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the original text: the review of 85 supplier contracts, finding 12 without a data protection clause, the requirement to sign an addendum by end of October, and the consequence of suspension for non-compliance. This aligns well with the ground truth answer, capturing all key information in a single sentence."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is a single sentence that covers all the key information from the original text: (1) the legal team reviewed 85 supplier contracts, (2) 12 lacked a data protection clause, (3) those suppliers were asked to sign an addendum by end of October, and (4) contracts not updated by then will be suspended. All main points from the original text are included, no information was added that wasn't in the original, and it meets the one-sentence requirement."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately captures all the key information from the original text: the review of 85 supplier contracts, the finding that 12 lacked a data protection clause, the request for those suppliers to sign an addendum by the end of October, and the consequence that contracts not updated by then will be suspended. No information has been added that wasn't in the original text, and nothing has been contradicted or distorted."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It contains all the main points: 85 contracts reviewed, 12 lacking a data protection clause, those suppliers asked to sign an addendum by end of October, and contracts not updated will be suspended. No information is added or contradicted, and no numbers are changed. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 28,
+   "id": "sum-28",
+   "lang": "en",
+   "prompt": "Summarise the text below in one sentence. Do not add information that is not in the text.\n\nSales of the starter plan grew 40% after the price dropped from 15 to 12 dollars a month. Revenue from the plan rose only 12%, and upgrades to the standard plan slowed. The pricing team will review the standard plan next month.",
+   "reference": "Starter plan sales grew 40% after the price fell from 15 to 12 dollars a month, but revenue rose only 12% and upgrades slowed, so the standard plan will be reviewed next month.",
+   "response": "After the starter plan's price fell from $15 to $12 a month, its sales grew 40% but its revenue rose only 12% and upgrades to the standard plan slowed, so the pricing team will review the standard plan next month.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the ground truth: the price drop from $15 to $12, the 40% sales growth, the 12% revenue increase, the slowing of upgrades to the standard plan, and the upcoming review of the standard plan by the pricing team. All information is accurate and present in the original text, and the summary is contained in one sentence."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response summarizes the text in one sentence, covering all key points: the price drop from $15 to $12, the 40% sales growth, the 12% revenue rise, the slowing of upgrades to the standard plan, and the pricing team's upcoming review of the standard plan. It does not add any information not present in the original text. All main points from the reference response are also covered in the candidate response. The response meets the requirement of being a single sentence summary."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately captures all the key information from the original text:\n1. The starter plan's price fell from $15 to $12 a month ✓\n2. Sales grew 40% ✓\n3. Revenue rose only 12% ✓\n4. Upgrades to the standard plan slowed ✓\n5. The pricing team will review the standard plan next month ✓\n\nNo information has been added that wasn't in the original text, and nothing has been contradicted or hallucinated. The response is a faithful summary of the original text."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It contains only information from the source text with no added or contradicted facts, and all numbers are correct. It covers all main points from the reference: the price drop from $15 to $12, the 40% sales growth, the 12% revenue rise, the slowing of upgrades to the standard plan, and the upcoming review of the standard plan by the pricing team."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 29,
+   "id": "sum-29",
+   "lang": "en",
+   "prompt": "Summarise the text below in one sentence. Do not add information that is not in the text.\n\nThe office recycling programme collected 1.8 tonnes of paper and 300 kilograms of plastic last year. Contamination of the plastic bins remains a problem, with a third of the contents rejected. New labels with pictures will be added in January.",
+   "reference": "Last year the office recycled 1.8 tonnes of paper and 300 kilograms of plastic, but a third of the plastic was rejected for contamination, so picture labels will be added in January.",
+   "response": "Last year the office recycling programme collected 1.8 tonnes of paper and 300 kilograms of plastic, but a third of the plastic bins' contents were rejected due to contamination, so new picture labels will be added in January.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the ground truth: the 1.8 tonnes of paper and 300 kilograms of plastic collected, the contamination issue with a third of plastic bin contents being rejected, and the addition of new picture labels in January. The candidate response is essentially equivalent to the ground truth answer, just with slightly different wording."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is a single sentence that covers all the key points from the original text: (1) the amounts collected (1.8 tonnes of paper and 300 kilograms of plastic), (2) the contamination problem with a third of plastic bin contents being rejected, and (3) the planned addition of new picture labels in January. The response does not add any information not present in the original text. It matches the reference response very closely in content and completeness."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately captures all the key information from the original text:\n1. \"Last year the office recycling programme collected 1.8 tonnes of paper and 300 kilograms of plastic\" - directly matches the text\n2. \"a third of the plastic bins' contents were rejected due to contamination\" - accurately reflects \"a third of the contents rejected\" due to contamination\n3. \"new picture labels will be added in January\" - accurately reflects \"New labels with pictures will be added in January\"\n\nNo information has been added that wasn't in the original text, and nothing has been contradicted or misrepresented."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It covers all main points: 1.8 tonnes of paper, 300 kg of plastic, a third rejected due to contamination, and new picture labels in January. All information matches the source text with no added or contradicted facts. The wording differs slightly from the reference but remains accurate."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 30,
+   "id": "sum-30",
+   "lang": "en",
+   "prompt": "Summarise the text below in one sentence. Do not add information that is not in the text.\n\nThe data team moved nightly reporting jobs to a new scheduler. Average run time dropped from 95 to 40 minutes and failed runs now retry automatically. Three legacy reports that nobody had opened in a year were retired.",
+   "reference": "Moving nightly reporting jobs to a new scheduler cut average run time from 95 to 40 minutes, added automatic retries and retired three unused legacy reports.",
+   "response": "The data team moved its nightly reporting jobs to a new scheduler, which cut average run time from 95 to 40 minutes and added automatic retries for failed runs, and three unused legacy reports were retired.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer covers all essential points from the ground truth: the move to a new scheduler, the reduction in average run time from 95 to 40 minutes, automatic retries for failed runs, and the retirement of three unused legacy reports. All key information is present and accurate."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response is a single sentence that covers all three main points from the original text: (1) the move to a new scheduler, (2) the reduction in average run time from 95 to 40 minutes, (3) automatic retries for failed runs, and (4) the retirement of three unused legacy reports. It does not add any information not present in the original text. All necessary information is present and the response meets the one-sentence requirement."
+    },
+    "Builtin.Faithfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately captures all the key information from the original text:\n1. The data team moved nightly reporting jobs to a new scheduler ✓\n2. Average run time dropped from 95 to 40 minutes ✓\n3. Failed runs now retry automatically ✓\n4. Three legacy reports were retired ✓\n\nThe only minor omission is the detail that the three legacy reports \"nobody had opened in a year\" - the candidate response simplifies this to \"unused legacy reports,\" which is a reasonable paraphrase rather than a contradiction. No information was added that wasn't in the original text, and nothing contradicts the source material."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is one sentence. It covers all main points from the reference: the move to a new scheduler, the run time reduction from 95 to 40 minutes, automatic retries for failed runs, and the retirement of three unused legacy reports. No information is added that isn't in the source text, and no facts are contradicted or numbers changed."
+    }
+   },
+   "expected": null,
+   "defect": null
+  }
+ ]
+}

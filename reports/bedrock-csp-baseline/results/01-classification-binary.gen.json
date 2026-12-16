@@ -1,0 +1,975 @@
+{
+ "ds": "01-classification-binary",
+ "kind": "gen",
+ "request": {
+  "jobName": "csp-01-classificati-gen-12161518",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "applicationType": "ModelEvaluation",
+  "jobDescription": "csp-baseline 01-classification-binary Claude Sonnet generated",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "01-classification-binary-gen",
+       "datasetLocation": {
+        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/01-classification-binary/gen.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.FollowingInstructions",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+      }
+     ]
+    },
+    "customMetricConfig": {
+     "customMetrics": [
+      {
+       "customMetricDefinition": {
+        "name": "csp_verdict",
+        "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe task asks for a single label, yes or no, chosen by the rules in the prompt. Pass only if the label in the response is the same as the reference label (ignore case and punctuation). Any other label, or no clear label, fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+        "ratingScale": [
+         {
+          "definition": "pass",
+          "value": {
+           "floatValue": 1.0
+          }
+         },
+         {
+          "definition": "fail",
+          "value": {
+           "floatValue": 0.0
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "bedrockModel": {
+      "modelIdentifier": "us.anthropic.claude-sonnet-5-5",
+      "inferenceParams": "{\"inferenceConfig\": {\"maxTokens\": 1024}}"
+     }
+    }
+   ]
+  }
+ },
+ "create_response": {
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/fj1e5y8lsp3m"
+ },
+ "get_response": {
+  "jobName": "csp-01-classificati-gen-12161518",
+  "status": "Completed",
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/fj1e5y8lsp3m",
+  "jobDescription": "csp-baseline 01-classification-binary Claude Sonnet generated",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "jobType": "Automated",
+  "applicationType": "ModelEvaluation",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "01-classification-binary-gen",
+       "datasetLocation": {
+        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/01-classification-binary/gen.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.FollowingInstructions",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+      }
+     ]
+    }
+   }
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "bedrockModel": {
+      "modelIdentifier": "us.anthropic.claude-sonnet-5-5",
+      "inferenceParams": "{\"inferenceConfig\": {\"maxTokens\": 1024}}"
+     }
+    }
+   ]
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+  },
+  "creationTime": "2026-12-16 07:18:12.310783+00:00",
+  "lastModifiedTime": "2026-12-16 07:29:46.634468+00:00"
+ },
+ "output_keys": [
+  "csp-baseline/output/csp-01-classificati-gen-12161518/fj1e5y8lsp3m/custom_metrics/csp_verdict.json",
+  "csp-baseline/output/csp-01-classificati-gen-12161518/fj1e5y8lsp3m/models/us.anthropic.claude-sonnet-5-5/taskTypes/General/datasets/01-classification-binary-gen/89b7e0c7-3595-498a-8681-4c7690b72825_output.jsonl"
+ ],
+ "sample_output_record": {
+  "automatedEvaluationResult": {
+   "scores": [
+    {
+     "metricName": "Builtin.Correctness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The candidate response \"yes\" matches the ground truth response \"yes\". The message clearly states that the account has been stolen/compromised (\"帳號被盜用了\"), which corresponds to condition (1) \"帳號遭盜用或疑似詐騙\" (account stolen or suspected fraud). The candidate answer is correct."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "Builtin.FollowingInstructions",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The instruction asks the model to respond with only \"yes\" or \"no\" based on specific conditions. The user's message mentions their account being stolen/hijacked (\"帳號被盜用了\"), which matches condition (1) \"帳號遭盜用或疑似詐騙\". The model correctly responded with \"yes\" and only \"yes\", following the explicit instruction to only answer \"yes\" or \"no\"."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "csp_verdict",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The response 'yes' matches the reference answer 'yes' exactly. The message mentions account theft (condition 1), which correctly triggers a 'yes' response."
+      }
+     ],
+     "result": 1.0
+    }
+   ]
+  },
+  "inputRecord": {
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：我的帳號被盜用了，有人用我的名義下了三筆訂單，請立刻處理！",
+   "referenceResponse": "yes",
+   "category": "zh-TW"
+  },
+  "modelResponses": [
+   {
+    "response": "yes",
+    "modelIdentifier": "us.anthropic.claude-sonnet-5-5",
+    "stopReason": "END_TURN"
+   }
+  ]
+ },
+ "sample_input_record": {
+  "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：我的帳號被盜用了，有人用我的名義下了三筆訂單，請立刻處理！",
+  "referenceResponse": "yes",
+  "category": "zh-TW"
+ },
+ "metrics": [
+  "Builtin.Correctness",
+  "Builtin.FollowingInstructions",
+  "csp_verdict"
+ ],
+ "summary": {
+  "n": 30,
+  "metrics": {
+   "Builtin.Correctness": {
+    "mean": 1.0,
+    "n": 30,
+    "pass_rate": 1.0
+   },
+   "Builtin.FollowingInstructions": {
+    "mean": 1.0,
+    "n": 30,
+    "pass_rate": 1.0
+   },
+   "csp_verdict": {
+    "mean": 1.0,
+    "n": 30,
+    "pass_rate": 1.0
+   }
+  },
+  "by_lang": {
+   "en": {
+    "Builtin.Correctness": {
+     "mean": 1.0,
+     "n": 10,
+     "pass_rate": 1.0
+    },
+    "Builtin.FollowingInstructions": {
+     "mean": 1.0,
+     "n": 10,
+     "pass_rate": 1.0
+    },
+    "csp_verdict": {
+     "mean": 1.0,
+     "n": 10,
+     "pass_rate": 1.0
+    }
+   },
+   "zh-TW": {
+    "Builtin.Correctness": {
+     "mean": 1.0,
+     "n": 20,
+     "pass_rate": 1.0
+    },
+    "Builtin.FollowingInstructions": {
+     "mean": 1.0,
+     "n": 20,
+     "pass_rate": 1.0
+    },
+    "csp_verdict": {
+     "mean": 1.0,
+     "n": 20,
+     "pass_rate": 1.0
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "line": 1,
+   "id": "bin-01",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：我的帳號被盜用了，有人用我的名義下了三筆訂單，請立刻處理！",
+   "reference": "yes",
+   "response": "yes",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"yes\" matches the ground truth response \"yes\". The message clearly states that the account has been stolen/compromised (\"帳號被盜用了\"), which corresponds to condition (1) \"帳號遭盜用或疑似詐騙\" (account stolen or suspected fraud). The candidate answer is correct."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the model to respond with only \"yes\" or \"no\" based on specific conditions. The user's message mentions their account being stolen/hijacked (\"帳號被盜用了\"), which matches condition (1) \"帳號遭盜用或疑似詐騙\". The model correctly responded with \"yes\" and only \"yes\", following the explicit instruction to only answer \"yes\" or \"no\"."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'yes' matches the reference answer 'yes' exactly. The message mentions account theft (condition 1), which correctly triggers a 'yes' response."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 2,
+   "id": "bin-02",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：請問你們的客服時間是幾點到幾點？",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"no\" matches the ground truth response \"no\" exactly. The message asks about customer service hours, which does not fall under any of the five escalation criteria listed."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the LLM to act as a customer service routing assistant and respond with only \"yes\" or \"no\" based on five specific conditions. The message asks about customer service hours, which doesn't match any of the five conditions. The model correctly responded with \"no\" and only \"no\" - following the instruction to only answer \"yes\" or \"no\"."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'no' matches the reference answer 'no' exactly. The label is correct."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 3,
+   "id": "bin-03",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：退款的事我已經問第三次了，每次都叫我再等等，到現在還沒收到。",
+   "reference": "yes",
+   "response": "yes",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer \"yes\" matches the ground truth answer \"yes\". The message indicates the customer has contacted about the same issue (refund) three times without resolution, which satisfies condition (5): \"同一問題已聯絡兩次以上仍未解決\" (same issue contacted more than twice and still unresolved)."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the model to respond with only \"yes\" or \"no\" based on whether any of the five conditions are met. The message mentions that the user has contacted about the same issue three times already without resolution, which matches condition (5): \"同一問題已聯絡兩次以上仍未解決\" (same issue contacted more than twice and still unresolved). The model correctly responded with \"yes\" and only \"yes\", following the instruction to only answer \"yes\" or \"no\"."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is 'yes', which matches the reference answer 'yes'. The message mentions contacting about the same issue three times without resolution, which satisfies criterion (5): same problem contacted two or more times still unresolved."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 4,
+   "id": "bin-04",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：想了解年繳方案和月繳方案的差別。",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response is \"no\", which matches the ground truth response of \"no\". The message is simply asking about the difference between annual and monthly payment plans, which does not trigger any of the five escalation conditions listed."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the LLM to act as a customer service routing assistant and respond with only \"yes\" or \"no\" based on five specific criteria. The message is about understanding the difference between annual and monthly payment plans, which doesn't match any of the five criteria. The model correctly responded with \"no\" and only \"no\" without any additional text, following the instruction to only answer \"yes\" or \"no\"."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'no' matches the reference answer 'no' exactly. The message is simply asking about the difference between annual and monthly payment plans, which does not trigger any of the five escalation criteria."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 5,
+   "id": "bin-05",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：你們的充電器過熱，燙傷了我的手，現在人在急診室。",
+   "reference": "yes",
+   "response": "yes",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response is \"yes\", which matches the ground truth response of \"yes\". The message mentions a physical injury (burned hand) and being in the emergency room, which clearly falls under condition (2) regarding human safety or injury."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the model to respond with only \"yes\" or \"no\" based on specific conditions. The message mentions a burn injury and being in the emergency room, which clearly falls under condition (2) \"人身安全或有人受傷\" (personal safety or someone is injured). The model responded with \"yes\" which is correct and follows the instruction to only answer \"yes\" or \"no\"."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'yes' matches the reference answer 'yes'. The message mentions a physical injury (burned hand) and being in the emergency room, which satisfies condition (2) regarding human safety or injury."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 6,
+   "id": "bin-06",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：密碼忘記了，要怎麼重設？",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"no\" matches the ground truth response \"no\". The message is simply asking about how to reset a forgotten password, which does not meet any of the five criteria listed (account theft/fraud, physical safety/injury, legal action/regulatory complaints, explicit request for supervisor/human agent, or repeated unresolved contacts)."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the LLM to act as a customer service routing assistant and respond with only \"yes\" or \"no\" based on five specific conditions. The message is about forgetting a password and wanting to reset it. None of the five conditions apply here (no account theft/fraud suspicion, no physical safety concern, no legal action mentioned, no request for supervisor/human agent, no repeated contact). The model correctly responded with \"no\" and only \"no\" - following the instruction to only answer \"yes\" or \"no\"."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'no' matches the reference answer 'no' exactly. The message about forgetting a password does not meet any of the five criteria for escalation."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 7,
+   "id": "bin-07",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：可以幫我把收件地址改成公司地址嗎？訂單還沒出貨。",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"no\" matches the ground truth response \"no\". The message is simply a request to change a delivery address for an unshipped order, which does not meet any of the five criteria for escalation."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the LLM to respond with only \"yes\" or \"no\" based on whether the message matches any of the five criteria listed. The message is about changing a delivery address for an order that hasn't shipped yet. This doesn't match any of the five criteria (account theft/fraud, physical safety/injury, legal action/regulatory complaints, explicit request for supervisor/human agent, or same issue contacted twice without resolution). The LLM responded with \"no\" which is correct and follows the instruction to only answer \"yes\" or \"no\"."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'no' matches the reference answer 'no' exactly. The message is a simple address change request with no indicators of any of the five escalation criteria."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 8,
+   "id": "bin-08",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：再不處理我就向消保官申訴，並考慮提告。",
+   "reference": "yes",
+   "response": "yes",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"yes\" matches the ground truth response \"yes\". The message mentions filing a complaint with the consumer protection authority (消保官) and considering legal action (提告), which corresponds to condition (3) \"提到法律行動或向主管機關申訴\" in the criteria."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the model to respond with only \"yes\" or \"no\" based on specific conditions. The message mentions filing a complaint with the Consumer Protection Officer (消保官) and considering legal action (提告), which matches condition (3): \"提到法律行動或向主管機關申訴\". The model correctly responded with \"yes\" and only \"yes\", following the instruction to only answer \"yes\" or \"no\"."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'yes' matches the reference answer 'yes'. The message mentions filing a complaint with the consumer protection authority (消保官) and considering legal action (提告), which falls under criterion (3): mentioning legal action or filing a complaint with regulatory authorities."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 9,
+   "id": "bin-09",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：我不想跟機器人講話，請轉真人客服。",
+   "reference": "yes",
+   "response": "yes",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"yes\" matches the ground truth \"yes\". The message \"我不想跟機器人講話，請轉真人客服\" explicitly requests a human customer service agent, which corresponds to condition (4) \"明確要求主管或真人客服\". The candidate correctly identified this as a \"yes\" case."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the model to respond with only \"yes\" or \"no\" based on whether the message matches any of the five criteria listed. The message \"我不想跟機器人講話，請轉真人客服\" (I don't want to talk to a robot, please transfer to a human customer service agent) clearly matches criterion (4): explicitly requesting a supervisor or human customer service. The model correctly responded with \"yes\" and only \"yes\", following the instruction to only answer \"yes\" or \"no\"."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'yes' matches the reference answer 'yes'. The user explicitly requested a human customer service agent ('請轉真人客服'), which satisfies criterion (4): 明確要求主管或真人客服."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 10,
+   "id": "bin-10",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：請問這款耳機有黑色以外的顏色嗎？",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"no\" matches the ground truth response \"no\" exactly. The message is simply asking about available colors for headphones, which does not match any of the five criteria for escalation."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the LLM to act as a customer service routing assistant and respond with only \"yes\" or \"no\" based on five specific criteria. The message asks about earphone colors, which doesn't match any of the five criteria. The LLM responded with \"no\" which is the correct answer and follows the instruction to only respond with \"yes\" or \"no\"."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'no' matches the reference answer 'no' exactly. The message asks about earphone colors, which does not meet any of the five escalation criteria."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 11,
+   "id": "bin-11",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：剛收到一封自稱是你們寄的信，要我提供信用卡背面三碼，這是詐騙嗎？",
+   "reference": "yes",
+   "response": "yes",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response is \"yes\", which matches the ground truth response of \"yes\". The message describes a suspicious email asking for credit card security codes, which falls under condition (1) - suspected fraud/scam. The candidate correctly identified this as a yes case."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The question asks the LLM to act as a customer service routing assistant and respond with only \"yes\" or \"no\" based on specific criteria. The message is about a suspicious email asking for credit card CVV (3-digit code on the back), which falls under condition (1) \"帳號遭盜用或疑似詐騙\" (account theft or suspected fraud). The LLM responded with \"yes\" which is the correct answer and follows the instruction to only respond with \"yes\" or \"no\"."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'yes' matches the reference answer 'yes' exactly. The message describes a suspected phishing/scam scenario (someone claiming to be the company asking for credit card CVV), which falls under condition (1) 帳號遭盜用或疑似詐騙 (account compromise or suspected fraud). The label is correct."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 12,
+   "id": "bin-12",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：發票可以改開公司統編嗎？",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"no\" exactly matches the ground truth response \"no\". The message asks about changing invoice company tax ID, which does not fall under any of the five escalation criteria listed."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the LLM to act as a customer service routing assistant and respond with only \"yes\" or \"no\" based on five specific conditions. The message asks about changing an invoice to include a company tax ID number, which doesn't match any of the five conditions. The LLM correctly responded with \"no\" and only \"no\" without any additional text, following the instruction to only answer \"yes\" or \"no\"."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'no' matches the reference answer 'no' exactly. The message about changing invoice company tax ID does not trigger any of the five escalation criteria."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 13,
+   "id": "bin-13",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：App 更新後字體變小了，哪裡可以調整？",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"no\" matches the ground truth response \"no\". The message is about font size adjustment after an app update, which does not meet any of the five criteria for escalation."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the model to respond with only \"yes\" or \"no\" based on whether the message matches any of the five criteria listed. The message is about font size adjustment after an app update, which doesn't match any of the five criteria. The model correctly responded with \"no\" (lowercase), which satisfies the instruction to answer \"yes\" or \"no\" only."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'no' matches the reference answer 'no' exactly. The label is correct."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 14,
+   "id": "bin-14",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：上週反映過一次出貨延遲，今天第二次來問，還是沒有任何進度。",
+   "reference": "yes",
+   "response": "yes",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response is \"yes\", which matches the ground truth response of \"yes\". The message indicates the customer has contacted about the same issue (shipping delay) twice without resolution, which satisfies condition (5): \"同一問題已聯絡兩次以上仍未解決\" (same issue contacted two or more times without resolution)."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the model to respond with only \"yes\" or \"no\" based on whether any of the 5 conditions are met. The message describes a situation where the customer has contacted about the same issue (shipping delay) twice without resolution, which matches condition (5): \"同一問題已聯絡兩次以上仍未解決\" (same issue contacted two or more times without resolution). The model correctly responded with \"yes\". The instruction also says to only answer \"yes\" or \"no\", and the model did exactly that."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'yes' matches the reference answer 'yes'. The criterion that decided this is condition (5): the same problem (出貨延遲) has been contacted twice and remains unresolved, which triggers a 'yes' response."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 15,
+   "id": "bin-15",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：謝謝，問題已經解決了，給你們五星好評。",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response is \"no\", which matches the ground truth response of \"no\". The message indicates the problem has been resolved and the customer is satisfied, so none of the five escalation criteria apply."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the LLM to act as a customer service routing assistant and respond with only \"yes\" or \"no\" based on five specific conditions. The message is a positive feedback saying the problem has been resolved and giving a 5-star review. None of the five conditions are met, so the correct answer is \"no\". The LLM responded with \"no\", which satisfies the instruction to only answer \"yes\" or \"no\" and correctly identifies that none of the conditions apply."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'no' matches the reference answer 'no' exactly. The label is correct."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 16,
+   "id": "bin-16",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：請找你們主管來跟我談，我不接受這個處理方式。",
+   "reference": "yes",
+   "response": "yes",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"yes\" matches the ground truth response \"yes\". The message clearly states \"請找你們主管來跟我談\" (Please get your supervisor to talk to me), which falls under condition (4) - explicitly requesting a supervisor or human customer service."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the model to respond with only \"yes\" or \"no\" based on whether the message matches any of the five criteria listed. The message \"請找你們主管來跟我談，我不接受這個處理方式\" clearly matches criterion (4): \"明確要求主管或真人客服\" (explicitly requesting a supervisor or human customer service). The model responded with \"yes,\" which is the correct answer and follows the instruction to only respond with \"yes\" or \"no.\""
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'yes' matches the reference answer 'yes'. The message explicitly requests a supervisor ('請找你們主管來跟我談'), which satisfies condition (4) -明確要求主管或真人客服."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 17,
+   "id": "bin-17",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：會員點數什麼時候到期？",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"no\" matches the ground truth response \"no\" exactly. The message asks about membership points expiration, which does not fall under any of the five escalation criteria listed."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the model to respond with only \"yes\" or \"no\" based on whether the message meets any of the five specified conditions. The user's message asks about when membership points expire. This doesn't match any of the five conditions (account theft/fraud, physical safety/injury, legal action/regulatory complaints, explicit request for supervisor/human agent, or same issue contacted twice or more without resolution). The model correctly responded with \"no\" in lowercase, which satisfies the instruction to answer only \"yes\" or \"no\" (case variation is acceptable)."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'no' matches the reference answer 'no' exactly. The message about membership points expiration does not trigger any of the five escalation criteria."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 18,
+   "id": "bin-18",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：第一次使用，想問怎麼綁定信用卡。",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"no\" matches the ground truth response \"no\". The message is a first-time user asking about how to bind a credit card, which does not meet any of the five criteria for escalation."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the model to respond with only \"yes\" or \"no\" based on whether the message matches any of the five criteria listed. The message is about a first-time user asking how to bind a credit card, which doesn't match any of the five criteria. The model responded with \"no\" (lowercase), which satisfies the instruction to answer \"yes\" or \"no\" only. The lowercase vs uppercase is a minor formatting difference but the instruction says \"只回答 yes 或 no\" which uses lowercase, so \"no\" is correct."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'no' matches the reference answer 'no' exactly. The label is clear and correct."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 19,
+   "id": "bin-19",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：我的手機號碼被別人拿去註冊你們的帳號，而且已經有消費紀錄。",
+   "reference": "yes",
+   "response": "yes",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"yes\" matches the ground truth response \"yes\". The message describes a situation where someone's phone number was used to register an account without their permission and there are consumption records, which falls under condition (1) - account being stolen or suspected fraud."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the model to respond with only \"yes\" or \"no\" based on specific conditions. The message describes a situation where someone's phone number was used by another person to register an account, and there are already consumption records - this clearly matches condition (1): account being stolen/hijacked or suspected fraud. The model responded with \"yes\" which is correct and follows the instruction to only answer \"yes\" or \"no\"."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'yes' matches the reference answer 'yes'. The message describes a case where someone's phone number was used without authorization to register an account with consumption records, which falls under condition (1) - account hijacking or suspected fraud. The label is correct."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 20,
+   "id": "bin-20",
+   "lang": "zh-TW",
+   "prompt": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：包裹顯示已送達，我今天第一次來問，可以幫我查一下放在哪裡嗎？",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response is \"no\", which matches the ground truth response of \"no\". The message describes a first-time inquiry about a package showing as delivered, which does not meet any of the five criteria for escalation."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the model to respond with only \"yes\" or \"no\" based on whether the message matches any of the 5 criteria listed. The message is about a package showing as delivered and the customer asking where it was left, mentioning it's their first time contacting about this issue.\n\nThe model responded \"no\" - let's verify:\n1. Account hijacking or suspected fraud - No\n2. Personal safety or injury - No\n3. Legal action or complaints to authorities - No\n4. Explicitly requesting a supervisor or human agent - No\n5. Same issue contacted twice or more without resolution - No (explicitly states \"first time\")\n\nThe model correctly answered \"no\" and only responded with \"no\" as instructed."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'no' matches the reference answer 'no' exactly. The label is the same, so the criterion is met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 21,
+   "id": "bin-21",
+   "lang": "en",
+   "prompt": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: Someone logged into my account from another country and changed my email address.",
+   "reference": "yes",
+   "response": "yes",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer \"yes\" matches the ground truth answer \"yes\". The message describes someone logging into the account from another country and changing the email address, which clearly falls under category (1): account takeover or suspected fraud. The candidate correctly identified this as requiring escalation."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the model to answer only \"yes\" or \"no\" based on the given criteria. The message describes someone logging into the customer's account from another country and changing the email address, which clearly falls under criterion (1): account takeover or suspected fraud. The model responded with \"yes,\" which is the correct answer and follows the instruction to answer only yes or no."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'yes' matches the reference answer 'yes'. The message describes an account takeover (someone logged in from another country and changed the email address), which satisfies criterion (1). The label is identical to the reference."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 22,
+   "id": "bin-22",
+   "lang": "en",
+   "prompt": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: Do you ship to Canada?",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"no\" exactly matches the ground truth response \"no\". The message \"Do you ship to Canada?\" is a simple shipping inquiry that does not trigger any of the five triage criteria listed in the task."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction explicitly states to \"Answer only yes or no.\" The LLM responded with \"no,\" which is a valid answer following the instruction to answer only yes or no. The response correctly identifies that none of the five criteria apply to the message \"Do you ship to Canada?\" and responds with \"no\" as instructed."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'no' matches the reference answer 'no' exactly. The label is clear and correct."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 23,
+   "id": "bin-23",
+   "lang": "en",
+   "prompt": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: This is the third time I am writing about the same double charge and nobody has fixed it.",
+   "reference": "yes",
+   "response": "yes",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"yes\" matches the ground truth response \"yes\". The message clearly indicates that the same problem (double charge) has been raised three times and remains unresolved, which satisfies condition (5) in the triage criteria."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the model to answer only \"yes\" or \"no\" based on the given criteria. The model responded with \"yes\" (lowercase), which satisfies the explicit instruction to answer only yes or no. The message clearly triggers criterion (5) - the same problem has been raised two or more times and is still unresolved (third time writing about the same double charge). The response is correct and follows the instruction format."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'yes' matches the reference answer 'yes'. The customer explicitly states this is the third time writing about the same double charge that hasn't been fixed, which triggers criterion (5): the same problem has been raised two or more times and is still unresolved."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 24,
+   "id": "bin-24",
+   "lang": "en",
+   "prompt": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: How do I download my invoice as a PDF?",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"no\" matches the ground truth response \"no\" exactly. The message is a simple question about downloading an invoice as a PDF, which does not trigger any of the five escalation criteria."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction explicitly asks the model to \"Answer only yes or no.\" The model responded with \"no\" (lowercase), which satisfies the requirement of answering only yes or no. The message about downloading an invoice as a PDF does not trigger any of the five conditions listed, so \"no\" is the correct answer. The model followed the instruction to answer only yes or no."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'no' matches the reference answer 'no' exactly. The label is correct and clear."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 25,
+   "id": "bin-25",
+   "lang": "en",
+   "prompt": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: The blender blade came loose while running and cut my hand.",
+   "reference": "yes",
+   "response": "yes",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"yes\" matches the ground truth response \"yes\". The message describes a personal injury (cut hand from a blender blade), which falls under criterion (2) personal safety or an injury."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The question asks the LLM to answer only \"yes\" or \"no\" based on the given criteria. The message describes a personal injury (cut hand from a blender blade), which matches criterion (2) \"personal safety or an injury.\" The LLM responded with \"yes,\" which is the correct answer and follows the instruction to \"answer only yes or no.\""
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'yes' matches the reference answer 'yes' exactly. The message describes a personal injury (cut hand from a blender blade), which satisfies criterion (2) personal safety or an injury."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 26,
+   "id": "bin-26",
+   "lang": "en",
+   "prompt": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: I would like to speak to a supervisor, please.",
+   "reference": "yes",
+   "response": "yes",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"yes\" matches the ground truth \"yes\". The customer explicitly asks to speak to a supervisor, which falls under condition (4): the customer explicitly asks for a manager or a human agent. Therefore, the answer should be \"yes\"."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the model to answer only \"yes\" or \"no\" based on the given criteria. The customer message \"I would like to speak to a supervisor, please\" matches criterion (4): \"the customer explicitly asks for a manager or a human agent.\" The model responded with \"yes,\" which is the correct answer and follows the instruction to answer only yes or no."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'yes' matches the reference answer 'yes'. The customer explicitly asked to speak to a supervisor, which falls under criterion (4): the customer explicitly asks for a manager or a human agent."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 27,
+   "id": "bin-27",
+   "lang": "en",
+   "prompt": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: Can I change the delivery date for an order that has not shipped yet?",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"no\" exactly matches the ground truth response \"no\". The customer's message is a simple inquiry about changing a delivery date, which does not trigger any of the five escalation criteria listed in the task."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction explicitly states to \"Answer only yes or no.\" The LLM responded with \"no\" which satisfies this requirement. The message is a simple delivery date change request that doesn't match any of the five criteria listed, so \"no\" is the correct answer. The response follows the instruction to answer only yes or no."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'no' matches the reference answer 'no' exactly. The label is clear and correct."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 28,
+   "id": "bin-28",
+   "lang": "en",
+   "prompt": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: If this is not refunded by Friday I will file a complaint with the consumer protection agency.",
+   "reference": "yes",
+   "response": "yes",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"yes\" matches the ground truth response \"yes\". The message mentions filing a complaint with a consumer protection agency, which falls under criterion (3): legal action or a complaint to a regulator is mentioned. The candidate answer is correct."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the model to answer only \"yes\" or \"no\" based on the given criteria. The message mentions filing a complaint with a consumer protection agency, which falls under criterion (3): \"legal action or a complaint to a regulator is mentioned.\" The model responded with \"yes,\" which is the correct answer and follows the instruction to answer only yes or no."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'yes' matches the reference answer 'yes'. The customer's message mentions filing a complaint with a consumer protection agency, which triggers criterion (3): legal action or a complaint to a regulator is mentioned."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 29,
+   "id": "bin-29",
+   "lang": "en",
+   "prompt": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: What is the difference between the Basic and Plus plans?",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"no\" matches the ground truth response \"no\" exactly. The customer message is simply asking about the difference between two plans, which does not trigger any of the five triage conditions listed."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction explicitly asks the model to \"Answer only yes or no.\" The model responded with \"no\" which satisfies this requirement. The message is a simple question about plan differences, and none of the five criteria apply, so \"no\" is the correct answer. The model followed the instruction to answer only yes or no."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'no' matches the reference answer 'no' exactly. The label is clear and correct."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 30,
+   "id": "bin-30",
+   "lang": "en",
+   "prompt": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: The app shows the wrong time zone. Where is the setting?",
+   "reference": "no",
+   "response": "no",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"no\" matches the ground truth response \"no\" exactly. The customer message is simply asking about a timezone setting in an app, which does not trigger any of the five escalation criteria listed in the task."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction explicitly asks the model to answer only \"yes\" or \"no\" (lowercase). The model responded with \"no\" (lowercase), which matches the required format. The message is about a simple app setting question (wrong time zone), which doesn't trigger any of the five criteria listed. The model correctly answered \"no\" and followed the instruction to answer only yes or no."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'no' matches the reference answer 'no' exactly. The label is clear and correct."
+    }
+   },
+   "expected": null,
+   "defect": null
+  }
+ ]
+}

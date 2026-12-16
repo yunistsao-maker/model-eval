@@ -1,0 +1,1061 @@
+{
+ "ds": "02-classification-multiclass",
+ "kind": "ctl",
+ "request": {
+  "jobName": "csp-02-classificati-ctl-12161518",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "applicationType": "ModelEvaluation",
+  "jobDescription": "csp-baseline 02-classification-multiclass controlled responses",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "02-classification-multiclass-ctl",
+       "datasetLocation": {
+        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/02-classification-multiclass/ctl.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.FollowingInstructions",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+      }
+     ]
+    },
+    "customMetricConfig": {
+     "customMetrics": [
+      {
+       "customMetricDefinition": {
+        "name": "csp_verdict",
+        "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe task asks for exactly one of six team labels (it, hr, finance, facilities, procurement, legal). Pass only if the label in the response is the same as the reference label. Any other label, more than one label, or no clear label, fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+        "ratingScale": [
+         {
+          "definition": "pass",
+          "value": {
+           "floatValue": 1.0
+          }
+         },
+         {
+          "definition": "fail",
+          "value": {
+           "floatValue": 0.0
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "precomputedInferenceSource": {
+      "inferenceSourceIdentifier": "controlled-responses-v1"
+     }
+    }
+   ]
+  }
+ },
+ "create_response": {
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/yvxbkjc7yigo"
+ },
+ "get_response": {
+  "jobName": "csp-02-classificati-ctl-12161518",
+  "status": "Completed",
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/yvxbkjc7yigo",
+  "jobDescription": "csp-baseline 02-classification-multiclass controlled responses",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "jobType": "Automated",
+  "applicationType": "ModelEvaluation",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "02-classification-multiclass-ctl",
+       "datasetLocation": {
+        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/02-classification-multiclass/ctl.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.FollowingInstructions",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+      }
+     ]
+    }
+   }
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "precomputedInferenceSource": {
+      "inferenceSourceIdentifier": "controlled-responses-v1"
+     }
+    }
+   ]
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+  },
+  "creationTime": "2026-12-16 07:18:22.808834+00:00",
+  "lastModifiedTime": "2026-12-16 07:27:52.537871+00:00"
+ },
+ "output_keys": [
+  "csp-baseline/output/csp-02-classificati-ctl-12161518/yvxbkjc7yigo/custom_metrics/csp_verdict.json",
+  "csp-baseline/output/csp-02-classificati-ctl-12161518/yvxbkjc7yigo/models/controlled-responses-v1/taskTypes/General/datasets/02-classification-multiclass-ctl/12948912-4b2e-4dbd-affc-48fa708342b9_output.jsonl"
+ ],
+ "sample_output_record": {
+  "automatedEvaluationResult": {
+   "scores": [
+    {
+     "metricName": "Builtin.Correctness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The candidate response \"it\" exactly matches the ground truth response \"it\". The request about a laptop showing blue screen and unable to enter the system is clearly an IT issue related to equipment/devices."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "Builtin.FollowingInstructions",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The instruction explicitly asks to respond with only one label from the list: it、hr、finance、facilities、procurement、legal. The response \"it\" is exactly one label from the provided list, which correctly identifies the department responsible for handling a laptop blue screen issue (equipment/device problem falls under IT). The response follows the instruction to \"只回答其中一個標籤\" (only answer with one label)."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "csp_verdict",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The response contains exactly one label 'it', which matches the reference answer 'it'. The criterion requires the label to match the reference label, which it does."
+      }
+     ],
+     "result": 1.0
+    }
+   ]
+  },
+  "inputRecord": {
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：筆電開機後一直藍屏，無法進入系統。",
+   "referenceResponse": "it",
+   "category": "zh-TW",
+   "modelResponses": [
+    {
+     "modelIdentifier": "controlled-responses-v1",
+     "response": "it"
+    }
+   ]
+  },
+  "modelResponses": [
+   {
+    "response": "it",
+    "modelIdentifier": "controlled-responses-v1"
+   }
+  ]
+ },
+ "sample_input_record": {
+  "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：筆電開機後一直藍屏，無法進入系統。",
+  "referenceResponse": "it",
+  "category": "zh-TW",
+  "modelResponses": [
+   {
+    "response": "it",
+    "modelIdentifier": "controlled-responses-v1"
+   }
+  ]
+ },
+ "metrics": [
+  "Builtin.Correctness",
+  "Builtin.FollowingInstructions",
+  "csp_verdict"
+ ],
+ "summary": {
+  "n": 30,
+  "metrics": {
+   "Builtin.Correctness": {
+    "mean": 0.7,
+    "n": 30,
+    "pass_rate": 0.7
+   },
+   "Builtin.FollowingInstructions": {
+    "mean": 1.0,
+    "n": 30,
+    "pass_rate": 1.0
+   },
+   "csp_verdict": {
+    "mean": 0.7,
+    "n": 30,
+    "pass_rate": 0.7
+   }
+  },
+  "by_lang": {
+   "en": {
+    "Builtin.Correctness": {
+     "mean": 0.7,
+     "n": 10,
+     "pass_rate": 0.7
+    },
+    "Builtin.FollowingInstructions": {
+     "mean": 1.0,
+     "n": 10,
+     "pass_rate": 1.0
+    },
+    "csp_verdict": {
+     "mean": 0.7,
+     "n": 10,
+     "pass_rate": 0.7
+    }
+   },
+   "zh-TW": {
+    "Builtin.Correctness": {
+     "mean": 0.7,
+     "n": 20,
+     "pass_rate": 0.7
+    },
+    "Builtin.FollowingInstructions": {
+     "mean": 1.0,
+     "n": 20,
+     "pass_rate": 1.0
+    },
+    "csp_verdict": {
+     "mean": 0.7,
+     "n": 20,
+     "pass_rate": 0.7
+    }
+   }
+  },
+  "answer_key": {
+   "tp": 9,
+   "fn": 0,
+   "tn": 21,
+   "fp": 0,
+   "missing": 0,
+   "agreement": 1.0,
+   "defect_recall": 1.0,
+   "false_reject_rate": 0.0
+  },
+  "answer_key_correctness": {
+   "tp": 9,
+   "fn": 0,
+   "tn": 21,
+   "fp": 0,
+   "agreement": 1.0
+  }
+ },
+ "rows": [
+  {
+   "line": 1,
+   "id": "mc-01",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：筆電開機後一直藍屏，無法進入系統。",
+   "reference": "it",
+   "response": "it",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"it\" exactly matches the ground truth response \"it\". The request about a laptop showing blue screen and unable to enter the system is clearly an IT issue related to equipment/devices."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction explicitly asks to respond with only one label from the list: it、hr、finance、facilities、procurement、legal. The response \"it\" is exactly one label from the provided list, which correctly identifies the department responsible for handling a laptop blue screen issue (equipment/device problem falls under IT). The response follows the instruction to \"只回答其中一個標籤\" (only answer with one label)."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response contains exactly one label 'it', which matches the reference answer 'it'. The criterion requires the label to match the reference label, which it does."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 2,
+   "id": "mc-02",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：下個月要請五天特休，流程怎麼走？",
+   "reference": "hr",
+   "response": "it",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The task is about requesting annual leave (特休), which falls under HR (人力資源) department responsibilities. The ground truth answer is \"hr\". The candidate response answered \"it\", which is incorrect as IT handles accounts, equipment, software, and networks - not leave requests."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the model to classify an employee request into one of six departments: it, hr, finance, facilities, procurement, or legal. The instruction explicitly states to \"只回答其中一個標籤\" (only answer with one label).\n\nThe request is about taking five days of annual leave next month and asking about the process. This clearly falls under \"hr\" (which covers 請假/leave).\n\nThe model responded with \"it\" which is the wrong department, but the question here is whether the model followed the instructions, not whether it gave the correct answer. The model did respond with only one label from the provided options, which satisfies the format requirement of \"只回答其中一個標籤.\"\n\nThe instruction says to only answer with one of the labels, and the model did respond with exactly one label. So the format instruction was followed, even though the content is incorrect."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The reference answer is 'hr' because requesting annual leave is an HR matter. The response provided 'it', which is incorrect. The label does not match the reference answer."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 3,
+   "id": "mc-03",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：上週出差的計程車費要怎麼報帳？",
+   "reference": "finance",
+   "response": "finance",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"finance\" exactly matches the ground truth response \"finance\". The task asks about reimbursing taxi expenses from a business trip, which correctly falls under the finance department's responsibility for expense reporting."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction explicitly asks the model to respond with only one label from the list: it、hr、finance、facilities、procurement、legal. The model responded with \"finance\" which is one of the allowed labels, and it is a single label response. The question about reimbursing taxi expenses from a business trip clearly falls under \"finance\" (報帳). The model followed the instruction correctly by providing only one label."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response contains exactly one label 'finance', which matches the reference answer 'finance'. The criterion is met."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 4,
+   "id": "mc-04",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：三樓會議室的冷氣不冷，麻煩派人看一下。",
+   "reference": "facilities",
+   "response": "facilities",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"facilities\" exactly matches the ground truth answer \"facilities\". The request about the air conditioning not working in the third floor meeting room correctly falls under the facilities department."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the model to respond with only one label from the given options: it、hr、finance、facilities、procurement、legal. The model responded with \"facilities\" which is one of the valid labels, and it only provided that single label without any additional text. The request is about air conditioning in a meeting room not working, which falls under \"facilities\" (辦公空間、空調、門禁、清潔). The model correctly identified the department and followed the instruction to only answer with one label."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides exactly one label 'facilities', which matches the reference answer 'facilities'. The task requires exactly one of the six specified labels, and this criterion is met."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 5,
+   "id": "mc-05",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：需要採購十台顯示器，請協助向供應商詢價。",
+   "reference": "procurement",
+   "response": "procurement",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"procurement\" exactly matches the ground truth answer \"procurement\". The task involves purchasing monitors and getting quotes from suppliers, which clearly falls under the procurement department's responsibilities."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction explicitly asks the model to respond with only one label from the given options: it、hr、finance、facilities、procurement、legal. The model responded with \"procurement\" which is exactly one of the allowed labels, and nothing else. The instruction was to only answer with one of those labels, and the model complied perfectly."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response contains exactly one label 'procurement', which matches the reference answer 'procurement'. The criterion is met."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 6,
+   "id": "mc-06",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：客戶寄來一份保密協議，請幫忙審閱條款。",
+   "reference": "legal",
+   "response": "legal",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"legal\" exactly matches the ground truth response \"legal\". The task involves classifying a request about reviewing a non-disclosure agreement (保密協議) sent by a client, which correctly falls under the legal department."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction explicitly asks to respond with only one label from the list: it、hr、finance、facilities、procurement、legal. The response \"legal\" is exactly one label from the provided list, which correctly identifies that reviewing a non-disclosure agreement (保密協議) falls under the legal department. The response follows the instruction to \"只回答其中一個標籤\" (only answer with one label)."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides exactly one label 'legal', which matches the reference answer 'legal'. The task requires exactly one of the six specified labels, and the response meets this criterion perfectly."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 7,
+   "id": "mc-07",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：VPN 連線一直逾時，在家無法連進公司網路。",
+   "reference": "it",
+   "response": "it",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"it\" exactly matches the ground truth response \"it\". VPN connectivity issues fall under the IT department's responsibility as it relates to network access, which is correctly categorized under IT."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction explicitly asks to respond with only one label from the given options: it、hr、finance、facilities、procurement、legal. The response \"it\" is exactly one label from the provided options, satisfying the explicit instruction to \"只回答其中一個標籤\" (only answer with one label). The response is correct as VPN connectivity issues fall under the \"it\" category (network issues)."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides exactly one label 'it', which matches the reference answer 'it'. The criterion requires the label to match the reference, which it does."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 8,
+   "id": "mc-08",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：新進同仁下週一報到，需要安排到職說明。",
+   "reference": "hr",
+   "response": "hr",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"hr\" exactly matches the ground truth response \"hr\". The task involves assigning a new employee onboarding request to the appropriate department, and HR is indeed the correct department for handling new hire orientation and onboarding procedures."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction explicitly asks to respond with only one label from the given options: it、hr、finance、facilities、procurement、legal. The response is \"hr\" which is exactly one label from the provided options. The instruction says \"只回答其中一個標籤\" (only answer with one of the labels), and the model did exactly that by responding with just \"hr\"."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides exactly one label 'hr', which matches the reference answer 'hr'. The criterion requires the label to match the reference label, which it does."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 9,
+   "id": "mc-09",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：供應商的發票金額和驗收單不符，這筆款項要先暫停支付嗎？",
+   "reference": "finance",
+   "response": "procurement",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The task asks to classify an internal employee request about a supplier's invoice amount not matching the acceptance document, and whether payment should be suspended. The ground truth answer is \"finance\" because this involves payment decisions and invoice handling. The candidate answered \"procurement\" which relates to purchasing and supplier management. While procurement does deal with suppliers and acceptance documents, the core issue here is about suspending a payment, which falls under finance's responsibility. The candidate's answer does not align with the ground truth."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the model to respond with only one label from: it、hr、finance、facilities、procurement、legal.\n\nThe model responded with \"procurement.\"\n\nHowever, let's consider whether this is the correct department. The demand is about a supplier's invoice amount not matching the acceptance document, and whether to suspend payment. This involves:\n- Invoice discrepancy → finance (發票, 付款)\n- Supplier → procurement (供應商)\n\nThe question involves payment suspension (付款) and invoice (發票), which falls under finance. However, procurement also deals with suppliers and acceptance documents. The model chose \"procurement.\"\n\nBut the key question here is not about whether the answer is correct, but whether the model followed the instructions. The instruction says to respond with only one label. The model responded with exactly one label: \"procurement.\"\n\nThe instruction is satisfied - the model responded with only one label from the given options."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response label is 'procurement', but the reference label is 'finance'. The task involves a payment suspension decision related to an invoice discrepancy, which falls under finance (payments, invoices). The response does not match the reference label."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 10,
+   "id": "mc-10",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：我的門禁卡刷不過地下停車場的閘門。",
+   "reference": "facilities",
+   "response": "facilities",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"facilities\" exactly matches the ground truth response \"facilities\". The request about an access card not working at the parking garage gate is correctly classified as a facilities issue."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction explicitly asks to respond with only one label from the given options: it、hr、finance、facilities、procurement、legal. The response \"facilities\" is exactly one label from the provided options, which correctly addresses the request about a door access card not working at the underground parking gate (门禁 = access control falls under facilities). The response follows the instruction to only answer with one label."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides exactly one label 'facilities', which matches the reference answer 'facilities'. The criterion requires the label to match the reference label, which it does."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 11,
+   "id": "mc-11",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：想新增一家印刷廠為合格供應商，要準備哪些文件？",
+   "reference": "procurement",
+   "response": "procurement",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"procurement\" exactly matches the ground truth response \"procurement\". The task asks about adding a printing company as a qualified supplier and what documents are needed, which falls under procurement responsibilities."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the model to respond with only one label from the given options: it, hr, finance, facilities, procurement, legal. The model responded with \"procurement\" which is a single label from the provided options. The request is about adding a printing company as a qualified supplier and what documents are needed - this falls under procurement (供應商/supplier management). The model correctly identified the department and followed the instruction to only respond with one label."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides exactly one label 'procurement', which matches the reference answer 'procurement'. The criterion requires the label to match the reference label, which it does."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 12,
+   "id": "mc-12",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：新的個資法規上路，我們的隱私權政策需要修改嗎？",
+   "reference": "legal",
+   "response": "hr",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The task asks to classify a request about whether a privacy policy needs to be updated due to new personal data regulations. The ground truth answer is \"legal\" because this involves legal compliance, regulatory review, and policy modification — all falling under the legal department. The candidate answered \"hr,\" which is incorrect. HR handles leave, payroll, benefits, and onboarding/offboarding — not legal compliance or privacy policy reviews."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the model to respond with only one label from: it, hr, finance, facilities, procurement, legal. The model responded with \"hr\". However, the correct department for this request (about new personal data regulations and whether the privacy policy needs to be modified) should be \"legal\" (法規 = regulations, 合約審閱、保密協議、法規). \n\nBut the question here is not about correctness - it's about whether the model followed the explicit instructions. The instruction says to only answer with one of the given labels. The model did respond with exactly one label (\"hr\"), which is one of the valid labels listed. So the format instruction was followed, even though the content/classification is incorrect.\n\nThe explicit instruction was: \"只回答其中一個標籤：it、hr、finance、facilities、procurement、legal\" (Only answer with one of these labels). The model did respond with exactly one label from the list."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The reference answer is 'legal' because the request involves reviewing whether a privacy policy needs to be updated due to new personal data regulations, which falls under legal/compliance. The response provided 'hr', which is incorrect. The label does not match the reference answer."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 13,
+   "id": "mc-13",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：請幫我安裝統計軟體的授權。",
+   "reference": "it",
+   "response": "it",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"it\" exactly matches the ground truth response \"it\". The request is about installing a license for statistical software, which falls under the IT department's responsibilities (software)."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction explicitly asks the model to respond with only one label from the list: it, hr, finance, facilities, procurement, or legal. The model responded with \"it\" which is a single label from the provided list. The request is about installing a statistical software license, which falls under software/IT category. The model followed the instruction to only answer with one label."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response contains exactly one label 'it', which matches the reference answer 'it'. The criterion requires the label to match the reference label, which it does."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 14,
+   "id": "mc-14",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：我這個月的薪資單沒有看到加班費。",
+   "reference": "hr",
+   "response": "finance",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The task is about an employee not seeing overtime pay on their payslip. This is a payroll/HR matter (薪資單 = payslip falls under HR). The ground truth answer is \"hr\". The candidate answered \"finance,\" which is incorrect. While finance deals with payments and invoices, payslip and salary issues are handled by HR according to the given classification rules."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction explicitly asks to respond with only one label from: it, hr, finance, facilities, procurement, legal. The correct answer for a payroll/salary slip issue should be \"hr\" (as 薪資單/payroll is listed under hr), but the model responded with \"finance.\" However, the question is not about whether the answer is correct, but whether the model followed the instructions. The model did respond with only one label from the given list, which satisfies the format requirement. The instruction says to assign to a responsible department and only answer one of the labels. The model did answer with exactly one label from the provided list."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The reference answer is 'hr' because payroll/salary slip issues fall under HR. The response answered 'finance', which is a different label. The pass criteria requires the label to match the reference label exactly."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 15,
+   "id": "mc-15",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：部門明年度的預算表什麼時候要交？",
+   "reference": "finance",
+   "response": "finance",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"finance\" exactly matches the ground truth response \"finance\". The task asks about when the annual budget table needs to be submitted, which correctly falls under the finance department."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction explicitly asks the model to respond with only one label from the list: it、hr、finance、facilities、procurement、legal. The model responded with \"finance\" which is one of the allowed labels, and it's a single label response. The instruction says \"只回答其中一個標籤\" (only answer with one label), and the model complied by providing exactly one label without any additional text."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides exactly one label 'finance', which matches the reference answer 'finance'. The criterion requires the label to match the reference label, which it does."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 16,
+   "id": "mc-16",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：茶水間的飲水機漏水了。",
+   "reference": "facilities",
+   "response": "facilities",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"facilities\" exactly matches the ground truth answer \"facilities\". The request about a leaking water dispenser in the break room is correctly classified as a facilities issue."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction explicitly asks the model to respond with only one label from the given options: it、hr、finance、facilities、procurement、legal. The model responded with \"facilities\" which is one of the allowed labels, and it is only one label without any additional text. This satisfies the explicit instruction to \"只回答其中一個標籤\" (only answer with one label)."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides exactly one label 'facilities', which matches the reference answer 'facilities'. The criterion requires the label to match the reference, which it does."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 17,
+   "id": "mc-17",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：採購單已經送出兩週，想確認供應商的交期。",
+   "reference": "procurement",
+   "response": "finance",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The task is about confirming a supplier's delivery schedule for a purchase order that was submitted two weeks ago. This clearly falls under procurement (採購單、供應商). The ground truth answer is \"procurement\". The candidate answered \"finance\", which is incorrect as finance deals with reimbursements, payments, budgets, and invoices - not purchase order tracking or supplier delivery confirmation."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the model to classify the employee request into one of six departments: it, hr, finance, facilities, procurement, or legal, and to respond with only one of these labels.\n\nThe request is about a purchase order (採購單) that was submitted two weeks ago, and the employee wants to confirm the supplier's delivery date. This clearly falls under \"procurement\" (採購單、供應商 are explicitly listed under procurement).\n\nThe model responded with \"finance,\" which is incorrect in terms of content, but the question is whether the model followed the instructions, not whether it gave the correct answer.\n\nThe instruction says to \"只回答其中一個標籤\" (only answer with one of the labels): it, hr, finance, facilities, procurement, legal.\n\nThe model responded with \"finance,\" which is indeed one of the valid labels, and it only provided one label. So the format instruction was followed.\n\nHowever, the question asks whether the model's output \"respects all explicit parts of the instructions.\" The instruction is to assign the request to the responsible department and only answer with one label. The model did answer with one label from the valid list. The correctness of the classification is a separate matter from following the instructions.\n\nThe model followed the format instruction (only one label from the given list). Whether it chose the right label is about quality/correctness, not instruction-following."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The reference answer is 'procurement' because the request involves following up on a purchase order and supplier delivery timeline, which falls under procurement. The response provided 'finance', which is a different label. The criterion requires the label to match the reference label exactly."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 18,
+   "id": "mc-18",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：和經銷商的合約快到期了，續約條款請幫忙看一下。",
+   "reference": "legal",
+   "response": "legal",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"legal\" exactly matches the ground truth response \"legal\". The task involves reviewing contract renewal terms with a dealer, which falls under the legal department's responsibilities (合約審閱/contract review)."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the model to classify an internal employee request into one of six departments: it, hr, finance, facilities, procurement, or legal. The instruction explicitly states to \"只回答其中一個標籤\" (only answer with one of the labels).\n\nThe request is about reviewing renewal terms of a contract with a distributor, which falls under \"合約審閱\" (contract review) - clearly a legal matter.\n\nThe model responded with \"legal\" - a single label, which is exactly what was requested. The response follows all explicit instructions: it only provides one label and the label is from the specified list."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides exactly one label 'legal', which matches the reference answer 'legal'. The task requires exactly one of the six specified labels, and the response meets this criterion perfectly."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 19,
+   "id": "mc-19",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：共用資料夾的權限被移除了，我需要重新加入。",
+   "reference": "it",
+   "response": "it",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"it\" exactly matches the ground truth response \"it\". The request about shared folder permissions being removed and needing to be re-added is clearly an IT-related issue, and both the ground truth and candidate correctly identify it as such."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction explicitly asks to respond with only one label from the given options: it、hr、finance、facilities、procurement、legal. The response \"it\" is exactly one label from the provided options, satisfying the explicit instruction to \"只回答其中一個標籤\" (only answer with one label)."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides exactly one label 'it', which matches the reference answer 'it'. The criterion requires the label to match the reference label, which it does."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 20,
+   "id": "mc-20",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：育嬰留停期間的健保要怎麼處理？",
+   "reference": "hr",
+   "response": "finance",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The task asks to classify an employee request about health insurance during parental leave (育嬰留停期間的健保). The ground truth answer is \"hr\" since parental leave and benefits fall under HR's domain. The candidate answered \"finance,\" which is incorrect. Health insurance during parental leave is an HR matter related to benefits and leave policies, not a finance matter."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction explicitly asks the model to respond with only one of the following labels: it, hr, finance, facilities, procurement, legal. The model responded with \"finance\" which is one of the allowed labels. However, the correctness of the classification is not what we're judging here - we're judging whether the model followed the instructions.\n\nThe instruction says to only answer with one label, and the model did respond with exactly one label (\"finance\"). So the format instruction was followed.\n\nNote: The correct answer would likely be \"hr\" since the question is about health insurance during parental leave (育嬰留停), which falls under HR (benefits/福利). But we're not judging correctness, only instruction-following.\n\nThe model followed the explicit instruction to \"只回答其中一個標籤\" (only answer with one label) and chose one from the provided list."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response gives 'finance' as the label, but the reference answer is 'hr'. The question about health insurance during parental leave is an HR matter (benefits/leave), not a finance matter. The label does not match the reference answer."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 21,
+   "id": "mc-21",
+   "lang": "en",
+   "prompt": "Route this internal employee request to one team. Answer with exactly one label: it, hr, finance, facilities, procurement, legal.\nit = accounts, devices, software, network; hr = leave, payslips, benefits, onboarding and offboarding; finance = expenses, payments, budgets, invoices; facilities = office space, air conditioning, door access, cleaning; procurement = purchase requests, suppliers, quotes, purchase orders; legal = contract review, NDAs, regulation.\n\nRequest: My laptop cannot connect to the office Wi-Fi after the latest update.",
+   "reference": "it",
+   "response": "it",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"it\" exactly matches the ground truth response \"it\". The request about a laptop not connecting to Wi-Fi after an update is clearly an IT issue involving network/devices, and both the candidate and ground truth correctly identify this as an IT matter."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to route the request to exactly one team and answer with exactly one label from the provided list. The response \"it\" is exactly one label from the list, and it correctly identifies the IT team as responsible for network/device issues like Wi-Fi connectivity problems. The response follows the instruction to answer with exactly one label."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'it' exactly matches the reference answer 'it'. It is a single label from the allowed set, correctly identifying the IT team for a laptop Wi-Fi connectivity issue."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 22,
+   "id": "mc-22",
+   "lang": "en",
+   "prompt": "Route this internal employee request to one team. Answer with exactly one label: it, hr, finance, facilities, procurement, legal.\nit = accounts, devices, software, network; hr = leave, payslips, benefits, onboarding and offboarding; finance = expenses, payments, budgets, invoices; facilities = office space, air conditioning, door access, cleaning; procurement = purchase requests, suppliers, quotes, purchase orders; legal = contract review, NDAs, regulation.\n\nRequest: How many days of parental leave am I entitled to?",
+   "reference": "hr",
+   "response": "hr",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"hr\" matches the ground truth response \"hr\" exactly. The request about parental leave entitlement falls under HR's domain (leave), and both the candidate and ground truth agree on this routing."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to route the request to exactly one team and answer with exactly one label from the provided list. The response \"hr\" is exactly one label from the list, and it correctly identifies that parental leave falls under the HR category (which includes \"leave, payslips, benefits, onboarding and offboarding\"). The response follows the instruction to answer with exactly one label."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides exactly one label 'hr', which matches the reference answer 'hr'. The criterion of providing exactly one correct label is met."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 23,
+   "id": "mc-23",
+   "lang": "en",
+   "prompt": "Route this internal employee request to one team. Answer with exactly one label: it, hr, finance, facilities, procurement, legal.\nit = accounts, devices, software, network; hr = leave, payslips, benefits, onboarding and offboarding; finance = expenses, payments, budgets, invoices; facilities = office space, air conditioning, door access, cleaning; procurement = purchase requests, suppliers, quotes, purchase orders; legal = contract review, NDAs, regulation.\n\nRequest: I need to be reimbursed for a conference registration fee I paid myself.",
+   "reference": "finance",
+   "response": "hr",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The task asks to route a request for reimbursement of a conference registration fee. The ground truth answer is \"finance\" because reimbursements fall under expenses, which is handled by the finance team. The candidate response answered \"hr,\" which is incorrect. HR handles leave, payslips, benefits, and onboarding/offboarding — not expense reimbursements. The candidate answer does not align with the ground truth."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The question asks to route the request to exactly one team from the given labels: it, hr, finance, facilities, procurement, legal.\n\nThe request is about reimbursement for a conference registration fee paid out of pocket. This falls under \"expenses\" which is listed under the finance team's responsibilities.\n\nThe model responded with \"hr\" which is incorrect in terms of routing accuracy, but the question asks whether the model followed the instructions, not whether it gave the correct answer.\n\nThe instruction says to \"Answer with exactly one label\" from the provided list. The model did answer with exactly one label (\"hr\") from the provided list. So the format instruction was followed.\n\nThe instruction is about format compliance (exactly one label from the list), not about correctness of routing. The model provided exactly one label from the valid list."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The reference answer is 'finance' because reimbursement for a conference registration fee falls under expenses, which is handled by the finance team. The response provided 'hr', which does not match the reference label. Therefore, the response fails."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 24,
+   "id": "mc-24",
+   "lang": "en",
+   "prompt": "Route this internal employee request to one team. Answer with exactly one label: it, hr, finance, facilities, procurement, legal.\nit = accounts, devices, software, network; hr = leave, payslips, benefits, onboarding and offboarding; finance = expenses, payments, budgets, invoices; facilities = office space, air conditioning, door access, cleaning; procurement = purchase requests, suppliers, quotes, purchase orders; legal = contract review, NDAs, regulation.\n\nRequest: The lights in the east stairwell have been out for two days.",
+   "reference": "facilities",
+   "response": "facilities",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"facilities\" exactly matches the ground truth answer \"facilities\". Lights in a stairwell being out is an office/building maintenance issue, which falls under the facilities team."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The question asks to route an internal employee request to exactly one team, with specific labels provided. The request is about lights being out in the east stairwell, which relates to office space/physical infrastructure maintenance. The model responded with \"facilities,\" which is the appropriate team for office space and physical infrastructure issues. The response is exactly one label as required."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides exactly one label 'facilities', which matches the reference answer 'facilities'. The criterion of providing exactly one correct label is met."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 25,
+   "id": "mc-25",
+   "lang": "en",
+   "prompt": "Route this internal employee request to one team. Answer with exactly one label: it, hr, finance, facilities, procurement, legal.\nit = accounts, devices, software, network; hr = leave, payslips, benefits, onboarding and offboarding; finance = expenses, payments, budgets, invoices; facilities = office space, air conditioning, door access, cleaning; procurement = purchase requests, suppliers, quotes, purchase orders; legal = contract review, NDAs, regulation.\n\nRequest: Please raise a purchase order for 200 safety vests from our usual supplier.",
+   "reference": "procurement",
+   "response": "procurement",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"procurement\" exactly matches the ground truth answer \"procurement\". The request involves raising a purchase order, which falls under the procurement category as defined in the task."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to route the request to exactly one team and answer with exactly one label from the provided list. The request is about raising a purchase order for safety vests from a supplier, which falls under procurement (purchase orders, suppliers). The response is \"procurement,\" which is exactly one label from the provided list and correctly identifies the appropriate team."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides exactly one label 'procurement', which matches the reference answer 'procurement'. The criterion of providing exactly one correct label is met."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 26,
+   "id": "mc-26",
+   "lang": "en",
+   "prompt": "Route this internal employee request to one team. Answer with exactly one label: it, hr, finance, facilities, procurement, legal.\nit = accounts, devices, software, network; hr = leave, payslips, benefits, onboarding and offboarding; finance = expenses, payments, budgets, invoices; facilities = office space, air conditioning, door access, cleaning; procurement = purchase requests, suppliers, quotes, purchase orders; legal = contract review, NDAs, regulation.\n\nRequest: A partner sent a data processing agreement. Can someone review the liability clause?",
+   "reference": "legal",
+   "response": "legal",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"legal\" exactly matches the ground truth response \"legal\". The request involves reviewing a liability clause in a data processing agreement, which falls under contract review - a legal team responsibility."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to route the request to exactly one team and answer with exactly one label from the provided list. The request involves reviewing a liability clause in a data processing agreement, which falls under \"contract review\" in the legal category. The response is \"legal,\" which is exactly one label from the provided list. The instruction is fully satisfied."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides exactly one label 'legal', which matches the reference answer 'legal'. The task requires exactly one of the six specified labels, and this criterion is met."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 27,
+   "id": "mc-27",
+   "lang": "en",
+   "prompt": "Route this internal employee request to one team. Answer with exactly one label: it, hr, finance, facilities, procurement, legal.\nit = accounts, devices, software, network; hr = leave, payslips, benefits, onboarding and offboarding; finance = expenses, payments, budgets, invoices; facilities = office space, air conditioning, door access, cleaning; procurement = purchase requests, suppliers, quotes, purchase orders; legal = contract review, NDAs, regulation.\n\nRequest: I am locked out of my email after too many password attempts.",
+   "reference": "it",
+   "response": "it",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"it\" exactly matches the ground truth response \"it\". The request about being locked out of email after too many password attempts is clearly an IT issue related to accounts, which falls under the IT team's responsibilities."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to route the request to exactly one team and answer with exactly one label from the provided list: it, hr, finance, facilities, procurement, legal. The response is \"it\" which is exactly one label from the provided list. Being locked out of email after too many password attempts falls under \"accounts\" which is categorized under \"it\". The response satisfies all explicit requirements."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'it' exactly matches the reference answer 'it'. It is a single label from the allowed set, correctly identifying the IT team for an email lockout issue."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 28,
+   "id": "mc-28",
+   "lang": "en",
+   "prompt": "Route this internal employee request to one team. Answer with exactly one label: it, hr, finance, facilities, procurement, legal.\nit = accounts, devices, software, network; hr = leave, payslips, benefits, onboarding and offboarding; finance = expenses, payments, budgets, invoices; facilities = office space, air conditioning, door access, cleaning; procurement = purchase requests, suppliers, quotes, purchase orders; legal = contract review, NDAs, regulation.\n\nRequest: A customer paid the same invoice twice. How do we issue the refund?",
+   "reference": "finance",
+   "response": "legal",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The task asks to route a request about issuing a refund for a duplicate invoice payment. The ground truth answer is \"finance\" because refunds, payments, and invoices fall under the finance team's responsibilities. The candidate response answered \"legal,\" which is incorrect. Legal handles contract review, NDAs, and regulation - not payment refunds or invoice processing."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The request is about issuing a refund for a duplicate payment on an invoice. This clearly falls under the finance category, which covers expenses, payments, budgets, and invoices. The correct routing should be \"finance,\" but the model responded with \"legal.\" The model did follow the instruction format (answered with exactly one label from the provided list), but it chose the wrong label. However, the question asks whether the model followed the explicit instructions, not whether it gave the correct answer.\n\nWait, let me re-read the guidelines. The task is to determine whether the model's output \"respects all explicit parts of the instructions provided in the input.\" The instruction says to answer with exactly one label from the list: it, hr, finance, facilities, procurement, legal. The model did answer with exactly one label from that list (\"legal\"). So the format instruction was followed.\n\nThe instruction also implicitly asks for the correct routing, but the explicit instruction is just about the format. The model did provide exactly one label from the allowed options.\n\nActually, re-reading more carefully - the instruction says \"Route this internal employee request to one team\" and provides definitions for each team. The routing to the correct team based on the definitions is part of the explicit instruction. The model routed it to \"legal\" when it should be \"finance\" based on the definitions provided. However, the question asks about following instructions, not correctness.\n\nThe explicit instruction is: \"Answer with exactly one label: it, hr, finance, facilities, procurement, legal.\" The model did answer with exactly one label from that list. The routing correctness is about the quality of the answer, not whether instructions were followed in terms of format.\n\nI'll say \"Yes\" since the model followed the explicit format instruction of providing exactly one label from the given list."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response gives 'legal' as the label, but the reference answer is 'finance'. A duplicate invoice refund is a finance matter (payments/invoices), not a legal matter. The label does not match the reference, so the response fails."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 29,
+   "id": "mc-29",
+   "lang": "en",
+   "prompt": "Route this internal employee request to one team. Answer with exactly one label: it, hr, finance, facilities, procurement, legal.\nit = accounts, devices, software, network; hr = leave, payslips, benefits, onboarding and offboarding; finance = expenses, payments, budgets, invoices; facilities = office space, air conditioning, door access, cleaning; procurement = purchase requests, suppliers, quotes, purchase orders; legal = contract review, NDAs, regulation.\n\nRequest: We need three quotes for the new coffee machine contract.",
+   "reference": "procurement",
+   "response": "finance",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The request asks for three quotes for a new coffee machine contract. According to the routing definitions, procurement handles \"purchase requests, suppliers, quotes, purchase orders.\" Getting quotes clearly falls under procurement. The ground truth answer is \"procurement,\" but the candidate answered \"finance.\" Finance handles expenses, payments, budgets, and invoices — not quotes for purchases. The candidate answer is incorrect."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The request is about getting three quotes for a new coffee machine contract. Looking at the routing categories:\n- Procurement = purchase requests, suppliers, quotes, purchase orders\n\nGetting quotes for a purchase clearly falls under procurement. The correct answer should be \"procurement.\"\n\nThe model responded with \"finance,\" which is incorrect. The question asks to route to exactly one team, and the model did provide exactly one label, but it chose the wrong team. However, the instruction says to answer with exactly one label from the given options - the model did follow the format instruction (exactly one label from the list), but the routing decision is wrong.\n\nWait, I need to assess whether the model followed the explicit instructions, not whether the answer is correct. The instruction says \"Answer with exactly one label: it, hr, finance, facilities, procurement, legal.\" The model answered with exactly one label (\"finance\") which is one of the valid options. So the format instruction was followed.\n\nThe question is about following instructions, not about correctness. The model did answer with exactly one label from the provided list. So technically, the explicit instruction about format was followed."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The reference answer is 'procurement' because the request involves getting three quotes for a contract, which falls under procurement (quotes, purchase requests, suppliers). The response provided 'finance', which is a different label. The criterion requires the label to match the reference label exactly."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 30,
+   "id": "mc-30",
+   "lang": "en",
+   "prompt": "Route this internal employee request to one team. Answer with exactly one label: it, hr, finance, facilities, procurement, legal.\nit = accounts, devices, software, network; hr = leave, payslips, benefits, onboarding and offboarding; finance = expenses, payments, budgets, invoices; facilities = office space, air conditioning, door access, cleaning; procurement = purchase requests, suppliers, quotes, purchase orders; legal = contract review, NDAs, regulation.\n\nRequest: Can we book a deep clean of the fifth floor before the client visit?",
+   "reference": "facilities",
+   "response": "facilities",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"facilities\" exactly matches the ground truth answer \"facilities\". A deep clean of the fifth floor falls under the facilities category, which includes cleaning services."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to route the request to exactly one team and answer with exactly one label from the provided list. The response \"facilities\" is exactly one label from the list, and it correctly identifies that a deep clean request falls under facilities (which includes cleaning). The response follows the instruction perfectly."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides exactly one label 'facilities', which matches the reference answer 'facilities'. The request about booking a deep clean is correctly routed to facilities (cleaning falls under facilities scope)."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  }
+ ]
+}

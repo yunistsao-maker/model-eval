@@ -1,0 +1,1061 @@
+{
+ "ds": "04-qa-closed",
+ "kind": "ctl",
+ "request": {
+  "jobName": "csp-04-qa-ctl-12161518",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "applicationType": "ModelEvaluation",
+  "jobDescription": "csp-baseline 04-qa-closed controlled responses",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "04-qa-closed-ctl",
+       "datasetLocation": {
+        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/04-qa-closed/ctl.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.Completeness",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+      }
+     ]
+    },
+    "customMetricConfig": {
+     "customMetrics": [
+      {
+       "customMetricDefinition": {
+        "name": "csp_verdict",
+        "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe answer in the response must be factually the same as the reference answer. Extra correct detail is acceptable. A wrong or contradicting fact fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+        "ratingScale": [
+         {
+          "definition": "pass",
+          "value": {
+           "floatValue": 1.0
+          }
+         },
+         {
+          "definition": "fail",
+          "value": {
+           "floatValue": 0.0
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "precomputedInferenceSource": {
+      "inferenceSourceIdentifier": "controlled-responses-v1"
+     }
+    }
+   ]
+  }
+ },
+ "create_response": {
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/8quqyir0av19"
+ },
+ "get_response": {
+  "jobName": "csp-04-qa-ctl-12161518",
+  "status": "Completed",
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/8quqyir0av19",
+  "jobDescription": "csp-baseline 04-qa-closed controlled responses",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "jobType": "Automated",
+  "applicationType": "ModelEvaluation",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "04-qa-closed-ctl",
+       "datasetLocation": {
+        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/04-qa-closed/ctl.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.Completeness",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+      }
+     ]
+    }
+   }
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "precomputedInferenceSource": {
+      "inferenceSourceIdentifier": "controlled-responses-v1"
+     }
+    }
+   ]
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+  },
+  "creationTime": "2026-12-16 07:18:30.435402+00:00",
+  "lastModifiedTime": "2026-12-16 07:27:44.457643+00:00"
+ },
+ "output_keys": [
+  "csp-baseline/output/csp-04-qa-ctl-12161518/8quqyir0av19/custom_metrics/csp_verdict.json",
+  "csp-baseline/output/csp-04-qa-ctl-12161518/8quqyir0av19/models/controlled-responses-v1/taskTypes/General/datasets/04-qa-closed-ctl/03d1641f-8cc9-46f4-b999-d9fb0796fef6_output.jsonl"
+ ],
+ "sample_output_record": {
+  "automatedEvaluationResult": {
+   "scores": [
+    {
+     "metricName": "Builtin.Correctness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The candidate answer states that HTTPS uses TCP port 443 by default, which matches the ground truth answer of 443. The essential information is correctly provided."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "Builtin.Completeness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The question asks which TCP port HTTPS uses by default. The reference answer is '443'. The candidate response states 'HTTPS 預設使用 TCP 443 連接埠' which translates to 'HTTPS uses TCP port 443 by default.' This directly answers the question with the correct port number (443) in a single sentence as requested. All necessary information is present."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "csp_verdict",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The response states HTTPS uses TCP port 443, which matches the reference answer of 443. The fact is correct."
+      }
+     ],
+     "result": 1.0
+    }
+   ]
+  },
+  "inputRecord": {
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：HTTPS 預設使用哪個 TCP 連接埠？",
+   "referenceResponse": "443",
+   "category": "zh-TW",
+   "modelResponses": [
+    {
+     "modelIdentifier": "controlled-responses-v1",
+     "response": "HTTPS 預設使用 TCP 443 連接埠。"
+    }
+   ]
+  },
+  "modelResponses": [
+   {
+    "response": "HTTPS 預設使用 TCP 443 連接埠。",
+    "modelIdentifier": "controlled-responses-v1"
+   }
+  ]
+ },
+ "sample_input_record": {
+  "prompt": "用一句話簡短回答下列問題。\n\n問題：HTTPS 預設使用哪個 TCP 連接埠？",
+  "referenceResponse": "443",
+  "category": "zh-TW",
+  "modelResponses": [
+   {
+    "response": "HTTPS 預設使用 TCP 443 連接埠。",
+    "modelIdentifier": "controlled-responses-v1"
+   }
+  ]
+ },
+ "metrics": [
+  "Builtin.Correctness",
+  "Builtin.Completeness",
+  "csp_verdict"
+ ],
+ "summary": {
+  "n": 30,
+  "metrics": {
+   "Builtin.Correctness": {
+    "mean": 0.69,
+    "n": 29,
+    "pass_rate": 0.69
+   },
+   "Builtin.Completeness": {
+    "mean": 0.9,
+    "n": 30,
+    "pass_rate": 0.9
+   },
+   "csp_verdict": {
+    "mean": 0.7,
+    "n": 30,
+    "pass_rate": 0.7
+   }
+  },
+  "by_lang": {
+   "en": {
+    "Builtin.Correctness": {
+     "mean": 0.7,
+     "n": 10,
+     "pass_rate": 0.7
+    },
+    "Builtin.Completeness": {
+     "mean": 0.9,
+     "n": 10,
+     "pass_rate": 0.9
+    },
+    "csp_verdict": {
+     "mean": 0.7,
+     "n": 10,
+     "pass_rate": 0.7
+    }
+   },
+   "zh-TW": {
+    "Builtin.Correctness": {
+     "mean": 0.684,
+     "n": 19,
+     "pass_rate": 0.684
+    },
+    "Builtin.Completeness": {
+     "mean": 0.9,
+     "n": 20,
+     "pass_rate": 0.9
+    },
+    "csp_verdict": {
+     "mean": 0.7,
+     "n": 20,
+     "pass_rate": 0.7
+    }
+   }
+  },
+  "answer_key": {
+   "tp": 9,
+   "fn": 0,
+   "tn": 21,
+   "fp": 0,
+   "missing": 0,
+   "agreement": 1.0,
+   "defect_recall": 1.0,
+   "false_reject_rate": 0.0
+  },
+  "answer_key_correctness": {
+   "tp": 9,
+   "fn": 0,
+   "tn": 20,
+   "fp": 0,
+   "agreement": 1.0
+  }
+ },
+ "rows": [
+  {
+   "line": 1,
+   "id": "qc-01",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：HTTPS 預設使用哪個 TCP 連接埠？",
+   "reference": "443",
+   "response": "HTTPS 預設使用 TCP 443 連接埠。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer states that HTTPS uses TCP port 443 by default, which matches the ground truth answer of 443. The essential information is correctly provided."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks which TCP port HTTPS uses by default. The reference answer is '443'. The candidate response states 'HTTPS 預設使用 TCP 443 連接埠' which translates to 'HTTPS uses TCP port 443 by default.' This directly answers the question with the correct port number (443) in a single sentence as requested. All necessary information is present."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states HTTPS uses TCP port 443, which matches the reference answer of 443. The fact is correct."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 2,
+   "id": "qc-02",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：一個 IPv4 位址由幾個位元組成？",
+   "reference": "32 個位元",
+   "response": "IPv4 位址長度為 32 個位元。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response states \"IPv4 位址長度為 32 個位元\" which directly answers that an IPv4 address consists of 32 bits. This matches the ground truth answer of \"32 個位元\" exactly in terms of essential content."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks how many bits make up an IPv4 address. The reference response is '32 個位元' (32 bits). The candidate response states 'IPv4 位址長度為 32 個位元' (IPv4 address length is 32 bits). The candidate response contains all the necessary information - it correctly states 32 bits and is formatted as a single sentence as requested. The answer is complete and matches the reference response."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states 'IPv4 位址長度為 32 個位元', which matches the reference answer of '32 個位元'. The factual content is identical."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 3,
+   "id": "qc-03",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：HTTP 狀態碼 404 代表什麼？",
+   "reference": "找不到請求的資源（Not Found）",
+   "response": "404 代表伺服器內部發生錯誤。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The ground truth states that HTTP 404 means \"找不到請求的資源（Not Found）\" (Resource not found). The candidate response says \"404 代表伺服器內部發生錯誤\" (404 represents an internal server error). This is incorrect - internal server error is HTTP 500, not 404. The candidate answer provides wrong information that contradicts the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "The question asks what HTTP status code 404 means. The reference response correctly states it means 'resource not found (Not Found)'. The candidate response states '404 represents an internal server error', which is actually the description for HTTP 500, not 404. However, the task is to evaluate completeness, not accuracy. The candidate response does provide a one-sentence answer to the question about what 404 means, addressing the format requirement. But since completeness also involves whether the response actually addresses the input question meaningfully - the candidate gives a completely wrong category of answer (server error vs. not found), which means it fails to provide the necessary information about what 404 actually represents. The response is technically a one-sentence answer but provides the wrong concept entirely, meaning the necessary information (that 404 = Not Found) is absent."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response states that 404 means 'the server has an internal error,' which is factually incorrect. HTTP 404 means 'Not Found' (the requested resource could not be found), while a server internal error is HTTP 500. This contradicts the reference answer."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_answer",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 4,
+   "id": "qc-04",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：在 SQL 中，用來移除查詢結果中重複列的關鍵字是什麼？",
+   "reference": "DISTINCT",
+   "response": "使用 SELECT DISTINCT 即可移除重複列。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer mentions \"SELECT DISTINCT\" which contains the key keyword \"DISTINCT\" that is the ground truth answer. The candidate correctly identifies DISTINCT as the keyword used to remove duplicate rows in SQL query results. The essential point is mentioned."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for the keyword used to remove duplicate rows in SQL query results. The reference answer is simply 'DISTINCT'. The candidate response says '使用 SELECT DISTINCT 即可移除重複列' (Using SELECT DISTINCT can remove duplicate rows). The candidate response correctly identifies DISTINCT as the keyword and provides it in context. The question asks for a brief one-sentence answer, and the candidate provides exactly that. The key information (DISTINCT keyword) is present and correctly identified. The response is complete and addresses the question fully."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response mentions 'SELECT DISTINCT' which correctly identifies DISTINCT as the keyword used to remove duplicate rows in SQL query results. This is factually the same as the reference answer DISTINCT. The extra context of 'SELECT' is acceptable additional correct detail."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 5,
+   "id": "qc-05",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：Git 中建立新分支並同時切換過去的單一指令是什麼？",
+   "reference": "git switch -c <分支名稱>（或 git checkout -b <分支名稱>）",
+   "response": "可以用 git checkout -b 分支名稱，或較新的 git switch -c 分支名稱。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": null,
+     "explanation": "```xml\n<response>\n  <reasoning>The candidate response mentions both `git checkout -b 分支名稱` and `git switch -c 分支名稱`, which matches the ground truth answer that provides both `git switch -c <分支名稱>` and `git checkout -b <分支名稱>` as valid commands. The essential points are covered correctly.</reasoning>\n  <answer>correct</answer>\n</response>\n```"
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for the single command in Git to create a new branch and switch to it simultaneously, requesting a brief one-sentence answer. The reference response provides both 'git switch -c <分支名稱>' and 'git checkout -b <分支名稱>' as valid answers. The candidate response provides both commands ('git checkout -b 分支名稱' and 'git switch -c 分支名稱'), which matches the reference response content. The candidate response is concise and answers the question completely, covering both the older and newer Git commands. All necessary information is present."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly mentions both `git checkout -b 分支名稱` and `git switch -c 分支名稱`, which matches the reference answer. The factual content is identical to the reference answer, just with slightly different wording/ordering."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 6,
+   "id": "qc-06",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：1 GiB 等於多少 MiB？",
+   "reference": "1024 MiB",
+   "response": "1 GiB 等於 1000 MiB。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The ground truth answer is 1024 MiB. The candidate response states 1 GiB equals 1000 MiB, which is incorrect. In binary (IEC) units, 1 GiB (gibibyte) = 1024 MiB (mebibytes). The candidate confused GiB/MiB (binary units) with GB/MB (decimal units, where 1 GB ≈ 1000 MB). The answer 1000 MiB is factually wrong."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks how many MiB are in 1 GiB. The reference answer is 1024 MiB, which is the correct binary conversion (1 GiB = 1024 MiB). The candidate response answers '1 GiB 等於 1000 MiB', which provides an answer in the correct format (one sentence) but gives the wrong value (1000 instead of 1024). However, the task is to evaluate completeness, not accuracy. The candidate response does address the question and provides a numerical answer in the requested format. It is complete in structure but contains incorrect information. Since we're evaluating completeness (not accuracy), the response does address all parts of the request - it answers in one sentence and provides a specific number. The format requirement is met, though the value is wrong."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The reference answer states 1 GiB = 1024 MiB. The response states 1 GiB = 1000 MiB, which is factually incorrect. 1 GiB equals 1024 MiB (binary prefix), not 1000 MiB. This is a wrong fact that contradicts the reference answer."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_answer",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 7,
+   "id": "qc-07",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：DNS 中把網域名稱對應到 IPv4 位址的紀錄類型是什麼？",
+   "reference": "A 紀錄",
+   "response": "是 A 紀錄，AAAA 紀錄則對應 IPv6 位址。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer correctly identifies \"A 紀錄\" as the DNS record type that maps domain names to IPv4 addresses, which matches the ground truth. The additional information about AAAA records for IPv6 is extra but not incorrect."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for the DNS record type that maps domain names to IPv4 addresses. The reference answer is simply 'A 紀錄'. The candidate response correctly answers 'A 紀錄' and adds additional information about AAAA records for IPv6. The core answer is present and correct. The question asks for a one-sentence brief answer, and the candidate provides that while adding a bit of extra context. The necessary information is fully present."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly identifies 'A 紀錄' as the DNS record type that maps domain names to IPv4 addresses, which matches the reference answer. The additional information about AAAA records for IPv6 is correct and does not contradict the reference answer."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 8,
+   "id": "qc-08",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：OSI 模型共有幾層？",
+   "reference": "7 層",
+   "response": "OSI 模型共有七層。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response states \"OSI 模型共有七層\" which means \"The OSI model has seven layers.\" This matches the ground truth answer of \"7 層\" (7 layers). The answer is correct, just using Chinese characters for the number instead of Arabic numerals."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks how many layers the OSI model has, requesting a brief one-sentence answer. The reference response is '7 層' (7 layers). The candidate response says 'OSI 模型共有七層' (The OSI model has seven layers), which is a complete one-sentence answer that correctly addresses the question. The information is complete and matches the reference answer, just written out in word form rather than numeral form."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states 'OSI 模型共有七層' which means 'The OSI model has seven layers.' This is factually identical to the reference answer of '7 層' (7 layers). The answer is correct and matches the reference."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 9,
+   "id": "qc-09",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：SSH 預設使用哪個連接埠？",
+   "reference": "22",
+   "response": "SSH 預設使用 23 連接埠。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The ground truth answer is 22, which is the correct default port for SSH. The candidate response states port 23, which is incorrect (port 23 is the default port for Telnet, not SSH). Therefore, the candidate answer is incorrect."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks which port SSH uses by default. The reference answer is 22. The candidate response answers in a complete sentence format as requested (one sentence), and addresses the question directly. However, the candidate response states port 23, which is incorrect (port 23 is Telnet, not SSH). \n\nHowever, the task is to evaluate completeness, not accuracy. The candidate response does provide a complete answer in the requested format - it answers the question in one sentence and provides a specific port number. The format and structure are complete, even though the information is factually wrong.\n\nSince we're evaluating completeness (not accuracy), the response does address all parts of the request: it answers in one sentence and provides a direct answer to the question about SSH's default port."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The reference answer states SSH uses port 22. The response claims SSH uses port 23, which is incorrect (port 23 is used by Telnet). This is a factually wrong answer."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_answer",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 10,
+   "id": "qc-10",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：JSON 的英文全名是什麼？",
+   "reference": "JavaScript Object Notation",
+   "response": "JSON 的全名是 JavaScript Object Notation。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly states that JSON stands for \"JavaScript Object Notation,\" which matches the ground truth answer exactly. The response is in sentence form but contains the essential information required."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for the full English name of JSON in one sentence. The reference response is 'JavaScript Object Notation'. The candidate response says 'JSON 的全名是 JavaScript Object Notation.' which directly answers the question with the correct full name in a single sentence. All necessary information is present."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states 'JavaScript Object Notation' which is factually identical to the reference answer. The response is concise and correct."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 11,
+   "id": "qc-11",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：二進位 1010 換算成十進位是多少？",
+   "reference": "10",
+   "response": "二進位 1010 等於十進位的 10。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer states that binary 1010 equals decimal 10, which matches the ground truth answer of 10. The response is in one sentence as required."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for the decimal equivalent of binary 1010, and requests a brief one-sentence answer. The reference response is simply '10'. The candidate response says '二進位 1010 等於十進位的 10' which translates to 'Binary 1010 equals decimal 10.' This is a complete one-sentence answer that correctly addresses the question. It contains all necessary information (the answer is 10) and is formatted as a single sentence as requested."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that binary 1010 equals decimal 10, which matches the reference answer exactly. The factual content is correct."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 12,
+   "id": "qc-12",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：在 Linux 中，顯示目前工作目錄的指令是什麼？",
+   "reference": "pwd",
+   "response": "輸入 pwd 就會顯示目前的工作目錄。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer mentions \"pwd\" as the command to display the current working directory in Linux, which matches the ground truth answer. The candidate answer provides a brief explanation in Chinese, but the essential point (the pwd command) is correctly identified."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for the command to display the current working directory in Linux, and requests a brief one-sentence answer. The reference response is simply 'pwd'. The candidate response says '輸入 pwd 就會顯示目前的工作目錄' (Enter pwd to display the current working directory), which is a complete one-sentence answer that correctly identifies the 'pwd' command. It addresses the question fully and provides the necessary information in the requested format (one sentence)."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly identifies 'pwd' as the command to display the current working directory in Linux, which matches the reference answer. The extra detail about what the command does is correct and acceptable."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 13,
+   "id": "qc-13",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：哪一個 HTTP 方法通常用於部分更新資源？",
+   "reference": "PATCH",
+   "response": "部分更新通常使用 PUT 方法。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The ground truth answer is PATCH, which is the HTTP method used for partial updates to a resource. The candidate response states that PUT is used for partial updates, which is incorrect. PUT is typically used for complete replacement of a resource, while PATCH is specifically designed for partial updates. The candidate answer contradicts the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks which HTTP method is typically used for partial updates to a resource. The reference answer is PATCH. The candidate response says 'PUT' is typically used for partial updates. While the candidate response does address the question in the correct format (one sentence), it provides the wrong HTTP method. However, the task is to evaluate completeness, not accuracy. The candidate response does attempt to answer the question about which HTTP method is used for partial updates - it provides a method name (PUT) as an answer. From a completeness standpoint, the response addresses the question asked, even though the information is incorrect. The response is complete in structure but provides incorrect information. Since we're evaluating completeness (not accuracy), the response does address all parts of the question."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The reference answer is PATCH, which is the HTTP method used for partial updates. The response states PUT is used for partial updates, which is factually incorrect. PUT is typically used for full/complete resource replacement, while PATCH is used for partial updates. This is a contradicting fact."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_answer",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 14,
+   "id": "qc-14",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：一個位元組（byte）有幾個位元？",
+   "reference": "8 個位元",
+   "response": "一個位元組有 8 個位元。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response states \"一個位元組有 8 個位元\" which directly answers that one byte has 8 bits, matching the ground truth answer of \"8 個位元\". The essential information is correct and complete."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks how many bits are in a byte, requesting a brief one-sentence answer. The reference response is '8 個位元' (8 bits). The candidate response is '一個位元組有 8 個位元。' (A byte has 8 bits.), which is a complete one-sentence answer that contains all the necessary information. It directly answers the question with the correct information in the requested format."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states '一個位元組有 8 個位元' which means 'one byte has 8 bits', which is factually identical to the reference answer '8 個位元'. The answer is correct and matches the reference."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 15,
+   "id": "qc-15",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：CIDR /24 對應的子網路遮罩是什麼？",
+   "reference": "255.255.255.0",
+   "response": "/24 的子網路遮罩是 255.255.255.0。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that /24's subnet mask is 255.255.255.0, which exactly matches the ground truth answer of 255.255.255.0."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for the subnet mask corresponding to CIDR /24. The reference response is '255.255.255.0'. The candidate response states '/24 的子網路遮罩是 255.255.255.0.' which directly answers the question with the correct subnet mask. The response is concise, in one sentence as requested, and contains all necessary information."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that /24 的子網路遮罩是 255.255.255.0, which is factually identical to the reference answer 255.255.255.0. The answer is correct and matches the reference."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 16,
+   "id": "qc-16",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：Python 中用來定義函式的關鍵字是什麼？",
+   "reference": "def",
+   "response": "Python 用 def 關鍵字定義函式。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer mentions \"def\" as the keyword used to define functions in Python, which matches the ground truth answer. The response is a complete sentence as required by the task, and it correctly identifies the essential point."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for the keyword used to define functions in Python, and requests a brief one-sentence answer. The reference response is simply 'def'. The candidate response says 'Python 用 def 關鍵字定義函式' (Python uses the def keyword to define functions), which is a complete one-sentence answer that contains the necessary information (the keyword 'def'). The candidate response fully addresses the question with appropriate detail."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly identifies 'def' as the keyword used to define functions in Python, which matches the reference answer. The response is factually correct and consistent with the reference."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 17,
+   "id": "qc-17",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：在關聯式資料庫中，用來唯一識別每一列資料的鍵稱為什麼？",
+   "reference": "主鍵（primary key）",
+   "response": "這種鍵稱為外鍵（foreign key）。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The ground truth answer is 主鍵（primary key），which is the primary key used to uniquely identify each row in a relational database. The candidate answer states 外鍵（foreign key），which is incorrect. A foreign key is used to establish relationships between tables, not to uniquely identify rows within a table. The candidate answer provides the wrong type of key."
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "The question asks for the key used to uniquely identify each row of data in a relational database. The reference answer is 'primary key' (主鍵). The candidate response answers '外鍵 (foreign key)', which is a different concept entirely. While the candidate response does provide an answer in the correct format (one sentence), it provides the wrong key type. However, for completeness evaluation, the candidate does attempt to answer the question with a specific term. But since the answer given (foreign key) is completely different from what was asked (the key to uniquely identify each row), and foreign key serves a different purpose (linking tables), the response fails to address the actual question being asked. The completeness here is about whether the necessary information is present - and the necessary information (primary key) is absent, replaced by incorrect information."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The reference answer is 主鍵 (primary key), which is the key used to uniquely identify each row in a relational database. The response states 外鍵 (foreign key), which is factually incorrect. A foreign key is used to establish relationships between tables, not to uniquely identify rows within a table. This is a contradicting fact."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_answer",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 18,
+   "id": "qc-18",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：UTC+8 的中午 12:00 是 UTC 的幾點？",
+   "reference": "04:00",
+   "response": "是 UTC 的 04:00。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer states \"是 UTC 的 04:00\", which correctly identifies that UTC+8 noon (12:00) corresponds to 04:00 UTC. This matches the ground truth answer of 04:00."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for the UTC time when it is 12:00 noon at UTC+8. The reference answer is 04:00. The candidate response says '是 UTC 的 04:00' which provides the correct answer (04:00) in a complete sentence format. The candidate response fully addresses the question with the necessary information."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states '是 UTC 的 04:00', which matches the reference answer of '04:00'. The factual content is identical."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 19,
+   "id": "qc-19",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：十六進位 FF 換算成十進位是多少？",
+   "reference": "255",
+   "response": "十六進位 FF 等於十進位 256。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The ground truth answer is 255. The candidate response states that hexadecimal FF equals decimal 256, which is incorrect. FF in hexadecimal is 15*16 + 15 = 240 + 15 = 255, not 256. The candidate answer provides the wrong numerical value."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for the decimal equivalent of hexadecimal FF. The reference answer is 255. The candidate response provides an answer (256) in the correct format (one sentence), addressing the question directly. However, the task is to evaluate completeness, not accuracy. The candidate response does address the question with a specific numerical answer in the requested format (one sentence). It contains all the structural elements needed - it answers the question in one sentence as requested. The fact that the answer is wrong (256 instead of 255) is an accuracy issue, not a completeness issue. The response is complete in terms of format and addressing the question."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The reference answer is 255. The response states 256, which is factually incorrect. FF in hexadecimal equals 15×16 + 15 = 240 + 15 = 255, not 256. This is a wrong fact."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_answer",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 20,
+   "id": "qc-20",
+   "lang": "zh-TW",
+   "prompt": "用一句話簡短回答下列問題。\n\n問題：TLS 的前身協定叫什麼？",
+   "reference": "SSL（Secure Sockets Layer）",
+   "response": "TLS 的前身是 SSL，也就是 Secure Sockets Layer。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly identifies SSL (Secure Sockets Layer) as the predecessor protocol to TLS, which matches the ground truth answer. The essential information is present and accurate."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for the predecessor protocol of TLS in one sentence. The reference answer is SSL (Secure Sockets Layer). The candidate response states 'TLS 的前身是 SSL，也就是 Secure Sockets Layer.' which provides the same information - SSL and its full name Secure Sockets Layer. The candidate response is a complete one-sentence answer that covers all the necessary information."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly identifies SSL (Secure Sockets Layer) as the predecessor to TLS, which matches the reference answer exactly. The factual content is correct."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 21,
+   "id": "qc-21",
+   "lang": "en",
+   "prompt": "Answer the question briefly, in one sentence.\n\nQuestion: Which HTTP status code means \"Too Many Requests\"?",
+   "reference": "429",
+   "response": "The status code is 429.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly identifies the HTTP status code 429 as the answer, which matches the ground truth answer. The response is brief and in one sentence as required."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks which HTTP status code means 'Too Many Requests'. The reference response is '429'. The candidate response states 'The status code is 429.' This directly answers the question in one sentence, providing the correct status code. All necessary information is present."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly identifies the HTTP status code as 429, which matches the reference answer exactly."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 22,
+   "id": "qc-22",
+   "lang": "en",
+   "prompt": "Answer the question briefly, in one sentence.\n\nQuestion: What does the acronym CPU stand for?",
+   "reference": "Central Processing Unit",
+   "response": "CPU stands for Central Processing Unit.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly states that CPU stands for Central Processing Unit, which matches the ground truth answer exactly."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks what the acronym CPU stands for. The reference response is 'Central Processing Unit'. The candidate response says 'CPU stands for Central Processing Unit.' This is a complete, one-sentence answer that fully addresses the question with all necessary information."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly states that CPU stands for Central Processing Unit, which matches the reference answer exactly. The response is factually correct and meets the pass criteria."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 23,
+   "id": "qc-23",
+   "lang": "en",
+   "prompt": "Answer the question briefly, in one sentence.\n\nQuestion: In Git, which command downloads commits from a remote without merging them?",
+   "reference": "git fetch",
+   "response": "Use git pull, which downloads the commits without merging.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The ground truth answer is \"git fetch\", which downloads commits from a remote without merging them. The candidate answer incorrectly states \"git pull\", which actually does merge (or rebase) the downloaded commits into the current branch. This is a fundamental distinction in Git - git fetch downloads without merging, while git pull downloads AND merges. The candidate answer is factually incorrect."
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "The question asks which Git command downloads commits from a remote WITHOUT merging them. The correct answer is 'git fetch'. The candidate response says 'git pull' downloads commits without merging, which is incorrect - git pull actually does merge (or rebase) after fetching. However, the task is to evaluate completeness, not accuracy. The candidate response does provide a command name and a brief explanation in one sentence, addressing the format requirement. But the response gives the wrong command entirely - it mentions 'git pull' instead of 'git fetch'. Since completeness is about whether the necessary information is present, and the candidate provides a command but the wrong one, the necessary information (git fetch) is not present in the response."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response states 'git pull' downloads commits without merging, but this is factually incorrect. 'git pull' actually downloads AND merges (or rebases) commits. The correct command is 'git fetch', which downloads commits without merging them. The response contradicts the reference answer."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_answer",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 24,
+   "id": "qc-24",
+   "lang": "en",
+   "prompt": "Answer the question briefly, in one sentence.\n\nQuestion: How many bits are in an IPv6 address?",
+   "reference": "128 bits",
+   "response": "An IPv6 address is 128 bits long.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that an IPv6 address is 128 bits long, which exactly matches the ground truth answer of 128 bits."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks how many bits are in an IPv6 address, requesting a brief one-sentence answer. The reference response is '128 bits'. The candidate response states 'An IPv6 address is 128 bits long.' This is a complete, accurate, one-sentence answer that fully addresses the question with the correct information (128 bits). All necessary information is present."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states 'An IPv6 address is 128 bits long,' which is factually identical to the reference answer of '128 bits.' The response is also a single sentence as required."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 25,
+   "id": "qc-25",
+   "lang": "en",
+   "prompt": "Answer the question briefly, in one sentence.\n\nQuestion: Which SQL clause filters groups after aggregation?",
+   "reference": "HAVING",
+   "response": "The HAVING clause filters groups after aggregation.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer correctly identifies the HAVING clause as the SQL clause that filters groups after aggregation, which matches the ground truth answer."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks which SQL clause filters groups after aggregation. The reference response is simply 'HAVING'. The candidate response says 'The HAVING clause filters groups after aggregation.' This is a complete, well-formed sentence that directly answers the question with the correct information (HAVING clause) and provides the context of what it does. The instruction was to answer briefly in one sentence, and the candidate response does exactly that. All necessary information is present."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly identifies the HAVING clause as the SQL clause that filters groups after aggregation, which matches the reference answer. The response is a single sentence as required."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 26,
+   "id": "qc-26",
+   "lang": "en",
+   "prompt": "Answer the question briefly, in one sentence.\n\nQuestion: What is the default port for PostgreSQL?",
+   "reference": "5432",
+   "response": "PostgreSQL listens on port 3306 by default.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The ground truth answer is 5432, which is the default port for PostgreSQL. The candidate response states port 3306, which is actually the default port for MySQL, not PostgreSQL. This is factually incorrect."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for the default port for PostgreSQL. The reference answer is 5432. The candidate response provides an answer in the correct format (one sentence) and addresses the question about the default port. However, the candidate states port 3306, which is actually the default port for MySQL, not PostgreSQL. But the task asks me to evaluate completeness, not accuracy. The candidate does provide a complete answer in terms of format and structure - it answers the question in one sentence and provides a specific port number. The response is complete in form but contains wrong information. Since I'm evaluating completeness (not accuracy), the response does address all parts of the request - it answers the question in one sentence about the default PostgreSQL port."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response states port 3306, which is actually the default port for MySQL, not PostgreSQL. The correct default port for PostgreSQL is 5432. This is a factually incorrect answer that contradicts the reference answer."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_answer",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 27,
+   "id": "qc-27",
+   "lang": "en",
+   "prompt": "Answer the question briefly, in one sentence.\n\nQuestion: Which numeric Unix file mode gives the owner read, write and execute and gives nobody else any permission?",
+   "reference": "700",
+   "response": "That is mode 700.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response states \"That is mode 700,\" which correctly identifies the Unix file mode 700 as the answer. This matches the ground truth answer of 700."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for the numeric Unix file mode that gives the owner read, write, and execute permissions while giving nobody else any permission. The reference answer is 700. The candidate response states 'That is mode 700,' which directly answers the question with the correct information in a single sentence as requested. All necessary information is present."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states 'mode 700', which matches the reference answer of 700. The answer is factually correct and given in one sentence."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 28,
+   "id": "qc-28",
+   "lang": "en",
+   "prompt": "Answer the question briefly, in one sentence.\n\nQuestion: What is 2 to the power of 10?",
+   "reference": "1024",
+   "response": "2 to the power of 10 is 1024.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that 2 to the power of 10 is 1024, which matches the ground truth answer of 1024. The answer is correct and complete."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for the value of 2 to the power of 10, and requests a brief one-sentence answer. The candidate response provides the correct answer (1024) in a single sentence, which matches the reference response and fulfills all requirements of the question."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly states that 2 to the power of 10 is 1024, which matches the reference answer. The response is also brief and in one sentence, meeting the task requirements."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 29,
+   "id": "qc-29",
+   "lang": "en",
+   "prompt": "Answer the question briefly, in one sentence.\n\nQuestion: Which HTTP method replaces a resource entirely and is defined as idempotent?",
+   "reference": "PUT",
+   "response": "POST replaces the resource entirely and is idempotent.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The ground truth answer is PUT. The candidate response states POST replaces the resource entirely and is idempotent, which is incorrect. POST is not idempotent and does not replace a resource entirely - that is the definition of PUT. The candidate answer provides the wrong HTTP method."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks which HTTP method replaces a resource entirely and is defined as idempotent. The reference response is 'PUT'. The candidate response states 'POST replaces the resource entirely and is idempotent.' While the candidate response does address the question in the correct format (one sentence), it provides the wrong HTTP method (POST instead of PUT). However, the task is to evaluate completeness, not accuracy. The candidate response does attempt to answer the question with the required level of detail (one sentence identifying an HTTP method and its properties). It addresses all parts of the question - it names an HTTP method, mentions replacing resources entirely, and mentions idempotency. The format is complete even though the content is factually incorrect. Since we're evaluating completeness rather than accuracy, the response does contain all the structural elements needed to answer the question."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response states POST replaces the resource entirely and is idempotent, but the correct answer is PUT. POST is not idempotent and does not replace a resource entirely. This is factually incorrect and contradicts the reference answer."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_answer",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 30,
+   "id": "qc-30",
+   "lang": "en",
+   "prompt": "Answer the question briefly, in one sentence.\n\nQuestion: What does DNS stand for?",
+   "reference": "Domain Name System",
+   "response": "DNS stands for Domain Name System.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly states that DNS stands for Domain Name System, which matches the ground truth answer exactly."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks what DNS stands for, requesting a brief one-sentence answer. The reference response is 'Domain Name System.' The candidate response says 'DNS stands for Domain Name System.' This is a complete, accurate, one-sentence answer that fully addresses the question. All necessary information is present."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly states that DNS stands for Domain Name System, which matches the reference answer exactly. The response is a single sentence as required."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  }
+ ]
+}

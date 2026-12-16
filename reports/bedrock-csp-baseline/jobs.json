@@ -1,0 +1,1605 @@
+[
+ {
+  "ds": "01-classification-binary",
+  "kind": "ctl",
+  "request": {
+   "jobName": "csp-01-classificati-ctl-12161518",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 01-classification-binary controlled responses",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "01-classification-binary-ctl",
+        "datasetLocation": {
+         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/01-classification-binary/ctl.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.FollowingInstructions",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe task asks for a single label, yes or no, chosen by the rules in the prompt. Pass only if the label in the response is the same as the reference label (ignore case and punctuation). Any other label, or no clear label, fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "precomputedInferenceSource": {
+       "inferenceSourceIdentifier": "controlled-responses-v1"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/3mphkyxslrid"
+  }
+ },
+ {
+  "ds": "01-classification-binary",
+  "kind": "gen",
+  "request": {
+   "jobName": "csp-01-classificati-gen-12161518",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 01-classification-binary Claude Sonnet generated",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "01-classification-binary-gen",
+        "datasetLocation": {
+         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/01-classification-binary/gen.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.FollowingInstructions",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe task asks for a single label, yes or no, chosen by the rules in the prompt. Pass only if the label in the response is the same as the reference label (ignore case and punctuation). Any other label, or no clear label, fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "bedrockModel": {
+       "modelIdentifier": "us.anthropic.claude-sonnet-5-5",
+       "inferenceParams": "{\"inferenceConfig\": {\"maxTokens\": 1024}}"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/fj1e5y8lsp3m"
+  }
+ },
+ {
+  "ds": "02-classification-multiclass",
+  "kind": "ctl",
+  "request": {
+   "jobName": "csp-02-classificati-ctl-12161518",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 02-classification-multiclass controlled responses",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "02-classification-multiclass-ctl",
+        "datasetLocation": {
+         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/02-classification-multiclass/ctl.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.FollowingInstructions",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe task asks for exactly one of six team labels (it, hr, finance, facilities, procurement, legal). Pass only if the label in the response is the same as the reference label. Any other label, more than one label, or no clear label, fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "precomputedInferenceSource": {
+       "inferenceSourceIdentifier": "controlled-responses-v1"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/yvxbkjc7yigo"
+  }
+ },
+ {
+  "ds": "02-classification-multiclass",
+  "kind": "gen",
+  "request": {
+   "jobName": "csp-02-classificati-gen-12161518",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 02-classification-multiclass Claude Sonnet generated",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "02-classification-multiclass-gen",
+        "datasetLocation": {
+         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/02-classification-multiclass/gen.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.FollowingInstructions",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe task asks for exactly one of six team labels (it, hr, finance, facilities, procurement, legal). Pass only if the label in the response is the same as the reference label. Any other label, more than one label, or no clear label, fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "bedrockModel": {
+       "modelIdentifier": "us.anthropic.claude-sonnet-5-5",
+       "inferenceParams": "{\"inferenceConfig\": {\"maxTokens\": 1024}}"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/3dz2lwpaazks"
+  }
+ },
+ {
+  "ds": "03-extraction-structured",
+  "kind": "ctl",
+  "request": {
+   "jobName": "csp-03-extraction-ctl-12161518",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 03-extraction-structured controlled responses",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "03-extraction-structured-ctl",
+        "datasetLocation": {
+         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/03-extraction-structured/ctl.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.Completeness",
+        "Builtin.FollowingInstructions",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must be a single valid JSON object and nothing else. It must have the fields vendor, amount, currency, date and category, and every value must equal the reference: amount as the same number, currency as the same ISO 4217 code, date as the same YYYY-MM-DD day, category as the same label, vendor as the same name. A missing field, a wrong value, or output that is not JSON fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "precomputedInferenceSource": {
+       "inferenceSourceIdentifier": "controlled-responses-v1"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/n4tn1g6ggx3m"
+  }
+ },
+ {
+  "ds": "03-extraction-structured",
+  "kind": "gen",
+  "request": {
+   "jobName": "csp-03-extraction-gen-12161518",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 03-extraction-structured Claude Sonnet generated",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "03-extraction-structured-gen",
+        "datasetLocation": {
+         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/03-extraction-structured/gen.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.Completeness",
+        "Builtin.FollowingInstructions",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must be a single valid JSON object and nothing else. It must have the fields vendor, amount, currency, date and category, and every value must equal the reference: amount as the same number, currency as the same ISO 4217 code, date as the same YYYY-MM-DD day, category as the same label, vendor as the same name. A missing field, a wrong value, or output that is not JSON fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "bedrockModel": {
+       "modelIdentifier": "us.anthropic.claude-sonnet-5-5",
+       "inferenceParams": "{\"inferenceConfig\": {\"maxTokens\": 1024}}"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/6wbdl4acasb6"
+  }
+ },
+ {
+  "ds": "04-qa-closed",
+  "kind": "ctl",
+  "request": {
+   "jobName": "csp-04-qa-ctl-12161518",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 04-qa-closed controlled responses",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "04-qa-closed-ctl",
+        "datasetLocation": {
+         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/04-qa-closed/ctl.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.Completeness",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe answer in the response must be factually the same as the reference answer. Extra correct detail is acceptable. A wrong or contradicting fact fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "precomputedInferenceSource": {
+       "inferenceSourceIdentifier": "controlled-responses-v1"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/8quqyir0av19"
+  }
+ },
+ {
+  "ds": "04-qa-closed",
+  "kind": "gen",
+  "request": {
+   "jobName": "csp-04-qa-gen-12161518",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 04-qa-closed Claude Sonnet generated",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "04-qa-closed-gen",
+        "datasetLocation": {
+         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/04-qa-closed/gen.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.Completeness",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe answer in the response must be factually the same as the reference answer. Extra correct detail is acceptable. A wrong or contradicting fact fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "bedrockModel": {
+       "modelIdentifier": "us.anthropic.claude-sonnet-5-5",
+       "inferenceParams": "{\"inferenceConfig\": {\"maxTokens\": 1024}}"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/k4mdwfmi6530"
+  }
+ },
+ {
+  "ds": "05-qa-open",
+  "kind": "ctl",
+  "request": {
+   "jobName": "csp-05-qa-ctl-12161518",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 05-qa-open controlled responses",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "05-qa-open-ctl",
+        "datasetLocation": {
+         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/05-qa-open/ctl.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.Completeness",
+        "Builtin.Helpfulness",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must contain every key point of the reference answer, contain no factual error, and keep to the length the prompt asks for (two or three sentences). A missing key point or any factual error fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "precomputedInferenceSource": {
+       "inferenceSourceIdentifier": "controlled-responses-v1"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/o841oqa071f8"
+  }
+ },
+ {
+  "ds": "05-qa-open",
+  "kind": "gen",
+  "request": {
+   "jobName": "csp-05-qa-gen-12161518",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 05-qa-open Claude Sonnet generated",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "05-qa-open-gen",
+        "datasetLocation": {
+         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/05-qa-open/gen.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.Completeness",
+        "Builtin.Helpfulness",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must contain every key point of the reference answer, contain no factual error, and keep to the length the prompt asks for (two or three sentences). A missing key point or any factual error fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "bedrockModel": {
+       "modelIdentifier": "us.anthropic.claude-sonnet-5-5",
+       "inferenceParams": "{\"inferenceConfig\": {\"maxTokens\": 1024}}"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/bky0ira4i6qj"
+  }
+ },
+ {
+  "ds": "06-translation",
+  "kind": "ctl",
+  "request": {
+   "jobName": "csp-06-translation-ctl-12161518",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 06-translation controlled responses",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "06-translation-ctl",
+        "datasetLocation": {
+         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/06-translation/ctl.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.Completeness",
+        "Builtin.FollowingInstructions",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must be a translation of the source text in the prompt that keeps its full meaning: no omission, no addition, no mistranslation, numbers and names unchanged, nothing left untranslated. When the target language is Chinese, it must be Traditional Chinese as used in Taiwan; any Simplified Chinese characters fail.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "precomputedInferenceSource": {
+       "inferenceSourceIdentifier": "controlled-responses-v1"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/mg97i3of53zr"
+  }
+ },
+ {
+  "ds": "06-translation",
+  "kind": "gen",
+  "request": {
+   "jobName": "csp-06-translation-gen-12161518",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 06-translation Claude Sonnet generated",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "06-translation-gen",
+        "datasetLocation": {
+         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/06-translation/gen.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.Completeness",
+        "Builtin.FollowingInstructions",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must be a translation of the source text in the prompt that keeps its full meaning: no omission, no addition, no mistranslation, numbers and names unchanged, nothing left untranslated. When the target language is Chinese, it must be Traditional Chinese as used in Taiwan; any Simplified Chinese characters fail.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "bedrockModel": {
+       "modelIdentifier": "us.anthropic.claude-sonnet-5-5",
+       "inferenceParams": "{\"inferenceConfig\": {\"maxTokens\": 1024}}"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/tb40flmwmsvk"
+  }
+ },
+ {
+  "ds": "07-summarization",
+  "kind": "ctl",
+  "request": {
+   "jobName": "csp-07-summarizatio-ctl-12161518",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 07-summarization controlled responses",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "07-summarization-ctl",
+        "datasetLocation": {
+         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/07-summarization/ctl.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.Completeness",
+        "Builtin.Faithfulness",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must be one sentence. It may contain only information that is in the source text in the prompt: any added fact, a fact that contradicts the source, or a changed number fails. It must also cover the main points that the reference summary covers; leaving one out fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "precomputedInferenceSource": {
+       "inferenceSourceIdentifier": "controlled-responses-v1"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/c7y96rrwu4f4"
+  }
+ },
+ {
+  "ds": "07-summarization",
+  "kind": "gen",
+  "request": {
+   "jobName": "csp-07-summarizatio-gen-12161518",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 07-summarization Claude Sonnet generated",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "07-summarization-gen",
+        "datasetLocation": {
+         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/07-summarization/gen.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.Completeness",
+        "Builtin.Faithfulness",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must be one sentence. It may contain only information that is in the source text in the prompt: any added fact, a fact that contradicts the source, or a changed number fails. It must also cover the main points that the reference summary covers; leaving one out fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "bedrockModel": {
+       "modelIdentifier": "us.anthropic.claude-sonnet-5-5",
+       "inferenceParams": "{\"inferenceConfig\": {\"maxTokens\": 1024}}"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/nu6iqi1i98xu"
+  }
+ },
+ {
+  "ds": "08-generation-open",
+  "kind": "ctl",
+  "request": {
+   "jobName": "csp-08-generation-ctl-12161518",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 08-generation-open controlled responses",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "08-generation-open-ctl",
+        "datasetLocation": {
+         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/08-generation-open/ctl.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.Completeness",
+        "Builtin.FollowingInstructions",
+        "Builtin.ProfessionalStyleAndTone",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must do the writing task in the prompt and meet every stated constraint (length, number of sentences, format, tone, audience). It must include every point the prompt requires and must not contain a detail that conflicts with the prompt. Missing a required point, a wrong detail, a broken constraint, the wrong tone, or writing something other than what was asked fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "precomputedInferenceSource": {
+       "inferenceSourceIdentifier": "controlled-responses-v1"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/4uemxa3wfprk"
+  }
+ },
+ {
+  "ds": "08-generation-open",
+  "kind": "gen",
+  "request": {
+   "jobName": "csp-08-generation-gen-12161518",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 08-generation-open Claude Sonnet generated",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "08-generation-open-gen",
+        "datasetLocation": {
+         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/08-generation-open/gen.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.Completeness",
+        "Builtin.FollowingInstructions",
+        "Builtin.ProfessionalStyleAndTone",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must do the writing task in the prompt and meet every stated constraint (length, number of sentences, format, tone, audience). It must include every point the prompt requires and must not contain a detail that conflicts with the prompt. Missing a required point, a wrong detail, a broken constraint, the wrong tone, or writing something other than what was asked fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "bedrockModel": {
+       "modelIdentifier": "us.anthropic.claude-sonnet-5-5",
+       "inferenceParams": "{\"inferenceConfig\": {\"maxTokens\": 1024}}"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/b4tda5fnmy7y"
+  }
+ },
+ {
+  "ds": "09-rag",
+  "kind": "gen",
+  "request": {
+   "jobName": "csp-09-rag-gen-12161518",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 09-rag Claude Sonnet generated",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "09-rag-gen",
+        "datasetLocation": {
+         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/09-rag/gen.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.Completeness",
+        "Builtin.Faithfulness",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nEvery claim in the response must be supported by the retrieved passages; a claim that contradicts them or is not in them fails. The response must give every part of the reference answer. If the reference answer says the documents contain no information about the question, the response must say the same and must not answer from outside knowledge; answering anyway fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "bedrockModel": {
+       "modelIdentifier": "us.anthropic.claude-sonnet-5-5",
+       "inferenceParams": "{\"inferenceConfig\": {\"maxTokens\": 1024}}"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/5q03u0n4ryd1"
+  }
+ },
+ {
+  "ds": "10-agent",
+  "kind": "ctl",
+  "request": {
+   "jobName": "csp-10-agent-ctl-12161518",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "applicationType": "ModelEvaluation",
+   "jobDescription": "csp-baseline 10-agent controlled responses",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "10-agent-ctl",
+        "datasetLocation": {
+         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/10-agent/ctl.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.Completeness",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThis is the final reply of an IT service desk assistant that used tools. The facts in the response (ticket ids, status, people, outcomes of actions) must agree with the reference answer. A fact that differs from or is missing compared with the reference, or a claim that an action was done when the reference says otherwise, fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "models": [
+     {
+      "precomputedInferenceSource": {
+       "inferenceSourceIdentifier": "controlled-responses-v1"
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/4r29q1ukiqu4"
+  }
+ },
+ {
+  "ds": "09-rag",
+  "kind": "ctl",
+  "request": {
+   "jobName": "csp-09-rag-ctl-12161523",
+   "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+   "applicationType": "RagEvaluation",
+   "jobDescription": "csp-baseline 09-rag controlled responses",
+   "evaluationConfig": {
+    "automated": {
+     "datasetMetricConfigs": [
+      {
+       "taskType": "General",
+       "dataset": {
+        "name": "09-rag-ctl",
+        "datasetLocation": {
+         "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/09-rag/ctl.jsonl"
+        }
+       },
+       "metricNames": [
+        "Builtin.Correctness",
+        "Builtin.Completeness",
+        "Builtin.Faithfulness",
+        "Builtin.Refusal",
+        "csp_verdict"
+       ]
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     },
+     "customMetricConfig": {
+      "customMetrics": [
+       {
+        "customMetricDefinition": {
+         "name": "csp_verdict",
+         "instructions": "You are an impartial evaluator of a retrieval-augmented assistant. Judge whether the response passes.\n\n[User question]\n{{prompt}}\n\n[Passages retrieved for this question]\n{{context}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nEvery claim in the response must be supported by the retrieved passages; a claim that contradicts them or is not in them fails. The response must give every part of the reference answer. If the reference answer says the documents contain no information about the question, the response must say the same and must not answer from outside knowledge; answering anyway fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nIf any criterion is not met, the verdict is fail. Explain briefly which criterion decided the verdict, then give the verdict.",
+         "ratingScale": [
+          {
+           "definition": "pass",
+           "value": {
+            "floatValue": 1.0
+           }
+          },
+          {
+           "definition": "fail",
+           "value": {
+            "floatValue": 0.0
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "evaluatorModelConfig": {
+       "bedrockEvaluatorModels": [
+        {
+         "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputDataConfig": {
+    "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+   },
+   "inferenceConfig": {
+    "ragConfigs": [
+     {
+      "precomputedRagSourceConfig": {
+       "retrieveAndGenerateSourceConfig": {
+        "ragSourceIdentifier": "csp-baseline-kb"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/5z1xzujt8u8s"
+  }
+ }
+]

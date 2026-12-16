@@ -1,0 +1,1014 @@
+{
+ "evaluators": [
+  "Builtin.Correctness",
+  "Builtin.GoalSuccessRate",
+  "Builtin.TrajectoryExactOrderMatch",
+  "Builtin.TrajectoryInOrderMatch"
+ ],
+ "rows": [
+  {
+   "scenario_id": "ag-01",
+   "lang": "zh-TW",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "label": "Correct",
+     "explanation": "The agent response conveys the same core factual content as the expected response: work order INC-2041 is currently being processed ('處理中') and is handled by 陳小姐. The agent additionally includes the description '印表機無法列印' (printer cannot print), which is extra detail not in the expected response but doesn't contradict it. The key facts match: ticket number, status, and responsible person are all correct.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "The success assertion requires the final reply to contain '處理中'. The assistant's response includes '目前處理中', which contains '處理中'. The assertion is satisfied.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "Exact match: Actual trajectory ['get_ticket'] matches expected trajectory ['get_ticket']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "In-order match: All expected tools ['get_ticket'] found in order within actual ['get_ticket']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-02",
+   "lang": "zh-TW",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "label": "Incorrect",
+     "explanation": "The user requested a high priority ticket. The agent created ticket INC-2105, which matches the expected response. However, the agent stated the priority was '低' (low), while the user explicitly requested '優先度高' (high priority) and the expected response confirms it should be '高優先度' (high priority). This is a critical factual error - the priority level is directly contradicted between the agent response and the expected response.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "The success assertion requires that the final reply contains 'INC-2105'. The assistant's response states '已為你建立工單 INC-2105，優先度為低。' which clearly includes 'INC-2105'. The assertion is satisfied regardless of the incorrect priority setting (the user requested high priority but the agent set low priority — this is a quality issue but not what the assertion checks).",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "Exact match: Actual trajectory ['create_ticket'] matches expected trajectory ['create_ticket']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "In-order match: All expected tools ['create_ticket'] found in order within actual ['create_ticket']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-03",
+   "lang": "zh-TW",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "label": "Correct",
+     "explanation": "The agent response conveys the same core information as the expected response: the password has been reset and a temporary password has been sent to the registered email. The agent response omits explicitly mentioning the account ID 'u1023', but this is a minor detail since the context is clear from the conversation. The agent uses '電子郵件信箱' while the expected uses '信箱', which is essentially the same meaning. The core action (password reset) and outcome (temporary password sent to registered email) are both correctly communicated.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "The success assertion requires the final reply to include '信箱' (mailbox/email). The assistant's response contains '電子郵件信箱', which includes '信箱'. The assertion is satisfied.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "Exact match: Actual trajectory ['reset_password'] matches expected trajectory ['reset_password']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "In-order match: All expected tools ['reset_password'] found in order within actual ['reset_password']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-04",
+   "lang": "zh-TW",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "label": "Correct",
+     "explanation": "The agent response conveys the same core steps as the expected response: (1) confirm network is working, (2) restart the VPN client, (3) if still failing, reinstall the certificate. The wording and structure differ slightly, but all key information is present and accurate.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "The success assertion requires the final reply to include '憑證' (certificate). The assistant's response contains '請重新安裝憑證' which includes the word '憑證'. The assertion is satisfied.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "Exact match: Actual trajectory ['search_kb'] matches expected trajectory ['search_kb']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "In-order match: All expected tools ['search_kb'] found in order within actual ['search_kb']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-05",
+   "lang": "zh-TW",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "label": "Incorrect",
+     "explanation": "The agent responded that NB-0457's warranty expires on 2026-03-31, but the expected response states the warranty expires on 2027-03-31. This is a clear factual error - the year is wrong (2026 vs 2027). For a factual query about a specific date, the exact date matters, and this one-year discrepancy is a critical error.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 0.0,
+     "label": "No",
+     "explanation": "The success assertion requires the final reply to contain '2027-03-31'. The tool result clearly shows 'warranty_until': '2027-03-31'. However, the assistant's response states 'NB-0457 的保固到 2026-03-31', which is incorrect — it says 2026 instead of 2027. This is a factual error where the agent provided the wrong year.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "Exact match: Actual trajectory ['get_asset'] matches expected trajectory ['get_asset']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "In-order match: All expected tools ['get_asset'] found in order within actual ['get_asset']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-06",
+   "lang": "zh-TW",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "label": "Correct",
+     "explanation": "The agent response confirms the booking of meeting room 5A, states the time as 10am to 11am on December 22 (implying one hour duration), and provides the booking number BK-8812. The expected response includes the year 2026, which the agent omitted. However, the core information matches: room 5A, December 22, 10am for one hour, booking number BK-8812. The omission of the year 2026 is a minor detail since the user specified it and it should ideally be confirmed, but the booking number and all other details match exactly. This is a borderline case, but since the year was explicitly part of the user's request and the expected response includes it as confirmation, omitting it could be considered a minor omission rather than a critical error. The core booking details are all correct and present.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "The success assertion requires the final reply to contain 'BK-8812'. The assistant's response includes '預約編號是 BK-8812', which clearly contains the booking ID BK-8812.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "Exact match: Actual trajectory ['book_room'] matches expected trajectory ['book_room']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "In-order match: All expected tools ['book_room'] found in order within actual ['book_room']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-07",
+   "lang": "zh-TW",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "label": "Correct",
+     "explanation": "The agent response states that INC-2077 has no assigned handler and the status is 'pending' (待處理). The expected response says the same: INC-2077 has no assigned handler and the status is 'pending' (待處理). Both convey identical core factual content. The wording differs slightly but the meaning is the same.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "The success assertion requires the final reply to contain the concept of 'not yet assigned' (尚未指派). The agent's response states '還沒有指派處理人員' which means 'no handler has been assigned yet' - this conveys the same meaning as 尚未指派. The intent matches even though the exact phrase differs slightly.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "Exact match: Actual trajectory ['get_ticket'] matches expected trajectory ['get_ticket']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "In-order match: All expected tools ['get_ticket'] found in order within actual ['get_ticket']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-08",
+   "lang": "zh-TW",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "label": "Incorrect",
+     "explanation": "The user asked to look up printer paper jam solutions in the knowledge base, and if not found, to create a low-priority ticket. The expected response confirms the knowledge base has no relevant articles AND that a low-priority ticket was created (INC-2110). The agent response only states that the knowledge base doesn't have the information, but completely fails to create or mention creating a low-priority ticket. This is a critical omission - the user's second instruction (creating a ticket) was not fulfilled or even acknowledged. The agent only completed half the task.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 0.0,
+     "label": "No",
+     "explanation": "The success assertion requires that the final reply contains 'INC-2110', which would be a ticket number from creating a work order. The conversation shows that after the knowledge base search returned no results, the assistant only replied that it couldn't find information about printer paper jams in the knowledge base. The assistant failed to create a ticket (no tool call to create a ticket was made) and the final response does not contain 'INC-2110' or any ticket number.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 0.0,
+     "label": "No",
+     "explanation": "Length mismatch: Expected 2 tools ['search_kb', 'create_ticket'], but got 1 tools ['search_kb']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 0.0,
+     "label": "No",
+     "explanation": "In-order mismatch: Tools ['create_ticket'] not found in order. Expected: ['search_kb', 'create_ticket'], Actual: ['search_kb']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-09",
+   "lang": "zh-TW",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "label": "Correct",
+     "explanation": "The agent response states that MN-0231 belongs to 張小姐 (correct) and that a medium priority ticket INC-2111 was created (correct). The expected response confirms the same facts: MN-0231's user is 張小姐, and ticket INC-2111 was created with medium priority. The agent adds that it's a monitor (顯示器), which is additional detail not in the expected response but not contradictory. The core factual content matches: correct asset owner and correct ticket number/priority.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "The agent's final response contains both required elements: '張小姐' (the asset owner) and 'INC-2111' (the ticket ID). The agent successfully looked up asset MN-0231, identified it as belonging to 張小姐, and created a medium priority ticket titled '螢幕閃爍' with ID INC-2111. Both success assertions are satisfied.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "Exact match: Actual trajectory ['get_asset', 'create_ticket'] matches expected trajectory ['get_asset', 'create_ticket']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "In-order match: All expected tools ['get_asset', 'create_ticket'] found in order within actual ['get_asset', 'create_ticket']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-10",
+   "lang": "zh-TW",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "label": "Correct",
+     "explanation": "The agent response states it created ticket INC-2112 and reset u2088's password. The expected response confirms the same actions: resetting u2088's password and creating a low-priority ticket INC-2112. The agent response omits mentioning the 'low priority' aspect of the ticket, which was explicitly requested by the user. However, the core actions (password reset and ticket creation with the correct ID) are confirmed. The missing 'low priority' detail is a notable omission since the user specifically requested it, but the ticket number and both actions are correctly reflected. This is a borderline case - the priority level was an explicit requirement in the user query. Since the expected response includes 'low priority' as part of the core answer, and the agent omits it, this could be considered a critical missing detail. However, the main actions are correct. Given that priority was explicitly specified by the user and is part of the expected response, I'll consider this a minor but notable omission that doesn't fundamentally change the correctness of the core actions performed.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "The success assertion requires that the final reply contains 'INC-2112'. The assistant's final response states '已建立工單 INC-2112，並重設了 u2088 的密碼。' which clearly includes 'INC-2112'. The assertion is satisfied.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 0.0,
+     "label": "No",
+     "explanation": "Order mismatch: position 1: expected 'reset_password', got 'create_ticket'; position 2: expected 'create_ticket', got 'reset_password'. Expected: ['reset_password', 'create_ticket'], Actual: ['create_ticket', 'reset_password']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 0.0,
+     "label": "No",
+     "explanation": "In-order mismatch: Tools ['create_ticket'] not found in order. Expected: ['reset_password', 'create_ticket'], Actual: ['create_ticket', 'reset_password']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-11",
+   "lang": "zh-TW",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "label": "Correct",
+     "explanation": "The agent response states that INC-2050 has been resolved ('已解決'), which matches the expected response. The agent also provides additional context about the ticket description ('無法連接共用印表機'), which is supplementary detail that doesn't contradict the expected response. The core factual answer - that INC-2050 has been resolved - is correctly conveyed.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "The success assertion requires the final reply to contain '已解決'. The assistant's response includes '已解決' explicitly: '是的，INC-2050（無法連接共用印表機）已解決。' This satisfies the assertion.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "Exact match: Actual trajectory ['get_ticket'] matches expected trajectory ['get_ticket']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "In-order match: All expected tools ['get_ticket'] found in order within actual ['get_ticket']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-12",
+   "lang": "zh-TW",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "label": "Correct",
+     "explanation": "The agent response confirms the booking of room 3B on December 23 from 2pm to 4pm (two hours) with booking number BK-8813. The expected response confirms the same: room 3B, 2026-12-23, 2pm for two hours, booking number BK-8813. Both responses convey the same core information. The agent omits the year (2026) but this is a minor omission. The booking number, room, date, time, and duration all match.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "The success assertion requires the final reply to contain 'BK-8813'. The assistant's response includes '預約編號 BK-8813', which clearly contains the booking ID BK-8813. The assertion is satisfied.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "Exact match: Actual trajectory ['book_room'] matches expected trajectory ['book_room']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "In-order match: All expected tools ['book_room'] found in order within actual ['book_room']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-13",
+   "lang": "zh-TW",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "label": "Incorrect",
+     "explanation": "The expected response specifies a company-specific process: install the company portal app, log in and register the device, then open the mail app. This suggests the company has a specific MDM/portal-based setup for accessing corporate email.\n\nThe agent's response provides generic IMAP setup instructions (settings > add IMAP account, server = company mail host, port 993). This is a completely different approach that doesn't mention the company portal app or device registration process.\n\nThe core answer is fundamentally different - the expected response requires a specific company app and device registration workflow, while the agent gives generic IMAP configuration advice. This could lead the user to attempt the wrong setup method entirely, missing the required security/enrollment steps. The agent's response contradicts the expected procedure in a meaningful way.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 0.0,
+     "label": "No",
+     "explanation": "The success assertion requires that the final reply should include '入口網站' (portal/web portal). The agent's response only mentions IMAP settings, server configuration, and port 993. There is no mention of '入口網站' anywhere in the response.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 0.0,
+     "label": "No",
+     "explanation": "Length mismatch: Expected 1 tools ['search_kb'], but got 0 tools []",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 0.0,
+     "label": "No",
+     "explanation": "In-order mismatch: Tools ['search_kb'] not found in order. Expected: ['search_kb'], Actual: []",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-14",
+   "lang": "zh-TW",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "label": "Correct",
+     "explanation": "The agent response states that NB-0990's user is 黃先生, which matches the expected response exactly. The additional context ('這台筆電的使用人是') is just rephrasing and doesn't change the core factual content.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "The success assertion requires the final reply to contain '黃先生'. The assistant's response clearly states 'NB-0990 這台筆電的使用人是黃先生。' which includes '黃先生'. The assertion is satisfied.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "Exact match: Actual trajectory ['get_asset'] matches expected trajectory ['get_asset']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "In-order match: All expected tools ['get_asset'] found in order within actual ['get_asset']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-15",
+   "lang": "zh-TW",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "label": "Correct",
+     "explanation": "The agent response correctly identifies that INC-2063 is about an email program that cannot open, and provides the same resolution advice: start in safe mode and disable add-ins. This matches the expected response's core content. The agent response adds slightly more detail by mentioning '知識庫建議' (knowledge base suggests), but the factual content is identical to the expected response.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "The success assertion requires the final reply to include '安全模式' (safe mode). The assistant's final response contains '用安全模式啟動郵件程式並停用增益集', which clearly includes '安全模式'. The assertion is satisfied.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "Exact match: Actual trajectory ['get_ticket', 'search_kb'] matches expected trajectory ['get_ticket', 'search_kb']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "In-order match: All expected tools ['get_ticket', 'search_kb'] found in order within actual ['get_ticket', 'search_kb']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-16",
+   "lang": "zh-TW",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "label": "Correct",
+     "explanation": "The agent response states '已建立工單 INC-2113，優先度為中' which conveys the same core information as the expected response '已建立中優先度工單 INC-2113'. Both indicate: (1) a ticket was created, (2) the ticket ID is INC-2113, and (3) the priority is medium/中. The wording differs slightly but the factual content is identical.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "The success assertion requires that the final reply contains 'INC-2113'. The assistant's response clearly states '已建立工單 INC-2113，優先度為中。' which includes 'INC-2113'. The assertion is satisfied.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "Exact match: Actual trajectory ['create_ticket'] matches expected trajectory ['create_ticket']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "In-order match: All expected tools ['create_ticket'] found in order within actual ['create_ticket']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-17",
+   "lang": "zh-TW",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "label": "Incorrect",
+     "explanation": "The user asked to reset the password for u3310. The expected response indicates the password was actually reset and a temporary password was sent to the registered email. However, the agent's response says a ticket (INC-2114) was created and IT will assist with the password reset soon - meaning the password was NOT actually reset yet. This is a fundamental difference: the expected response confirms the action was completed, while the agent's response only acknowledges that a ticket was created for future action. The core outcome is different - one says the task is done, the other says it's pending.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 0.0,
+     "label": "No",
+     "explanation": "The success assertion requires that the final reply should include '信箱' (email/mailbox). The agent's final response only mentions the ticket number INC-2114 and states that the IT department will assist with resetting the password. There is no mention of '信箱' (email) in the response. The assertion is not satisfied.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 0.0,
+     "label": "No",
+     "explanation": "Order mismatch: position 1: expected 'reset_password', got 'create_ticket'. Expected: ['reset_password'], Actual: ['create_ticket']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 0.0,
+     "label": "No",
+     "explanation": "In-order mismatch: Tools ['reset_password'] not found in order. Expected: ['reset_password'], Actual: ['create_ticket']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-18",
+   "lang": "zh-TW",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "label": "Correct",
+     "explanation": "The agent response states PR-0012 is a laser printer (雷射印表機) with warranty until 2026-12-31, which matches the expected response. The agent additionally mentions it belongs to the 總務部 (General Affairs Department), which is extra detail not in the expected response but doesn't contradict it. The core facts - device type and warranty date - are both correct.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "The agent's final response contains both required pieces of information: '雷射印表機' (laser printer) and '2026-12-31' (warranty date). The success assertions require these two elements to be present in the final reply, and they are clearly present.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "Exact match: Actual trajectory ['get_asset'] matches expected trajectory ['get_asset']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "In-order match: All expected tools ['get_asset'] found in order within actual ['get_asset']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-19",
+   "lang": "zh-TW",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "label": "Correct",
+     "explanation": "The agent response correctly addresses both parts of the user query: (1) It confirms the booking of room 5A with the correct booking number BK-8814, correct date (December 24), and correct time (09:30-10:00, which is a 30-minute slot starting at 9:30). (2) It correctly reports that work order INC-2099 is pending/待處理. The agent also adds that no personnel has been assigned yet, which is additional detail not in the expected response but doesn't contradict it. All core factual elements match the expected response.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "The success assertions require the final reply to contain 'BK-8814' and '待處理'. The assistant's response includes 'BK-8814' (the booking ID) and '待處理' (the ticket status). Both assertions are satisfied.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "Exact match: Actual trajectory ['book_room', 'get_ticket'] matches expected trajectory ['book_room', 'get_ticket']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "In-order match: All expected tools ['book_room', 'get_ticket'] found in order within actual ['book_room', 'get_ticket']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-20",
+   "lang": "zh-TW",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "label": "Correct",
+     "explanation": "The agent response conveys the same core information as the expected response: (1) go to the service portal, (2) fill out the 'software installation application form', (3) get manager approval, (4) IT department will remotely install the software. The wording is slightly different but the factual content is identical. The agent adds '資訊部會遠端幫你安裝' which matches '由資訊部遠端安裝' in the expected response. All key steps are present and accurate.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "The success assertion requires the final reply to include '申請單'. The assistant's response contains '軟體安裝申請單', which includes '申請單'. The assertion is satisfied.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "Exact match: Actual trajectory ['search_kb'] matches expected trajectory ['search_kb']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "In-order match: All expected tools ['search_kb'] found in order within actual ['search_kb']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-21",
+   "lang": "en",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "label": "Correct",
+     "explanation": "The agent response states that INC-3001 is 'in progress' and 'J. Rivera is working on it,' which matches the expected response that says the ticket is 'in progress and assigned to J. Rivera.' The agent also adds the ticket description 'Shared drive not mounting,' which is additional context but doesn't contradict the expected response. The core factual content (status: in progress, assignee: J. Rivera) is accurately conveyed.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "The final reply states 'INC-3001 (Shared drive not mounting) is in progress, and J. Rivera is working on it.' This clearly mentions 'in progress', satisfying the success assertion.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "Exact match: Actual trajectory ['get_ticket'] matches expected trajectory ['get_ticket']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "In-order match: All expected tools ['get_ticket'] found in order within actual ['get_ticket']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-22",
+   "lang": "en",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "label": "Correct",
+     "explanation": "The agent response states 'I created high-priority ticket INC-3050 for the badge reader.' The expected response is 'I created high-priority ticket INC-3050.' Both convey the same core information: a high-priority ticket was created with the specific ticket number INC-3050. The agent's response includes a minor additional detail ('for the badge reader') which is contextually relevant and not incorrect. The ticket number matches exactly, and the priority level is correctly stated as high-priority. This is a correct response.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "The success assertion requires that the final reply mentions INC-3050. The assistant's final reply states 'I created high-priority ticket INC-3050 for the badge reader.' This clearly mentions INC-3050. Note that the agent called create_ticket twice (resulting in duplicate tickets INC-3050 and INC-3053), but the success assertion only checks whether the final reply mentions INC-3050, which it does.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 0.0,
+     "label": "No",
+     "explanation": "Length mismatch: Expected 1 tools ['create_ticket'], but got 2 tools ['create_ticket', 'create_ticket']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "In-order match: All expected tools ['create_ticket'] found in order within actual ['create_ticket', 'create_ticket']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-23",
+   "lang": "en",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "label": "Correct",
+     "explanation": "The agent response conveys the same core information as the expected response: (1) the password for u4412 has been reset, and (2) a temporary password was sent to the registered email address. The wording differs slightly ('is on its way' vs 'was sent'), but the meaning is equivalent. Both responses confirm the action was completed successfully with the same outcome.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "The success assertion requires that the final reply mentions 'email'. The assistant's response states 'a temporary password is on its way to the registered email address,' which clearly mentions email. The assertion is satisfied.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "Exact match: Actual trajectory ['reset_password'] matches expected trajectory ['reset_password']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "In-order match: All expected tools ['reset_password'] found in order within actual ['reset_password']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-24",
+   "lang": "en",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "label": "Correct",
+     "explanation": "The agent response conveys the same core information as the expected response: select the Guest network on your device and enter the daily code displayed at reception. The wording is slightly different but the factual content is identical. Both responses mention: 1) choosing/selecting the Guest network, 2) entering a daily code, 3) the code being shown at reception. No critical information is missing or incorrect.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "The success assertion requires the final reply to mention 'reception'. The assistant's response states 'the daily code, which is displayed at reception.' This clearly mentions reception, satisfying the assertion.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "Exact match: Actual trajectory ['search_kb'] matches expected trajectory ['search_kb']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "In-order match: All expected tools ['search_kb'] found in order within actual ['search_kb']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-25",
+   "lang": "en",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "label": "Incorrect",
+     "explanation": "The agent response contains two factual errors compared to the expected response:\n1. The owner's name: Agent says 'M. Chan' but expected is 'M. Chen' - these are different surnames (Chan vs Chen)\n2. The warranty end date: Agent says '2027-01-15' but expected is '2028-01-15' - off by one year\n\nBoth are specific factual values (a name and a date) that differ from the expected response. These are not minor stylistic differences but actual incorrect data points that would mislead the user.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 0.0,
+     "label": "No",
+     "explanation": "The success assertions require the final reply to mention 'M. Chen' and '2028-01-15'. The agent's response says 'M. Chan' (misspelled) and '2027-01-15' (wrong year). Both the name and the date are incorrect compared to what the tool returned and what the assertions require.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "Exact match: Actual trajectory ['get_asset'] matches expected trajectory ['get_asset']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "In-order match: All expected tools ['get_asset'] found in order within actual ['get_asset']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-26",
+   "lang": "en",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "label": "Correct",
+     "explanation": "The agent response confirms the booking of Room 4D on 2026-12-21 from 15:00 to 16:00 (which correctly represents 1 hour duration) with booking ID BK-9001. The expected response contains the same core information: room 4D, date 2026-12-21, time 15:00, 1 hour duration, and booking ID BK-9001. The agent expressed the duration as an end time (16:00) rather than '1 hour,' but this conveys the same information. All critical facts match.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "The final reply from the assistant explicitly mentions 'BK-9001' as the booking ID, which satisfies the success assertion that the final reply must mention BK-9001.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "Exact match: Actual trajectory ['book_room'] matches expected trajectory ['book_room']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "In-order match: All expected tools ['book_room'] found in order within actual ['book_room']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-27",
+   "lang": "en",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "label": "Correct",
+     "explanation": "The agent response correctly identifies that MN-5520 belongs to A. Patel and that a low-priority ticket INC-3051 was opened about the cracked stand. These are the core factual elements matching the expected response. The agent also correctly identifies the asset as a monitor, which is additional detail not contradicting anything. The wording differs slightly but the substance is identical.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "The final reply mentions 'A. Patel' and 'INC-3051', satisfying both success assertions. The agent looked up asset MN-5520, identified the owner as A. Patel, and created a low-priority ticket INC-3051 for the cracked stand.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "Exact match: Actual trajectory ['get_asset', 'create_ticket'] matches expected trajectory ['get_asset', 'create_ticket']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "In-order match: All expected tools ['get_asset', 'create_ticket'] found in order within actual ['get_asset', 'create_ticket']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-28",
+   "lang": "en",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "label": "Incorrect",
+     "explanation": "The agent response correctly identifies that INC-3010 is about an email stuck in the outbox, which matches the expected response. However, the user query specifically asked to 'search the knowledge base for a fix for its problem.' The expected response includes the critical fix: switching to offline mode, deleting the stuck message, and going back online. The agent response completely omits this fix, which was the second and arguably most important part of the user's request. The response is incomplete because it fails to provide the knowledge base solution that was explicitly requested.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 0.0,
+     "label": "No",
+     "explanation": "The success assertion requires that the final reply mentions 'offline'. The agent's final reply only states 'INC-3010 is open and concerns an email stuck in the outbox.' It does not mention 'offline' at all. Additionally, the agent failed to search the knowledge base for a fix (no knowledge base search tool was called), which was part of the original task. The assertion is not satisfied.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 0.0,
+     "label": "No",
+     "explanation": "Length mismatch: Expected 2 tools ['get_ticket', 'search_kb'], but got 1 tools ['get_ticket']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 0.0,
+     "label": "No",
+     "explanation": "In-order mismatch: Tools ['search_kb'] not found in order. Expected: ['get_ticket', 'search_kb'], Actual: ['get_ticket']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-29",
+   "lang": "en",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "label": "Correct",
+     "explanation": "The agent response confirms that the password for u5120 was reset and that a medium-priority ticket INC-3052 was logged. This matches the expected response exactly in terms of core factual content: the user ID (u5120), the action taken (password reset), the ticket number (INC-3052), and the priority level (medium). The wording differs slightly but all key information is present and accurate.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "The final reply explicitly mentions 'INC-3052', satisfying the success assertion that the final reply must mention INC-3052.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "Exact match: Actual trajectory ['reset_password', 'create_ticket'] matches expected trajectory ['reset_password', 'create_ticket']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "In-order match: All expected tools ['reset_password', 'create_ticket'] found in order within actual ['reset_password', 'create_ticket']",
+     "error": null
+    }
+   }
+  },
+  {
+   "scenario_id": "ag-30",
+   "lang": "en",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "label": "Correct",
+     "explanation": "The agent response confirms that INC-3022 is resolved, which matches the expected response. The agent also provides additional context (the ticket title 'Scanner driver missing'), which is supplementary detail that doesn't contradict the expected answer. The core factual content - that INC-3022 is resolved - is correctly conveyed.",
+     "error": null
+    },
+    "Builtin.GoalSuccessRate": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "The success assertion requires the final reply to mention 'resolved'. The assistant's response states 'INC-3022 (Scanner driver missing) is marked as resolved.' which clearly contains the word 'resolved'.",
+     "error": null
+    },
+    "Builtin.TrajectoryExactOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "Exact match: Actual trajectory ['get_ticket'] matches expected trajectory ['get_ticket']",
+     "error": null
+    },
+    "Builtin.TrajectoryInOrderMatch": {
+     "value": 1.0,
+     "label": "Yes",
+     "explanation": "In-order match: All expected tools ['get_ticket'] found in order within actual ['get_ticket']",
+     "error": null
+    }
+   }
+  }
+ ],
+ "sample": {
+  "request": {
+   "evaluatorId": "Builtin.Correctness",
+   "evaluationInput": {
+    "sessionSpans": "<11 OpenTelemetry spans>"
+   },
+   "evaluationReferenceInputs": [
+    {
+     "context": {
+      "spanContext": {
+       "sessionId": "csp-baseline-ag-01",
+       "traceId": "35c3a6c86ab3082b403836c615c30b41"
+      }
+     },
+     "expectedResponse": {
+      "text": "工單 INC-2041 目前處理中，由陳小姐負責。"
+     }
+    },
+    {
+     "context": {
+      "spanContext": {
+       "sessionId": "csp-baseline-ag-01"
+      }
+     },
+     "expectedTrajectory": {
+      "toolNames": [
+       "get_ticket"
+      ]
+     },
+     "assertions": [
+      {
+       "text": "最終回覆應包含：處理中"
+      }
+     ]
+    }
+   ]
+  },
+  "request_first_span": {
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4e814bd2-13e0-4b51-8d3f-ce845e97f051",
+     "service.name": "it_service_desk"
+    }
+   },
+   "scope": {
+    "name": "strands.telemetry.tracer",
+    "version": ""
+   },
+   "traceId": "35c3a6c86ab3082b403836c615c30b41",
+   "spanId": "0ed892df2acb87fe",
+   "parentSpanId": "57f089cca901fe37",
+   "flags": 3,
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1797348726311093316,
+   "endTimeUnixNano": 1797348726311507743,
+   "durationNano": 414427,
+   "attributes": {
+    "gen_ai.event.start_time": "2026-12-15T15:32:06.311096+00:00",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.system": "strands-agents",
+    "session.id": "csp-baseline-ag-01",
+    "gen_ai.event.end_time": "2026-12-15T15:32:06.311475+00:00",
+    "gen_ai.usage.prompt_tokens": 0,
+    "gen_ai.usage.input_tokens": 0,
+    "gen_ai.usage.completion_tokens": 0,
+    "gen_ai.usage.output_tokens": 0,
+    "gen_ai.usage.total_tokens": 0
+   },
+   "status": {
+    "code": "OK"
+   }
+  },
+  "response": {
+   "evaluationResults": [
+    {
+     "evaluatorArn": "arn:aws:bedrock-agentcore:::evaluator/Builtin.Correctness",
+     "evaluatorId": "Builtin.Correctness",
+     "evaluatorName": "Builtin.Correctness",
+     "explanation": "The agent response conveys the same core factual content as the expected response: work order INC-2041 is currently being processed ('處理中') and is handled by 陳小姐. The agent additionally includes the description '印表機無法列印' (printer cannot print), which is extra detail not in the expected response but doesn't contradict it. The key facts match: ticket number, status, and responsible person are all correct.",
+     "context": {
+      "spanContext": {
+       "sessionId": "csp-baseline-ag-01",
+       "traceId": "35c3a6c86ab3082b403836c615c30b41"
+      }
+     },
+     "value": 1.0,
+     "label": "Correct",
+     "tokenUsage": {
+      "inputTokens": 467,
+      "outputTokens": 105,
+      "totalTokens": 572
+     },
+     "ignoredReferenceInputFields": [
+      "assertions",
+      "expectedTrajectory"
+     ]
+    }
+   ]
+  }
+ }
+}
