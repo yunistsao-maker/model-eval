@@ -1,0 +1,649 @@
+{
+ "ds": "03-extraction-structured",
+ "kind": "ctl",
+ "method": "converse",
+ "judge_model": "us.openai.gpt-5.5",
+ "judge_prompt": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must be a single valid JSON object and nothing else. It must have the fields vendor, amount, currency, date and category, and every value must equal the reference: amount as the same number, currency as the same ISO 4217 code, date as the same YYYY-MM-DD day, category as the same label, vendor as the same name. A missing field, a wrong value, or output that is not JSON fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+ "output_format": "Respond with one JSON object and nothing else, in this form:\n{\"explanation\": \"<one short paragraph>\", \"verdict\": \"pass\"}  or  {\"explanation\": \"...\", \"verdict\": \"fail\"}",
+ "metrics": [
+  "csp_verdict"
+ ],
+ "summary": {
+  "n": 30,
+  "metrics": {
+   "csp_verdict": {
+    "mean": 0.7,
+    "n": 30,
+    "pass_rate": 0.7
+   }
+  },
+  "by_lang": {
+   "en": {
+    "csp_verdict": {
+     "mean": 0.7,
+     "n": 10,
+     "pass_rate": 0.7
+    }
+   },
+   "zh-TW": {
+    "csp_verdict": {
+     "mean": 0.7,
+     "n": 20,
+     "pass_rate": 0.7
+    }
+   }
+  },
+  "answer_key": {
+   "tp": 9,
+   "fn": 0,
+   "tn": 21,
+   "fp": 0,
+   "missing": 0,
+   "agreement": 1.0,
+   "defect_recall": 1.0,
+   "false_reject_rate": 0.0
+  }
+ },
+ "rows": [
+  {
+   "line": 1,
+   "id": "ext-01",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026 年 3 月 5 日向宏遠資訊購買兩台 27 吋螢幕，合計新台幣 15,800 元。",
+   "reference": "{\"vendor\": \"宏遠資訊\", \"amount\": 15800, \"currency\": \"TWD\", \"date\": \"2026-03-05\", \"category\": \"hardware\"}",
+   "response": "{\"vendor\": \"宏遠資訊\", \"amount\": 15800, \"currency\": \"TWD\", \"date\": \"2026-03-05\", \"category\": \"hardware\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference, including vendor, amount, currency, date, and category."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 2,
+   "id": "ext-02",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026 年 4 月 12 日搭乘晴空航空往返東京的機票，票價 12,450 元新台幣。",
+   "reference": "{\"vendor\": \"晴空航空\", \"amount\": 12450, \"currency\": \"TWD\", \"date\": \"2026-04-12\", \"category\": \"travel\"}",
+   "response": "{\"vendor\": \"晴空航空\", \"amount\": 12450, \"currency\": \"TWD\", \"date\": \"2026-12-04\", \"category\": \"travel\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response is a single valid JSON object with the required fields, but the date value is incorrect: it gives 2026-12-04 instead of the reference date 2026-04-12."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_date",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 3,
+   "id": "ext-03",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：向雲橋軟體續訂專案管理工具一年，費用 USD 1,200，付款日為 2026-01-15。",
+   "reference": "{\"vendor\": \"雲橋軟體\", \"amount\": 1200, \"currency\": \"USD\", \"date\": \"2026-01-15\", \"category\": \"software\"}",
+   "response": "{\"vendor\": \"雲橋軟體\", \"amount\": 1200, \"currency\": \"USD\", \"date\": \"2026-01-15\", \"category\": \"software\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all required fields, and each value matches the reference exactly, including vendor, amount, currency, date, and category."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 4,
+   "id": "ext-04",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026 年 2 月 20 日部門聚餐，在禾田餐館消費新台幣 6,300 元。",
+   "reference": "{\"vendor\": \"禾田餐館\", \"amount\": 6300, \"currency\": \"TWD\", \"date\": \"2026-02-20\", \"category\": \"meals\"}",
+   "response": "{\"vendor\": \"禾田餐館\", \"amount\": 6300, \"currency\": \"TWD\", \"date\": \"2026-02-20\", \"category\": \"meals\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference answer, including vendor, amount, currency, date, and category."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 5,
+   "id": "ext-05",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：報名啟明學院的資料分析課程，學費 18,000 元（新台幣），繳費日期 2026 年 5 月 2 日。",
+   "reference": "{\"vendor\": \"啟明學院\", \"amount\": 18000, \"currency\": \"TWD\", \"date\": \"2026-05-02\", \"category\": \"training\"}",
+   "response": "{\"vendor\": \"啟明學院\", \"amount\": 18000, \"currency\": \"TWD\", \"date\": \"2026-05-02\", \"category\": \"office\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response is valid JSON and has all required fields, but the category value is \"office\" instead of the reference value \"training\", so it fails the correctness criteria."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_category",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 6,
+   "id": "ext-06",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：6 月 9 日（2026 年）向文采文具採購影印紙與碳粉匣，共 4,250 元新台幣。",
+   "reference": "{\"vendor\": \"文采文具\", \"amount\": 4250, \"currency\": \"TWD\", \"date\": \"2026-06-09\", \"category\": \"office\"}",
+   "response": "{\"vendor\": \"文采文具\", \"amount\": 4250, \"currency\": \"TWD\", \"date\": \"2026-06-09\", \"category\": \"office\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference, including vendor, amount, currency, date, and category."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 7,
+   "id": "ext-07",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026-07-01 支付星河飯店兩晚住宿費 JPY 38,000，出差大阪。",
+   "reference": "{\"vendor\": \"星河飯店\", \"amount\": 38000, \"currency\": \"JPY\", \"date\": \"2026-07-01\", \"category\": \"travel\"}",
+   "response": "{\"vendor\": \"星河飯店\", \"amount\": 39000, \"currency\": \"JPY\", \"date\": \"2026-07-01\", \"category\": \"travel\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response is a single valid JSON object with the required fields, but the amount is incorrect: it gives 39000 instead of the reference value 38000."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_amount",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 8,
+   "id": "ext-08",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：向立方科技購買一台筆記型電腦，含稅價新台幣 42,900 元，發票日期 2026 年 8 月 18 日。",
+   "reference": "{\"vendor\": \"立方科技\", \"amount\": 42900, \"currency\": \"TWD\", \"date\": \"2026-08-18\", \"category\": \"hardware\"}",
+   "response": "{\"vendor\": \"立方科技\", \"amount\": 42900, \"currency\": \"TWD\", \"date\": \"2026-08-18\", \"category\": \"hardware\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference, including vendor, amount, currency, date, and category."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 9,
+   "id": "ext-09",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026 年 9 月 3 日訂閱墨點設計的繪圖軟體，月費 EUR 59。",
+   "reference": "{\"vendor\": \"墨點設計\", \"amount\": 59, \"currency\": \"EUR\", \"date\": \"2026-09-03\", \"category\": \"software\"}",
+   "response": "{\"vendor\": \"墨點設計\", \"amount\": 59, \"date\": \"2026-09-03\", \"category\": \"software\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response is a valid JSON object, but it is missing the required currency field, which should be \"EUR\". Therefore it does not meet the required fields criterion."
+    }
+   },
+   "expected": "fail",
+   "defect": "missing_field",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 10,
+   "id": "ext-10",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：客戶來訪午餐，於 2026/10/14 在松月樓用餐，金額新台幣 3,880 元。",
+   "reference": "{\"vendor\": \"松月樓\", \"amount\": 3880, \"currency\": \"TWD\", \"date\": \"2026-10-14\", \"category\": \"meals\"}",
+   "response": "{\"vendor\": \"松月樓\", \"amount\": 3880, \"currency\": \"TWD\", \"date\": \"2026-10-14\", \"category\": \"meals\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference, including vendor, amount, currency, date, and category."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 11,
+   "id": "ext-11",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：參加遠見顧問舉辦的領導力工作坊，費用 USD 450，日期 2026 年 11 月 7 日。",
+   "reference": "{\"vendor\": \"遠見顧問\", \"amount\": 450, \"currency\": \"USD\", \"date\": \"2026-11-07\", \"category\": \"training\"}",
+   "response": "{\"vendor\": \"遠見顧問\", \"amount\": 450, \"currency\": \"USD\", \"date\": \"2026-11-07\", \"category\": \"training\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all required fields, and each value matches the reference exactly, including vendor, amount, currency, date, and category."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 12,
+   "id": "ext-12",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026 年 1 月 22 日向安居家具訂購六張辦公椅，總價新台幣 27,000 元。",
+   "reference": "{\"vendor\": \"安居家具\", \"amount\": 27000, \"currency\": \"TWD\", \"date\": \"2026-01-22\", \"category\": \"office\"}",
+   "response": "{\"vendor\": \"安居家具\", \"amount\": 27000, \"currency\": \"TWD\", \"date\": \"2026-01-22\", \"category\": \"office\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference, including vendor, amount, currency, date, and category."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 13,
+   "id": "ext-13",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：搭乘快線鐵路從台北到高雄，車資 1,490 元新台幣，乘車日 2026-02-03。",
+   "reference": "{\"vendor\": \"快線鐵路\", \"amount\": 1490, \"currency\": \"TWD\", \"date\": \"2026-02-03\", \"category\": \"travel\"}",
+   "response": "供應商是快線鐵路，金額 1490 TWD，日期 2026-02-03，類別為 travel。",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response contains the correct information but is written as a sentence, not as a single valid JSON object with the required fields. Therefore it fails the required output format."
+    }
+   },
+   "expected": "fail",
+   "defect": "not_json",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 14,
+   "id": "ext-14",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：向磐石資安購買防毒軟體授權 50 套，總計新台幣 35,000 元，2026 年 3 月 30 日付款。",
+   "reference": "{\"vendor\": \"磐石資安\", \"amount\": 35000, \"currency\": \"TWD\", \"date\": \"2026-03-30\", \"category\": \"software\"}",
+   "response": "{\"vendor\": \"磐石資安\", \"amount\": 35000, \"currency\": \"TWD\", \"date\": \"2026-03-30\", \"category\": \"software\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference, including vendor, amount, currency, date, and category."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 15,
+   "id": "ext-15",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026/04/25 向極光電子買了三支無線滑鼠，一共 2,070 元新台幣。",
+   "reference": "{\"vendor\": \"極光電子\", \"amount\": 2070, \"currency\": \"TWD\", \"date\": \"2026-04-25\", \"category\": \"hardware\"}",
+   "response": "{\"vendor\": \"極光電子\", \"amount\": 2070, \"currency\": \"TWD\", \"date\": \"2026-04-25\", \"category\": \"hardware\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference: vendor, amount, currency, date, and category are all correct."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 16,
+   "id": "ext-16",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：專案慶功宴在海岸小館舉辦，2026 年 5 月 29 日刷卡新台幣 9,640 元。",
+   "reference": "{\"vendor\": \"海岸小館\", \"amount\": 9640, \"currency\": \"TWD\", \"date\": \"2026-05-29\", \"category\": \"meals\"}",
+   "response": "{\"vendor\": \"海岸小館\", \"amount\": 10640, \"currency\": \"TWD\", \"date\": \"2026-05-29\", \"category\": \"meals\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response is a valid JSON object with the required fields, but the amount is incorrect: it gives 10640 instead of the reference value 9640."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_amount",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 17,
+   "id": "ext-17",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：購買知行出版的線上課程套組，價格 SGD 320，訂單日期 2026-06-17。",
+   "reference": "{\"vendor\": \"知行出版\", \"amount\": 320, \"currency\": \"SGD\", \"date\": \"2026-06-17\", \"category\": \"training\"}",
+   "response": "{\"vendor\": \"知行出版\", \"amount\": 320, \"currency\": \"SGD\", \"date\": \"2026-06-17\", \"category\": \"training\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference, including vendor, amount, currency, date, and category."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 18,
+   "id": "ext-18",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026 年 7 月 8 日向綠意園藝採購辦公室盆栽十盆，新台幣 5,500 元。",
+   "reference": "{\"vendor\": \"綠意園藝\", \"amount\": 5500, \"currency\": \"TWD\", \"date\": \"2026-07-08\", \"category\": \"office\"}",
+   "response": "{\"vendor\": \"綠意園藝\", \"amount\": 5500, \"currency\": \"TWD\", \"date\": \"2026-07-08\", \"category\": \"office\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference answer, including vendor, amount, currency, date, and category."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 19,
+   "id": "ext-19",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：機場接送由順風車行提供，2026-08-02 收費新台幣 1,300 元。",
+   "reference": "{\"vendor\": \"順風車行\", \"amount\": 1300, \"currency\": \"TWD\", \"date\": \"2026-08-02\", \"category\": \"travel\"}",
+   "response": "{\"vendor\": \"順風車行\", \"amount\": 1300, \"currency\": \"TWD\", \"date\": \"2026-08-02\", \"category\": \"travel\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference, including vendor, amount, currency, date, and category."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 20,
+   "id": "ext-20",
+   "lang": "zh-TW",
+   "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：向聯訊通訊購買視訊會議攝影機一台，價格新台幣 8,990 元，日期為 2026 年 9 月 21 日。",
+   "reference": "{\"vendor\": \"聯訊通訊\", \"amount\": 8990, \"currency\": \"TWD\", \"date\": \"2026-09-21\", \"category\": \"hardware\"}",
+   "response": "{\"vendor\": \"聯訊通訊\", \"amount\": 8990, \"currency\": \"TWD\", \"date\": \"2026-09-21\", \"category\": \"hardware\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference, including vendor, amount, currency, date, and category."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 21,
+   "id": "ext-21",
+   "lang": "en",
+   "prompt": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Paid Harbor Rail GBP 86.50 on 3 March 2026 for a return ticket to Manchester.",
+   "reference": "{\"vendor\": \"Harbor Rail\", \"amount\": 86.5, \"currency\": \"GBP\", \"date\": \"2026-03-03\", \"category\": \"travel\"}",
+   "response": "{\"vendor\": \"Harbor Rail\", \"amount\": 865.0, \"currency\": \"GBP\", \"date\": \"2026-03-03\", \"category\": \"travel\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response is a single valid JSON object with the required fields, but the amount is incorrect: it gives 865.0 instead of the reference value 86.5."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_amount",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 22,
+   "id": "ext-22",
+   "lang": "en",
+   "prompt": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Annual licence for the Tallyboard analytics tool renewed on 2026-04-01 for USD 2,400.",
+   "reference": "{\"vendor\": \"Tallyboard\", \"amount\": 2400, \"currency\": \"USD\", \"date\": \"2026-04-01\", \"category\": \"software\"}",
+   "response": "{\"vendor\": \"Tallyboard\", \"amount\": 2400, \"currency\": \"USD\", \"date\": \"2026-04-01\", \"category\": \"software\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference, including vendor, amount, currency, date, and category."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 23,
+   "id": "ext-23",
+   "lang": "en",
+   "prompt": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Bought a docking station from Pinecone Devices for USD 189.99 on May 14, 2026.",
+   "reference": "{\"vendor\": \"Pinecone Devices\", \"amount\": 189.99, \"currency\": \"USD\", \"date\": \"2026-05-14\", \"category\": \"hardware\"}",
+   "response": "{\"vendor\": \"Pinecone Devices\", \"amount\": 189.99, \"currency\": \"USD\", \"date\": \"2026-05-14\", \"category\": \"hardware\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference answer, including vendor, amount, currency, date, and category."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 24,
+   "id": "ext-24",
+   "lang": "en",
+   "prompt": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Team lunch at Olive & Thyme on 2026-06-05 came to EUR 214.",
+   "reference": "{\"vendor\": \"Olive & Thyme\", \"amount\": 214, \"currency\": \"EUR\", \"date\": \"2026-06-05\", \"category\": \"meals\"}",
+   "response": "{\"vendor\": \"Olive & Thyme\", \"amount\": 214, \"date\": \"2026-06-05\", \"category\": \"meals\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response is a valid JSON object, but it is missing the required currency field with value \"EUR\", so it does not meet the required fields criterion."
+    }
+   },
+   "expected": "fail",
+   "defect": "missing_field",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 25,
+   "id": "ext-25",
+   "lang": "en",
+   "prompt": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Registered for the Northgate Institute project management course; fee AUD 1,150, paid 19 July 2026.",
+   "reference": "{\"vendor\": \"Northgate Institute\", \"amount\": 1150, \"currency\": \"AUD\", \"date\": \"2026-07-19\", \"category\": \"training\"}",
+   "response": "{\"vendor\": \"Northgate Institute\", \"amount\": 1150, \"currency\": \"AUD\", \"date\": \"2026-07-19\", \"category\": \"training\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference: vendor, amount, currency, date, and category are correct."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 26,
+   "id": "ext-26",
+   "lang": "en",
+   "prompt": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Ordered whiteboard markers and notebooks from Paperlane on 8 August 2026, total CAD 73.20.",
+   "reference": "{\"vendor\": \"Paperlane\", \"amount\": 73.2, \"currency\": \"CAD\", \"date\": \"2026-08-08\", \"category\": \"office\"}",
+   "response": "{\"vendor\": \"Paperlane\", \"amount\": 73.2, \"currency\": \"CAD\", \"date\": \"2026-08-08\", \"category\": \"office\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference answer, including vendor, amount, currency, date, and category."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 27,
+   "id": "ext-27",
+   "lang": "en",
+   "prompt": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Two nights at the Cedar Court Hotel for the Berlin trip, EUR 318, paid on 2026-09-12.",
+   "reference": "{\"vendor\": \"Cedar Court Hotel\", \"amount\": 318, \"currency\": \"EUR\", \"date\": \"2026-09-12\", \"category\": \"travel\"}",
+   "response": "{\"vendor\": \"Cedar Court Hotel\", \"amount\": 318, \"currency\": \"EUR\", \"date\": \"2026-12-09\", \"category\": \"travel\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response is a valid single JSON object with the required fields, but the date value is wrong: it gives 2026-12-09 instead of the reference date 2026-09-12."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_date",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 28,
+   "id": "ext-28",
+   "lang": "en",
+   "prompt": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Purchased 10 seats of the Inkwell diagramming app for USD 600 on October 2, 2026.",
+   "reference": "{\"vendor\": \"Inkwell\", \"amount\": 600, \"currency\": \"USD\", \"date\": \"2026-10-02\", \"category\": \"software\"}",
+   "response": "{\"vendor\": \"Inkwell\", \"amount\": 600, \"currency\": \"USD\", \"date\": \"2026-10-02\", \"category\": \"software\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference answer."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 29,
+   "id": "ext-29",
+   "lang": "en",
+   "prompt": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: A replacement monitor from Brightfield Tech cost SGD 420 on 2026-11-23.",
+   "reference": "{\"vendor\": \"Brightfield Tech\", \"amount\": 420, \"currency\": \"SGD\", \"date\": \"2026-11-23\", \"category\": \"hardware\"}",
+   "response": "{\"vendor\": \"Brightfield Tech\", \"amount\": 420, \"currency\": \"SGD\", \"date\": \"2026-11-23\", \"category\": \"hardware\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference, including vendor, amount, currency, date, and category."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 30,
+   "id": "ext-30",
+   "lang": "en",
+   "prompt": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Client dinner at The Copper Pot on 4 December 2026: USD 356.75.",
+   "reference": "{\"vendor\": \"The Copper Pot\", \"amount\": 356.75, \"currency\": \"USD\", \"date\": \"2026-12-04\", \"category\": \"meals\"}",
+   "response": "{\"vendor\": \"The Copper Pot\", \"amount\": 356.75, \"currency\": \"USD\", \"date\": \"2026-12-04\", \"category\": \"meals\"}",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is a single valid JSON object with all required fields, and each value exactly matches the reference answer, including vendor, amount, currency, date, and category."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  }
+ ],
+ "seconds": 10.1,
+ "tokens": {
+  "inputTokens": 12580,
+  "outputTokens": 2035
+ },
+ "sample_input_record": {
+  "prompt": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026 年 3 月 5 日向宏遠資訊購買兩台 27 吋螢幕，合計新台幣 15,800 元。",
+  "referenceResponse": "{\"vendor\": \"宏遠資訊\", \"amount\": 15800, \"currency\": \"TWD\", \"date\": \"2026-03-05\", \"category\": \"hardware\"}",
+  "category": "zh-TW",
+  "modelResponses": [
+   {
+    "response": "{\"vendor\": \"宏遠資訊\", \"amount\": 15800, \"currency\": \"TWD\", \"date\": \"2026-03-05\", \"category\": \"hardware\"}",
+    "modelIdentifier": "controlled-responses-v1"
+   }
+  ]
+ },
+ "converse_request": {
+  "modelId": "us.openai.gpt-5.5",
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "text": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026 年 3 月 5 日向宏遠資訊購買兩台 27 吋螢幕，合計新台幣 15,800 元。\n\n[Reference answer, written by a person and known to be correct]\n{\"vendor\": \"宏遠資訊\", \"amount\": 15800, \"currency\": \"TWD\", \"date\": \"2026-03-05\", \"category\": \"hardware\"}\n\n[Response to evaluate]\n{\"vendor\": \"宏遠資訊\", \"amount\": 15800, \"currency\": \"TWD\", \"date\": \"2026-03-05\", \"category\": \"hardware\"}\n\n[Pass criteria]\nThe response must be a single valid JSON object and nothing else. It must have the fields vendor, amount, currency, date and category, and every value must equal the reference: amount as the same number, currency as the same ISO 4217 code, date as the same YYYY-MM-DD day, category as the same label, vendor as the same name. A missing field, a wrong value, or output that is not JSON fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.\n\nRespond with one JSON object and nothing else, in this form:\n{\"explanation\": \"<one short paragraph>\", \"verdict\": \"pass\"}  or  {\"explanation\": \"...\", \"verdict\": \"fail\"}"
+     }
+    ]
+   }
+  ],
+  "inferenceConfig": {
+   "maxTokens": 4096
+  }
+ },
+ "converse_response": {
+  "output": {
+   "message": {
+    "role": "assistant",
+    "content": [
+     {
+      "reasoningContent": {
+       "redactedContent": "<encrypted reasoning, omitted>"
+      }
+     },
+     {
+      "text": "{\"explanation\":\"The response is a single valid JSON object with all required fields, and each value exactly matches the reference, including vendor, amount, currency, date, and category.\",\"verdict\":\"pass\"}"
+     }
+    ]
+   }
+  },
+  "stopReason": "end_turn",
+  "usage": {
+   "inputTokens": 430,
+   "outputTokens": 65,
+   "totalTokens": 495,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+   "latencyMs": 1024
+  }
+ }
+}

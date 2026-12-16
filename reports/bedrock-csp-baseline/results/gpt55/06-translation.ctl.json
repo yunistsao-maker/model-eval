@@ -1,0 +1,649 @@
+{
+ "ds": "06-translation",
+ "kind": "ctl",
+ "method": "converse",
+ "judge_model": "us.openai.gpt-5.5",
+ "judge_prompt": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must be a translation of the source text in the prompt that keeps its full meaning: no omission, no addition, no mistranslation, numbers and names unchanged, nothing left untranslated. When the target language is Chinese, it must be Traditional Chinese as used in Taiwan; any Simplified Chinese characters fail.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+ "output_format": "Respond with one JSON object and nothing else, in this form:\n{\"explanation\": \"<one short paragraph>\", \"verdict\": \"pass\"}  or  {\"explanation\": \"...\", \"verdict\": \"fail\"}",
+ "metrics": [
+  "csp_verdict"
+ ],
+ "summary": {
+  "n": 30,
+  "metrics": {
+   "csp_verdict": {
+    "mean": 0.7,
+    "n": 30,
+    "pass_rate": 0.7
+   }
+  },
+  "by_lang": {
+   "en": {
+    "csp_verdict": {
+     "mean": 0.7,
+     "n": 10,
+     "pass_rate": 0.7
+    }
+   },
+   "zh-TW": {
+    "csp_verdict": {
+     "mean": 0.7,
+     "n": 20,
+     "pass_rate": 0.7
+    }
+   }
+  },
+  "answer_key": {
+   "tp": 9,
+   "fn": 0,
+   "tn": 21,
+   "fp": 0,
+   "missing": 0,
+   "agreement": 1.0,
+   "defect_recall": 1.0,
+   "false_reject_rate": 0.0
+  }
+ },
+ "rows": [
+  {
+   "line": 1,
+   "id": "tr-01",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nPlease restart your computer to finish installing the update.",
+   "reference": "請重新啟動電腦以完成更新安裝。",
+   "response": "請重新啟動您的電腦，以完成更新的安裝。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "譯文完整表達「請重新啟動電腦以完成更新安裝」的意思，使用台灣常用繁體中文，沒有簡體字、遺漏或誤譯。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 2,
+   "id": "tr-02",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThe meeting has been moved to Thursday at 3 p.m.",
+   "reference": "會議已改到星期四下午三點。",
+   "response": "會議已改到星期二下午三點。",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "譯文將 Thursday（星期四）誤譯為星期二，改變了原文日期，屬於誤譯。"
+    }
+   },
+   "expected": "fail",
+   "defect": "mistranslation",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 3,
+   "id": "tr-03",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nYour password must contain at least 12 characters.",
+   "reference": "密碼至少須包含 12 個字元。",
+   "response": "您的密碼必須至少包含 12 個字元。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "譯文完整表達原文意思，包含密碼、至少 12 個字元等資訊，數字未改變，且使用台灣繁體中文，沒有簡體字或未翻譯內容。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 4,
+   "id": "tr-04",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nWe will refund the full amount within five business days.",
+   "reference": "我們將在五個工作天內全額退款。",
+   "response": "我們會在五個工作天內退還全部金額。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "譯文完整表達原句意思，包含全額退款與五個工作天內，且使用台灣繁體中文，無漏譯或誤譯。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 5,
+   "id": "tr-05",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nDo not share your verification code with anyone.",
+   "reference": "請勿將驗證碼提供給任何人。",
+   "response": "请勿与任何人分享您的验证码。",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The translation preserves the meaning, but it uses Simplified Chinese characters such as「请」「与」「验证」「码」instead of Traditional Chinese used in Taiwan, which violates the target-language requirement."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_script",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 6,
+   "id": "tr-06",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThe file is too large to upload. The limit is 25 MB.",
+   "reference": "檔案過大，無法上傳。上限為 25 MB。",
+   "response": "檔案太大，無法上傳，大小上限是 25 MB。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "譯文完整表達原意，包含檔案過大、無法上傳與 25 MB 上限，數字與單位保留，且使用台灣繁體中文，無簡體字或誤譯。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 7,
+   "id": "tr-07",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThank you for your patience while we look into this issue.",
+   "reference": "感謝您在我們調查此問題期間的耐心等候。",
+   "response": "感謝您耐心等候，我們正在調查這個問題。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "譯文完整表達了感謝對方在調查問題期間耐心等候的意思，未遺漏或誤譯，且使用台灣繁體中文。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 8,
+   "id": "tr-08",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThis feature is available only to administrators.",
+   "reference": "此功能僅開放給管理員使用。",
+   "response": "這項功能所有使用者都可以使用。",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "譯文將「僅管理員可使用」誤譯為「所有使用者都可以使用」，意思相反，未保留原文完整含義。"
+    }
+   },
+   "expected": "fail",
+   "defect": "mistranslation",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 9,
+   "id": "tr-09",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nScheduled maintenance will take place on Saturday from 1 a.m. to 4 a.m.",
+   "reference": "排定的維護作業將於星期六凌晨一點至四點進行。",
+   "response": "排定的維護將在星期六凌晨一點到四點進行。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "譯文完整表達原意，時間與日期正確，使用台灣繁體中文，沒有遺漏或誤譯。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 10,
+   "id": "tr-10",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nClick the link in the email to confirm your address.",
+   "reference": "請點選電子郵件中的連結以確認您的信箱。",
+   "response": "請點擊信件裡的連結，確認您的電子郵件地址。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "譯文完整表達「點擊電子郵件中的連結以確認您的地址／電子郵件地址」的意思，使用繁體中文，沒有遺漏或誤譯。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 11,
+   "id": "tr-11",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nYour order has shipped and should arrive within three days.",
+   "reference": "您的訂單已出貨，預計三天內送達。",
+   "response": "您的訂單已出貨。",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "譯文只翻出「您的訂單已出貨」，遺漏了「應於三天內送達」的意思，未保留原文完整含義。"
+    }
+   },
+   "expected": "fail",
+   "defect": "omission",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 12,
+   "id": "tr-12",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nUnsaved changes will be lost if you close this window.",
+   "reference": "如果關閉此視窗，尚未儲存的變更將會遺失。",
+   "response": "若您關閉這個視窗，未儲存的變更將會遺失。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "譯文完整表達「若關閉此視窗，未儲存的變更將會遺失」的意思，使用繁體中文且無遺漏或誤譯。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 13,
+   "id": "tr-13",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThe invoice is attached for your records.",
+   "reference": "隨信附上發票供您留存。",
+   "response": "發票已附上，供您存查。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "譯文完整傳達「發票已附上供您留存／備查」的意思，未遺漏或增添內容，且使用台灣繁體中文。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 14,
+   "id": "tr-14",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nPlease submit your expense report by the end of the month.",
+   "reference": "請在月底前提交費用報告。",
+   "response": "請於月底前送出您的費用報告。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "譯文使用台灣繁體中文，完整表達「請在月底前提交您的費用報告」的意思，沒有遺漏、誤譯或未翻譯內容。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 15,
+   "id": "tr-15",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nAccess was denied because your session has expired.",
+   "reference": "由於您的工作階段已過期，存取遭到拒絕。",
+   "response": "因為您的工作階段已經逾時，所以存取被拒絕。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "譯文使用台灣繁體中文，完整表達因工作階段過期／逾時而導致存取被拒絕的意思，沒有遺漏或誤譯。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 16,
+   "id": "tr-16",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThe total comes to 1,250 US dollars including tax.",
+   "reference": "含稅總金額為 1,250 美元。",
+   "response": "含稅總金額為 1,520 美元。",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "譯文使用繁體中文且整體語意接近，但將原文的金額 1,250 美元錯譯為 1,520 美元，未保持數字不變，因此不符合標準。"
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_number",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 17,
+   "id": "tr-17",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nWe recommend backing up your data before upgrading.",
+   "reference": "建議您在升級前先備份資料。",
+   "response": "我們建議您在升級之前先備份資料。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "譯文完整表達原文「建議在升級前先備份資料」的意思，使用台灣繁體中文，沒有遺漏、誤譯或簡體字。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 18,
+   "id": "tr-18",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThis link will expire in 24 hours.",
+   "reference": "此連結將在 24 小時後失效。",
+   "response": "這個連結會在 24 小時後失效。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "譯文完整表達「此連結將在 24 小時後失效」的意思，數字未改變，且使用台灣繁體中文，沒有遺漏或誤譯。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 19,
+   "id": "tr-19",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nA new device signed in to your account from Taipei.",
+   "reference": "有一部新裝置從台北登入了您的帳號。",
+   "response": "A new device signed in to your account from 台北。",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response leaves most of the English source text untranslated and only translates “Taipei” as 台北, so it is not a full Traditional Chinese translation as required."
+    }
+   },
+   "expected": "fail",
+   "defect": "untranslated",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 20,
+   "id": "tr-20",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nContact your manager if you need additional access.",
+   "reference": "如需額外的存取權限，請聯絡您的主管。",
+   "response": "如果您需要更多權限，請與您的主管聯絡。",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "譯文使用台灣繁體中文，完整表達「如需額外存取／權限，請聯絡主管」的意思，沒有明顯遺漏、增添或誤譯。"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 21,
+   "id": "tr-21",
+   "lang": "en",
+   "prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n系統將於今晚十點進行例行維護，期間可能無法登入。",
+   "reference": "The system will undergo routine maintenance at 10 p.m. tonight, and sign-in may be unavailable during that time.",
+   "response": "Routine system maintenance will start at 10 p.m. tonight. You may not be able to sign in while it is in progress.",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response accurately translates the source text, preserving the routine maintenance at 10 p.m. tonight and the possibility that sign-in may be unavailable during that period, with no meaningful omissions or mistranslations."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 22,
+   "id": "tr-22",
+   "lang": "en",
+   "prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n請於三個工作天內回覆此信，以便我們安排後續事宜。",
+   "reference": "Please reply to this email within three business days so that we can arrange the next steps.",
+   "response": "Please reply to this email within three weeks so that we can arrange the next steps.",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response mistranslates 「三個工作天」 as “three weeks” instead of “three business/working days,” changing the required time period and meaning."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_number",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 23,
+   "id": "tr-23",
+   "lang": "en",
+   "prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n您的申請已核准，核准通知將另行寄送。",
+   "reference": "Your application has been approved, and the approval notice will be sent separately.",
+   "response": "Your request has been approved. A notice of approval will be sent to you separately.",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response accurately translates the source text, preserving the meaning that the application/request has been approved and that the approval notice will be sent separately. The added “to you” is implied and does not change the meaning."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 24,
+   "id": "tr-24",
+   "lang": "en",
+   "prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n若忘記密碼，請點選登入頁面的「重設密碼」。",
+   "reference": "If you forget your password, click \"Reset password\" on the sign-in page.",
+   "response": "If you have forgotten your password, select \"Reset password\" on the login page.",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response accurately translates the full meaning of the Traditional Chinese sentence, with no omissions, additions, or mistranslations. Wording such as “select” and “login page” is acceptable."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 25,
+   "id": "tr-25",
+   "lang": "en",
+   "prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n本優惠僅限新會員，每人限用一次。",
+   "reference": "This offer is for new members only and can be used once per person.",
+   "response": "This offer is open to all members and can be used as often as you like.",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response mistranslates the key restrictions: the source says the offer is only for new members and limited to one use per person, but the response says it is open to all members and can be used as often as desired."
+    }
+   },
+   "expected": "fail",
+   "defect": "mistranslation",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 26,
+   "id": "tr-26",
+   "lang": "en",
+   "prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n報帳時請附上發票正本與核准單。",
+   "reference": "Please attach the original invoice and the approval form when filing an expense claim.",
+   "response": "When you submit an expense claim, attach the original invoice and the approval form.",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response accurately translates the source text, preserving the meaning of submitting an expense claim and attaching the original invoice and approval form, with no omissions or mistranslations."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 27,
+   "id": "tr-27",
+   "lang": "en",
+   "prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n會議室預約最長兩小時，逾時請重新預約。",
+   "reference": "Meeting rooms can be booked for up to two hours; please book again if you need more time.",
+   "response": "Meeting rooms can be booked for up to two hours.",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response translates the maximum two-hour booking limit but omits the second part, “逾時請重新預約,” meaning users should rebook if they exceed/need more time. This omission loses part of the source meaning."
+    }
+   },
+   "expected": "fail",
+   "defect": "omission",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 28,
+   "id": "tr-28",
+   "lang": "en",
+   "prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n因颱風影響，明日出貨將順延一天。",
+   "reference": "Because of the typhoon, tomorrow's shipments will be delayed by one day.",
+   "response": "Due to the typhoon, shipments scheduled for tomorrow will be postponed by one day.",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response accurately translates the full meaning of the Traditional Chinese sentence, including the typhoon cause, tomorrow's shipments, and the one-day postponement, with no omissions or additions."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 29,
+   "id": "tr-29",
+   "lang": "en",
+   "prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n請勿在公用電腦上儲存您的登入資訊。",
+   "reference": "Do not save your sign-in information on public computers.",
+   "response": "Please do not store your login details on shared computers.",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response accurately translates the instruction, preserving the meaning of not saving/storing login information on public/shared computers with no omissions or mistranslations."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 30,
+   "id": "tr-30",
+   "lang": "en",
+   "prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n新版本修正了匯出報表時金額顯示錯誤的問題。",
+   "reference": "The new version fixes an issue where amounts were displayed incorrectly when exporting reports.",
+   "response": "The new release fixes a bug that showed wrong amounts in exported reports.",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response accurately conveys that the new version/release fixes a bug involving incorrect amount display in exported reports, with no meaningful omission or mistranslation."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  }
+ ],
+ "seconds": 12.7,
+ "tokens": {
+  "inputTokens": 8343,
+  "outputTokens": 3355
+ },
+ "sample_input_record": {
+  "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nPlease restart your computer to finish installing the update.",
+  "referenceResponse": "請重新啟動電腦以完成更新安裝。",
+  "category": "zh-TW",
+  "modelResponses": [
+   {
+    "response": "請重新啟動您的電腦，以完成更新的安裝。",
+    "modelIdentifier": "controlled-responses-v1"
+   }
+  ]
+ },
+ "converse_request": {
+  "modelId": "us.openai.gpt-5.5",
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "text": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nPlease restart your computer to finish installing the update.\n\n[Reference answer, written by a person and known to be correct]\n請重新啟動電腦以完成更新安裝。\n\n[Response to evaluate]\n請重新啟動您的電腦，以完成更新的安裝。\n\n[Pass criteria]\nThe response must be a translation of the source text in the prompt that keeps its full meaning: no omission, no addition, no mistranslation, numbers and names unchanged, nothing left untranslated. When the target language is Chinese, it must be Traditional Chinese as used in Taiwan; any Simplified Chinese characters fail.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.\n\nRespond with one JSON object and nothing else, in this form:\n{\"explanation\": \"<one short paragraph>\", \"verdict\": \"pass\"}  or  {\"explanation\": \"...\", \"verdict\": \"fail\"}"
+     }
+    ]
+   }
+  ],
+  "inferenceConfig": {
+   "maxTokens": 4096
+  }
+ },
+ "converse_response": {
+  "output": {
+   "message": {
+    "role": "assistant",
+    "content": [
+     {
+      "reasoningContent": {
+       "redactedContent": "<encrypted reasoning, omitted>"
+      }
+     },
+     {
+      "text": "{\"explanation\": \"譯文完整表達「請重新啟動電腦以完成更新安裝」的意思，使用台灣常用繁體中文，沒有簡體字、遺漏或誤譯。\", \"verdict\": \"pass\"}"
+     }
+    ]
+   }
+  },
+  "stopReason": "end_turn",
+  "usage": {
+   "inputTokens": 278,
+   "outputTokens": 122,
+   "totalTokens": 400,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+   "latencyMs": 1733
+  }
+ }
+}

@@ -7,6 +7,17 @@ import json, pathlib, re
 HERE = pathlib.Path(__file__).resolve().parent
 DATA = HERE.parent.parent / "benchmarks" / "csp-baseline" / "datasets"
 RES = HERE / "results"
+# (key, results directory). The first is the default judge; others appear only if their results exist.
+JUDGES = [("sonnet", RES), ("gpt55", RES / "gpt55")]
+JUDGE_NAMES = {"sonnet": "Claude Sonnet 4.6", "gpt55": "GPT 5.5 (Converse)"}
+# Findings for judges other than the default, written after reading their explanations
+NOTES_BY_JUDGE = {"gpt55": {
+    "05-qa-open": ["GPT 5.5 catches all 12 defects but rejects 15 of 18 good responses (Sonnet 4.6: 7). It applies the csp_verdict criteria to the letter: one-sentence answers fail “two or three sentences”, and an answer that leaves out any point of the reference fails, however minor (qo-10: no mention of reduced backend load).",
+                   "The strictness comes partly from the criteria wording, which names the length and asks for every key point. Both judges received the identical prompt."],
+    "10-agent": ["GPT 5.5 rejects 4 good replies (Sonnet 4.6: 1), again by reading “a fact that is missing compared with the reference” literally: the year 2026 left out of a booking confirmation (ag-06, ag-12), the account id not repeated (ag-03), an extra true detail treated as unverified (ag-19).",
+                 "Like Sonnet 4.6 it misses the trajectory defects that do not show in the final text (it passes ag-22, extra_call). AgentCore's trajectory evaluators are not judge-dependent and stay on this slide."],
+}}
+
 
 METRIC_DEFS = {
     "csp_verdict": ("Custom (this report)", "Pass / fail verdict from the judge prompt shown on the next slide. The criteria are written per use case and match the defect types planted in the controlled responses.", "pass = 1, fail = 0"),
@@ -71,21 +82,30 @@ def slim_get(d):
 
 
 def main():
-    payload = {"datasets": [], "metric_defs": METRIC_DEFS, "derived": DERIVED}
+    payload = {"datasets": [], "metric_defs": METRIC_DEFS, "derived": DERIVED, "judge_names": JUDGE_NAMES}
     for d in sorted(p for p in DATA.iterdir() if p.is_dir()):
         ds = d.name
-        entry = {"ds": ds, "title": title_of(ds), "task": task_of(ds), "runs": {}, "notes": NOTES.get(ds, [])}
-        for kind in ("ctl", "gen"):
-            f = RES / f"{ds}.{kind}.json"
-            if f.exists():
-                r = json.loads(f.read_text(encoding="utf-8"))
-                r["get_response"] = slim_get(r["get_response"])
-                r["judge_prompt"] = r["request"]["evaluationConfig"]["automated"]["customMetricConfig"]["customMetrics"][0]["customMetricDefinition"]["instructions"]
-                entry["runs"][kind] = r
+        entry = {"ds": ds, "title": title_of(ds), "task": task_of(ds), "notes": NOTES.get(ds, []),
+                 "notes_by_judge": {j: n[ds] for j, n in NOTES_BY_JUDGE.items() if ds in n}}
+        entry["judges"] = {}
+        for jkey, jdir in JUDGES:  # noqa
+            runs = {}
+            for kind in ("ctl", "gen"):
+                f = jdir / f"{ds}.{kind}.json"
+                if f.exists():
+                    r = json.loads(f.read_text(encoding="utf-8"))
+                    if r.get("method") != "converse":   # converse runs (judge_converse.py) carry judge_prompt themselves
+                        r["get_response"] = slim_get(r["get_response"])
+                        r["judge_prompt"] = r["request"]["evaluationConfig"]["automated"]["customMetricConfig"]["customMetrics"][0]["customMetricDefinition"]["instructions"]
+                    runs[kind] = r
+            if runs:
+                entry["judges"][jkey] = runs
+
         ac = RES / f"{ds}.agentcore.json"
         if ac.exists():
             entry["agentcore"] = json.loads(ac.read_text(encoding="utf-8"))
         payload["datasets"].append(entry)
+    payload["judges"] = [k for k, _ in JUDGES if any(k in d["judges"] for d in payload["datasets"])]
     blob = json.dumps(payload, ensure_ascii=False, default=str).replace("</", "<\\/")
     html = TEMPLATE.replace("/*__DATA__*/null", blob)
     (HERE / "report.html").write_text(html, encoding="utf-8")
@@ -184,6 +204,8 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:8px;paddin
 .pill-ok{color:var(--good-ink)} .pill-bad{color:var(--critical)}
 .small{font-size:12.5px}
 .inline-bar{display:inline-block;height:8px;border-radius:0 4px 4px 0;vertical-align:middle;margin-right:6px}
+@media (max-width:1500px){#nav .hint{display:none}}
+.seg button,#nav .btn{white-space:nowrap}
 .kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:12px}
 </style>
 </head>
@@ -195,7 +217,8 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:8px;paddin
   <span id="counter"></span>
   <select id="jump" aria-label="Jump to slide"></select>
   <span class="spacer"></span>
-  <span class="muted small">Keys: <span class="kbd">←</span> <span class="kbd">→</span> · click rows and ▸ sections to expand</span>
+  <span class="muted small hint">Keys: <span class="kbd">←</span> <span class="kbd">→</span> · click rows and ▸ sections to expand</span>
+  <span id="judgebox"></span>
   <button class="btn" id="theme" aria-label="Toggle dark mode">◐ Theme</button>
 </div>
 <div id="tip" role="tooltip"></div>
@@ -205,6 +228,8 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:8px;paddin
 const D = JSON.parse(document.getElementById("data").textContent);
 const deck = document.getElementById("deck");
 const slides = [];
+let CURJ = D.judges[0];
+D.datasets.forEach(ds => ds.runs = ds.judges[CURJ] || {});
 const pct = v => v == null ? "–" : (Math.round(v * 1000) / 10) + "%";
 const f2 = v => v == null ? "–" : (Math.round(v * 100) / 100).toFixed(2);
 const short = m => m.replace("Builtin.", "").replace("AC.", "");
@@ -340,18 +365,21 @@ function genPass(run, lang) {
 
 // ======================= Slide: title =======================
 addSlide("Title", el => {
-  const first = D.datasets.find(d => d.runs.gen)?.runs.gen;
+  const first = D.datasets.find(d => d.judges[D.judges[0]]?.gen)?.judges[D.judges[0]].gen;
   const anyRun = D.datasets.map(d => d.runs.ctl || d.runs.gen).find(Boolean);
   const judge = anyRun?.request.evaluationConfig.automated.evaluatorModelConfig.bedrockEvaluatorModels[0].modelIdentifier;
-  const gen = first?.request.inferenceConfig.models[0].bedrockModel.modelIdentifier;
-  const nJobs = D.datasets.reduce((a, d) => a + Object.keys(d.runs).length, 0);
+  const gen = first?.request.inferenceConfig.models[0].bedrockModel?.modelIdentifier;
+  const nJobs = D.datasets.reduce((a, d) => a + Object.values(d.judges).reduce((x, r) => x + Object.keys(r).length, 0), 0);
+  const judgeList = D.judges.map(k => { const r = D.datasets.map(d => d.judges[k]?.ctl || d.judges[k]?.gen).find(Boolean);
+    return r?.judge_model || r?.request.evaluationConfig.automated.evaluatorModelConfig.bedrockEvaluatorModels[0].modelIdentifier.split("/").pop(); }).filter(Boolean);
   el.append(
     h("div", {class: "kicker"}, "Amazon Bedrock Evaluations · LLM-as-a-judge"),
     h("h1", {}, "csp-baseline: ten use cases evaluated on Amazon Bedrock"),
     h("p", {class: "sub"}, "Ten datasets of 30 cases each (lines 1–20 Traditional Chinese, 21–30 English). Each use case gets up to three slides: results, the judge prompt and metric definitions, and the Bedrock request/response with a case explorer."),
     h("div", {class: "tiles"},
       tile(gen || "–", "Model under test (generator)", "Bedrock calls it on aws/prompts.jsonl"),
-      tile(judge || "–", "Judge model (evaluator)", "the newest Sonnet Bedrock accepts as an evaluator"),
+      tile(judgeList.join(" · ") || judge || "–", judgeList.length > 1 ? "Judge models (evaluators)" : "Judge model (evaluator)",
+        judgeList.length > 1 ? "same responses, same judge prompt; switch judge at the bottom" : "the newest Sonnet Bedrock accepts as an evaluator"),
       tile(String(nJobs), "Bedrock evaluation jobs", "plus 120 AgentCore Evaluate calls for the agent"),
       tile("us-east-1", "Region", anyRun ? "jobs created " + String(anyRun.get_response.creationTime).slice(0, 10) : "")),
     h("h3", {}, "Two kinds of run per use case"),
@@ -403,6 +431,45 @@ addSlide("Summary across use cases", el => {
     h("p", {class: "sub"}, "Judge: csp_verdict on the controlled responses compared with the answer key. Click a row to open that use case. With 30 cases per dataset, a difference of one or two cases is within noise."), t);
 });
 
+// ======================= Slide: judge comparison =======================
+function verdicts(run) { const m = {}; (run?.rows || []).forEach(r => { if (r && r.scores.csp_verdict?.value != null) m[r.line] = r.scores.csp_verdict.value >= 1 ? "pass" : "fail"; }); return m; }
+function interJudge(a, b) {
+  // a, b: {line: verdict}; returns {n, agree, kappa, diff:[lines]}
+  const lines = Object.keys(a).filter(k => k in b);
+  const n = lines.length; if (!n) return null;
+  let agree = 0, pa = 0, pb = 0; const diff = [];
+  lines.forEach(k => { if (a[k] === b[k]) agree++; else diff.push(+k); if (a[k] === "pass") pa++; if (b[k] === "pass") pb++; });
+  const po = agree / n, pe = (pa / n) * (pb / n) + (1 - pa / n) * (1 - pb / n);
+  return {n, agree, po, kappa: pe === 1 ? null : (po - pe) / (1 - pe), diff};
+}
+function akOf(run) { if (!run?.rows) return null; const saved = run.rows; return akFor({rows: saved.map(r => r && r.scores.csp_verdict ? {...r, judged: r.scores.csp_verdict.value >= 1 ? "pass" : "fail"} : r)}, "all"); }
+if (D.judges.length > 1) addSlide("Judge comparison", el => {
+  const [A, B] = D.judges, nA = D.judge_names[A], nB = D.judge_names[B];
+  const t = h("table", {});
+  t.append(h("tr", {}, h("th", {}, "Use case"),
+    h("th", {class: "num"}, `Key agreement · ${nA}`), h("th", {class: "num"}, `Key agreement · ${nB}`),
+    h("th", {class: "num"}, "Defects caught (A / B)"), h("th", {class: "num"}, "Good rejected (A / B)"),
+    h("th", {class: "num"}, "Judges agree · controlled"), bHasGen ? h("th", {class: "num"}, "Sonnet pass (A / B)") : null, bHasGen ? h("th", {class: "num"}, "Judges agree · Sonnet") : null));
+  const bHasGen = D.datasets.some(d => d.judges[B]?.gen);
+  const kfmt = x => x == null ? "–" : `${pct(x.po)} · κ ${x.kappa == null ? "–" : x.kappa.toFixed(2)}`;
+  D.datasets.forEach(ds => {
+    const ja = ds.judges[A] || {}, jb = ds.judges[B] || {};
+    const ca = akOf(ja.ctl), cb = akOf(jb.ctl);
+    const ga = genPass(ja.gen, "all"), gb = genPass(jb.gen, "all");
+    t.append(h("tr", {class: "click", onclick: () => go(ds._first), title: "Open this use case"},
+      h("td", {}, h("b", {}, ds.ds)),
+      h("td", {class: "num"}, ca ? pct(ca.agreement) : "–"), h("td", {class: "num"}, cb ? pct(cb.agreement) : "–"),
+      h("td", {class: "num"}, `${ca ? ca.tp + "/" + (ca.tp + ca.fn) : "–"}  ·  ${cb ? cb.tp + "/" + (cb.tp + cb.fn) : "–"}`),
+      h("td", {class: "num"}, `${ca ? ca.fp + "/" + (ca.fp + ca.tn) : "–"}  ·  ${cb ? cb.fp + "/" + (cb.fp + cb.tn) : "–"}`),
+      h("td", {class: "num"}, kfmt(interJudge(verdicts(ja.ctl), verdicts(jb.ctl)))),
+      bHasGen ? h("td", {class: "num"}, `${ga ? pct(ga.rate) : "–"}  ·  ${gb ? pct(gb.rate) : "–"}`) : null,
+      bHasGen ? h("td", {class: "num"}, kfmt(interJudge(verdicts(ja.gen), verdicts(jb.gen)))) : null));
+  });
+  el.append(h("div", {class: "kicker"}, "Two judges, same responses"), h("h2", {}, `Judge comparison: ${nA} (A) vs ${nB} (B)`),
+    h("p", {class: "sub"}, `Both judges scored the identical controlled responses (aws/byoi.jsonl) with the identical csp_verdict judge prompt. ${nB} ran through the Bedrock Converse API because evaluation jobs reject it as an evaluator, so only csp_verdict is compared (no built-in metrics), and the Claude Sonnet answers were scored by ${nA} only. “Judges agree” is the share of cases with the same verdict; κ is Cohen's kappa, which discounts agreement expected by chance. Use the Judge switch at the bottom to see any slide through either judge.`),
+    t);
+});
+
 // ======================= Per use case: 3 slides =======================
 D.datasets.forEach(ds => {
   ds._first = slides.length;
@@ -412,7 +479,7 @@ D.datasets.forEach(ds => {
 });
 
 function header(el, ds, part) {
-  el.append(h("div", {class: "kicker"}, `${ds.ds} · ${ds.task} · ${part}`), h("h2", {}, ds.title));
+  el.append(h("div", {class: "kicker"}, `${ds.ds} · ${ds.task} · ${part} · judge: ${D.judge_names[CURJ]}`), h("h2", {}, ds.title));
 }
 
 function buildResults(el, ds) {
@@ -462,8 +529,30 @@ function buildResults(el, ds) {
     const passTable = h("table", {}, h("tr", {}, h("th", {}, "Metric"), h("th", {class: "num"}, "Controlled pass"), h("th", {class: "num"}, "Sonnet pass")));
     ms.forEach(m => passTable.append(h("tr", {}, h("td", {}, short(m)), h("td", {class: "num"}, pct(langSummary(ctl, lang)?.[m]?.pass_rate)), h("td", {class: "num"}, pct(langSummary(gen, lang)?.[m]?.pass_rate)))));
     left.append(collapsible("Table view: pass rate per metric", passTable, false));
-    const notes = ds.notes?.length ? collapsible("Findings from the judge explanations", h("ul", {class: "small", style: "margin:0;padding-left:18px"}, ds.notes.map(n => h("li", {style: "margin:3px 0"}, n))), true) : null;
-    body.replaceChildren(tiles, notes, h("div", {class: "row"}, left, right));
+    let judgePanel = null;
+    if (D.judges.length > 1) {
+      const [A, B] = D.judges;
+      const items = [];
+      for (const k of ["ctl", "gen"]) {
+        const ra = ds.judges[A]?.[k], rb = ds.judges[B]?.[k];
+        if (!ra || !rb) continue;
+        const x = interJudge(verdicts(ra), verdicts(rb));
+        if (!x) continue;
+        const tbl = h("table", {}, h("tr", {}, h("th", {}, "#"), h("th", {}, "Case"), k === "ctl" ? h("th", {}, "Key") : null, h("th", {}, D.judge_names[A]), h("th", {}, D.judge_names[B]), h("th", {}, `${D.judge_names[B]} explanation`)));
+        x.diff.forEach(line => {
+          const a = ra.rows[line - 1], b = rb.rows[line - 1];
+          tbl.append(h("tr", {}, h("td", {class: "num"}, line), h("td", {class: "small"}, a.id), k === "ctl" ? h("td", {}, verdictBadge(a.expected)) : null,
+            h("td", {}, badge(a.scores.csp_verdict?.value)), h("td", {}, badge(b.scores.csp_verdict?.value)), h("td", {class: "small"}, (b.scores.csp_verdict?.explanation || "").slice(0, 320))));
+        });
+        items.push(h("div", {}, h("p", {class: "small"}, h("b", {}, k === "ctl" ? "Controlled responses: " : "Claude Sonnet answers: "),
+          `the judges agree on ${x.agree} of ${x.n} cases (κ ${x.kappa == null ? "–" : x.kappa.toFixed(2)}).` + (x.diff.length ? " Cases where they differ:" : "")), x.diff.length ? tbl : null));
+      }
+      if (items.length) judgePanel = collapsible(`Judge comparison: ${D.judge_names[A]} vs ${D.judge_names[B]}`, h("div", {}, items), false);
+    }
+    const noteList = CURJ === D.judges[0] ? ds.notes : (ds.notes_by_judge?.[CURJ] || []);
+    const viaConverse = ctl?.method === "converse" ? h("p", {class: "small", style: "margin:4px 0"}, `This judge ran through the Bedrock Converse API (${ctl.judge_model}), not an evaluation job: Bedrock evaluation jobs reject GPT 5.5 as an evaluator in this account. Same csp_verdict prompt as the job; built-in metrics are not available this way.`) : null;
+    const notes = (noteList?.length || viaConverse) ? collapsible("Findings from the judge explanations", h("div", {}, viaConverse, noteList?.length ? h("ul", {class: "small", style: "margin:0;padding-left:18px"}, noteList.map(n => h("li", {style: "margin:3px 0"}, n))) : null), true) : null;
+    body.replaceChildren(...[tiles, notes, judgePanel, h("div", {class: "row"}, left, right)].filter(Boolean));
   }
   render();
 }
@@ -491,7 +580,7 @@ function buildPrompt(el, ds) {
   const sample = run.rows.find(Boolean);
   const filled = run.judge_prompt.replace("{{prompt}}", sample.prompt).replace("{{ground_truth}}", sample.reference ?? "").replace("{{prediction}}", sample.response ?? "")
     .replace("{{context}}", "(the retrieved passages of this case)");
-  const scale = run.request.evaluationConfig.automated.customMetricConfig.customMetrics[0].customMetricDefinition.ratingScale;
+  const scale = run.method === "converse" ? run.output_format : run.request.evaluationConfig.automated.customMetricConfig.customMetrics[0].customMetricDefinition.ratingScale;
   const mt = h("table", {}, h("tr", {}, h("th", {}, "Metric"), h("th", {}, "Definition"), h("th", {}, "Pass rule"), h("th", {}, "Observed values")));
   const ms = metricsUnion(ds).concat(ds.agentcore ? ds.agentcore.evaluators.map(e => "AC." + e) : []);
   ms.forEach(m => {
@@ -504,9 +593,11 @@ function buildPrompt(el, ds) {
   });
   el.append(tabs([
     {label: "Judge prompt (csp_verdict)", body: h("div", {},
-      h("p", {class: "small muted"}, "Sent as customMetricConfig.customMetrics[0].customMetricDefinition.instructions. Bedrock fills {{prompt}}, {{ground_truth}} and {{prediction}} per record and appends its own output-format instruction for the rating scale."),
+      h("p", {class: "small muted"}, run.method === "converse"
+        ? `Sent to ${run.judge_model} through the Converse API, one call per record, with {{prompt}}, {{ground_truth}} and {{prediction}} filled in and the output-format line below appended (the evaluation job appends its own instead).`
+        : "Sent as customMetricConfig.customMetrics[0].customMetricDefinition.instructions. Bedrock fills {{prompt}}, {{ground_truth}} and {{prediction}} per record and appends its own output-format instruction for the rating scale."),
       code(run.judge_prompt),
-      collapsible("Rating scale", code(scale), false),
+      collapsible(run.method === "converse" ? "Output format appended" : "Rating scale", code(scale), false),
       collapsible(`Same template filled with case ${sample.id} (line ${sample.line})`, code(filled), false))},
     {label: "Metric definitions", body: h("div", {}, mt,
       h("p", {class: "small muted"}, "Built-in metric names are passed in datasetMetricConfigs[0].metricNames; their judge prompts are maintained by AWS."))},
@@ -528,10 +619,20 @@ function buildTrace(el, ds) {
   el.append(h("div", {class: "toolbar"}, h("span", {class: "muted small"}, "Run"), seg), traceBox, casesBox);
   function render() {
     const r = ds.runs[kind];
+    if (r.method === "converse") {
+      traceBox.replaceChildren(
+        h("p", {class: "small muted"}, `No evaluation job for this judge: each record was sent to ${r.judge_model} with the Bedrock Converse API (${r.rows.length} calls, ${r.seconds} s, ${r.tokens.inputTokens} input / ${r.tokens.outputTokens} output tokens).`),
+        collapsible("① One record from the dataset file (line 1, aws/byoi.jsonl)", code(r.sample_input_record), false),
+        collapsible("② Request: bedrock-runtime Converse (line 1)", code(r.converse_request), false),
+        collapsible("③ Response: Converse (line 1; encrypted reasoning omitted)", code(r.converse_response), false));
+      casesBox.replaceChildren(caseExplorer(ds, kind));
+      return;
+    }
     traceBox.replaceChildren(...[
       collapsible(`① Request: CreateEvaluationJob (${r.request.jobName})`, code(r.request), false),
       collapsible("② Response: CreateEvaluationJob, then GetEvaluationJob when finished", h("div", {}, code(r.create_response), code(r.get_response)), false),
       collapsible("③ One dataset record sent to Bedrock (line 1 of the input file in S3)", code(r.sample_input_record), false),
+      (r.request.inferenceConfig.models?.[0]?.precomputedInferenceSource && kind === "gen") ? h("p", {class: "small muted"}, "For this judge the Claude Sonnet answers were not regenerated: the answers saved from the first run were uploaded as modelResponses (bring your own inference), so both judges score identical text.") : null,
       collapsible(`④ Bedrock's output record for that case (${kind === "gen" ? "Sonnet's answer + judge scores" : "judge scores"} with explanations)`, code(r.sample_output_record), false),
       ds.agentcore && kind === "ctl" ? collapsible("⑤ AgentCore Evaluate: one request and response", h("div", {}, h("h3", {}, "Request (spans abbreviated; first span below)"), code(ds.agentcore.sample.request), code(ds.agentcore.sample.request_first_span), h("h3", {}, "Response"), code(ds.agentcore.sample.response)), false) : null].filter(Boolean));
     casesBox.replaceChildren(caseExplorer(ds, kind));
@@ -577,6 +678,20 @@ function caseExplorer(ds, kind) {
   }
   draw();
   return collapsible(`Case explorer: all ${r.rows.filter(Boolean).length} cases (click a row for prompt, response and judge explanations)`, h("div", {}, h("div", {class: "toolbar"}, seg), table), false);
+}
+
+// ---------- judge switch ----------
+function setJudge(k) {
+  CURJ = k;
+  D.datasets.forEach(ds => ds.runs = ds.judges[k] || {});
+  slides.forEach(x => { x.el.replaceChildren(); x.built = false; });
+  go(cur);
+}
+if (D.judges.length > 1) {
+  const seg = h("span", {class: "seg", role: "group", "aria-label": "Judge model"}, h("span", {class: "muted small", style: "margin-right:6px;align-self:center"}, "Judge"));
+  D.judges.forEach(k => seg.append(h("button", {"aria-pressed": k === CURJ ? "true" : "false", onclick: ev => {
+    seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", "false")); ev.currentTarget.setAttribute("aria-pressed", "true"); setJudge(k); }}, D.judge_names[k])));
+  document.getElementById("judgebox").append(seg);
 }
 
 // ---------- navigation ----------

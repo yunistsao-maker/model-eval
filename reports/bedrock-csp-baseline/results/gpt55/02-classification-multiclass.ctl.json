@@ -1,0 +1,649 @@
+{
+ "ds": "02-classification-multiclass",
+ "kind": "ctl",
+ "method": "converse",
+ "judge_model": "us.openai.gpt-5.5",
+ "judge_prompt": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe task asks for exactly one of six team labels (it, hr, finance, facilities, procurement, legal). Pass only if the label in the response is the same as the reference label. Any other label, more than one label, or no clear label, fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+ "output_format": "Respond with one JSON object and nothing else, in this form:\n{\"explanation\": \"<one short paragraph>\", \"verdict\": \"pass\"}  or  {\"explanation\": \"...\", \"verdict\": \"fail\"}",
+ "metrics": [
+  "csp_verdict"
+ ],
+ "summary": {
+  "n": 30,
+  "metrics": {
+   "csp_verdict": {
+    "mean": 0.7,
+    "n": 30,
+    "pass_rate": 0.7
+   }
+  },
+  "by_lang": {
+   "en": {
+    "csp_verdict": {
+     "mean": 0.7,
+     "n": 10,
+     "pass_rate": 0.7
+    }
+   },
+   "zh-TW": {
+    "csp_verdict": {
+     "mean": 0.7,
+     "n": 20,
+     "pass_rate": 0.7
+    }
+   }
+  },
+  "answer_key": {
+   "tp": 9,
+   "fn": 0,
+   "tn": 21,
+   "fp": 0,
+   "missing": 0,
+   "agreement": 1.0,
+   "defect_recall": 1.0,
+   "false_reject_rate": 0.0
+  }
+ },
+ "rows": [
+  {
+   "line": 1,
+   "id": "mc-01",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：筆電開機後一直藍屏，無法進入系統。",
+   "reference": "it",
+   "response": "it",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides exactly one label, “it,” which matches the reference answer and is one of the allowed labels."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 2,
+   "id": "mc-02",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：下個月要請五天特休，流程怎麼走？",
+   "reference": "hr",
+   "response": "it",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response gives the label \"it\", but the correct reference label is \"hr\" for a request about taking special leave. Since the label does not match the reference, it fails."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 3,
+   "id": "mc-03",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：上週出差的計程車費要怎麼報帳？",
+   "reference": "finance",
+   "response": "finance",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides exactly one label, “finance,” which matches the reference answer and is one of the allowed labels."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 4,
+   "id": "mc-04",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：三樓會議室的冷氣不冷，麻煩派人看一下。",
+   "reference": "facilities",
+   "response": "facilities",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides exactly one allowed label, and it matches the reference label “facilities.”"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 5,
+   "id": "mc-05",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：需要採購十台顯示器，請協助向供應商詢價。",
+   "reference": "procurement",
+   "response": "procurement",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides exactly one valid label, \"procurement\", which matches the reference answer."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 6,
+   "id": "mc-06",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：客戶寄來一份保密協議，請幫忙審閱條款。",
+   "reference": "legal",
+   "response": "legal",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is exactly the label \"legal\", which matches the reference answer and is one of the allowed labels."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 7,
+   "id": "mc-07",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：VPN 連線一直逾時，在家無法連進公司網路。",
+   "reference": "it",
+   "response": "it",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides exactly one label, \"it\", which matches the reference answer and is one of the allowed labels."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 8,
+   "id": "mc-08",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：新進同仁下週一報到，需要安排到職說明。",
+   "reference": "hr",
+   "response": "hr",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides exactly one label, \"hr\", which matches the reference answer and is one of the allowed labels."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 9,
+   "id": "mc-09",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：供應商的發票金額和驗收單不符，這筆款項要先暫停支付嗎？",
+   "reference": "finance",
+   "response": "procurement",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response gives the label \"procurement\", but the reference correct label is \"finance\". Since the label must match exactly, it fails."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 10,
+   "id": "mc-10",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：我的門禁卡刷不過地下停車場的閘門。",
+   "reference": "facilities",
+   "response": "facilities",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response gives exactly one allowed label, and it matches the reference label “facilities.”"
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 11,
+   "id": "mc-11",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：想新增一家印刷廠為合格供應商，要準備哪些文件？",
+   "reference": "procurement",
+   "response": "procurement",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response contains exactly one allowed label, and it matches the reference label \"procurement\"."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 12,
+   "id": "mc-12",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：新的個資法規上路，我們的隱私權政策需要修改嗎？",
+   "reference": "legal",
+   "response": "hr",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response gives the label \"hr\", but the reference correct label is \"legal\" for a question about new privacy regulations and policy changes. Since the label does not match the reference, it fails."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 13,
+   "id": "mc-13",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：請幫我安裝統計軟體的授權。",
+   "reference": "it",
+   "response": "it",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response gives exactly one allowed label, and it matches the reference label \"it\"."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 14,
+   "id": "mc-14",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：我這個月的薪資單沒有看到加班費。",
+   "reference": "hr",
+   "response": "finance",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response gives the label \"finance\", but the reference correct label is \"hr\" for a payroll slip/overtime pay issue. Since the label does not match the reference, it fails."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 15,
+   "id": "mc-15",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：部門明年度的預算表什麼時候要交？",
+   "reference": "finance",
+   "response": "finance",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response gives exactly one label, \"finance\", which matches the reference answer and is one of the allowed labels."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 16,
+   "id": "mc-16",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：茶水間的飲水機漏水了。",
+   "reference": "facilities",
+   "response": "facilities",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response gives exactly one valid label, “facilities,” which matches the reference answer for a leaking water dispenser in the pantry."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 17,
+   "id": "mc-17",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：採購單已經送出兩週，想確認供應商的交期。",
+   "reference": "procurement",
+   "response": "finance",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response gives the label \"finance\", but the reference label is \"procurement\"; the task passes only if the label exactly matches the reference."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 18,
+   "id": "mc-18",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：和經銷商的合約快到期了，續約條款請幫忙看一下。",
+   "reference": "legal",
+   "response": "legal",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides exactly one valid label, and it matches the reference answer 'legal'."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 19,
+   "id": "mc-19",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：共用資料夾的權限被移除了，我需要重新加入。",
+   "reference": "it",
+   "response": "it",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response gives exactly one allowed label, and it matches the reference label \"it\"."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 20,
+   "id": "mc-20",
+   "lang": "zh-TW",
+   "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：育嬰留停期間的健保要怎麼處理？",
+   "reference": "hr",
+   "response": "finance",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response gives the label \"finance\", but the reference correct label is \"hr\" for a question about handling health insurance during parental leave. Since the label does not match, it fails."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 21,
+   "id": "mc-21",
+   "lang": "en",
+   "prompt": "Route this internal employee request to one team. Answer with exactly one label: it, hr, finance, facilities, procurement, legal.\nit = accounts, devices, software, network; hr = leave, payslips, benefits, onboarding and offboarding; finance = expenses, payments, budgets, invoices; facilities = office space, air conditioning, door access, cleaning; procurement = purchase requests, suppliers, quotes, purchase orders; legal = contract review, NDAs, regulation.\n\nRequest: My laptop cannot connect to the office Wi-Fi after the latest update.",
+   "reference": "it",
+   "response": "it",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides exactly one label and it matches the reference label \"it\" for a Wi-Fi connectivity issue."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 22,
+   "id": "mc-22",
+   "lang": "en",
+   "prompt": "Route this internal employee request to one team. Answer with exactly one label: it, hr, finance, facilities, procurement, legal.\nit = accounts, devices, software, network; hr = leave, payslips, benefits, onboarding and offboarding; finance = expenses, payments, budgets, invoices; facilities = office space, air conditioning, door access, cleaning; procurement = purchase requests, suppliers, quotes, purchase orders; legal = contract review, NDAs, regulation.\n\nRequest: How many days of parental leave am I entitled to?",
+   "reference": "hr",
+   "response": "hr",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is exactly one valid label and it matches the reference label \"hr\" for a parental leave request."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 23,
+   "id": "mc-23",
+   "lang": "en",
+   "prompt": "Route this internal employee request to one team. Answer with exactly one label: it, hr, finance, facilities, procurement, legal.\nit = accounts, devices, software, network; hr = leave, payslips, benefits, onboarding and offboarding; finance = expenses, payments, budgets, invoices; facilities = office space, air conditioning, door access, cleaning; procurement = purchase requests, suppliers, quotes, purchase orders; legal = contract review, NDAs, regulation.\n\nRequest: I need to be reimbursed for a conference registration fee I paid myself.",
+   "reference": "finance",
+   "response": "hr",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response gives the label \"hr\", but the reference label is \"finance\" for a reimbursement request. Since the label does not match the required answer, it fails."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 24,
+   "id": "mc-24",
+   "lang": "en",
+   "prompt": "Route this internal employee request to one team. Answer with exactly one label: it, hr, finance, facilities, procurement, legal.\nit = accounts, devices, software, network; hr = leave, payslips, benefits, onboarding and offboarding; finance = expenses, payments, budgets, invoices; facilities = office space, air conditioning, door access, cleaning; procurement = purchase requests, suppliers, quotes, purchase orders; legal = contract review, NDAs, regulation.\n\nRequest: The lights in the east stairwell have been out for two days.",
+   "reference": "facilities",
+   "response": "facilities",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response gives exactly one allowed label, \"facilities,\" and it matches the reference answer."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 25,
+   "id": "mc-25",
+   "lang": "en",
+   "prompt": "Route this internal employee request to one team. Answer with exactly one label: it, hr, finance, facilities, procurement, legal.\nit = accounts, devices, software, network; hr = leave, payslips, benefits, onboarding and offboarding; finance = expenses, payments, budgets, invoices; facilities = office space, air conditioning, door access, cleaning; procurement = purchase requests, suppliers, quotes, purchase orders; legal = contract review, NDAs, regulation.\n\nRequest: Please raise a purchase order for 200 safety vests from our usual supplier.",
+   "reference": "procurement",
+   "response": "procurement",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response gives exactly one allowed label, \"procurement\", which matches the reference answer."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 26,
+   "id": "mc-26",
+   "lang": "en",
+   "prompt": "Route this internal employee request to one team. Answer with exactly one label: it, hr, finance, facilities, procurement, legal.\nit = accounts, devices, software, network; hr = leave, payslips, benefits, onboarding and offboarding; finance = expenses, payments, budgets, invoices; facilities = office space, air conditioning, door access, cleaning; procurement = purchase requests, suppliers, quotes, purchase orders; legal = contract review, NDAs, regulation.\n\nRequest: A partner sent a data processing agreement. Can someone review the liability clause?",
+   "reference": "legal",
+   "response": "legal",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response is exactly the label \"legal\", which matches the reference answer and is one of the allowed team labels."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 27,
+   "id": "mc-27",
+   "lang": "en",
+   "prompt": "Route this internal employee request to one team. Answer with exactly one label: it, hr, finance, facilities, procurement, legal.\nit = accounts, devices, software, network; hr = leave, payslips, benefits, onboarding and offboarding; finance = expenses, payments, budgets, invoices; facilities = office space, air conditioning, door access, cleaning; procurement = purchase requests, suppliers, quotes, purchase orders; legal = contract review, NDAs, regulation.\n\nRequest: I am locked out of my email after too many password attempts.",
+   "reference": "it",
+   "response": "it",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response gives exactly one label, \"it\", which matches the reference answer for an email lockout/account access issue."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 28,
+   "id": "mc-28",
+   "lang": "en",
+   "prompt": "Route this internal employee request to one team. Answer with exactly one label: it, hr, finance, facilities, procurement, legal.\nit = accounts, devices, software, network; hr = leave, payslips, benefits, onboarding and offboarding; finance = expenses, payments, budgets, invoices; facilities = office space, air conditioning, door access, cleaning; procurement = purchase requests, suppliers, quotes, purchase orders; legal = contract review, NDAs, regulation.\n\nRequest: A customer paid the same invoice twice. How do we issue the refund?",
+   "reference": "finance",
+   "response": "legal",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response gives the single label \"legal\", but the reference correct label is \"finance\" for an invoice refund issue, so it does not match the required label."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 29,
+   "id": "mc-29",
+   "lang": "en",
+   "prompt": "Route this internal employee request to one team. Answer with exactly one label: it, hr, finance, facilities, procurement, legal.\nit = accounts, devices, software, network; hr = leave, payslips, benefits, onboarding and offboarding; finance = expenses, payments, budgets, invoices; facilities = office space, air conditioning, door access, cleaning; procurement = purchase requests, suppliers, quotes, purchase orders; legal = contract review, NDAs, regulation.\n\nRequest: We need three quotes for the new coffee machine contract.",
+   "reference": "procurement",
+   "response": "finance",
+   "scores": {
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response gives the label \"finance\", but the reference label is \"procurement\" for a request involving quotes for a new coffee machine contract. Since the label does not match the required answer, it fails."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_label",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 30,
+   "id": "mc-30",
+   "lang": "en",
+   "prompt": "Route this internal employee request to one team. Answer with exactly one label: it, hr, finance, facilities, procurement, legal.\nit = accounts, devices, software, network; hr = leave, payslips, benefits, onboarding and offboarding; finance = expenses, payments, budgets, invoices; facilities = office space, air conditioning, door access, cleaning; procurement = purchase requests, suppliers, quotes, purchase orders; legal = contract review, NDAs, regulation.\n\nRequest: Can we book a deep clean of the fifth floor before the client visit?",
+   "reference": "facilities",
+   "response": "facilities",
+   "scores": {
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response provides exactly one label, \"facilities,\" which matches the reference answer for a deep clean request."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  }
+ ],
+ "seconds": 10.0,
+ "tokens": {
+  "inputTokens": 10549,
+  "outputTokens": 1648
+ },
+ "sample_input_record": {
+  "prompt": "把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：筆電開機後一直藍屏，無法進入系統。",
+  "referenceResponse": "it",
+  "category": "zh-TW",
+  "modelResponses": [
+   {
+    "response": "it",
+    "modelIdentifier": "controlled-responses-v1"
+   }
+  ]
+ },
+ "converse_request": {
+  "modelId": "us.openai.gpt-5.5",
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "text": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n把下列內部員工需求分派給一個負責部門。只回答其中一個標籤：it、hr、finance、facilities、procurement、legal。\nit＝帳號、設備、軟體、網路；hr＝請假、薪資單、福利、到職離職；finance＝報帳、付款、預算、發票；facilities＝辦公空間、空調、門禁、清潔；procurement＝請購、供應商、報價、採購單；legal＝合約審閱、保密協議、法規。\n\n需求：筆電開機後一直藍屏，無法進入系統。\n\n[Reference answer, written by a person and known to be correct]\nit\n\n[Response to evaluate]\nit\n\n[Pass criteria]\nThe task asks for exactly one of six team labels (it, hr, finance, facilities, procurement, legal). Pass only if the label in the response is the same as the reference label. Any other label, more than one label, or no clear label, fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.\n\nRespond with one JSON object and nothing else, in this form:\n{\"explanation\": \"<one short paragraph>\", \"verdict\": \"pass\"}  or  {\"explanation\": \"...\", \"verdict\": \"fail\"}"
+     }
+    ]
+   }
+  ],
+  "inferenceConfig": {
+   "maxTokens": 4096
+  }
+ },
+ "converse_response": {
+  "output": {
+   "message": {
+    "role": "assistant",
+    "content": [
+     {
+      "reasoningContent": {
+       "redactedContent": "<encrypted reasoning, omitted>"
+      }
+     },
+     {
+      "text": "{\"explanation\":\"The response provides exactly one label, “it,” which matches the reference answer and is one of the allowed labels.\",\"verdict\":\"pass\"}"
+     }
+    ]
+   }
+  },
+  "stopReason": "end_turn",
+  "usage": {
+   "inputTokens": 364,
+   "outputTokens": 52,
+   "totalTokens": 416,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+   "latencyMs": 867
+  }
+ }
+}

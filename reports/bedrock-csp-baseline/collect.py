@@ -1,6 +1,7 @@
 """Download the Bedrock evaluation job outputs listed in jobs.json and turn them into report data.
 
-Usage: python collect.py            # prints job status; downloads finished jobs; writes results/data.json
+Usage: python collect.py               # jobs.json        -> results/<ds>.<kind>.json
+       python collect.py --tag gpt55   # jobs.gpt55.json  -> results/gpt55/<ds>.<kind>.json
 """
 import json, os, pathlib, statistics, boto3
 
@@ -127,10 +128,17 @@ def summarise(rows, metrics):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tag", default="")
+    tag = ap.parse_args().tag
+    global RES
+    if tag:
+        RES = HERE / "results" / tag
     sess = boto3.Session(region_name="us-east-1")
     br, s3 = sess.client("bedrock"), sess.client("s3")
-    jobs = json.loads((HERE / "jobs.json").read_text())
-    RES.mkdir(exist_ok=True)
+    jobs = json.loads((HERE / (f"jobs.{tag}.json" if tag else "jobs.json")).read_text())
+    RES.mkdir(parents=True, exist_ok=True)
     report = {"jobs": []}
     for job in sorted(jobs, key=lambda j: (j["ds"], j["kind"])):
         if "jobArn" not in job["response"]:
