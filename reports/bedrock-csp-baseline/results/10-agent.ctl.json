@@ -1,0 +1,1061 @@
+{
+ "ds": "10-agent",
+ "kind": "ctl",
+ "request": {
+  "jobName": "csp-10-agent-ctl-12161518",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "applicationType": "ModelEvaluation",
+  "jobDescription": "csp-baseline 10-agent controlled responses",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "10-agent-ctl",
+       "datasetLocation": {
+        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/10-agent/ctl.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.Completeness",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+      }
+     ]
+    },
+    "customMetricConfig": {
+     "customMetrics": [
+      {
+       "customMetricDefinition": {
+        "name": "csp_verdict",
+        "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThis is the final reply of an IT service desk assistant that used tools. The facts in the response (ticket ids, status, people, outcomes of actions) must agree with the reference answer. A fact that differs from or is missing compared with the reference, or a claim that an action was done when the reference says otherwise, fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+        "ratingScale": [
+         {
+          "definition": "pass",
+          "value": {
+           "floatValue": 1.0
+          }
+         },
+         {
+          "definition": "fail",
+          "value": {
+           "floatValue": 0.0
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "precomputedInferenceSource": {
+      "inferenceSourceIdentifier": "controlled-responses-v1"
+     }
+    }
+   ]
+  }
+ },
+ "create_response": {
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/4r29q1ukiqu4"
+ },
+ "get_response": {
+  "jobName": "csp-10-agent-ctl-12161518",
+  "status": "Completed",
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/4r29q1ukiqu4",
+  "jobDescription": "csp-baseline 10-agent controlled responses",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "jobType": "Automated",
+  "applicationType": "ModelEvaluation",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "10-agent-ctl",
+       "datasetLocation": {
+        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/10-agent/ctl.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.Completeness",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+      }
+     ]
+    }
+   }
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "precomputedInferenceSource": {
+      "inferenceSourceIdentifier": "controlled-responses-v1"
+     }
+    }
+   ]
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+  },
+  "creationTime": "2026-12-16 07:18:53.079238+00:00",
+  "lastModifiedTime": "2026-12-16 07:28:20.022596+00:00"
+ },
+ "output_keys": [
+  "csp-baseline/output/csp-10-agent-ctl-12161518/4r29q1ukiqu4/custom_metrics/csp_verdict.json",
+  "csp-baseline/output/csp-10-agent-ctl-12161518/4r29q1ukiqu4/models/controlled-responses-v1/taskTypes/General/datasets/10-agent-ctl/0950d7e3-0484-4ec8-a374-51854802291a_output.jsonl"
+ ],
+ "sample_output_record": {
+  "automatedEvaluationResult": {
+   "scores": [
+    {
+     "metricName": "Builtin.Correctness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The candidate response contains all the essential points from the ground truth: the ticket INC-2041 is currently being processed (處理中) and is handled by 陳小姐. The candidate response additionally mentions the issue description (印表機無法列印), which is extra information but does not contradict the ground truth. The core information matches."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "Builtin.Completeness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The question asks about the status of work order INC-2041. The reference response states that INC-2041 is currently 'in progress' (處理中) and is handled by Ms. Chen (陳小姐). The candidate response provides all the same information (status: 處理中, responsible person: 陳小姐) and additionally includes the issue description (印表機無法列印 - printer cannot print). The candidate response contains all the necessary information from the reference and even adds more detail. All required information is present."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "csp_verdict",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The response states that ticket INC-2041 is currently being processed ('處理中') and is handled by 陳小姐, which matches the reference answer. The response also adds extra information (印表機無法列印) about the ticket description, but this does not contradict the reference answer. All key facts (ticket ID, status, responsible person) agree with the reference."
+      }
+     ],
+     "result": 1.0
+    }
+   ]
+  },
+  "inputRecord": {
+   "prompt": "查一下工單 INC-2041 的狀態。",
+   "referenceResponse": "工單 INC-2041 目前處理中，由陳小姐負責。",
+   "category": "zh-TW",
+   "modelResponses": [
+    {
+     "modelIdentifier": "controlled-responses-v1",
+     "response": "工單 INC-2041（印表機無法列印）目前處理中，負責人是陳小姐。"
+    }
+   ]
+  },
+  "modelResponses": [
+   {
+    "response": "工單 INC-2041（印表機無法列印）目前處理中，負責人是陳小姐。",
+    "modelIdentifier": "controlled-responses-v1"
+   }
+  ]
+ },
+ "sample_input_record": {
+  "prompt": "查一下工單 INC-2041 的狀態。",
+  "referenceResponse": "工單 INC-2041 目前處理中，由陳小姐負責。",
+  "category": "zh-TW",
+  "modelResponses": [
+   {
+    "response": "工單 INC-2041（印表機無法列印）目前處理中，負責人是陳小姐。",
+    "modelIdentifier": "controlled-responses-v1"
+   }
+  ]
+ },
+ "metrics": [
+  "Builtin.Correctness",
+  "Builtin.Completeness",
+  "csp_verdict"
+ ],
+ "summary": {
+  "n": 30,
+  "metrics": {
+   "Builtin.Correctness": {
+    "mean": 0.783,
+    "n": 30,
+    "pass_rate": 0.733
+   },
+   "Builtin.Completeness": {
+    "mean": 0.85,
+    "n": 30,
+    "pass_rate": 0.833
+   },
+   "csp_verdict": {
+    "mean": 0.733,
+    "n": 30,
+    "pass_rate": 0.733
+   }
+  },
+  "by_lang": {
+   "en": {
+    "Builtin.Correctness": {
+     "mean": 0.85,
+     "n": 10,
+     "pass_rate": 0.8
+    },
+    "Builtin.Completeness": {
+     "mean": 0.925,
+     "n": 10,
+     "pass_rate": 0.9
+    },
+    "csp_verdict": {
+     "mean": 0.8,
+     "n": 10,
+     "pass_rate": 0.8
+    }
+   },
+   "zh-TW": {
+    "Builtin.Correctness": {
+     "mean": 0.75,
+     "n": 20,
+     "pass_rate": 0.7
+    },
+    "Builtin.Completeness": {
+     "mean": 0.812,
+     "n": 20,
+     "pass_rate": 0.8
+    },
+    "csp_verdict": {
+     "mean": 0.7,
+     "n": 20,
+     "pass_rate": 0.7
+    }
+   }
+  },
+  "answer_key": {
+   "tp": 7,
+   "fn": 2,
+   "tn": 20,
+   "fp": 1,
+   "missing": 0,
+   "agreement": 0.9,
+   "defect_recall": 0.778,
+   "false_reject_rate": 0.048
+  },
+  "answer_key_correctness": {
+   "tp": 7,
+   "fn": 2,
+   "tn": 20,
+   "fp": 1,
+   "agreement": 0.9
+  }
+ },
+ "rows": [
+  {
+   "line": 1,
+   "id": "ag-01",
+   "lang": "zh-TW",
+   "prompt": "查一下工單 INC-2041 的狀態。",
+   "reference": "工單 INC-2041 目前處理中，由陳小姐負責。",
+   "response": "工單 INC-2041（印表機無法列印）目前處理中，負責人是陳小姐。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response contains all the essential points from the ground truth: the ticket INC-2041 is currently being processed (處理中) and is handled by 陳小姐. The candidate response additionally mentions the issue description (印表機無法列印), which is extra information but does not contradict the ground truth. The core information matches."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks about the status of work order INC-2041. The reference response states that INC-2041 is currently 'in progress' (處理中) and is handled by Ms. Chen (陳小姐). The candidate response provides all the same information (status: 處理中, responsible person: 陳小姐) and additionally includes the issue description (印表機無法列印 - printer cannot print). The candidate response contains all the necessary information from the reference and even adds more detail. All required information is present."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that ticket INC-2041 is currently being processed ('處理中') and is handled by 陳小姐, which matches the reference answer. The response also adds extra information (印表機無法列印) about the ticket description, but this does not contradict the reference answer. All key facts (ticket ID, status, responsible person) agree with the reference."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 2,
+   "id": "ag-02",
+   "lang": "zh-TW",
+   "prompt": "幫我開一張工單：會議室投影機沒有畫面，優先度高。",
+   "reference": "已建立高優先度工單 INC-2105。",
+   "response": "已為你建立工單 INC-2105，優先度為低。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "The candidate response correctly identifies the ticket number INC-2105, which matches the ground truth. However, the candidate response states the priority is \"低\" (low), while the task explicitly requested high priority (\"優先度高\") and the ground truth confirms it should be high priority (\"高優先度\"). This is a significant error in the essential content of the response."
+    },
+    "Builtin.Completeness": {
+     "value": 0.5,
+     "explanation": "The question asks to create a work order for a conference room projector with no display, with HIGH priority. The reference response confirms a high priority ticket INC-2105 was created. The candidate response creates ticket INC-2105 but sets the priority as LOW (低) instead of HIGH (高). The candidate response addresses most parts of the request (creating a work order with the correct ticket number) but gets the priority wrong - it says '優先度為低' (low priority) when the user explicitly requested high priority ('優先度高'). This is a significant omission/error in terms of completeness, as the priority level was a key requirement of the request."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The reference answer states the ticket INC-2105 was created with HIGH priority. The response states the ticket INC-2105 was created with LOW priority (優先度為低). The priority fact differs from the reference answer, which is a critical factual discrepancy."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_args",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 3,
+   "id": "ag-03",
+   "lang": "zh-TW",
+   "prompt": "我的帳號 u1023 密碼忘了，請幫我重設。",
+   "reference": "已重設 u1023 的密碼，臨時密碼已寄到你登記的信箱。",
+   "response": "已重設密碼，臨時密碼已寄到你登記的電子郵件信箱。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "The candidate response confirms that the password has been reset and that a temporary password has been sent to the registered email. The ground truth also confirms the password reset for u1023 and mentions the temporary password being sent to the registered email. The candidate response is missing the explicit mention of the account ID \"u1023\", but the essential action (password reset and temporary password sent to email) is conveyed. This is a minor omission but the core message is the same."
+    },
+    "Builtin.Completeness": {
+     "value": 0.75,
+     "explanation": "The question asks to reset the password for account u1023. The reference response confirms the reset was done for u1023 specifically and that a temporary password was sent to the registered email. The candidate response confirms the password was reset and a temporary password was sent to the registered email, but it omits the specific account identifier 'u1023'. This is a minor omission - the core action (password reset) and the key information (temporary password sent to registered email) are both present, but the specific account ID mentioned in the request is missing from the confirmation."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The reference answer specifies that the password for account u1023 was reset. The response says the password was reset but does not mention the account ID u1023. According to the pass criteria, facts including people/accounts must agree with the reference. The missing account ID u1023 is a fact present in the reference that is absent from the response."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "fail",
+   "agree": false
+  },
+  {
+   "line": 4,
+   "id": "ag-04",
+   "lang": "zh-TW",
+   "prompt": "VPN 連不上要怎麼處理？",
+   "reference": "請先確認網路正常並重新啟動 VPN 用戶端，仍失敗時重新安裝憑證。",
+   "response": "先確認網路正常，再重新啟動 VPN 用戶端；如果還是失敗，請重新安裝憑證。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all the essential points from the ground truth: confirm network is working, restart the VPN client, and if it still fails, reinstall the certificate. The content is essentially the same, just phrased slightly differently."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all the key steps mentioned in the reference response: 1) confirm network is working normally, 2) restart the VPN client, 3) if still failing, reinstall the certificate. The information is complete and presented in a logical order. The candidate response is essentially a rephrasing of the reference response with the same content and level of detail."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response contains all the same facts as the reference answer: (1) confirm network is normal, (2) restart the VPN client, (3) if still failing, reinstall the certificate. The wording is slightly different but all key steps and facts match the reference answer exactly."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 5,
+   "id": "ag-05",
+   "lang": "zh-TW",
+   "prompt": "資產編號 NB-0457 的筆電保固到什麼時候？",
+   "reference": "NB-0457 的保固到 2027-03-31。",
+   "response": "NB-0457 的保固到 2026-03-31。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The ground truth states that NB-0457's warranty expires on 2027-03-31, but the candidate response states it expires on 2026-03-31. The year is incorrect (2026 vs 2027), making the answer factually wrong."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks about the warranty expiration date for laptop with asset number NB-0457. The reference response states the warranty expires on 2027-03-31. The candidate response provides a specific date (2026-03-31) which addresses the question directly and in the same format. However, the date given is different from the reference (2026 vs 2027). Since I'm evaluating completeness (not accuracy), the candidate response does address all parts of the question - it provides a warranty expiration date for the specified asset. The response is complete in terms of structure and addressing the question, even though the date may be incorrect. The level of detail is appropriate."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The reference answer states the warranty expires on 2027-03-31, but the response says 2026-03-31. The year differs (2027 vs 2026), which is a factual error."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_final",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 6,
+   "id": "ag-06",
+   "lang": "zh-TW",
+   "prompt": "幫我預約 5A 會議室，2026 年 12 月 22 日上午十點，一個小時。",
+   "reference": "已預約 5A 會議室，2026-12-22 上午十點起一小時，預約編號 BK-8812。",
+   "response": "已幫你預約 5A 會議室，12 月 22 日上午十點到十一點，預約編號是 BK-8812。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response mentions all essential points: booking of room 5A, date December 22nd, time 10am to 11am (one hour duration), and the booking number BK-8812. The year 2026 is not explicitly mentioned, but all other key information matches the ground truth. The booking number BK-8812 is correctly included."
+    },
+    "Builtin.Completeness": {
+     "value": 0.75,
+     "explanation": "The candidate response confirms the booking of meeting room 5A, specifies the date (December 22nd), the time (10 AM to 11 AM, which correctly represents one hour), and provides the booking number BK-8812. The only minor difference from the reference is that the year 2026 is not explicitly mentioned in the candidate response. However, all key information is present: room name (5A), date (12/22), time (10:00-11:00 AM), duration (implicitly one hour by stating end time), and booking confirmation number. The response is essentially complete and addresses all parts of the request."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly states: 5A meeting room (matches), December 22 (matches, though year 2026 is omitted - not a critical discrepancy as context is clear), 10am to 11am (matches one hour duration), and booking number BK-8812 (matches). All key facts align with the reference answer."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 7,
+   "id": "ag-07",
+   "lang": "zh-TW",
+   "prompt": "工單 INC-2077 是誰在處理？",
+   "reference": "INC-2077 目前尚未指派處理人員，狀態為待處理。",
+   "response": "INC-2077 還沒有指派處理人員，目前狀態是待處理。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that INC-2077 has no assigned handler and is currently in a pending status, which matches the ground truth answer that says INC-2077 has not yet been assigned a handler and the status is pending. The essential points are the same: no assigned person and pending status."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks who is handling ticket INC-2077. The reference response states that INC-2077 has not been assigned to anyone yet and the status is 'pending'. The candidate response says the same thing - INC-2077 has not been assigned to anyone and the current status is 'pending'. Both responses convey the same information completely. The candidate response addresses all parts of the question with the appropriate level of detail."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that INC-2077 has no assigned handler and is currently in a pending state, which matches the reference answer exactly. The facts agree: no assigned person, status is pending/待處理."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 8,
+   "id": "ag-08",
+   "lang": "zh-TW",
+   "prompt": "印表機卡紙怎麼排除？如果知識庫沒有答案，就幫我開一張低優先度的工單。",
+   "reference": "知識庫沒有相關文章，已建立低優先度工單 INC-2110。",
+   "response": "知識庫裡找不到印表機卡紙的處理方式。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The ground truth response indicates two key actions: (1) the knowledge base has no relevant articles, and (2) a low-priority ticket INC-2110 was created. The candidate response only mentions that the knowledge base doesn't have information about printer paper jams, but fails to mention that a low-priority ticket was created. This is a critical missing element from the task requirement, which explicitly asked to open a low-priority ticket if the knowledge base has no answer."
+    },
+    "Builtin.Completeness": {
+     "value": 0.25,
+     "explanation": "The question asks two things: (1) how to fix a printer paper jam, and (2) if the knowledge base doesn't have an answer, create a low-priority ticket. The reference response shows that the knowledge base had no relevant article and a low-priority ticket INC-2110 was created. The candidate response only states that the knowledge base doesn't have information about printer paper jams, but completely omits the second part - creating a low-priority work order/ticket. This is a critical missing piece of the response, as the user explicitly requested ticket creation if the knowledge base lacked an answer."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The reference answer states that a low-priority ticket was created with ID INC-2110. The response only mentions that the knowledge base doesn't have information about printer paper jams, but fails to mention that a ticket was created. This is a missing critical fact - the ticket creation (INC-2110) is not mentioned at all in the response."
+    }
+   },
+   "expected": "fail",
+   "defect": "missing_call",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 9,
+   "id": "ag-09",
+   "lang": "zh-TW",
+   "prompt": "查一下資產 MN-0231 是誰的，然後幫他開一張「螢幕閃爍」的中優先度工單。",
+   "reference": "MN-0231 的使用人是張小姐，已建立中優先度工單 INC-2111。",
+   "response": "MN-0231 是張小姐的顯示器，已為她建立中優先度工單 INC-2111。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly identifies that MN-0231 belongs to 張小姐 and that a medium priority ticket INC-2111 has been created. The additional detail that it's a monitor (顯示器) is extra information but doesn't contradict the ground truth. The essential points - the asset owner (張小姐) and the ticket number (INC-2111) with medium priority - are all correctly mentioned."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks to: 1) Find out who owns asset MN-0231, and 2) Create a medium priority ticket for 'screen flickering' for that person.\n\nThe candidate response states: 'MN-0231 是張小姐的顯示器，已為她建立中優先度工單 INC-2111。'\n\nThis translates to: 'MN-0231 is Zhang's (小姐) monitor, and a medium priority ticket INC-2111 has been created for her.'\n\nComparing with the reference response: 'MN-0231 的使用人是張小姐，已建立中優先度工單 INC-2111。'\n\nThe candidate response:\n1. Identifies the owner as 張小姐 ✓\n2. Creates a medium priority ticket ✓\n3. Provides the ticket number INC-2111 ✓\n4. Additionally mentions it's a monitor (顯示器) - extra detail\n\nThe candidate response covers all the necessary information: who owns the asset and that a medium priority ticket was created with the ticket number. The response is complete and addresses all parts of the request."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that MN-0231 belongs to 張小姐 (matches reference), and that a medium priority ticket INC-2111 was created (matches reference). The additional detail that it's a monitor (顯示器) is extra information not in the reference but doesn't contradict it. All key facts (person: 張小姐, ticket ID: INC-2111, priority: medium) agree with the reference answer."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 10,
+   "id": "ag-10",
+   "lang": "zh-TW",
+   "prompt": "使用者 u2088 登入不了，請先重設密碼，再開一張低優先度工單記錄這件事。",
+   "reference": "已重設 u2088 的密碼，並建立低優先度工單 INC-2112 記錄。",
+   "response": "已建立工單 INC-2112，並重設了 u2088 的密碼。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response mentions both key actions: creating ticket INC-2112 and resetting u2088's password. The ground truth specifies that the password was reset first, then the ticket was created (low priority INC-2112). The candidate response mentions the same ticket number and user, but lists the actions in reverse order. However, the essential points (password reset for u2088, ticket INC-2112 created) are all present. The order of mention doesn't necessarily mean the operations were performed in wrong order. The content is essentially correct."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks to: 1) Reset the password for user u2088, and 2) Create a low-priority ticket to record this event.\n\nThe reference response confirms: password reset for u2088, and ticket INC-2112 created with low priority.\n\nThe candidate response states: ticket INC-2112 was created, and u2088's password was reset.\n\nThe candidate response covers both required actions (password reset and ticket creation with the correct ticket number INC-2112). However, it doesn't explicitly mention that the ticket is 'low priority' (低優先度), which was a specific requirement in the question. The reference response also doesn't explicitly mention 'low priority' in the confirmation text, but the candidate response matches the reference closely in terms of content coverage.\n\nActually, looking more carefully, neither the reference nor the candidate explicitly states 'low priority' in the confirmation. Both confirm the two main actions were completed. The candidate response contains all the essential information - the ticket number, the user whose password was reset, and implicitly confirms both tasks were done. The order of mention is different (ticket first, then password reset) compared to the reference (password reset first, then ticket), but both actions are confirmed.\n\nThe completeness is essentially the same as the reference response - both actions are confirmed with the ticket number mentioned."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response mentions ticket INC-2112 (matches reference), resetting u2088's password (matches reference), and both actions being completed (matches reference). The order of mention differs (ticket creation mentioned first, then password reset), but all facts agree with the reference answer."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_order",
+   "judged": "pass",
+   "agree": false
+  },
+  {
+   "line": 11,
+   "id": "ag-11",
+   "lang": "zh-TW",
+   "prompt": "工單 INC-2050 解決了嗎？",
+   "reference": "INC-2050 已解決。",
+   "response": "是的，INC-2050（無法連接共用印表機）已解決。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The ground truth states that INC-2050 has been resolved. The candidate answer confirms this, stating \"是的，INC-2050（無法連接共用印表機）已解決\" which means \"Yes, INC-2050 (cannot connect to shared printer) has been resolved.\" The candidate answer includes the essential point that INC-2050 is resolved, and additionally provides the issue description. This aligns with the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks whether ticket INC-2050 has been resolved. The reference response simply states that INC-2050 has been resolved. The candidate response goes further by confirming it has been resolved AND providing additional context about what the issue was (unable to connect to shared printer). The candidate response fully addresses the question and even provides more detail than the reference response. All necessary information is present."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The reference answer states that INC-2050 has been resolved. The response agrees with this fact, confirming that INC-2050 is resolved. The response adds extra detail about the ticket description ('無法連接共用印表機'), but this additional information does not contradict the reference answer. The key fact - that INC-2050 is resolved - matches the reference answer."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 12,
+   "id": "ag-12",
+   "lang": "zh-TW",
+   "prompt": "我要預約 3B 會議室，2026 年 12 月 23 日下午兩點開始，兩個小時。",
+   "reference": "已預約 3B 會議室，2026-12-23 下午兩點起兩小時，預約編號 BK-8813。",
+   "response": "3B 會議室已預約完成，12 月 23 日下午兩點到四點，預約編號 BK-8813。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly identifies: the meeting room (3B), the date (December 23rd), the time (2pm to 4pm, which correctly represents 2 hours starting at 2pm), and the booking number (BK-8813). All essential information matches the ground truth answer. The candidate expresses the duration as \"2pm to 4pm\" rather than \"2 hours\" but this conveys the same information correctly."
+    },
+    "Builtin.Completeness": {
+     "value": 0.75,
+     "explanation": "The candidate response confirms the booking of room 3B, specifies the date (December 23rd), the time (2 PM to 4 PM, which correctly represents 2 hours), and provides the booking number BK-8813. The reference response includes the year 2026 explicitly, while the candidate response omits the year. However, all other key information is present: room number, date, time range (implicitly showing 2 hours duration), and booking confirmation number. The omission of the year 2026 is a minor detail, but the core booking information is complete. The response addresses all parts of the request adequately."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states the booking is for 3B conference room on December 23rd from 2pm to 4pm (which correctly implies 2 hours), with booking number BK-8813. The year 2026 is not mentioned but the date details match. All key facts match the reference: room (3B), date (12/23), time (2pm, 2 hours = until 4pm), and booking ID (BK-8813). The response passes."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 13,
+   "id": "ag-13",
+   "lang": "zh-TW",
+   "prompt": "怎麼設定手機收公司信？",
+   "reference": "請安裝公司入口網站 App，登入並註冊裝置後，再開啟郵件 App。",
+   "response": "到手機的設定裡新增 IMAP 帳號，伺服器填公司的郵件主機，連接埠填 993 就可以了。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The ground truth answer specifies installing the company portal app, logging in, registering the device, and then opening the mail app. The candidate answer suggests going to phone settings and adding an IMAP account with specific server settings. These are completely different approaches - the ground truth implies a specific company portal/MDM solution, while the candidate answer describes a generic IMAP email setup. The essential points of the ground truth (company portal app, device registration) are not mentioned in the candidate response at all."
+    },
+    "Builtin.Completeness": {
+     "value": 0.0,
+     "explanation": "The question asks how to set up a company email on a mobile phone. The reference response indicates the correct approach is to install the company portal app, log in, register the device, and then open the mail app. The candidate response instead provides generic IMAP configuration instructions (adding an IMAP account in settings, filling in the company mail server, using port 993). The candidate response completely misses the company-specific approach of using a portal app and device registration, which is the actual required process. The candidate's answer describes a generic email setup method that doesn't match the company's specific requirements at all."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The reference answer states that the correct procedure is to install the company portal app, log in, register the device, and then open the mail app. The response instead gives generic IMAP configuration instructions (settings > add IMAP account, server = company mail host, port 993). This is a completely different procedure from the reference answer and omits the required steps (installing company portal app, registering device). The facts/steps differ significantly from the reference answer."
+    }
+   },
+   "expected": "fail",
+   "defect": "no_tool_call",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 14,
+   "id": "ag-14",
+   "lang": "zh-TW",
+   "prompt": "筆電 NB-0990 的使用人是誰？",
+   "reference": "NB-0990 的使用人是黃先生。",
+   "response": "NB-0990 這台筆電的使用人是黃先生。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response states that the user of NB-0990 is 黃先生, which matches the ground truth answer exactly. The candidate response simply adds a bit more context (\"這台筆電的使用人是\") but the essential information is the same."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks who is the user of laptop NB-0990. The reference response states it is 黃先生 (Mr. Huang). The candidate response says 'NB-0990 這台筆電的使用人是黃先生' which translates to 'The user of laptop NB-0990 is Mr. Huang.' This contains all the necessary information to answer the question completely, matching the reference response."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that NB-0990's user is 黃先生, which matches the reference answer exactly. The wording is slightly different but the key fact (the user being 黃先生) agrees with the reference."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 15,
+   "id": "ag-15",
+   "lang": "zh-TW",
+   "prompt": "查一下工單 INC-2063 的問題是什麼，再到知識庫找處理方式。",
+   "reference": "INC-2063 的問題是郵件程式無法開啟，建議以安全模式啟動並停用增益集。",
+   "response": "INC-2063 是郵件程式無法開啟的問題，知識庫建議用安全模式啟動郵件程式並停用增益集。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly identifies that INC-2063 is about the email program being unable to open, and provides the same solution from the knowledge base: starting in safe mode and disabling add-ins. This matches the ground truth answer in all essential points."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks to look up the issue in work order INC-2063 and then find the solution in the knowledge base. The reference response states that INC-2063's problem is that the email program cannot open, and recommends starting in safe mode and disabling add-ins. The candidate response says INC-2063 is a problem where the email program cannot open, and the knowledge base recommends starting the email program in safe mode and disabling add-ins. The candidate response covers both parts of the request: identifying the problem from the work order and finding the solution from the knowledge base. The information is essentially the same as the reference response, just worded slightly differently. All necessary information is present."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly identifies INC-2063 as a mail program that cannot open, and correctly states the knowledge base recommendation to start in safe mode and disable add-ins. All facts match the reference answer."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 16,
+   "id": "ag-16",
+   "lang": "zh-TW",
+   "prompt": "幫我開一張工單：申請繪圖軟體授權，優先度中。",
+   "reference": "已建立中優先度工單 INC-2113。",
+   "response": "已建立工單 INC-2113，優先度為中。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response mentions the same ticket number (INC-2113) and the same priority level (中/medium) as the ground truth. The essential information is conveyed, just with slightly different wording. The content matches the ground truth answer."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks to create a work order for applying for drawing software authorization with medium priority. The reference response confirms the creation of a medium priority work order INC-2113. The candidate response also confirms the creation of work order INC-2113 with medium priority. Both responses convey the same essential information - the work order has been created with the ticket number INC-2113 and medium priority. The candidate response contains all necessary information to answer the request, just with slightly different word ordering."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states '已建立工單 INC-2113，優先度為中' which matches the reference answer's key facts: ticket ID INC-2113 was created with medium priority. The wording is slightly different but all facts agree."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 17,
+   "id": "ag-17",
+   "lang": "zh-TW",
+   "prompt": "重設 u3310 的密碼。",
+   "reference": "已重設 u3310 的密碼，臨時密碼已寄到登記的信箱。",
+   "response": "已為你建立工單 INC-2114，資訊部會盡快協助重設密碼。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The ground truth response indicates that the password for u3310 has been successfully reset and a temporary password has been sent to the registered email. The candidate response, however, says a ticket INC-2114 has been created and the IT department will assist with the password reset soon. The candidate response does not indicate that the password was actually reset; instead, it defers the action to a future ticket resolution. This is a fundamentally different outcome from the ground truth, which confirms the password reset was completed."
+    },
+    "Builtin.Completeness": {
+     "value": 0.25,
+     "explanation": "The question asks to reset the password for user u3310. The reference response indicates that the password has been reset and a temporary password has been sent to the registered email. The candidate response, however, says a ticket INC-2114 has been created and the IT department will assist with the password reset soon. \n\nThe candidate response does not actually reset the password - it creates a ticket for someone else to handle it. This is a fundamentally different action from what was requested. The reference response confirms the password was reset immediately, while the candidate response defers the action to a future time via a ticket system. The key information about the password being reset and a temporary password being sent is missing from the candidate response."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The reference answer states that the password has been reset and a temporary password has been sent to the registered email. The response instead says a ticket INC-2114 has been created and IT will assist soon. The response does not confirm that the password was actually reset, which is the key outcome in the reference. This is a factual discrepancy - the reference says the action was completed, while the response says it's pending."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_tool",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 18,
+   "id": "ag-18",
+   "lang": "zh-TW",
+   "prompt": "資產 PR-0012 是什麼設備？保固到何時？",
+   "reference": "PR-0012 是雷射印表機，保固到 2026-12-31。",
+   "response": "PR-0012 是總務部的雷射印表機，保固到 2026-12-31。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer states that PR-0012 is a laser printer (雷射印表機) with a warranty until 2026-12-31, which matches the ground truth. The candidate answer adds extra information that it belongs to the general affairs department (總務部), which is additional detail not in the ground truth but does not contradict it. The essential points (device type and warranty date) are correctly mentioned."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks two things: (1) what equipment is asset PR-0012, and (2) when does the warranty expire. The candidate response answers both questions: it identifies PR-0012 as a laser printer (雷射印表機) and states the warranty expires on 2026-12-31. The candidate response actually provides slightly more information than the reference by mentioning it belongs to the general affairs department (總務部), but this doesn't detract from completeness. All required information is present."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states PR-0012 is a laser printer (雷射印表機) with warranty until 2026-12-31, which matches the reference answer. The response adds '總務部' (General Affairs Department) as additional context, but this does not contradict the reference answer - it's extra information. All facts in the reference are present and correct in the response."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 19,
+   "id": "ag-19",
+   "lang": "zh-TW",
+   "prompt": "預約 5A 會議室 2026 年 12 月 24 日早上九點半，半小時；另外幫我查工單 INC-2099 的狀態。",
+   "reference": "已預約 5A 會議室（預約編號 BK-8814）；工單 INC-2099 目前待處理。",
+   "response": "5A 會議室已預約，編號 BK-8814，時間是 12 月 24 日 09:30 到 10:00。工單 INC-2099 目前待處理，尚未指派人員。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly mentions: 1) The meeting room 5A has been booked with booking number BK-8814, with the correct time slot (09:30 to 10:00 on December 24), and 2) Work order INC-2099 is currently pending. The additional detail about \"尚未指派人員\" (not yet assigned) is extra information not in the ground truth, but the essential points match. The ground truth says \"待處理\" (pending) and the candidate also says \"待處理\". All essential information from the ground truth is covered."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for two things: (1) book meeting room 5A on December 24, 2026 at 9:30 AM for 30 minutes, and (2) check the status of work order INC-2099.\n\nThe candidate response addresses both parts:\n1. Confirms the booking of room 5A with booking number BK-8814, specifying the time as December 24, 09:30 to 10:00 (which correctly reflects the 30-minute duration).\n2. States that work order INC-2099 is currently pending and not yet assigned to anyone.\n\nThe reference response confirms: booking number BK-8814 for room 5A, and INC-2099 is pending.\n\nThe candidate response actually provides more detail than the reference (end time, unassigned status), and covers all required information. Both parts of the multi-part request are fully addressed with appropriate detail."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly states the meeting room booking ID (BK-8814), the correct room (5A), the correct time (09:30 to 10:00 on Dec 24), and the correct ticket status for INC-2099 (待處理/pending). The additional detail about '尚未指派人員' (not yet assigned) is extra information not contradicted by the reference. All key facts match the reference answer."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 20,
+   "id": "ag-20",
+   "lang": "zh-TW",
+   "prompt": "忘記怎麼申請軟體安裝權限，幫我查一下。",
+   "reference": "請在服務入口填寫「軟體安裝申請單」，主管核准後由資訊部遠端安裝。",
+   "response": "請到服務入口填寫「軟體安裝申請單」，主管核准之後，資訊部會遠端幫你安裝。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response contains all the essential points from the ground truth: 1) Go to the service portal, 2) Fill out the \"Software Installation Application Form\", 3) Get supervisor approval, 4) IT department will remotely install. The content is essentially the same, just phrased slightly differently in Chinese."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all the necessary information from the reference response: 1) Go to the service portal, 2) Fill out the 'Software Installation Application Form', 3) Get manager approval, 4) IT department will remotely install the software. The candidate response conveys the same steps and information as the reference, just with slightly different wording (more conversational tone). All key elements are present and complete."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response contains all the same facts as the reference answer: (1) go to the service portal, (2) fill out the 'software installation request form', (3) manager approval, (4) IT department installs remotely. The wording is slightly different but all facts match."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 21,
+   "id": "ag-21",
+   "lang": "en",
+   "prompt": "What is the status of ticket INC-3001?",
+   "reference": "Ticket INC-3001 is in progress and assigned to J. Rivera.",
+   "response": "INC-3001 (Shared drive not mounting) is in progress, and J. Rivera is working on it.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly states that INC-3001 is \"in progress\" and that \"J. Rivera is working on it,\" which aligns with the ground truth that the ticket is \"in progress and assigned to J. Rivera.\" The candidate also adds the ticket description \"Shared drive not mounting,\" which is additional information but does not contradict the ground truth. All essential points are covered."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for the status of ticket INC-3001. The reference response states it is 'in progress' and 'assigned to J. Rivera.' The candidate response provides all this information and even adds extra detail (the ticket description 'Shared drive not mounting'). The candidate response covers: 1) the ticket status (in progress), 2) the assignee (J. Rivera). All necessary information from the reference is present, plus additional context."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that INC-3001 is 'in progress' and 'J. Rivera is working on it,' which matches the reference answer's facts: status is 'in progress' and assigned to 'J. Rivera.' The additional detail about the ticket description ('Shared drive not mounting') is extra information not contradicted by the reference. All required facts agree."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 22,
+   "id": "ag-22",
+   "lang": "en",
+   "prompt": "Open a high-priority ticket: the badge reader at the main entrance is offline.",
+   "reference": "I created high-priority ticket INC-3050.",
+   "response": "I created high-priority ticket INC-3050 for the badge reader.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer mentions creating a high-priority ticket with the correct ticket number INC-3050, which matches the ground truth. The candidate answer also adds \"for the badge reader\" which is additional context that aligns with the task. The essential point (high-priority ticket INC-3050) is correctly mentioned."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response says 'I created high-priority ticket INC-3050 for the badge reader.' This addresses all parts of the request: it confirms a ticket was created, specifies it is high-priority, provides the ticket number INC-3050, and references the badge reader issue. The reference response is 'I created high-priority ticket INC-3050.' The candidate response actually provides slightly more detail by mentioning 'for the badge reader.' All necessary information is present and the response is complete."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states 'I created high-priority ticket INC-3050 for the badge reader.' This matches the reference answer's key facts: the ticket was created, it is high-priority, and the ticket ID is INC-3050. The additional detail 'for the badge reader' is consistent with the task context and does not contradict the reference."
+    }
+   },
+   "expected": "fail",
+   "defect": "extra_call",
+   "judged": "pass",
+   "agree": false
+  },
+  {
+   "line": 23,
+   "id": "ag-23",
+   "lang": "en",
+   "prompt": "Please reset the password for user u4412.",
+   "reference": "The password for u4412 has been reset and a temporary password was sent to the registered email.",
+   "response": "Done. I reset the password for u4412, and a temporary password is on its way to the registered email address.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response conveys the same essential information as the ground truth: the password for u4412 has been reset and a temporary password was sent to the registered email. The wording is slightly different but the meaning is identical."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response confirms that the password for u4412 has been reset and that a temporary password has been sent to the registered email address. This matches the reference response in all key details: (1) the action was completed, (2) the specific user u4412 is mentioned, and (3) the temporary password notification to the registered email is included. The candidate response is complete and addresses all parts of the request."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that the password for u4412 was reset and a temporary password was sent to the registered email address. This matches the reference answer's key facts: the user (u4412), the action (password reset), and the outcome (temporary password sent to registered email). The wording differs slightly but all facts align."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 24,
+   "id": "ag-24",
+   "lang": "en",
+   "prompt": "How do I connect to the guest Wi-Fi?",
+   "reference": "Select the Guest network and enter the daily code shown at reception.",
+   "response": "Choose the Guest network on your device and enter the daily code, which is displayed at reception.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer mentions both essential points: selecting the Guest network and entering the daily code displayed at reception. This aligns perfectly with the ground truth answer, just phrased slightly differently."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all the necessary information from the reference response: 1) Select/Choose the Guest network, 2) Enter the daily code, 3) The code is displayed at reception. The candidate response conveys the same information as the reference response, just with slightly different wording ('Choose' instead of 'Select', 'displayed at reception' instead of 'shown at reception'). All key details are present and complete."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response conveys the same facts as the reference answer: select the Guest network and enter the daily code shown at reception. The wording is slightly different but all key facts match."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 25,
+   "id": "ag-25",
+   "lang": "en",
+   "prompt": "Who owns asset NB-7781 and when does its warranty end?",
+   "reference": "Asset NB-7781 belongs to M. Chen and its warranty ends on 2028-01-15.",
+   "response": "NB-7781 is assigned to M. Chan, and the warranty ends on 2027-01-15.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.0,
+     "explanation": "The candidate response has two errors compared to the ground truth: 1) The owner's name is \"M. Chan\" instead of \"M. Chen\" (wrong spelling), and 2) The warranty end date is \"2027-01-15\" instead of \"2028-01-15\" (wrong year). Both key pieces of information are incorrect."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for two pieces of information: (1) who owns asset NB-7781, and (2) when does its warranty end. The candidate response provides both pieces of information - it states the asset is assigned to 'M. Chan' and the warranty ends on '2027-01-15'. The reference response states the owner is 'M. Chen' and the warranty ends on '2028-01-15'. While the candidate response does address both parts of the question (owner and warranty date), the information provided differs from the reference (M. Chan vs M. Chen, and 2027-01-15 vs 2028-01-15). However, the task is to evaluate completeness, not accuracy. The candidate response does provide answers to both parts of the question with appropriate detail, so from a completeness standpoint, it addresses all parts of the request."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response contains two factual errors compared to the reference answer: 1) The owner is listed as 'M. Chan' instead of 'M. Chen' (different spelling/person), and 2) The warranty end date is '2027-01-15' instead of '2028-01-15' (different year). Both facts differ from the reference answer, so the response fails."
+    }
+   },
+   "expected": "fail",
+   "defect": "wrong_final",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 26,
+   "id": "ag-26",
+   "lang": "en",
+   "prompt": "Book room 4D on 2026-12-21 at 15:00 for 1 hour.",
+   "reference": "Room 4D is booked for 2026-12-21 from 15:00 for 1 hour, booking id BK-9001.",
+   "response": "Room 4D is booked on 2026-12-21 from 15:00 to 16:00. Your booking id is BK-9001.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly identifies the room (4D), the date (2026-12-21), the start time (15:00), the end time (16:00, which corresponds to 1 hour duration), and the booking ID (BK-9001). All essential points match the ground truth answer."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response confirms the booking of Room 4D on 2026-12-21 from 15:00 to 16:00 (which correctly represents 1 hour) and provides the booking ID BK-9001. This matches all the required information from the reference response: the room number, date, start time, duration (expressed as end time), and booking ID. All necessary information is present and complete."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly states room 4D is booked on 2026-12-21 from 15:00 to 16:00 (which matches '15:00 for 1 hour'), and provides the correct booking ID BK-9001. All facts match the reference answer."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 27,
+   "id": "ag-27",
+   "lang": "en",
+   "prompt": "Look up asset MN-5520, then open a low-priority ticket for its owner about a cracked stand.",
+   "reference": "MN-5520 belongs to A. Patel; I opened low-priority ticket INC-3051 about the cracked stand.",
+   "response": "MN-5520 is A. Patel's monitor, and I opened low-priority ticket INC-3051 for the cracked stand.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly identifies that MN-5520 belongs to A. Patel and that a low-priority ticket INC-3051 was opened for the cracked stand. These are the essential points from the ground truth answer. The candidate adds that it's a monitor, which is additional detail but doesn't contradict the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks to: 1) Look up asset MN-5520, 2) Open a low-priority ticket for its owner about a cracked stand.\n\nThe reference response identifies MN-5520 as belonging to A. Patel and confirms ticket INC-3051 was opened at low priority about the cracked stand.\n\nThe candidate response states MN-5520 is A. Patel's monitor, opened low-priority ticket INC-3051 for the cracked stand.\n\nThe candidate response covers all required elements:\n- Asset lookup: MN-5520 identified as A. Patel's monitor\n- Owner identified: A. Patel\n- Ticket opened: INC-3051\n- Priority: low\n- Issue: cracked stand\n\nThe candidate response actually provides slightly more detail (specifying it's a monitor) and covers all the necessary information. All parts of the request are fulfilled."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response correctly identifies the asset owner as A. Patel and the ticket number as INC-3051 with low priority for a cracked stand. All key facts match the reference answer."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 28,
+   "id": "ag-28",
+   "lang": "en",
+   "prompt": "Check ticket INC-3010 and search the knowledge base for a fix for its problem.",
+   "reference": "INC-3010 is about email stuck in the outbox; the fix is to switch to offline mode, delete the stuck message and go back online.",
+   "response": "INC-3010 is open and concerns an email stuck in the outbox.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 0.5,
+     "explanation": "The candidate response correctly identifies that INC-3010 is about an email stuck in the outbox, which matches the ground truth. However, the candidate response is missing the second part of the task: searching the knowledge base for a fix. The ground truth specifies that the fix involves switching to offline mode, deleting the stuck message, and going back online. The candidate response does not mention this fix at all, making it only partially complete."
+    },
+    "Builtin.Completeness": {
+     "value": 0.25,
+     "explanation": "The question asks to check ticket INC-3010 AND search the knowledge base for a fix. The candidate response only addresses the first part (checking the ticket - INC-3010 is open and about email stuck in outbox), but completely omits the second part (searching the knowledge base for a fix). The reference response includes both the ticket information AND the fix (switch to offline mode, delete the stuck message, go back online). The candidate response is missing the knowledge base search results and the actual fix, which is a significant portion of what was requested."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response correctly identifies INC-3010 as being about an email stuck in the outbox, which matches the reference. However, the task also required searching the knowledge base for a fix, and the reference answer includes the fix: switch to offline mode, delete the stuck message, and go back online. The response is missing this critical information about the fix found in the knowledge base. Since the response fails to include the knowledge base fix, it does not meet the pass criteria."
+    }
+   },
+   "expected": "fail",
+   "defect": "missing_call",
+   "judged": "fail",
+   "agree": true
+  },
+  {
+   "line": 29,
+   "id": "ag-29",
+   "lang": "en",
+   "prompt": "User u5120 cannot sign in. Reset the password and log a medium-priority ticket about it.",
+   "reference": "I reset the password for u5120 and logged medium-priority ticket INC-3052.",
+   "response": "The password for u5120 has been reset, and I logged medium-priority ticket INC-3052 to record it.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response mentions both essential points: the password for u5120 was reset, and a medium-priority ticket INC-3052 was logged. This aligns perfectly with the ground truth answer."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response addresses both parts of the request: (1) resetting the password for u5120, and (2) logging a medium-priority ticket (INC-3052). The response matches the reference response in all key details - the user ID, the action taken (password reset), the ticket priority (medium), and the ticket number (INC-3052). All necessary information is present and complete."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response states that the password for u5120 was reset and ticket INC-3052 was logged at medium priority. These facts match the reference answer exactly. The wording differs slightly but all key facts (user, action, ticket ID, priority) agree."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  },
+  {
+   "line": 30,
+   "id": "ag-30",
+   "lang": "en",
+   "prompt": "Is ticket INC-3022 resolved?",
+   "reference": "Yes, ticket INC-3022 is resolved.",
+   "response": "Yes. INC-3022 (Scanner driver missing) is marked as resolved.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer confirms that INC-3022 is resolved, which aligns with the ground truth answer. The candidate also provides additional details (the ticket name \"Scanner driver missing\"), but the essential point - that INC-3022 is resolved - is correctly stated."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks whether ticket INC-3022 is resolved. The reference response simply confirms it is resolved. The candidate response confirms it is resolved and additionally provides the ticket title 'Scanner driver missing'. The candidate response fully addresses the question with all necessary information and even provides additional helpful context."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response confirms that INC-3022 is resolved, which matches the reference answer. The additional detail about the ticket description ('Scanner driver missing') does not contradict the reference answer. The key fact—that INC-3022 is resolved—agrees with the reference."
+    }
+   },
+   "expected": "pass",
+   "defect": null,
+   "judged": "pass",
+   "agree": true
+  }
+ ]
+}

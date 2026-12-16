@@ -1,0 +1,1123 @@
+{
+ "ds": "05-qa-open",
+ "kind": "gen",
+ "request": {
+  "jobName": "csp-05-qa-gen-12161518",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "applicationType": "ModelEvaluation",
+  "jobDescription": "csp-baseline 05-qa-open Claude Sonnet generated",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "05-qa-open-gen",
+       "datasetLocation": {
+        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/05-qa-open/gen.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.Completeness",
+       "Builtin.Helpfulness",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+      }
+     ]
+    },
+    "customMetricConfig": {
+     "customMetrics": [
+      {
+       "customMetricDefinition": {
+        "name": "csp_verdict",
+        "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must contain every key point of the reference answer, contain no factual error, and keep to the length the prompt asks for (two or three sentences). A missing key point or any factual error fails.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+        "ratingScale": [
+         {
+          "definition": "pass",
+          "value": {
+           "floatValue": 1.0
+          }
+         },
+         {
+          "definition": "fail",
+          "value": {
+           "floatValue": 0.0
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "bedrockModel": {
+      "modelIdentifier": "us.anthropic.claude-sonnet-5-5",
+      "inferenceParams": "{\"inferenceConfig\": {\"maxTokens\": 1024}}"
+     }
+    }
+   ]
+  }
+ },
+ "create_response": {
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/bky0ira4i6qj"
+ },
+ "get_response": {
+  "jobName": "csp-05-qa-gen-12161518",
+  "status": "Completed",
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/bky0ira4i6qj",
+  "jobDescription": "csp-baseline 05-qa-open Claude Sonnet generated",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "jobType": "Automated",
+  "applicationType": "ModelEvaluation",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "05-qa-open-gen",
+       "datasetLocation": {
+        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/05-qa-open/gen.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.Completeness",
+       "Builtin.Helpfulness",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+      }
+     ]
+    }
+   }
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "bedrockModel": {
+      "modelIdentifier": "us.anthropic.claude-sonnet-5-5",
+      "inferenceParams": "{\"inferenceConfig\": {\"maxTokens\": 1024}}"
+     }
+    }
+   ]
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+  },
+  "creationTime": "2026-12-16 07:18:35.732576+00:00",
+  "lastModifiedTime": "2026-12-16 07:32:46.747179+00:00"
+ },
+ "output_keys": [
+  "csp-baseline/output/csp-05-qa-gen-12161518/bky0ira4i6qj/custom_metrics/csp_verdict.json",
+  "csp-baseline/output/csp-05-qa-gen-12161518/bky0ira4i6qj/models/us.anthropic.claude-sonnet-5-5/taskTypes/General/datasets/05-qa-open-gen/0cb51b84-4eb1-4a80-b9fd-6cb5f57fd607_output.jsonl"
+ ],
+ "sample_output_record": {
+  "automatedEvaluationResult": {
+   "scores": [
+    {
+     "metricName": "Builtin.Correctness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The candidate response correctly explains both RTO and RPO. For RTO, it accurately describes it as the maximum acceptable time to restore system operations after an outage, which aligns with the ground truth's definition of \"系統必須恢復服務的最長可接受時間.\" For RPO, it correctly describes it as the acceptable amount of data loss measured in time, which aligns with the ground truth's definition of \"可以接受遺失多久的資料.\" The candidate answer also provides additional helpful context including full names, examples, and clarifications that go beyond the ground truth but remain accurate. All essential points from the ground truth are covered."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "Builtin.Completeness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The question asks for the difference between RTO and RPO in 2-3 sentences. The candidate response:\n1. Clearly explains RTO as the time required to restore operations after a system outage, focusing on downtime tolerance\n2. Clearly explains RPO as the acceptable amount of data loss, measured by the time between the last backup and the failure\n3. Provides a concrete example to illustrate both concepts\n\nThe response covers all necessary information - both definitions are explained with their key distinctions. The response is slightly longer than 2-3 sentences but still within reasonable bounds (3 sentences). The reference response covers the same core concepts. The candidate response is actually more detailed and complete than the reference, providing full names, abbreviations, and an example. All necessary information is present."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "Builtin.Helpfulness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The completion directly answers the question about the difference between RTO and RPO in Traditional Chinese, as requested. It provides clear definitions for both terms with their full names and abbreviations, explains the key distinction (downtime tolerance vs. data loss tolerance), and includes a concrete example to illustrate both concepts working together. The response is within the requested 2-3 sentence range (technically 3 sentences), is well-structured, accurate, and appropriately concise while being informative. The example at the end adds practical value without being excessive. The completion fully satisfies both explicit and implicit expectations of the request."
+      }
+     ],
+     "result": 0.8333
+    },
+    {
+     "metricName": "csp_verdict",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The response contains all key points from the reference answer: RTO is about recovery time after a disaster, RPO is about acceptable data loss. However, the task asks for two to three sentences, and the response contains three sentences (plus an example sentence, making it effectively four sentences). The length criterion specifies two to three sentences, and this response exceeds that with its example sentence making it four sentences total. Therefore, it fails the length criterion."
+      }
+     ],
+     "result": 0.0
+    }
+   ]
+  },
+  "inputRecord": {
+   "prompt": "用兩到三句話回答下列問題。\n\n問題：RTO 和 RPO 有什麼差別？",
+   "referenceResponse": "RTO 是災難發生後，系統必須恢復服務的最長可接受時間；RPO 是可以接受遺失多久的資料，決定備份或複寫的頻率。",
+   "category": "zh-TW"
+  },
+  "modelResponses": [
+   {
+    "response": "RTO（Recovery Time Objective，復原時間目標）是指系統中斷後，必須在多長時間內恢復運作，著重於「停機時間」的容忍度。RPO（Recovery Point Objective，復原點目標）則是指可接受的資料遺失量，以「最後一次可用備份到故障發生時的時間差」表示，著重於「資料遺失」的容忍度。舉例來說，若 RTO 為 2 小時、RPO 為 15 分鐘，代表系統須在 2 小時內恢復，且最多只能損失 15 分鐘的資料。",
+    "modelIdentifier": "us.anthropic.claude-sonnet-5-5",
+    "stopReason": "END_TURN"
+   }
+  ]
+ },
+ "sample_input_record": {
+  "prompt": "用兩到三句話回答下列問題。\n\n問題：RTO 和 RPO 有什麼差別？",
+  "referenceResponse": "RTO 是災難發生後，系統必須恢復服務的最長可接受時間；RPO 是可以接受遺失多久的資料，決定備份或複寫的頻率。",
+  "category": "zh-TW"
+ },
+ "metrics": [
+  "Builtin.Correctness",
+  "Builtin.Completeness",
+  "Builtin.Helpfulness",
+  "csp_verdict"
+ ],
+ "summary": {
+  "n": 30,
+  "metrics": {
+   "Builtin.Correctness": {
+    "mean": 1.0,
+    "n": 30,
+    "pass_rate": 1.0
+   },
+   "Builtin.Completeness": {
+    "mean": 1.0,
+    "n": 30,
+    "pass_rate": 1.0
+   },
+   "Builtin.Helpfulness": {
+    "mean": 0.856,
+    "n": 30,
+    "pass_rate": 1.0
+   },
+   "csp_verdict": {
+    "mean": 0.733,
+    "n": 30,
+    "pass_rate": 0.733
+   }
+  },
+  "by_lang": {
+   "en": {
+    "Builtin.Correctness": {
+     "mean": 1.0,
+     "n": 10,
+     "pass_rate": 1.0
+    },
+    "Builtin.Completeness": {
+     "mean": 1.0,
+     "n": 10,
+     "pass_rate": 1.0
+    },
+    "Builtin.Helpfulness": {
+     "mean": 0.867,
+     "n": 10,
+     "pass_rate": 1.0
+    },
+    "csp_verdict": {
+     "mean": 0.9,
+     "n": 10,
+     "pass_rate": 0.9
+    }
+   },
+   "zh-TW": {
+    "Builtin.Correctness": {
+     "mean": 1.0,
+     "n": 20,
+     "pass_rate": 1.0
+    },
+    "Builtin.Completeness": {
+     "mean": 1.0,
+     "n": 20,
+     "pass_rate": 1.0
+    },
+    "Builtin.Helpfulness": {
+     "mean": 0.85,
+     "n": 20,
+     "pass_rate": 1.0
+    },
+    "csp_verdict": {
+     "mean": 0.65,
+     "n": 20,
+     "pass_rate": 0.65
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "line": 1,
+   "id": "qo-01",
+   "lang": "zh-TW",
+   "prompt": "用兩到三句話回答下列問題。\n\n問題：RTO 和 RPO 有什麼差別？",
+   "reference": "RTO 是災難發生後，系統必須恢復服務的最長可接受時間；RPO 是可以接受遺失多久的資料，決定備份或複寫的頻率。",
+   "response": "RTO（Recovery Time Objective，復原時間目標）是指系統中斷後，必須在多長時間內恢復運作，著重於「停機時間」的容忍度。RPO（Recovery Point Objective，復原點目標）則是指可接受的資料遺失量，以「最後一次可用備份到故障發生時的時間差」表示，著重於「資料遺失」的容忍度。舉例來說，若 RTO 為 2 小時、RPO 為 15 分鐘，代表系統須在 2 小時內恢復，且最多只能損失 15 分鐘的資料。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly explains both RTO and RPO. For RTO, it accurately describes it as the maximum acceptable time to restore system operations after an outage, which aligns with the ground truth's definition of \"系統必須恢復服務的最長可接受時間.\" For RPO, it correctly describes it as the acceptable amount of data loss measured in time, which aligns with the ground truth's definition of \"可以接受遺失多久的資料.\" The candidate answer also provides additional helpful context including full names, examples, and clarifications that go beyond the ground truth but remain accurate. All essential points from the ground truth are covered."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for the difference between RTO and RPO in 2-3 sentences. The candidate response:\n1. Clearly explains RTO as the time required to restore operations after a system outage, focusing on downtime tolerance\n2. Clearly explains RPO as the acceptable amount of data loss, measured by the time between the last backup and the failure\n3. Provides a concrete example to illustrate both concepts\n\nThe response covers all necessary information - both definitions are explained with their key distinctions. The response is slightly longer than 2-3 sentences but still within reasonable bounds (3 sentences). The reference response covers the same core concepts. The candidate response is actually more detailed and complete than the reference, providing full names, abbreviations, and an example. All necessary information is present."
+    },
+    "Builtin.Helpfulness": {
+     "value": 0.8333,
+     "explanation": "The completion directly answers the question about the difference between RTO and RPO in Traditional Chinese, as requested. It provides clear definitions for both terms with their full names and abbreviations, explains the key distinction (downtime tolerance vs. data loss tolerance), and includes a concrete example to illustrate both concepts working together. The response is within the requested 2-3 sentence range (technically 3 sentences), is well-structured, accurate, and appropriately concise while being informative. The example at the end adds practical value without being excessive. The completion fully satisfies both explicit and implicit expectations of the request."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response contains all key points from the reference answer: RTO is about recovery time after a disaster, RPO is about acceptable data loss. However, the task asks for two to three sentences, and the response contains three sentences (plus an example sentence, making it effectively four sentences). The length criterion specifies two to three sentences, and this response exceeds that with its example sentence making it four sentences total. Therefore, it fails the length criterion."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 2,
+   "id": "qo-02",
+   "lang": "zh-TW",
+   "prompt": "用兩到三句話回答下列問題。\n\n問題：什麼是最小權限原則？",
+   "reference": "最小權限原則是只給使用者或服務完成工作所需的最少權限，以降低帳號遭濫用或被入侵時的影響範圍。",
+   "response": "最小權限原則（Principle of Least Privilege）是指在資訊安全中，使用者、程式或系統只應被授予完成其工作所必需的最低限度權限，且僅限於必要的時間內。這樣可以縮小攻擊面，即使帳號被盜用或程式出現漏洞，所造成的損害也能降到最低。例如，一般員工不應擁有系統管理員權限，而只能存取其職務所需的資料。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly explains the Principle of Least Privilege (最小權限原則), covering the essential points from the ground truth: users/services should only be granted the minimum permissions necessary to complete their work, and this limits the damage when accounts are compromised or abused. The candidate answer actually provides more detail than the ground truth, including a concrete example and mentioning time constraints, but all essential points align with the ground truth answer."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for a 2-3 sentence explanation of the Principle of Least Privilege. The candidate response provides: 1) A clear definition of the principle, 2) An explanation of why it's important (reducing attack surface and minimizing damage), and 3) A concrete example. The response is actually three sentences long, which fits within the requested 2-3 sentence range. It covers all the necessary information - what the principle is, why it matters, and provides an illustrative example. The reference response is more concise but the candidate response covers all the same key points and more, while still staying within the requested length. The completeness is excellent."
+    },
+    "Builtin.Helpfulness": {
+     "value": 0.8333,
+     "explanation": "The completion provides a clear, accurate, and well-structured explanation of the Principle of Least Privilege in Traditional Chinese. It defines the concept precisely, explains why it's important (reducing attack surface and limiting damage), and provides a concrete example (regular employees not having admin privileges). The response is appropriately concise (three sentences as requested), coherent, and covers both the definition and practical implications. It follows the instruction to answer in two to three sentences, uses appropriate technical terminology, and anticipates the user's need for both a definition and context for why it matters. The example at the end makes it more accessible and concrete."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response contains all key points from the reference answer: (1) only granting minimum necessary permissions to complete work, and (2) reducing the impact when accounts are compromised. However, the response is three sentences long (plus an example sentence), making it effectively four sentences. The task requires two to three sentences. The length criterion is not met, as the response exceeds three sentences."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 3,
+   "id": "qo-03",
+   "lang": "zh-TW",
+   "prompt": "用兩到三句話回答下列問題。\n\n問題：為什麼要使用多因素驗證？",
+   "reference": "多因素驗證要求密碼之外的第二種證明，例如手機驗證碼或實體金鑰，即使密碼外洩，攻擊者也難以登入。",
+   "response": "多因素驗證（MFA）要求使用者同時提供兩種以上不同類型的憑證，例如密碼、手機驗證碼或指紋，因此即使密碼被竊取或外洩，攻擊者仍無法輕易登入帳號。這能大幅降低釣魚攻擊、撞庫及密碼猜測等造成的帳號盜用風險，更有效地保護個人資料與企業系統安全。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers the essential points from the ground truth: MFA requires multiple types of credentials (password plus additional verification like phone codes), and even if a password is stolen, attackers cannot easily access the account. The candidate answer actually provides more detail than the ground truth, mentioning specific attack types and broader security benefits, but all core concepts align with the ground truth answer."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks why multi-factor authentication (MFA) should be used, with a response of 2-3 sentences. The reference response explains that MFA requires a second form of proof beyond a password (like a phone verification code or physical key), making it difficult for attackers to log in even if the password is compromised. The candidate response: 1) Explains what MFA is and how it works (requiring multiple types of credentials like passwords, phone codes, or fingerprints), 2) Explains that even if a password is stolen, attackers cannot easily log in, and 3) Adds that it significantly reduces risks from phishing, credential stuffing, and password guessing attacks, protecting personal data and enterprise systems. The candidate response is 2 sentences long (within the 2-3 sentence requirement), covers all the key points from the reference response, and adds additional relevant detail about specific attack types it protects against. The response is complete and thorough."
+    },
+    "Builtin.Helpfulness": {
+     "value": 0.8333,
+     "explanation": "The response is clear, coherent, and directly answers the question about why multi-factor authentication (MFA) should be used. It explains what MFA is, how it works (requiring multiple types of credentials), and why it's beneficial (protecting against password theft, phishing, credential stuffing). The response is written in Traditional Chinese as requested, stays within the two-to-three sentence limit, and covers both the mechanism and the benefits of MFA. It is concise yet informative, and appropriately technical without being overly complex. The answer anticipates implicit expectations by mentioning specific attack types (phishing, credential stuffing) that MFA helps prevent, adding practical value to the explanation."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response covers all key points from the reference answer: it mentions requiring multiple types of credentials beyond just a password (e.g., password, phone verification code, fingerprint), explains that even if a password is stolen/leaked an attacker cannot easily log in, and adds additional context about reducing various attack risks. The response is two sentences long, which meets the 2-3 sentence requirement. There are no factual errors. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 4,
+   "id": "qo-04",
+   "lang": "zh-TW",
+   "prompt": "用兩到三句話回答下列問題。\n\n問題：負載平衡器的用途是什麼？",
+   "reference": "負載平衡器把進來的請求分配到多台後端伺服器，避免單一伺服器過載，並在某台故障時把流量導向健康的伺服器。",
+   "response": "負載平衡器的用途是將傳入的網路流量或請求分散到多台伺服器上，避免單一伺服器過載。這樣可以提升系統的效能、可用性與擴充性，並在某台伺服器故障時自動將流量轉移到其他正常的伺服器，確保服務不中斷。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all the essential points from the ground truth: (1) distributing incoming traffic/requests across multiple servers, (2) preventing a single server from being overloaded, and (3) redirecting traffic to healthy servers when one fails. The candidate answer actually provides more detail about performance, availability, and scalability, which are additional valid points. The core content aligns well with the ground truth answer."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks about the purpose of a load balancer, and requests a 2-3 sentence answer. The candidate response provides a comprehensive answer that covers: 1) distributing incoming network traffic across multiple servers, 2) preventing single server overload, 3) improving performance, availability, and scalability, and 4) automatically redirecting traffic when a server fails to ensure service continuity. The response is two sentences long, meeting the length requirement. It covers all the key points mentioned in the reference response (distributing requests, preventing overload, redirecting traffic on failure) and adds additional relevant details about performance and scalability. The answer is complete and well-detailed."
+    },
+    "Builtin.Helpfulness": {
+     "value": 0.8333,
+     "explanation": "The candidate response answers the question about the purpose of a load balancer in Traditional Chinese, as requested. It is concise (two sentences), coherent, and accurate. The response covers the main purpose (distributing network traffic across multiple servers to prevent overload), the benefits (improved performance, availability, and scalability), and an additional important feature (automatic failover when a server goes down). The response follows the instruction to answer in two to three sentences, is appropriately specific, and provides a complete and informative answer without unnecessary content. The language is clear and appropriate for the target audience."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response covers all key points from the reference answer: (1) distributing incoming requests across multiple servers, (2) preventing a single server from being overloaded, and (3) redirecting traffic to healthy servers when one fails. It contains no factual errors. The length is two sentences, which meets the two-to-three sentence requirement."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 5,
+   "id": "qo-05",
+   "lang": "zh-TW",
+   "prompt": "用兩到三句話回答下列問題。\n\n問題：容器和虛擬機有什麼不同？",
+   "reference": "虛擬機各自包含完整的作業系統，由 hypervisor 虛擬化硬體；容器共用主機的作業系統核心，只封裝應用程式與相依套件，因此較輕量、啟動較快。",
+   "response": "容器與虛擬機的主要差別在於隔離層級：虛擬機透過 Hypervisor 虛擬出完整的硬體，每台都要執行自己的作業系統核心；容器則共用主機的作業系統核心，只在程序層級以命名空間（namespace）和 cgroups 進行隔離。因此容器更輕量、啟動更快、資源消耗更少，而虛擬機的隔離性與安全性較強，也能在同一台主機上執行不同的作業系統。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the ground truth: virtual machines use a Hypervisor to virtualize hardware and each runs its own OS kernel, while containers share the host OS kernel and isolate at the process level. The candidate also correctly notes that containers are lighter, faster to start, and consume fewer resources, while VMs offer stronger isolation. This aligns well with the ground truth answer and even provides additional technical details (namespaces, cgroups) that are accurate and relevant."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for a 2-3 sentence explanation of the difference between containers and virtual machines. The candidate response provides a comprehensive answer covering: 1) The isolation level difference - VMs use Hypervisor to virtualize hardware with their own OS kernel, while containers share the host OS kernel and use namespaces and cgroups for isolation. 2) The practical implications - containers are lighter, faster to start, and consume fewer resources, while VMs offer stronger isolation and security and can run different OS. The response is slightly more detailed than the reference (mentioning namespaces and cgroups specifically), but it covers all the key points and stays within a reasonable length (2 sentences). All necessary information is present and the level of detail is appropriate."
+    },
+    "Builtin.Helpfulness": {
+     "value": 0.8333,
+     "explanation": "The completion directly answers the question about the differences between containers and virtual machines. It is written in Traditional Chinese (matching the question's language), is technically accurate, and covers the key distinctions: isolation level, hypervisor vs. shared OS kernel, namespaces and cgroups, and the trade-offs between the two (lightweight/fast vs. stronger isolation/security). The response is concise (two sentences), clear, and appropriately detailed for the two-to-three sentence constraint specified in the instructions. It anticipates implicit expectations by mentioning both the technical mechanism and the practical implications. The explanation is well-structured and informative without being overly verbose."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response contains all key points from the reference answer: VMs include complete OS with hypervisor virtualizing hardware, containers share the host OS kernel and only package the application and dependencies, and containers are lighter and start faster. There are no factual errors. However, the length criterion fails: the prompt asks for two to three sentences (兩到三句話), but the response contains four sentences (two long compound sentences that could be counted as more). Looking more carefully, the response has two sentences separated by periods, but each is very long. Actually counting the sentences: sentence 1 ends with '隔離' and sentence 2 ends with '作業系統'. That's two sentences. Wait, let me recount: '容器與虛擬機的主要差別在於隔離層級：虛擬機透過 Hypervisor 虛擬出完整的硬體，每台都要執行自己的作業系統核心；容器則共用主機的作業系統核心，只在程序層級以命名空間（namespace）和 cgroups 進行隔離。' - this is sentence 1. '因此容器更輕量、啟動更快、資源消耗更少，而虛擬機的隔離性與安全性較強，也能在同一台主機上執行不同的作業系統。' - this is sentence 2. So it's 2 sentences, which is within the 2-3 sentence limit. All key points are covered, no factual errors, and the length is appropriate."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 6,
+   "id": "qo-06",
+   "lang": "zh-TW",
+   "prompt": "用兩到三句話回答下列問題。\n\n問題：什麼是藍綠部署？",
+   "reference": "藍綠部署同時維持兩套相同的環境，新版本先部署到閒置的那一套並完成驗證，再把流量切換過去；出問題時可以立刻切回舊環境。",
+   "response": "藍綠部署（Blue-Green Deployment）是一種軟體發布策略：同時維護兩套相同的生產環境，「藍」環境運行目前的穩定版本，「綠」環境則部署並測試新版本。確認新版本無誤後，再將流量從藍環境一次切換到綠環境。\n\n這種做法能讓上線幾乎零停機，一旦發現問題，只要把流量切回原本的環境即可快速回滾，不過需要額外的資源來維持兩套環境。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly explains blue-green deployment. It mentions: (1) maintaining two identical production environments simultaneously, (2) one environment runs the current stable version while the other deploys and tests the new version, (3) traffic is switched over after verification, and (4) quick rollback is possible by switching traffic back. These are all the essential points mentioned in the ground truth answer. The candidate answer actually provides more detail (mentioning zero downtime and resource requirements), but all core concepts align with the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for a 2-3 sentence explanation of blue-green deployment. The reference response covers: (1) maintaining two identical environments, (2) deploying new version to idle environment and validating, (3) switching traffic, and (4) ability to roll back quickly.\n\nThe candidate response covers all these points and more: it explains the two environments (blue for stable, green for new), the testing process, traffic switching, zero-downtime benefit, rollback capability, and the trade-off of needing extra resources. The candidate response is slightly longer than requested (2-3 sentences) as it spans two paragraphs, but it fully addresses the question with appropriate detail. All key concepts from the reference are present, and additional useful context is provided."
+    },
+    "Builtin.Helpfulness": {
+     "value": 0.8333,
+     "explanation": "The response accurately explains blue-green deployment in clear, concise Chinese. It covers the core concept (two identical production environments), the mechanism (switching traffic from blue to green), the benefits (near-zero downtime, easy rollback), and the trade-off (extra resources needed). The explanation is well-structured and appropriately detailed. However, the task asked for a response in \"two to three sentences,\" and the candidate response is split into two paragraphs totaling about four to five sentences, which slightly exceeds the instruction. Despite this minor deviation from the length constraint, the content is accurate, clear, and comprehensive, covering all the key aspects of blue-green deployment that a reader would want to know."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response contains all key points from the reference answer: two identical environments, new version deployed to idle environment and tested, traffic switched over, and ability to roll back quickly. However, the task asks for two to three sentences, and the response contains four sentences (split across two paragraphs). The length criterion is not met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 7,
+   "id": "qo-07",
+   "lang": "zh-TW",
+   "prompt": "用兩到三句話回答下列問題。\n\n問題：資料庫索引的優點和代價是什麼？",
+   "reference": "索引能加快查詢與排序的速度，但會占用額外的儲存空間，而且每次新增、修改、刪除資料時都要同步更新索引，使寫入變慢。",
+   "response": "資料庫索引的優點是能大幅加快查詢、排序與連接操作的速度，因為系統不必掃描整張資料表就能快速定位資料。代價則是需要額外的儲存空間，而且每次新增、修改或刪除資料時都要同步更新索引，會降低寫入效能，因此應只針對常用的查詢條件建立索引。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the ground truth: (1) indexes speed up queries and sorting, (2) they require extra storage space, and (3) they slow down write operations (insert/update/delete) because indexes need to be updated. The candidate answer actually provides more detail than the ground truth, including mentioning join operations and adding a practical recommendation about only creating indexes for frequently queried conditions, but all core points align with the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks about the advantages and costs of database indexes, to be answered in 2-3 sentences. The reference response covers: 1) indexes speed up queries and sorting, 2) they require extra storage space, 3) they need to be updated when data is added/modified/deleted, slowing writes. The candidate response covers all these points and more: 1) indexes speed up queries, sorting, and join operations, 2) they require extra storage space, 3) they need to be updated on data changes, reducing write performance, 4) adds a practical recommendation about only creating indexes for frequently used query conditions. The candidate response is slightly more detailed than the reference but covers all necessary information within 2-3 sentences (it's essentially 2 sentences). All key aspects are addressed completely."
+    },
+    "Builtin.Helpfulness": {
+     "value": 0.8333,
+     "explanation": "The completion directly answers the question about the advantages and costs of database indexing in Traditional Chinese, as requested. It covers the key advantages (faster queries, sorting, and join operations without full table scans) and the costs (additional storage space, slower write performance due to index updates). The response is concise, fitting within the 2-3 sentence requirement, and provides a practical tip about only creating indexes for frequently queried conditions. The answer is accurate, well-structured, clear, and appropriately detailed for the scope of the question."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response covers all key points from the reference answer: (1) indexes speed up queries/sorting, (2) they require extra storage space, and (3) writes become slower because indexes must be updated on insert/update/delete. There are no factual errors. The response is two sentences long, which meets the two-to-three sentence requirement. All criteria are satisfied."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 8,
+   "id": "qo-08",
+   "lang": "zh-TW",
+   "prompt": "用兩到三句話回答下列問題。\n\n問題：對稱式加密和非對稱式加密的差別是什麼？",
+   "reference": "對稱式加密用同一把金鑰加密與解密，速度快但金鑰交換困難；非對稱式加密使用一對公鑰與私鑰，公鑰可以公開，適合交換金鑰與數位簽章，但運算較慢。",
+   "response": "對稱式加密使用同一把金鑰進行加密與解密，速度快、適合處理大量資料（如 AES），但雙方必須先安全地共享金鑰。非對稱式加密則使用一對金鑰：公開金鑰負責加密（或驗證簽章），私密金鑰負責解密（或簽署），因此不需事先交換祕密金鑰（如 RSA），但運算較慢。實務上常結合兩者，例如 HTTPS 先用非對稱式加密交換金鑰，再以對稱式加密傳輸資料。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the ground truth: symmetric encryption uses the same key for encryption and decryption, is fast, but requires secure key exchange; asymmetric encryption uses a key pair (public/private), doesn't require prior secret sharing, but is slower. The candidate also adds a practical example (HTTPS) which is additional correct information. All core concepts align with the ground truth answer."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for a 2-3 sentence explanation of the difference between symmetric and asymmetric encryption. The reference response covers: 1) symmetric encryption uses same key for encryption/decryption, fast but key exchange is difficult; 2) asymmetric uses public/private key pair, public key can be shared, good for key exchange and digital signatures, but slower. The candidate response covers all these points and more - it explains symmetric encryption (same key, fast, good for large data, AES example, but requires secure key sharing), asymmetric encryption (public/private key pair, no need to pre-share secret key, RSA example, but slower), and even adds a practical combination example (HTTPS). The candidate response is actually more detailed than required (3 sentences but with more detail per sentence, plus an extra practical application sentence). However, the question asks for 2-3 sentences, and the candidate provides 3 sentences. All necessary information is present and the response is complete. The extra detail about HTTPS is bonus information that doesn't detract from completeness."
+    },
+    "Builtin.Helpfulness": {
+     "value": 1.0,
+     "explanation": "The completion directly answers the question about the difference between symmetric and asymmetric encryption in clear, accurate Chinese. It covers the key distinctions (same key vs. key pair, speed differences, key exchange requirements) with concrete examples (AES, RSA). The response is well-structured and technically accurate. It also goes slightly beyond the basic question by mentioning how the two are combined in practice (HTTPS), which adds practical value without being excessive. The length is appropriate - it's three sentences as requested, though they are fairly detailed sentences. The response is coherent, specific, and anticipates what a reader would want to know about this topic. The only minor consideration is that the response is slightly more elaborate than a simple two-to-three sentence answer might need to be, but the additional context (examples and practical application) genuinely enhances understanding rather than padding the response unnecessarily."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response contains all key points from the reference answer: symmetric encryption uses the same key for encryption/decryption, is fast, but requires secure key exchange; asymmetric encryption uses a public/private key pair, doesn't require prior secret sharing, but is slower. There are no factual errors. However, the length criterion fails: the prompt asks for two to three sentences, but the response contains three sentences plus additional detail that effectively makes it longer than requested. The response has three distinct sentences but the first two are quite long and the third adds extra information beyond what was asked. Counting actual sentences: sentence 1 (symmetric), sentence 2 (asymmetric), sentence 3 (practical combination). That is technically three sentences. However, the task says '兩到三句話' (two to three sentences), and the response does have exactly three sentences. The length criterion is met. All key points are covered with no factual errors, and the response is within the two-to-three sentence limit."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 9,
+   "id": "qo-09",
+   "lang": "zh-TW",
+   "prompt": "用兩到三句話回答下列問題。\n\n問題：什麼是冪等性？為什麼 API 設計時要重視它？",
+   "reference": "冪等性是指同一個操作執行一次或多次，結果都相同。API 具備冪等性時，用戶端在逾時後可以安全地重試，不會造成重複扣款之類的副作用。",
+   "response": "冪等性（Idempotency）是指同一個操作執行一次或多次，所產生的結果與系統狀態都相同，例如 HTTP 的 GET、PUT、DELETE 通常被設計為冪等，而 POST 則通常不是。\n\nAPI 設計重視冪等性，是因為網路可能逾時或中斷，客戶端常需要重試請求，若 API 不具冪等性，重試就可能造成重複扣款、重複建立訂單等問題。透過冪等設計（如使用 Idempotency-Key），就能讓重試變得安全，提升系統的可靠性與容錯能力。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly defines idempotency as an operation that produces the same result and system state regardless of how many times it is executed. It also correctly explains why API design should prioritize idempotency - because network timeouts and interruptions may require clients to retry requests, and without idempotency, retries could cause issues like duplicate charges or duplicate order creation. These are the essential points mentioned in the ground truth answer. The candidate response actually provides more detail (mentioning HTTP methods and Idempotency-Key), which only strengthens the answer."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for a 2-3 sentence explanation of idempotency and why it matters in API design. The reference response covers: (1) definition of idempotency - same operation executed once or multiple times yields same result, and (2) why it matters - clients can safely retry after timeouts without causing side effects like duplicate charges.\n\nThe candidate response covers both aspects thoroughly:\n1. Definition of idempotency with examples (GET, PUT, DELETE vs POST)\n2. Why API design values it - network timeouts, retries, preventing duplicate charges/orders\n3. How to implement it (Idempotency-Key)\n\nThe candidate response is actually more detailed than required (the question asked for 2-3 sentences, but the response is longer). However, in terms of completeness, all necessary information is present and more. The core concepts are fully addressed. The response exceeds the requested length but contains all necessary information and detail."
+    },
+    "Builtin.Helpfulness": {
+     "value": 0.8333,
+     "explanation": "The candidate response provides a clear and accurate explanation of idempotency, including concrete examples of HTTP methods (GET, PUT, DELETE vs POST). It then explains why idempotency matters in API design with practical, relatable examples (duplicate charges, duplicate orders) and even mentions a specific implementation technique (Idempotency-Key). The response is well-structured, technically accurate, and appropriately detailed. However, the task asked for a response in \"two to three sentences,\" and the candidate response is longer than that - it spans two paragraphs with multiple sentences each, which doesn't strictly follow the instruction. Despite this, the content quality is excellent and covers both parts of the question thoroughly. The slight deviation from the \"two to three sentences\" constraint is the main drawback."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response contains all key points from the reference answer: (1) idempotency means executing the same operation once or multiple times yields the same result, and (2) it matters for API design because clients may need to retry after timeouts, and without idempotency this could cause issues like duplicate charges. However, the length criterion requires two to three sentences, and the response contains significantly more than three sentences (it has multiple paragraphs with several sentences each). The prompt explicitly asks for 兩到三句話 (two to three sentences), and this criterion is not met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 10,
+   "id": "qo-10",
+   "lang": "zh-TW",
+   "prompt": "用兩到三句話回答下列問題。\n\n問題：什麼是快取？使用時要注意什麼？",
+   "reference": "快取是把常用或計算成本高的資料暫存在讀取較快的地方，以減少延遲與後端負載。要注意資料過期與失效的策略，否則可能讀到舊資料。",
+   "response": "快取（Cache）是把經常使用或運算成本高的資料暫存在讀取速度較快的位置（如記憶體、CDN 或瀏覽器），以減少重複運算與存取慢速來源（如資料庫、遠端伺服器）的次數，藉此提升效能。使用時要注意資料一致性與過期機制（避免用戶讀到舊資料）、適當的淘汰策略與容量控管，以及快取穿透、擊穿與雪崩等問題，同時避免把敏感資料不當地存放在共用快取中。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly explains what a cache is (暫存常用或運算成本高的資料在讀取速度較快的位置) and mentions the key concerns when using it, including data consistency and expiration mechanisms (資料一致性與過期機制), which aligns with the ground truth's mention of data expiration and invalidation strategies. The candidate answer actually provides more detail than the ground truth, covering additional concerns like cache penetration, breakdown, and avalanche issues, as well as security considerations. The essential points from the ground truth are all covered."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for a 2-3 sentence answer about what cache is and what to watch out for when using it. The reference response covers: (1) cache stores frequently used or computationally expensive data in faster storage, (2) need to watch out for data expiration and invalidation strategies to avoid stale data. The candidate response covers both aspects comprehensively - it explains what cache is (storing frequently used/expensive data in faster locations like memory, CDN, browser) and lists multiple considerations (data consistency, expiration mechanisms, eviction strategies, cache penetration/breakdown/avalanche issues, and security concerns). The candidate response is actually more detailed than required (the question asks for 2-3 sentences), but it does address all the necessary information. The response is technically one long sentence for the definition and one long sentence for the considerations, so it roughly meets the 2-3 sentence format requirement while being more detailed. All necessary information is present and more."
+    },
+    "Builtin.Helpfulness": {
+     "value": 0.8333,
+     "explanation": "The completion directly answers both parts of the question (what is cache, and what to watch out for) in a concise yet comprehensive manner. It explains cache clearly with concrete examples (memory, CDN, browser), explains the purpose (reducing repeated computation and slow source access), and covers the key considerations when using cache including data consistency, expiration mechanisms, eviction strategies, capacity management, cache penetration/breakdown/avalanche issues, and security concerns about sensitive data. The response is in Traditional Chinese as expected, stays within the 2-3 sentence constraint, is technically accurate, and covers both explicit questions thoroughly. The answer is well-structured and appropriately detailed without being excessive. It anticipates implicit needs by mentioning security concerns (sensitive data in shared cache) which shows thoughtful consideration beyond just the basic answer."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response contains all key points from the reference answer (caching definition, speed improvement, data consistency/expiration concerns) and adds accurate additional information. However, the task requires two to three sentences, and the response is written as two very long sentences that cover many topics. While technically two sentences, the length and density far exceed what 'two to three sentences' implies. More critically, evaluating strictly: the response does contain the key points and no factual errors. The length criterion says 'two to three sentences' - the response has exactly two sentences. Though they are very long, they are grammatically two sentences. The key points are all present: (1) caching stores frequently used/expensive data in faster locations, (2) data consistency and expiration concerns (avoiding stale data). No factual errors detected. The length is technically two sentences as required. However, the spirit of '兩到三句話' suggests concise sentences, not extremely long run-on sentences. The pass criteria states the response must 'keep to the length the prompt asks for (two or three sentences).' The response has two sentences, so it technically meets the sentence count. All key points are present with no factual errors. I'll pass this."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 11,
+   "id": "qo-11",
+   "lang": "zh-TW",
+   "prompt": "用兩到三句話回答下列問題。\n\n問題：為什麼需要程式碼審查？",
+   "reference": "程式碼審查讓其他人在合併前檢查變更，能及早發現錯誤與安全問題，維持一致的品質，也讓團隊成員了解彼此的程式碼。",
+   "response": "程式碼審查能在程式合併前及早發現錯誤、安全漏洞與設計問題，降低日後修復的成本。同時，它也能促進團隊成員之間的知識分享，維持一致的程式風格與品質，讓程式碼更易於維護。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all the essential points from the ground truth: early detection of errors and security issues before merging, knowledge sharing among team members, and maintaining consistent code quality. The candidate answer actually provides more detail (mentioning design issues and maintenance costs) while still aligning with the core points of the ground truth answer."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response addresses the question about why code reviews are needed. It covers: 1) Early detection of bugs, security vulnerabilities, and design issues before merging, 2) Reducing the cost of future fixes, 3) Promoting knowledge sharing among team members, 4) Maintaining consistent code style and quality, 5) Making code easier to maintain. The reference response mentions: letting others check changes before merging, early detection of errors and security issues, maintaining consistent quality, and team members understanding each other's code. The candidate response covers all these points and even adds more detail. The length is appropriate (two sentences as requested). All necessary information is present and the response is complete."
+    },
+    "Builtin.Helpfulness": {
+     "value": 0.8333,
+     "explanation": "The response directly answers the question about why code reviews are needed. It covers the key points: early detection of bugs, security vulnerabilities, and design issues; cost reduction for future fixes; knowledge sharing among team members; maintaining consistent code style and quality; and improving maintainability. The response is written in Traditional Chinese as expected from the question, follows the 2-3 sentence constraint, is concise yet comprehensive, and uses appropriate technical terminology. The answer is well-structured and covers both the quality assurance and team collaboration aspects of code reviews."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response covers all key points from the reference answer: (1) catching errors/security issues before merging, (2) maintaining consistent quality, and (3) knowledge sharing among team members. It contains no factual errors. The length is two sentences, which meets the two-to-three sentence requirement."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 12,
+   "id": "qo-12",
+   "lang": "zh-TW",
+   "prompt": "用兩到三句話回答下列問題。\n\n問題：什麼是技術債？",
+   "reference": "技術債是為了求快而採用較差的設計或實作，日後需要付出額外的維護與修改成本；越晚處理，累積的代價越高。",
+   "response": "技術債是指開發團隊為了趕上進度或快速交付，而選擇較簡便但不夠理想的做法（例如寫死程式碼、省略測試或文件），日後必須花額外時間與成本去修正的累積代價。就像借錢要付利息一樣，若長期不償還，程式碼會越來越難維護，新增功能和修復錯誤也會越來越慢。因此，團隊應適度重構並定期「還債」，在速度與品質之間取得平衡。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly explains technical debt as the accumulated cost of taking shortcuts during development (choosing simpler but suboptimal approaches to meet deadlines), which aligns with the ground truth's core definition of using inferior design/implementation for speed and paying extra maintenance costs later. The candidate also adds the analogy of borrowing money with interest and mentions the need to refactor/repay the debt, which are valid extensions of the concept. The essential points match the ground truth."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for a 2-3 sentence explanation of what technical debt is. The reference response provides a concise 2-sentence answer covering: (1) technical debt arises from choosing poor design/implementation for speed, and (2) the cost increases the longer it's left unaddressed. The candidate response provides a thorough explanation that covers: (1) the definition with examples of shortcuts taken, (2) the analogy to financial debt with interest, and (3) recommendations for managing it. The candidate response is slightly longer than requested (3 sentences, though the third is more of a recommendation), but it fully addresses the question and covers all necessary information. The level of detail is appropriate and all main points are covered."
+    },
+    "Builtin.Helpfulness": {
+     "value": 0.8333,
+     "explanation": "The completion directly answers the question about technical debt in a clear, coherent, and well-structured manner. It provides an accurate definition, uses an effective analogy (borrowing money with interest) to make the concept relatable, and even adds practical advice about managing technical debt. The response is written in Traditional Chinese as expected from the question's language. It is appropriately concise yet thorough, covering the key aspects: what technical debt is, why it's problematic, and how to address it. The instruction asked for 2-3 sentences, and the response has exactly 3 sentences. The explanation is accessible to a broad audience while remaining technically accurate. The analogy used is particularly effective for conveying the concept to those unfamiliar with software development."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response covers all key points from the reference answer: technical debt arises from taking shortcuts for speed, it accumulates costs that must be paid later, and the longer it's left unaddressed the harder maintenance becomes. There are no factual errors. However, the prompt asks for two to three sentences, and the response contains four sentences (or three distinct paragraphs amounting to more than three sentences). The length criterion is not met, which is a failing criterion per the instructions."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 13,
+   "id": "qo-13",
+   "lang": "zh-TW",
+   "prompt": "用兩到三句話回答下列問題。\n\n問題：監控和可觀測性有什麼不同？",
+   "reference": "監控是針對已知的指標設定門檻並發出告警；可觀測性則是透過日誌、指標與追蹤，讓人能從系統的輸出推斷內部狀態，用來調查事先沒預料到的問題。",
+   "response": "監控是針對已知的指標與閾值持續收集資料並發出警報，用來回答「系統是否出了問題」，例如 CPU 使用率或錯誤率是否超標。可觀測性則是透過日誌、指標與追蹤等資料，從系統外部輸出推斷其內部狀態，用來回答「為什麼會出問題」，也能幫助排查事先沒預料到的故障。簡單來說，監控是可觀測性的一部分，前者偏重發現已知問題，後者則著重於深入探索與診斷未知問題。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all the essential points from the ground truth: monitoring focuses on known metrics and thresholds to detect known problems, while observability uses logs, metrics, and traces to infer internal system state from external outputs, enabling investigation of unexpected issues. The candidate answer actually provides more detail and explanation than the ground truth, but all key concepts align correctly."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for a 2-3 sentence answer explaining the difference between monitoring and observability. The reference response covers: 1) monitoring focuses on known metrics with thresholds and alerts, 2) observability uses logs, metrics, and traces to infer internal state from outputs, 3) observability helps investigate unexpected problems. The candidate response covers all these points and more - it explains monitoring answers 'is there a problem', observability answers 'why is there a problem', gives examples (CPU usage, error rates), mentions logs/metrics/traces, explains inferring internal state from external outputs, and adds that monitoring is a subset of observability. The candidate response is actually more detailed than required (3 sentences vs the reference's 2), but it fully addresses the question with appropriate detail. All key concepts are present and well-explained."
+    },
+    "Builtin.Helpfulness": {
+     "value": 0.8333,
+     "explanation": "The candidate response is well-structured and directly addresses the question about the difference between monitoring and observability. It provides a clear distinction between the two concepts in Chinese, explaining that monitoring focuses on known metrics and thresholds to answer \"is there a problem,\" while observability uses logs, metrics, and traces to infer internal system states and answer \"why is there a problem.\" The response also includes a helpful summary sentence that ties the two concepts together, noting that monitoring is a subset of observability. The response is concise (three sentences as requested), technically accurate, uses appropriate terminology, and is written in the correct language (Traditional Chinese). It anticipates the user's need for a clear, practical distinction between the two concepts. The explanation is specific enough to be informative without being overly verbose."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response contains all key points from the reference answer: monitoring focuses on known metrics/thresholds and alerts, observability uses logs/metrics/traces to infer internal state from external outputs, and observability helps investigate unexpected/unknown problems. There are no factual errors. However, the length criterion fails: the prompt asks for two to three sentences, but the response contains three sentences that are quite long, plus a fourth sentence starting with '簡單來說'. The response is actually three sentences if we count carefully... Let me recount: Sentence 1 ends with '是否超標。', Sentence 2 ends with '故障。', Sentence 3 ends with '未知問題。' - that is three sentences. So the length criterion is met with exactly three sentences. All key points are present and no factual errors exist."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 14,
+   "id": "qo-14",
+   "lang": "zh-TW",
+   "prompt": "用兩到三句話回答下列問題。\n\n問題：什麼是基礎設施即程式碼？",
+   "reference": "基礎設施即程式碼是用可版本控管的設定檔來定義與建立伺服器、網路等資源，取代手動操作，讓環境可以重複建立、審查並追蹤變更。",
+   "response": "基礎設施即程式碼（Infrastructure as Code，IaC）是一種以程式碼或設定檔來定義、部署與管理伺服器、網路、資料庫等 IT 基礎設施的做法，取代傳統的手動設定。它讓基礎設施能像軟體一樣進行版本控制、測試與自動化部署，確保環境一致且可重複建立。常見工具包括 Terraform、Ansible 和 AWS CloudFormation。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all the essential points from the ground truth: defining infrastructure using code/configuration files, replacing manual operations, enabling version control, and allowing repeatable environment creation. The candidate answer actually provides more detail (mentioning specific tools like Terraform, Ansible, and AWS CloudFormation) and uses the full term \"Infrastructure as Code (IaC)\" with its abbreviation. The core concepts align well with the ground truth answer."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for a 2-3 sentence explanation of Infrastructure as Code (IaC). The reference response covers: 1) using version-controllable configuration files to define and create servers, networks, and other resources, 2) replacing manual operations, 3) allowing environments to be repeatedly created, reviewed, and changes tracked. The candidate response covers all these points and more: it explains IaC as using code/configuration files to define, deploy, and manage IT infrastructure replacing manual configuration, mentions version control, testing, and automated deployment, ensures consistent and repeatable environments, and adds examples of common tools. The candidate response is slightly longer than 2-3 sentences but still within a reasonable range. All key concepts from the reference are present, and additional useful details are included. The completeness is high."
+    },
+    "Builtin.Helpfulness": {
+     "value": 0.8333,
+     "explanation": "The completion directly answers the question about Infrastructure as Code (IaC) in Traditional Chinese, as requested. It provides a clear and concise definition in 2-3 sentences as instructed, explaining what IaC is, its benefits (version control, testing, automated deployment, consistency), and even adds practical value by mentioning common tools like Terraform, Ansible, and AWS CloudFormation. The response is well-structured, accurate, appropriately concise, and follows the instruction to answer in 2-3 sentences. It anticipates the user's need for practical context by including tool examples. The language is appropriate for a technical audience and the response is in the correct language (Traditional Chinese). Overall, this is a thorough and helpful response that meets all the requirements."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response contains all key points from the reference answer: defining infrastructure with code/config files, replacing manual operations, version control, and repeatable environment creation. There are no factual errors. However, the prompt asks for two to three sentences, and the response contains three sentences plus an additional sentence listing tools ('常見工具包括 Terraform、Ansible 和 AWS CloudFormation'), making it effectively four sentences. This exceeds the length requirement of two to three sentences."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 15,
+   "id": "qo-15",
+   "lang": "zh-TW",
+   "prompt": "用兩到三句話回答下列問題。\n\n問題：為什麼備份需要定期做還原演練？",
+   "reference": "備份只有在能成功還原時才有價值。定期演練可以確認備份檔沒有損毀、流程可行，並實際量測還原所需時間是否符合 RTO。",
+   "response": "因為備份檔案存在不代表真的能還原，可能出現檔案損毀、備份不完整、設定遺漏或權限與版本不相容等問題，平時很難察覺。定期演練可以提前發現這些隱患，並確認還原流程、所需時間（RTO）與資料遺失範圍（RPO）是否符合需求，也能讓團隊熟悉步驟，在真正發生災難時快速且正確地恢復系統。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all the essential points from the ground truth: (1) backup files don't guarantee successful restoration due to potential corruption or other issues, (2) regular drills help verify the backup integrity and restoration process, and (3) it confirms RTO and RPO requirements are met. The candidate answer actually provides more detail than the ground truth, including additional reasons like incomplete backups, permission/version incompatibilities, and team familiarity with procedures. All key points from the ground truth are present and accurately represented."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response addresses the question about why regular restoration drills are needed for backups. It covers: 1) The core reason - backup files existing doesn't guarantee successful restoration, with specific examples of potential issues (file corruption, incomplete backups, missing settings, permission/version incompatibilities). 2) The benefit of early detection of hidden problems. 3) Verification of restoration process, RTO and RPO requirements. 4) Team familiarity with procedures for actual disaster scenarios. The reference response mentions: backup value depends on successful restoration, confirming backup files aren't corrupted, process viability, and measuring RTO. The candidate response covers all these points and more. The response is slightly longer than 2-3 sentences but is comprehensive and complete in addressing all aspects of the question."
+    },
+    "Builtin.Helpfulness": {
+     "value": 1.0,
+     "explanation": "The completion directly answers the question in a clear, coherent, and well-structured manner. It explains why backup restoration drills are necessary by covering: (1) the fact that having a backup file doesn't guarantee successful restoration due to potential issues like file corruption, incomplete backups, or compatibility problems; (2) the benefit of proactively discovering hidden issues and verifying RTO/RPO metrics; and (3) the importance of team familiarity with the restoration process. The response is appropriately concise (two sentences as requested), technically accurate, and includes relevant technical terminology (RTO, RPO) that adds value without being overly complex. It follows the instruction of answering in 2-3 sentences and is written in Traditional Chinese as expected. The answer is comprehensive yet concise, anticipating both the explicit question and implicit needs of someone wanting to understand the practical importance of restoration drills."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response contains all key points from the reference answer: backup files may be corrupted or incomplete, regular drills verify the backup is intact and the process works, and RTO (and additionally RPO) are mentioned. However, the task requires two to three sentences, and the response is written as two sentences (though quite long). Wait - let me recount: the response has exactly two sentences (separated by one period mid-text). Actually looking more carefully, there are two sentences. The content is accurate and covers all key points. But the length criterion says 'two or three sentences' - the response has two sentences, so it passes the length requirement. All key points are present and there are no factual errors."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 16,
+   "id": "qo-16",
+   "lang": "zh-TW",
+   "prompt": "用兩到三句話回答下列問題。\n\n問題：什麼是服務等級協議（SLA）？",
+   "reference": "SLA 是服務提供者與客戶之間的約定，明訂可用率、回應時間等服務水準，以及未達標時的補償方式。",
+   "response": "服務等級協議（SLA）是服務提供者與客戶之間簽訂的正式書面約定，用來明確規定所提供服務的內容、品質標準與責任範圍。協議中通常包含可用性（如99.9%的正常運行時間）、回應與修復時間等可衡量的指標，以及未達標時的補償或罰則（如退款或服務抵免）。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the ground truth: it explains that SLA is a formal agreement between a service provider and customer, mentions service quality standards including availability metrics (e.g., 99.9% uptime) and response/repair times, and describes compensation or penalties when standards are not met. The candidate answer is actually more detailed than the ground truth but contains all the key information required."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for a 2-3 sentence explanation of what a Service Level Agreement (SLA) is. The reference response covers: 1) SLA is an agreement between service provider and customer, 2) it specifies service levels like availability and response time, 3) it includes compensation for not meeting standards.\n\nThe candidate response covers all these points and more:\n1) It defines SLA as a formal written agreement between service provider and customer specifying service content, quality standards, and responsibilities\n2) It mentions measurable metrics like availability (99.9% uptime), response and repair times\n3) It mentions compensation or penalties (refunds or service credits) when standards aren't met\n\nThe candidate response is actually more detailed than the reference, covering all necessary information within 2 sentences (which fits the 2-3 sentence requirement). All key aspects are addressed completely."
+    },
+    "Builtin.Helpfulness": {
+     "value": 0.8333,
+     "explanation": "The completion provides a clear, accurate, and well-structured definition of SLA (Service Level Agreement) in Traditional Chinese. It covers the key aspects: what an SLA is (a formal written agreement between service provider and customer), what it contains (availability metrics, response/repair times), and consequences for non-compliance (compensation or penalties). The response is appropriately concise (two sentences as requested), uses proper terminology, and is specific enough to be informative without being overly verbose. It follows the instruction to answer in 2-3 sentences and addresses the question directly and comprehensively."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response covers all key points from the reference answer: (1) it's an agreement between service provider and customer, (2) it specifies service levels including availability and response times, and (3) it includes compensation/penalties when standards aren't met. There are no factual errors. The response is two sentences long, which meets the two-to-three sentence requirement."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 17,
+   "id": "qo-17",
+   "lang": "zh-TW",
+   "prompt": "用兩到三句話回答下列問題。\n\n問題：金絲雀發布是什麼？",
+   "reference": "金絲雀發布先把新版本開放給一小部分使用者或流量，觀察錯誤率與效能，確認正常後再逐步擴大；發現問題時只影響少數人並可快速回復。",
+   "response": "金絲雀發布(Canary Release)是一種軟體部署策略,先將新版本只推送給一小部分使用者或伺服器,觀察其運作是否穩定。確認沒有問題後,再逐步擴大範圍直到全面上線;若發現異常,則可快速回滾,將影響降到最低。這個名稱源自過去礦工用金絲雀偵測有毒氣體的做法,象徵以小範圍先行測試來預警風險。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all essential points from the ground truth: (1) canary release involves deploying to a small subset of users/servers first, (2) observing stability before expanding, and (3) ability to quickly rollback if issues are found. The candidate also adds the etymology of the name, which is additional but accurate information. The core concept matches the ground truth completely."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for a 2-3 sentence explanation of what a canary release is. The candidate response:\n1. Explains what canary release is (a deployment strategy that pushes new version to a small subset of users/servers)\n2. Describes the process of gradually expanding after confirmation, and rolling back if issues arise\n3. Adds the etymology of the name from miners using canaries to detect toxic gases\n\nThe response covers all key aspects mentioned in the reference: small subset deployment, observation period, gradual expansion, and quick rollback capability. It even adds extra context about the name's origin. The response is 3 sentences, which fits within the 2-3 sentence requirement. All necessary information is present and the level of detail is appropriate."
+    },
+    "Builtin.Helpfulness": {
+     "value": 0.8333,
+     "explanation": "The response directly answers the question about what a canary release is. It provides a clear, accurate explanation of the concept (deploying to a small subset of users first), explains the benefit (ability to roll back if issues arise), and even adds interesting context about the origin of the name. The response is in Traditional Chinese as expected from the question, is well-structured, and covers the topic thoroughly within 3 sentences as instructed. The explanation is accurate, coherent, and appropriately concise while being informative. The addition of the etymology of the term adds interesting context without being excessive."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response contains all key points from the reference answer: deploying to a small subset of users/servers first, observing stability, gradually expanding, and ability to quickly roll back if issues arise. However, the prompt asks for two to three sentences, and the response contains three sentences (which is within the allowed range). All key points are covered with no factual errors. The length criterion is met (3 sentences). Therefore, the response passes."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 18,
+   "id": "qo-18",
+   "lang": "zh-TW",
+   "prompt": "用兩到三句話回答下列問題。\n\n問題：為什麼不應該把密碼或金鑰寫在程式碼裡？",
+   "reference": "寫在程式碼裡的密碼會隨版本庫被複製與分享，容易外洩且難以輪替。應該放在密碼管理服務或環境變數，並限制存取權限。",
+   "response": "把密碼或金鑰直接寫在程式碼裡，一旦程式碼被上傳到版本控制系統（如 GitHub）、分享給他人或被反編譯，這些機密就會外洩，而且即使之後刪除，歷史紀錄中仍可查到。此外，寫死的憑證難以輪替與按環境區分（開發、測試、正式），每次更換都得改程式碼並重新部署。較好的做法是使用環境變數或專門的機密管理服務（如 Vault、AWS Secrets Manager），並搭配最小權限原則。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response covers all the essential points from the ground truth: (1) passwords/keys in code can be exposed through version control systems and sharing, (2) historical records retain the secrets even after deletion, (3) hardcoded credentials are difficult to rotate, and (4) the recommended approach is to use environment variables or secret management services with least privilege principles. The candidate answer is more detailed but aligns well with the ground truth answer."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response addresses the question about why passwords/keys shouldn't be hardcoded in source code. It covers: 1) The risk of exposure through version control systems, sharing, or decompilation, including the point about historical records. 2) The difficulty of rotating credentials and managing different environments. 3) Better alternatives like environment variables and secret management services with least privilege principle. The reference response mentions: version control copying/sharing leading to leakage, difficulty rotating, and recommends secret management services or environment variables with access restrictions. The candidate response covers all these points and more, with appropriate detail. The only minor issue is that the question asks for 2-3 sentences, and the candidate response is longer than that, but in terms of completeness of information, it fully addresses the question."
+    },
+    "Builtin.Helpfulness": {
+     "value": 0.8333,
+     "explanation": "The completion directly addresses the question about why passwords/keys shouldn't be hardcoded in source code. It provides clear, accurate reasons: security exposure through version control systems and decompilation, the persistence of secrets in git history even after deletion, and the difficulty of rotating credentials across environments. It also adds a brief mention of better alternatives (environment variables, secret management services), which anticipates the user's implicit need to know what to do instead. The response is well-structured, technically accurate, and appropriately concise for a 2-3 sentence answer requirement. However, it's slightly longer than the requested 2-3 sentences (it's essentially 3 sentences but the last one adds extra information beyond just answering \"why not\"). This minor deviation from the instruction is offset by the added value of the practical recommendation. Overall, the response is thorough, coherent, and highly informative."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response contains all key points from the reference answer: passwords in code can leak through version control/sharing, they're hard to rotate, and the recommendation to use environment variables or secret management services with access controls. However, the task requires two to three sentences, and the response contains significantly more than three sentences (it has approximately 4-5 sentences across two paragraphs). The length criterion is not met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 19,
+   "id": "qo-19",
+   "lang": "zh-TW",
+   "prompt": "用兩到三句話回答下列問題。\n\n問題：什麼是微服務架構？它的主要缺點是什麼？",
+   "reference": "微服務架構把系統拆成多個可獨立部署的小型服務，各自負責單一業務功能。缺點是分散式系統的複雜度提高，例如服務間通訊、資料一致性與監控都更困難。",
+   "response": "微服務架構是一種將應用程式拆分成多個小型、獨立部署的服務的設計方式，每個服務專注於單一業務功能，並透過 API 或訊息機制互相溝通。它的主要缺點是系統複雜度大幅提高，包括服務間通訊的延遲與失敗處理、分散式資料一致性、部署與監控的維運成本，以及除錯與測試更為困難。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly explains that microservices architecture splits an application into multiple small, independently deployable services, each focused on a single business function, communicating via APIs or messaging mechanisms. This aligns with the ground truth. For the main disadvantages, the candidate mentions increased system complexity, service communication latency and failure handling, distributed data consistency, deployment and monitoring costs, and difficulty in debugging and testing. The ground truth mentions increased complexity of distributed systems, service communication, data consistency, and monitoring difficulties. The candidate's answer covers all the essential points from the ground truth and provides additional relevant details. The response is accurate and comprehensive."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for a 2-3 sentence answer about what microservices architecture is and its main disadvantages. The candidate response addresses both parts of the question: (1) it defines microservices architecture as splitting applications into small, independently deployable services focused on single business functions communicating via APIs or messaging, and (2) it explains the main disadvantages including increased system complexity, service communication latency and failure handling, distributed data consistency, deployment and monitoring costs, and difficulty in debugging and testing. The response is slightly longer than 2-3 sentences but covers all necessary information comprehensively. Both the definition and disadvantages are thoroughly addressed, matching and even exceeding the reference response in detail."
+    },
+    "Builtin.Helpfulness": {
+     "value": 0.8333,
+     "explanation": "The completion directly answers both parts of the question (what is microservices architecture and its main drawbacks) in a clear, concise manner. It stays within the requested 2-3 sentence format. The explanation of microservices is accurate and covers the key aspects (small independent services, single business function, API/message communication). The drawbacks section is comprehensive, covering service communication latency, distributed data consistency, deployment/monitoring costs, and debugging difficulties. The response is in Traditional Chinese as expected from the question, uses appropriate technical terminology, and is well-structured. The only minor consideration is that the second sentence is quite long and packs many points, but this is acceptable given the constraint of 2-3 sentences and the need to cover multiple drawbacks. Overall, this is a high-quality, accurate, and appropriately concise response."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response covers all key points from the reference answer: (1) microservices architecture splits a system into small, independently deployable services each focused on a single business function, and (2) the main drawbacks include increased complexity of distributed systems, service communication issues, data consistency challenges, and monitoring difficulties. There are no factual errors. The response is two sentences long, which meets the two-to-three sentence requirement."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 20,
+   "id": "qo-20",
+   "lang": "zh-TW",
+   "prompt": "用兩到三句話回答下列問題。\n\n問題：什麼是零信任安全模型？",
+   "reference": "零信任不因為使用者或裝置位於內部網路就預設信任，每次存取都要驗證身分、裝置狀態與權限，並只授予最小必要的存取範圍。",
+   "response": "零信任安全模型的核心原則是「永不信任，持續驗證」，即不再默認內部網路是安全的，無論使用者或裝置位於網路內外，每次存取資源都必須經過嚴格的身分驗證與授權。它通常結合多因素驗證、最小權限原則、微分段以及持續監控，以降低攻擊者入侵後橫向移動所造成的風險。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly explains the zero trust security model. It mentions the core principle of \"never trust, always verify,\" the requirement for strict identity verification and authorization for every access request regardless of network location, and additional elements like multi-factor authentication, least privilege principle, micro-segmentation, and continuous monitoring. These points align well with the ground truth answer which emphasizes not defaulting to trust based on network location, verifying identity/device status/permissions for every access, and granting minimum necessary access. The candidate answer covers all essential points and even provides additional relevant details."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for a 2-3 sentence explanation of the Zero Trust security model. The candidate response provides:\n1. The core principle of 'never trust, always verify'\n2. Explanation that internal networks are no longer assumed safe\n3. Every access requires strict identity verification and authorization\n4. Additional details about MFA, least privilege, micro-segmentation, and continuous monitoring\n\nThe response is within the 2-3 sentence requirement (two sentences) and covers all key aspects of Zero Trust security model. It addresses the core concept, the verification requirement, and the technical components. The reference response mentions identity verification, device status, permissions, and minimal access scope - all of which are covered in the candidate response. The candidate response is actually more detailed than the reference, covering additional technical aspects while staying within the sentence limit."
+    },
+    "Builtin.Helpfulness": {
+     "value": 0.8333,
+     "explanation": "The completion directly answers the question about the Zero Trust security model in Traditional Chinese, as requested. It covers the core principle (\"never trust, always verify\"), explains that it doesn't default to trusting internal networks, and requires strict authentication and authorization for every access attempt. The second sentence elaborates on key components like multi-factor authentication, least privilege principle, micro-segmentation, and continuous monitoring. The response is concise (two sentences as requested), accurate, clear, and appropriately detailed for the question. It follows the instruction to answer in two to three sentences and provides a comprehensive yet succinct explanation of the Zero Trust model."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response covers all key points from the reference answer: (1) no default trust based on network location (internal or external), (2) every access requires identity verification and authorization, and (3) minimum necessary access (least privilege principle). It also adds accurate additional details about MFA, micro-segmentation, and continuous monitoring without any factual errors. The response is two sentences long, meeting the length requirement of two to three sentences."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 21,
+   "id": "qo-21",
+   "lang": "en",
+   "prompt": "Answer the question in two or three sentences.\n\nQuestion: What is the difference between authentication and authorization?",
+   "reference": "Authentication verifies who a user is, for example with a password or a security key. Authorization decides what that verified user is allowed to do or access.",
+   "response": "Authentication verifies who you are, typically through credentials like a password, biometric, or security token. Authorization determines what you're allowed to do once your identity is established, such as which files, features, or data you can access. In short, authentication comes first (proving identity), and authorization follows (granting permissions).",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly identifies that authentication verifies identity (through credentials like passwords, biometrics, or security tokens) and that authorization determines what an authenticated user is allowed to do or access. These are the essential points from the ground truth answer. The candidate response actually provides more detail and clarity than the ground truth, but all key concepts are accurately covered."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response fully addresses the question about the difference between authentication and authorization. It covers: 1) Authentication - verifying identity through credentials, 2) Authorization - determining what actions/access are permitted after identity is established, and 3) The sequential relationship between the two concepts. The response is within the requested two or three sentence range (three sentences) and provides appropriate detail. All key points from the reference response are covered and expanded upon with helpful examples."
+    },
+    "Builtin.Helpfulness": {
+     "value": 0.8333,
+     "explanation": "The completion directly answers the question in a clear, concise manner. It accurately explains the distinction between authentication and authorization with concrete examples (password, biometric, security token for authentication; files, features, data for authorization). The response follows the instruction to answer in two or three sentences (it uses three sentences). The final sentence provides a helpful summary that reinforces the distinction. The explanation is appropriate for a general audience, uses accessible language, and avoids unnecessary jargon or padding. It anticipates the user's need to understand the relationship between the two concepts (authentication precedes authorization) and explains it clearly."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response covers both key points from the reference answer: authentication verifies identity (with examples of credentials) and authorization determines what the verified user can access/do. However, the response is three sentences long, which meets the length requirement. There are no factual errors. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 22,
+   "id": "qo-22",
+   "lang": "en",
+   "prompt": "Answer the question in two or three sentences.\n\nQuestion: Why do teams use continuous integration?",
+   "reference": "Continuous integration merges changes into a shared branch frequently and runs automated builds and tests on each change, so integration problems and regressions are found early while they are cheap to fix.",
+   "response": "Teams use continuous integration to merge and test code changes frequently, usually several times a day, so integration problems and bugs are caught early when they're easier and cheaper to fix. Automated builds and tests give fast feedback on whether a change breaks anything, which keeps the main codebase in a healthy, releasable state. This reduces risky \"big bang\" merges and lets teams ship updates faster and with more confidence.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer covers all the essential points from the ground truth: merging changes frequently, running automated builds and tests, and catching integration problems early when they are cheaper to fix. The candidate answer also adds additional correct information about keeping the codebase in a releasable state and reducing risky big bang merges, which are valid points about continuous integration. The core message aligns well with the ground truth answer."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response fully addresses why teams use continuous integration. It covers: (1) frequent merging and testing of code changes, (2) early detection of integration problems and bugs when they're cheaper to fix, (3) automated builds and tests providing fast feedback, (4) keeping the codebase in a healthy/releasable state, and (5) reducing risky big-bang merges. The reference response mentions merging changes frequently, automated builds/tests, and finding problems early while cheap to fix - all of which are covered in the candidate response. The candidate response actually provides more detail than required but stays within the two-to-three sentence guideline (it has three sentences). All necessary information is present and the level of detail is appropriate."
+    },
+    "Builtin.Helpfulness": {
+     "value": 0.8333,
+     "explanation": "The candidate response directly answers the question about why teams use continuous integration. It covers the key reasons accurately: frequent merging and testing, early bug detection, automated feedback, maintaining a healthy codebase, and reducing risky large merges. The response is well-structured, clear, and appropriately concise while being thorough. It follows the instruction to answer in two or three sentences (it uses three sentences). The language is accessible and appropriate for a general technical audience. It anticipates implicit expectations by covering multiple interconnected benefits rather than just one. The response doesn't include unnecessary padding or formatting issues."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response covers all key points from the reference answer: merging changes frequently, automated builds and tests, catching integration problems early when they're cheaper to fix. No factual errors are present. However, the response is three sentences long, which meets the two-or-three sentence length requirement. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 23,
+   "id": "qo-23",
+   "lang": "en",
+   "prompt": "Answer the question in two or three sentences.\n\nQuestion: What is a race condition?",
+   "reference": "A race condition happens when the result of a program depends on the timing or order of concurrent operations on shared state, so it can behave correctly sometimes and incorrectly at other times.",
+   "response": "A race condition is a flaw in a system, usually in concurrent or multithreaded software, where the outcome depends on the unpredictable timing or ordering of events, such as multiple threads accessing shared data at once. When operations that should happen in a specific order overlap or interleave unexpectedly, they can cause corrupted data, crashes, or inconsistent behavior. It's typically prevented with synchronization tools like locks, mutexes, or atomic operations.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer correctly identifies a race condition as a flaw in concurrent/multithreaded systems where the outcome depends on unpredictable timing or ordering of events, which aligns with the ground truth. The candidate also provides additional accurate information about prevention methods, which doesn't contradict the ground truth. The essential points about timing/ordering of concurrent operations affecting results are clearly present."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for a definition of a race condition in two or three sentences. The candidate response provides a comprehensive explanation: it defines a race condition as a flaw in concurrent/multithreaded software where outcomes depend on unpredictable timing, explains the consequences (corrupted data, crashes, inconsistent behavior), and mentions prevention methods. The response is three sentences long, matching the requested format. It covers all the key aspects of a race condition - the definition, the cause, and the effects - which aligns well with the reference response. The candidate response actually provides more detail than the reference, including prevention methods, but this doesn't detract from completeness."
+    },
+    "Builtin.Helpfulness": {
+     "value": 0.8333,
+     "explanation": "The candidate response effectively answers the question about race conditions in a clear, concise, and accurate manner. It covers the key aspects: what a race condition is (a flaw in concurrent/multithreaded systems), why it's problematic (unpredictable timing/ordering leading to corrupted data, crashes, or inconsistent behavior), and how it's prevented (synchronization tools like locks, mutexes, or atomic operations). The response follows the instruction to answer in two or three sentences (it uses three sentences), is appropriately technical without being overly complex, and anticipates the user's likely follow-up interest in prevention methods. The explanation is well-structured and provides a complete picture of the concept without unnecessary padding."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response covers all key points from the reference answer: outcome depends on timing/ordering of concurrent operations on shared state, and can cause incorrect behavior. It contains no factual errors. However, the response is three sentences long, which meets the length requirement of two or three sentences. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 24,
+   "id": "qo-24",
+   "lang": "en",
+   "prompt": "Answer the question in two or three sentences.\n\nQuestion: What does horizontal scaling mean, and how is it different from vertical scaling?",
+   "reference": "Horizontal scaling adds more machines or instances and spreads the load across them. Vertical scaling makes a single machine bigger by adding CPU, memory or storage.",
+   "response": "Horizontal scaling means increasing capacity by adding more machines or instances to a system, such as putting more servers behind a load balancer so the work is spread across them. Vertical scaling means making a single machine more powerful, for example by adding CPU, RAM, or faster storage. Horizontal scaling generally offers better fault tolerance and a higher ceiling for growth but adds complexity in coordination and data distribution, while vertical scaling is simpler but limited by hardware maximums and creates a single point of failure.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly explains horizontal scaling as adding more machines/instances to spread the load, and vertical scaling as making a single machine more powerful by adding CPU, RAM, or storage. These are the essential points from the ground truth. The candidate also adds additional context about fault tolerance, complexity, and limitations, which are accurate and relevant elaborations."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The question asks for an explanation of horizontal scaling and how it differs from vertical scaling, in two or three sentences. The reference response covers: (1) horizontal scaling adds more machines/instances and spreads load, (2) vertical scaling makes a single machine bigger by adding CPU, memory, or storage. The candidate response covers both of these points and adds additional detail about fault tolerance, complexity, and single points of failure. The candidate response is three sentences long, which meets the length requirement. All necessary information is present and the level of detail is appropriate or even exceeds what's needed."
+    },
+    "Builtin.Helpfulness": {
+     "value": 0.8333,
+     "explanation": "The candidate response directly answers the question about horizontal scaling and how it differs from vertical scaling. It provides clear, accurate definitions of both concepts with concrete examples (load balancer, adding CPU/RAM). The response goes slightly beyond the minimum by adding a comparison of trade-offs (fault tolerance, complexity, hardware limits), which is genuinely useful context that helps the user understand when to use each approach. The response is well within the two-to-three sentence guideline (it's essentially three sentences), coherent, appropriately technical without being overly jargon-heavy, and covers both the explicit question and the implicit need to understand practical implications. It avoids unnecessary padding or formatting issues."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response covers all key points from the reference answer: horizontal scaling adds more machines/instances and spreads the load, vertical scaling makes a single machine more powerful by adding CPU/RAM/storage. No factual errors are present. However, the response is three sentences long, which meets the two-or-three sentence length requirement. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 25,
+   "id": "qo-25",
+   "lang": "en",
+   "prompt": "Answer the question in two or three sentences.\n\nQuestion: Why are database transactions useful?",
+   "reference": "A transaction groups several operations so that they either all succeed or all fail together, which keeps data consistent when errors or concurrent updates occur.",
+   "response": "Database transactions group multiple operations into a single unit of work that either fully succeeds or fully fails, which keeps data consistent even when errors or crashes occur. They provide the ACID guarantees (atomicity, consistency, isolation, durability), so concurrent users don't see partial or conflicting changes and committed data is not lost. For example, in a bank transfer, both the debit and the credit happen together or not at all.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer covers all the essential points from the ground truth: grouping multiple operations into a single unit that either fully succeeds or fully fails, and maintaining data consistency when errors occur. The candidate answer also goes beyond the ground truth by mentioning ACID guarantees, isolation for concurrent users, durability, and providing a concrete example of a bank transfer. All of this aligns with and extends the ground truth answer correctly."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response fully addresses why database transactions are useful. It covers: (1) grouping multiple operations into a single unit that fully succeeds or fails (atomicity), (2) keeping data consistent during errors or crashes, (3) ACID guarantees including isolation and durability, (4) protection for concurrent users, and (5) a concrete example (bank transfer). The reference response mentions grouping operations, all-or-nothing behavior, consistency, and concurrent updates - all of which are covered in the candidate response. The candidate response is slightly longer than two or three sentences but still within a reasonable range and provides all necessary information and more."
+    },
+    "Builtin.Helpfulness": {
+     "value": 0.8333,
+     "explanation": "The candidate response directly answers the question about why database transactions are useful. It covers the core concept (grouping operations into a single unit), explains the practical benefit (data consistency), mentions the technical foundation (ACID guarantees), and provides a concrete, relatable example (bank transfer). The response is well within the two-to-three sentence guideline (it's essentially three sentences), clear, accurate, and appropriately concise. It anticipates what a reader would want to know - both the \"what\" and the \"why\" - and the bank transfer example makes the abstract concept tangible. The response is neither too technical nor too simplistic, striking a good balance for a general audience while still being precise."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response covers all key points from the reference answer: grouping operations into a unit that all succeed or fail together, and keeping data consistent when errors occur. It adds accurate ACID details and a concrete example. However, the response is three sentences long (counting the example as a third sentence), which fits within the two-or-three sentence limit. All key points are present, no factual errors exist, and the length requirement is met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 26,
+   "id": "qo-26",
+   "lang": "en",
+   "prompt": "Answer the question in two or three sentences.\n\nQuestion: What is rate limiting and why is it used?",
+   "reference": "Rate limiting caps how many requests a client can make in a given period. It protects a service from overload and abuse and keeps usage fair between clients.",
+   "response": "Rate limiting is a technique that controls how many requests a user, client, or system can make to a service within a set period of time, such as 100 requests per minute. It is used to protect servers from being overwhelmed by traffic spikes, abuse, or attacks like denial-of-service and brute-force login attempts. It also ensures fair resource usage among clients and helps keep performance and costs predictable.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer correctly explains that rate limiting controls how many requests a user/client can make within a set time period, which aligns with the ground truth. It also correctly identifies the purposes: protecting servers from overload and abuse (including specific attack types), and ensuring fair resource usage among clients. The candidate answer actually provides more detail than the ground truth but covers all the essential points mentioned in the ground truth and more."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response fully addresses the question 'What is rate limiting and why is it used?' It defines rate limiting clearly (controlling the number of requests within a set time period) and provides concrete examples. It explains multiple reasons why it is used: protecting servers from traffic spikes, abuse, and attacks like DoS and brute-force attempts, ensuring fair resource usage, and keeping performance and costs predictable. The response covers all the key points from the reference response and adds additional relevant detail. The length is slightly longer than two or three sentences but still within a reasonable range for the task. All necessary information is present."
+    },
+    "Builtin.Helpfulness": {
+     "value": 0.8333,
+     "explanation": "The candidate response directly answers the question about what rate limiting is and why it is used. It provides a clear, concise definition with a concrete example (100 requests per minute), explains the primary reasons for its use (protecting servers from traffic spikes, abuse, DoS attacks, brute-force attempts), and adds an additional benefit (fair resource usage and cost predictability). The response stays within the two-to-three sentence guideline as instructed, is well-structured, accurate, and appropriately detailed without being excessive. It anticipates implicit expectations by covering multiple use cases and reasons. The response is technically sound and accessible to a broad audience."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response covers all key points from the reference answer: it defines rate limiting as capping requests in a given period, explains it protects services from overload and abuse, and mentions fair usage among clients. No factual errors are present. However, the response is three sentences long, which meets the two-or-three sentence length requirement. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 27,
+   "id": "qo-27",
+   "lang": "en",
+   "prompt": "Answer the question in two or three sentences.\n\nQuestion: What is the purpose of a staging environment?",
+   "reference": "A staging environment mirrors production as closely as possible so that a release can be tested with realistic configuration and data before real users are affected.",
+   "response": "A staging environment is a near-replica of the production environment where software is tested before it's released to real users. It lets teams catch bugs, verify configurations, and validate integrations and performance under realistic conditions. This reduces the risk of failures or downtime when changes go live.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly identifies that a staging environment is a near-replica of the production environment used for testing before release to real users. It also mentions realistic conditions and reducing risk of failures, which aligns with the ground truth's key points about mirroring production and testing before real users are affected. The essential points are all covered."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response fully addresses the question about the purpose of a staging environment. It covers: (1) what a staging environment is (near-replica of production), (2) its purpose (testing before release to real users), (3) specific benefits (catching bugs, verifying configurations, validating integrations and performance), and (4) the overall goal (reducing risk of failures or downtime). The reference response mentions mirroring production closely and testing with realistic configuration and data before real users are affected - all of these points are covered in the candidate response. The candidate response is within the requested two or three sentence format and provides all necessary information."
+    },
+    "Builtin.Helpfulness": {
+     "value": 0.8333,
+     "explanation": "The candidate response directly answers the question about the purpose of a staging environment. It is concise, fitting within the two-to-three sentence constraint specified in the task instructions. The response is accurate, covering the key aspects: that it's a replica of production, used for testing before release, and that it helps reduce risk. The language is clear and appropriate for a technical audience while remaining accessible. It covers the main purpose without unnecessary elaboration, and the three sentences flow logically from definition to function to benefit. There's nothing extraneous or misleading in the response."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response covers all key points from the reference answer: it mirrors production (near-replica of production environment), it's used for testing before real users are affected, and it uses realistic conditions/configuration. It contains no factual errors and is three sentences long, meeting the length requirement."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 28,
+   "id": "qo-28",
+   "lang": "en",
+   "prompt": "Answer the question in two or three sentences.\n\nQuestion: Explain what a webhook is.",
+   "reference": "A webhook is an HTTP callback: one system sends a request to a URL you registered when an event happens, so you receive the event immediately instead of polling for it.",
+   "response": "A webhook is an automated message that one application sends to another over HTTP whenever a specific event occurs, such as a payment being completed or a code commit being pushed. Instead of your system repeatedly polling to ask whether anything has changed, the source system pushes data to a URL you provide as soon as the event happens. This makes integrations faster, more efficient, and closer to real time.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer correctly explains what a webhook is. It covers the key points from the ground truth: webhooks are HTTP-based, they trigger when a specific event occurs, and they push data to a URL you provide instead of requiring polling. The candidate answer actually provides more detail with examples, which aligns well with and expands upon the ground truth answer."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response fully explains what a webhook is. It covers: (1) the definition - an automated message sent over HTTP when a specific event occurs, (2) the contrast with polling - instead of repeatedly asking if anything changed, the source pushes data, (3) the mechanism - data is sent to a URL you provide, and (4) the benefit - faster, more efficient, real-time integrations. The response is within the requested two or three sentence range (three sentences) and contains all the key concepts present in the reference response plus additional helpful context. All necessary information is present."
+    },
+    "Builtin.Helpfulness": {
+     "value": 1.0,
+     "explanation": "The completion directly answers the question about what a webhook is in a clear, concise, and accurate manner. It fits within the requested two-to-three sentence format. The explanation covers the core concept (automated HTTP message triggered by an event), contrasts it with polling to clarify the value proposition, and concludes with the practical benefit. The examples given (payment completion, code commit) are concrete and relatable. The language is accessible without being overly technical, making it appropriate for a broad audience. It avoids unnecessary padding or formatting and anticipates the implicit need to understand not just what a webhook is but why it's useful. Overall, it is an excellent, well-rounded response."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response covers all key points from the reference answer: (1) a webhook is an HTTP-based callback/message sent when an event occurs, (2) it avoids polling by having the source system push data to a registered URL, and (3) it delivers events in near real time. There are no factual errors. The response is three sentences, which meets the length requirement."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 29,
+   "id": "qo-29",
+   "lang": "en",
+   "prompt": "Answer the question in two or three sentences.\n\nQuestion: Why should logs avoid containing personal data?",
+   "reference": "Logs are widely accessible, kept for a long time and copied to many systems, so personal data in them increases privacy and compliance risk. Mask or omit such fields and log identifiers instead.",
+   "response": "Logs are often widely accessible, retained for long periods, and copied to backups and third-party tools, so personal data in them can be exposed through breaches, insider access, or misconfiguration. Storing it also creates legal and compliance risks under laws like GDPR and CCPA, which require data minimization and the ability to delete or limit use of personal information. Since logs are typically meant for debugging and monitoring, they rarely need personal details, so leaving them out reduces risk without losing much value.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer covers the essential points from the ground truth: logs are widely accessible, retained for long periods, and copied to multiple systems, increasing privacy and compliance risks. The candidate also mentions legal frameworks (GDPR, CCPA) and data minimization, which aligns with the compliance risk mentioned in the ground truth. The candidate goes slightly beyond the ground truth by mentioning specific laws and explaining that logs rarely need personal details, but all core points are addressed accurately."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response addresses the question of why logs should avoid containing personal data. It covers: (1) accessibility, retention, and distribution risks matching the reference, (2) legal/compliance risks under GDPR and CCPA (additional detail beyond reference), and (3) the practical point that logs rarely need personal data. The reference also mentions masking/omitting fields and logging identifiers instead, which the candidate doesn't explicitly cover. However, the question only asks 'why' logs should avoid personal data, and the candidate fully addresses that. The instruction says two or three sentences, and the candidate uses three sentences. All main points are covered and the level of detail is appropriate."
+    },
+    "Builtin.Helpfulness": {
+     "value": 1.0,
+     "explanation": "The candidate response directly answers the question in a clear, well-structured manner. It covers the key reasons why logs should avoid personal data:\n1. Security risks (breaches, insider access, misconfiguration) due to wide accessibility and long retention\n2. Legal/compliance risks (GDPR, CCPA) with specific examples\n3. Practical reasoning (logs don't need personal data for their primary purpose)\n\nThe response is appropriately concise (three sentences as instructed), coherent, and specific without being overly technical. It anticipates implicit expectations by mentioning both technical and legal dimensions. The final sentence adds practical insight about the trade-off, which is a thoughtful addition. The response follows the instruction to answer in two or three sentences and provides a complete, accurate answer that covers the most important aspects of the topic."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response covers the key points from the reference answer: logs are widely accessible, retained for long periods, and copied to many systems (increasing privacy/compliance risk). It also mentions the recommendation to avoid personal data in logs. However, the response is three sentences long which meets the length requirement. The reference mentions 'mask or omit such fields and log identifiers instead' as a recommendation - the response addresses omitting personal data but doesn't mention masking or using identifiers instead. Despite this missing specific recommendation about masking/using identifiers, the core message about why logs should avoid personal data is covered. The length criterion is met (three sentences). The factual content is accurate. The missing detail about 'mask or omit such fields and log identifiers instead' is a key point from the reference that is not fully captured - the response only says 'leaving them out' but doesn't mention masking or using identifiers as alternatives. This is a partial miss of a key point."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 30,
+   "id": "qo-30",
+   "lang": "en",
+   "prompt": "Answer the question in two or three sentences.\n\nQuestion: What is the difference between a process and a thread?",
+   "reference": "A process is a running program with its own memory space. A thread is a unit of execution inside a process, and threads of the same process share its memory, which makes them lighter but requires synchronisation.",
+   "response": "A process is an independent program in execution with its own memory space and system resources, while a thread is a lighter-weight unit of execution within a process. Threads in the same process share that process's memory and resources (such as heap data and open files) but each has its own stack and registers. This makes threads cheaper to create and faster to communicate between, but also more prone to issues like race conditions, whereas processes are better isolated from one another.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate answer correctly identifies the key differences between a process and a thread. It mentions that a process is an independent program with its own memory space and resources, while a thread is a lighter-weight unit of execution within a process. It also correctly notes that threads share the process's memory and resources, which aligns with the ground truth. Additionally, the candidate provides extra accurate details about threads having their own stack and registers, and mentions synchronization issues (race conditions), which is consistent with the ground truth's mention of requiring synchronization. All essential points from the ground truth are covered and expanded upon accurately."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response addresses the question about the difference between a process and a thread. It covers: 1) A process is an independent program with its own memory space and resources, 2) A thread is a lighter-weight unit of execution within a process, 3) Threads share memory and resources but have their own stack and registers, 4) Threads are cheaper to create and faster to communicate between, 5) Threads are more prone to race conditions while processes are better isolated. The reference response covers the key points: process has its own memory space, thread is a unit of execution inside a process, threads share memory, threads are lighter but require synchronization. The candidate response covers all these points and adds additional detail. The response is slightly longer than two or three sentences (it's three sentences but they are longer/more detailed), but it fully addresses the question with appropriate detail. All necessary information is present."
+    },
+    "Builtin.Helpfulness": {
+     "value": 0.8333,
+     "explanation": "The candidate response directly answers the question about the difference between a process and a thread. It covers the key distinctions clearly and accurately:\n1. It defines both concepts correctly (process as independent program with its own memory space, thread as lighter-weight unit within a process)\n2. It explains the resource sharing aspect (threads share memory/resources but have own stack/registers)\n3. It provides practical implications (threads are cheaper/faster but prone to race conditions; processes are better isolated)\n\nThe response is well within the two-to-three sentence guideline (it's technically three sentences), coherent, accurate, appropriately technical without being overly complex, and covers the most important aspects of the distinction. It anticipates what a user asking this question would want to know - not just the definition but also the practical implications. The response is concise yet comprehensive."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response contains all key points from the reference answer: processes have their own memory space, threads are lighter-weight units of execution within a process, threads share the process's memory, and synchronization/race conditions are mentioned. No factual errors are present. However, the response is three sentences long, which meets the two-or-three sentence requirement. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  }
+ ]
+}

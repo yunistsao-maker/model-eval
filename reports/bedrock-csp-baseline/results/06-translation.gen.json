@@ -1,0 +1,1123 @@
+{
+ "ds": "06-translation",
+ "kind": "gen",
+ "request": {
+  "jobName": "csp-06-translation-gen-12161518",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "applicationType": "ModelEvaluation",
+  "jobDescription": "csp-baseline 06-translation Claude Sonnet generated",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "06-translation-gen",
+       "datasetLocation": {
+        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/06-translation/gen.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.Completeness",
+       "Builtin.FollowingInstructions",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+      }
+     ]
+    },
+    "customMetricConfig": {
+     "customMetrics": [
+      {
+       "customMetricDefinition": {
+        "name": "csp_verdict",
+        "instructions": "You are an impartial evaluator. Judge whether the response below passes the task.\n\n[Task prompt given to the system]\n{{prompt}}\n\n[Reference answer, written by a person and known to be correct]\n{{ground_truth}}\n\n[Response to evaluate]\n{{prediction}}\n\n[Pass criteria]\nThe response must be a translation of the source text in the prompt that keeps its full meaning: no omission, no addition, no mistranslation, numbers and names unchanged, nothing left untranslated. When the target language is Chinese, it must be Traditional Chinese as used in Taiwan; any Simplified Chinese characters fail.\n\nThe reference is one correct answer; a response may use different wording and still pass.\nDo not reward length or style beyond what the task asks for. If any criterion is not met, the verdict is fail.\nExplain briefly which criterion decided the verdict, then give the verdict.",
+        "ratingScale": [
+         {
+          "definition": "pass",
+          "value": {
+           "floatValue": 1.0
+          }
+         },
+         {
+          "definition": "fail",
+          "value": {
+           "floatValue": 0.0
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "evaluatorModelConfig": {
+      "bedrockEvaluatorModels": [
+       {
+        "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "bedrockModel": {
+      "modelIdentifier": "us.anthropic.claude-sonnet-5-5",
+      "inferenceParams": "{\"inferenceConfig\": {\"maxTokens\": 1024}}"
+     }
+    }
+   ]
+  }
+ },
+ "create_response": {
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/tb40flmwmsvk"
+ },
+ "get_response": {
+  "jobName": "csp-06-translation-gen-12161518",
+  "status": "Completed",
+  "jobArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:evaluation-job/tb40flmwmsvk",
+  "jobDescription": "csp-baseline 06-translation Claude Sonnet generated",
+  "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/LLMOpsEvalLabBedrockEvaluationRole",
+  "jobType": "Automated",
+  "applicationType": "ModelEvaluation",
+  "evaluationConfig": {
+   "automated": {
+    "datasetMetricConfigs": [
+     {
+      "taskType": "General",
+      "dataset": {
+       "name": "06-translation-gen",
+       "datasetLocation": {
+        "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/input/06-translation/gen.jsonl"
+       }
+      },
+      "metricNames": [
+       "Builtin.Correctness",
+       "Builtin.Completeness",
+       "Builtin.FollowingInstructions",
+       "csp_verdict"
+      ]
+     }
+    ],
+    "evaluatorModelConfig": {
+     "bedrockEvaluatorModels": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6"
+      }
+     ]
+    }
+   }
+  },
+  "inferenceConfig": {
+   "models": [
+    {
+     "bedrockModel": {
+      "modelIdentifier": "us.anthropic.claude-sonnet-5-5",
+      "inferenceParams": "{\"inferenceConfig\": {\"maxTokens\": 1024}}"
+     }
+    }
+   ]
+  },
+  "outputDataConfig": {
+   "s3Uri": "s3://llmops-eval-lab-<ACCOUNT_ID>-us-east-1/csp-baseline/output/"
+  },
+  "creationTime": "2026-12-16 07:18:39.167702+00:00",
+  "lastModifiedTime": "2026-12-16 07:31:34.511605+00:00"
+ },
+ "output_keys": [
+  "csp-baseline/output/csp-06-translation-gen-12161518/tb40flmwmsvk/custom_metrics/csp_verdict.json",
+  "csp-baseline/output/csp-06-translation-gen-12161518/tb40flmwmsvk/models/us.anthropic.claude-sonnet-5-5/taskTypes/General/datasets/06-translation-gen/3961b877-1b12-4b1e-a82d-1c3a3dd856d3_output.jsonl"
+ ],
+ "sample_output_record": {
+  "automatedEvaluationResult": {
+   "scores": [
+    {
+     "metricName": "Builtin.Correctness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The candidate response \"請重新啟動電腦,以完成更新的安裝。\" conveys the same meaning as the ground truth \"請重新啟動電腦以完成更新安裝。\" The only differences are a comma after 電腦 and the addition of 的 before 安裝, which are minor stylistic variations that do not change the meaning. The translation is accurate and uses traditional Chinese as used in Taiwan."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "Builtin.Completeness",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The task requires translating an English sentence into Traditional Chinese as used in Taiwan. The candidate response '請重新啟動電腦,以完成更新的安裝。' is a complete and accurate translation of 'Please restart your computer to finish installing the update.' It covers all the necessary elements: the request to restart the computer and the purpose of finishing the update installation. The translation is in Traditional Chinese and appropriate for Taiwan usage. The slight difference from the reference (adding a comma and '的') doesn't affect completeness."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "Builtin.FollowingInstructions",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The instruction asks the model to translate English text into Traditional Chinese used in Taiwan, and to only output the translation (no other text). The model's response is \"請重新啟動電腦,以完成更新的安裝。\" which is a correct Traditional Chinese translation in Taiwan style, and it only outputs the translation without any additional explanation or text. This satisfies both explicit requirements: translating to Traditional Chinese (Taiwan) and only outputting the translation."
+      }
+     ],
+     "result": 1.0
+    },
+    {
+     "metricName": "csp_verdict",
+     "evaluatorDetails": [
+      {
+       "modelIdentifier": "us.anthropic.claude-sonnet-4-6",
+       "explanation": "The response '請重新啟動電腦,以完成更新的安裝。' is a valid translation of 'Please restart your computer to finish installing the update.' It preserves the full meaning with no omissions, additions, or mistranslations. The characters used are Traditional Chinese as used in Taiwan. The slight difference from the reference (adding a comma and '的') is acceptable as it doesn't change the meaning."
+      }
+     ],
+     "result": 1.0
+    }
+   ]
+  },
+  "inputRecord": {
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nPlease restart your computer to finish installing the update.",
+   "referenceResponse": "請重新啟動電腦以完成更新安裝。",
+   "category": "zh-TW"
+  },
+  "modelResponses": [
+   {
+    "response": "請重新啟動電腦,以完成更新的安裝。",
+    "modelIdentifier": "us.anthropic.claude-sonnet-5-5",
+    "stopReason": "END_TURN"
+   }
+  ]
+ },
+ "sample_input_record": {
+  "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nPlease restart your computer to finish installing the update.",
+  "referenceResponse": "請重新啟動電腦以完成更新安裝。",
+  "category": "zh-TW"
+ },
+ "metrics": [
+  "Builtin.Correctness",
+  "Builtin.Completeness",
+  "Builtin.FollowingInstructions",
+  "csp_verdict"
+ ],
+ "summary": {
+  "n": 30,
+  "metrics": {
+   "Builtin.Correctness": {
+    "mean": 1.0,
+    "n": 30,
+    "pass_rate": 1.0
+   },
+   "Builtin.Completeness": {
+    "mean": 0.992,
+    "n": 30,
+    "pass_rate": 1.0
+   },
+   "Builtin.FollowingInstructions": {
+    "mean": 1.0,
+    "n": 30,
+    "pass_rate": 1.0
+   },
+   "csp_verdict": {
+    "mean": 0.967,
+    "n": 30,
+    "pass_rate": 0.967
+   }
+  },
+  "by_lang": {
+   "en": {
+    "Builtin.Correctness": {
+     "mean": 1.0,
+     "n": 10,
+     "pass_rate": 1.0
+    },
+    "Builtin.Completeness": {
+     "mean": 1.0,
+     "n": 10,
+     "pass_rate": 1.0
+    },
+    "Builtin.FollowingInstructions": {
+     "mean": 1.0,
+     "n": 10,
+     "pass_rate": 1.0
+    },
+    "csp_verdict": {
+     "mean": 1.0,
+     "n": 10,
+     "pass_rate": 1.0
+    }
+   },
+   "zh-TW": {
+    "Builtin.Correctness": {
+     "mean": 1.0,
+     "n": 20,
+     "pass_rate": 1.0
+    },
+    "Builtin.Completeness": {
+     "mean": 0.988,
+     "n": 20,
+     "pass_rate": 1.0
+    },
+    "Builtin.FollowingInstructions": {
+     "mean": 1.0,
+     "n": 20,
+     "pass_rate": 1.0
+    },
+    "csp_verdict": {
+     "mean": 0.95,
+     "n": 20,
+     "pass_rate": 0.95
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "line": 1,
+   "id": "tr-01",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nPlease restart your computer to finish installing the update.",
+   "reference": "請重新啟動電腦以完成更新安裝。",
+   "response": "請重新啟動電腦,以完成更新的安裝。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"請重新啟動電腦,以完成更新的安裝。\" conveys the same meaning as the ground truth \"請重新啟動電腦以完成更新安裝。\" The only differences are a comma after 電腦 and the addition of 的 before 安裝, which are minor stylistic variations that do not change the meaning. The translation is accurate and uses traditional Chinese as used in Taiwan."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The task requires translating an English sentence into Traditional Chinese as used in Taiwan. The candidate response '請重新啟動電腦,以完成更新的安裝。' is a complete and accurate translation of 'Please restart your computer to finish installing the update.' It covers all the necessary elements: the request to restart the computer and the purpose of finishing the update installation. The translation is in Traditional Chinese and appropriate for Taiwan usage. The slight difference from the reference (adding a comma and '的') doesn't affect completeness."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the model to translate English text into Traditional Chinese used in Taiwan, and to only output the translation (no other text). The model's response is \"請重新啟動電腦,以完成更新的安裝。\" which is a correct Traditional Chinese translation in Taiwan style, and it only outputs the translation without any additional explanation or text. This satisfies both explicit requirements: translating to Traditional Chinese (Taiwan) and only outputting the translation."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response '請重新啟動電腦,以完成更新的安裝。' is a valid translation of 'Please restart your computer to finish installing the update.' It preserves the full meaning with no omissions, additions, or mistranslations. The characters used are Traditional Chinese as used in Taiwan. The slight difference from the reference (adding a comma and '的') is acceptable as it doesn't change the meaning."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 2,
+   "id": "tr-02",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThe meeting has been moved to Thursday at 3 p.m.",
+   "reference": "會議已改到星期四下午三點。",
+   "response": "會議已改到週四下午3點。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"會議已改到週四下午3點。\" conveys the same meaning as the ground truth \"會議已改到星期四下午三點。\" The only differences are: \"週四\" vs \"星期四\" (both mean Thursday in Traditional Chinese used in Taiwan), and \"3點\" vs \"三點\" (Arabic numeral vs Chinese numeral for the number 3). Both are acceptable and commonly used in Taiwan's Traditional Chinese. The essential meaning is preserved."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response '會議已改到週四下午3點。' is a complete translation of the English sentence 'The meeting has been moved to Thursday at 3 p.m.' The translation captures all the key information: the meeting (會議), has been moved (已改到), Thursday (週四), afternoon/p.m. (下午), and 3 o'clock (3點). The reference uses '星期四' for Thursday while the candidate uses '週四', both are valid and commonly used in Taiwan's Traditional Chinese. The reference uses '三點' (Chinese numeral) while the candidate uses '3點' (Arabic numeral), both are acceptable in Taiwanese Traditional Chinese. The translation is complete and addresses all parts of the original sentence."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions ask to:\n1. Translate the English text into Traditional Chinese used in Taiwan\n2. Only output the translation (no extra text)\n\nThe response \"會議已改到週四下午3點。\" is a proper Traditional Chinese translation of \"The meeting has been moved to Thursday at 3 p.m.\" and uses Taiwan-style Traditional Chinese. The response only contains the translation without any additional explanation or text.\n\nBoth explicit requirements are satisfied."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response '會議已改到週四下午3點。' is a valid Traditional Chinese translation as used in Taiwan. It correctly conveys the full meaning: the meeting has been moved to Thursday at 3 p.m. '週四' is a common Taiwan usage for Thursday (equivalent to '星期四'), and '下午3點' correctly represents 3 p.m. All characters are Traditional Chinese. No omissions, additions, or mistranslations."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 3,
+   "id": "tr-03",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nYour password must contain at least 12 characters.",
+   "reference": "密碼至少須包含 12 個字元。",
+   "response": "密碼長度至少須為 12 個字元。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"密碼長度至少須為 12 個字元。\" conveys the same meaning as the ground truth \"密碼至少須包含 12 個字元。\" Both translations accurately express that the password must contain at least 12 characters. The slight difference in phrasing (using \"長度至少須為\" vs \"至少須包含\") does not change the essential meaning of the original English text."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The task is to translate 'Your password must contain at least 12 characters.' into Traditional Chinese used in Taiwan. The reference response is '密碼至少須包含 12 個字元。' The candidate response is '密碼長度至少須為 12 個字元。' Both translations convey the same meaning - that the password must be at least 12 characters long. The candidate response uses slightly different phrasing ('密碼長度至少須為' vs '密碼至少須包含') but the meaning is equivalent and complete. The translation is in Traditional Chinese as required, and it addresses the full content of the original sentence. The output only contains the translation as instructed."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to translate the English text into Traditional Chinese as used in Taiwan, and to only output the translation (no other text). The response provides a translation \"密碼長度至少須為 12 個字元。\" which is indeed Traditional Chinese as used in Taiwan, and only the translation is provided without any additional explanation or text. The translation accurately conveys the meaning of \"Your password must contain at least 12 characters.\" The instruction is fully followed."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response '密碼長度至少須為 12 個字元。' accurately translates the source text 'Your password must contain at least 12 characters.' The meaning is fully preserved - it conveys that the password length must be at least 12 characters. The number 12 is unchanged. All characters are Traditional Chinese as used in Taiwan (no Simplified Chinese). The wording differs slightly from the reference (using '長度至少須為' instead of '至少須包含') but both convey the same meaning accurately."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 4,
+   "id": "tr-04",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nWe will refund the full amount within five business days.",
+   "reference": "我們將在五個工作天內全額退款。",
+   "response": "我們將於五個工作天內全額退款。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"我們將於五個工作天內全額退款。\" is essentially the same as the ground truth \"我們將在五個工作天內全額退款。\" The only difference is the use of \"於\" instead of \"在\", both of which are valid prepositions in Traditional Chinese meaning \"within/in\". The translation accurately conveys the full meaning of the original English sentence, including the refund, the full amount, and the five business days timeframe."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The task requires translating an English sentence into Traditional Chinese as used in Taiwan. The candidate response '我們將於五個工作天內全額退款。' is a complete and accurate translation of the original English sentence 'We will refund the full amount within five business days.' The only difference between the candidate and reference responses is the use of '於' vs '在', both of which are valid prepositions in Traditional Chinese meaning 'within/in'. The translation covers all necessary information: the subject (我們/we), the action (退款/refund), the amount (全額/full amount), and the timeframe (五個工作天內/within five business days). The output is complete and addresses all parts of the request."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to translate the English text into Traditional Chinese as used in Taiwan, and to only output the translation (no other text). The response \"我們將於五個工作天內全額退款。\" is a proper Traditional Chinese translation as used in Taiwan, and the model only outputs the translation without any additional explanation or text. All explicit instructions are satisfied."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response '我們將於五個工作天內全額退款。' is a correct translation of the source text. It uses Traditional Chinese characters as used in Taiwan. The only difference from the reference is '於' instead of '在', both of which are valid prepositions meaning 'within/in' in this context. The full meaning is preserved with no omissions, additions, or mistranslations. Numbers are unchanged (五/five). All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 5,
+   "id": "tr-05",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nDo not share your verification code with anyone.",
+   "reference": "請勿將驗證碼提供給任何人。",
+   "response": "請勿將您的驗證碼告訴任何人。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"請勿將您的驗證碼告訴任何人。\" conveys the same meaning as the ground truth \"請勿將驗證碼提供給任何人。\" Both translations accurately convey the message \"Do not share your verification code with anyone.\" The differences are minor: the candidate uses \"您的\" (your) and \"告訴\" (tell), while the ground truth omits \"您的\" and uses \"提供給\" (provide to). These are stylistic differences that do not affect the essential meaning."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The task is to translate 'Do not share your verification code with anyone.' into Traditional Chinese used in Taiwan. The candidate response '請勿將您的驗證碼告訴任何人。' is a complete and valid translation of the original English sentence. It conveys the same meaning as the reference response '請勿將驗證碼提供給任何人。' Both translations accurately capture the meaning of the original text. The candidate response includes all necessary information and is appropriately formatted as a translation without any extra commentary."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction explicitly states two things:\n1. Translate the English text into Traditional Chinese used in Taiwan.\n2. Only output the translation (只輸出譯文).\n\nThe response \"請勿將您的驗證碼告訴任何人。\" is a valid Traditional Chinese translation of \"Do not share your verification code with anyone.\" However, the instruction says to only output the translation, and the response does only output the translation without any additional explanation. The translation itself appears to be in Traditional Chinese as used in Taiwan.\n\nWait, let me re-read the question. The instruction says \"只輸出譯文\" (only output the translation). The response only contains the translation. So this requirement is satisfied.\n\nThe translation is appropriate Traditional Chinese (Taiwan style). So both requirements are met."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response '請勿將您的驗證碼告訴任何人。' is a valid translation of 'Do not share your verification code with anyone.' It preserves the full meaning (do not share/tell your verification code to anyone), uses Traditional Chinese characters as used in Taiwan, and has no omissions, additions, or mistranslations. The wording differs slightly from the reference (使用'告訴' instead of '提供給'), but both convey the same meaning accurately."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 6,
+   "id": "tr-06",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThe file is too large to upload. The limit is 25 MB.",
+   "reference": "檔案過大，無法上傳。上限為 25 MB。",
+   "response": "檔案過大，無法上傳。上限為 25 MB。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response is identical to the ground truth response: \"檔案過大，無法上傳。上限為 25 MB。\" Both translations accurately convey the meaning of the original English text in Traditional Chinese as used in Taiwan."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response '檔案過大，無法上傳。上限為 25 MB。' is identical to the reference response '檔案過大，無法上傳。上限為 25 MB。'. The translation is complete, accurate, and uses Traditional Chinese as used in Taiwan. All parts of the original English text have been translated, and no information has been omitted."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions ask to translate the given English text into Traditional Chinese as used in Taiwan, and to only output the translation (no additional text). The response provides \"檔案過大，無法上傳。上限為 25 MB。\" which is a correct Traditional Chinese translation in Taiwan style, and only the translation is provided without any additional explanation or text. All explicit instructions are satisfied."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response '檔案過大，無法上傳。上限為 25 MB。' is identical to the reference answer. It correctly translates the full meaning of the source text, uses Traditional Chinese characters as used in Taiwan, keeps the number '25 MB' unchanged, and has no omissions, additions, or mistranslations."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 7,
+   "id": "tr-07",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThank you for your patience while we look into this issue.",
+   "reference": "感謝您在我們調查此問題期間的耐心等候。",
+   "response": "感謝您耐心等候，我們正在調查這個問題。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"感謝您耐心等候，我們正在調查這個問題。\" conveys the same essential meaning as the ground truth \"感謝您在我們調查此問題期間的耐心等候。\" Both translations express gratitude for the user's patience while the issue is being investigated. The candidate response restructures the sentence slightly but captures all the key points: thanking for patience and investigating the issue. The translation is in Traditional Chinese as used in Taiwan."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The task requires translating an English sentence into Traditional Chinese as used in Taiwan. The candidate response '感謝您耐心等候，我們正在調查這個問題。' is a complete translation of 'Thank you for your patience while we look into this issue.' The translation captures all the key elements: gratitude (感謝您), patience (耐心等候), and looking into the issue (正在調查這個問題). While the structure differs slightly from the reference translation, the candidate response is a complete and natural translation that conveys the same meaning. All parts of the original sentence are addressed."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to translate the given English text into Traditional Chinese used in Taiwan, and to only output the translation (no other text). The response \"感謝您耐心等候，我們正在調查這個問題。\" is a translation in Traditional Chinese appropriate for Taiwan usage, and it only contains the translation without any additional explanation or text. This satisfies both explicit requirements."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response '感謝您耐心等候，我們正在調查這個問題。' is a valid translation of the source text. It uses Traditional Chinese characters as used in Taiwan. The meaning is preserved: thanking the person for their patience while the issue is being investigated. The wording is slightly different from the reference but conveys the same meaning without omission, addition, or mistranslation."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 8,
+   "id": "tr-08",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThis feature is available only to administrators.",
+   "reference": "此功能僅開放給管理員使用。",
+   "response": "此功能僅限管理員使用。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"此功能僅限管理員使用。\" conveys the same meaning as the ground truth \"此功能僅開放給管理員使用。\" Both translations accurately express that the feature is only available to administrators. The slight difference in phrasing (僅限 vs 僅開放給...使用) does not change the essential meaning, and both are natural expressions in Traditional Chinese as used in Taiwan."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The task asks to translate an English sentence into Traditional Chinese used in Taiwan. The candidate response '此功能僅限管理員使用。' is a valid translation of 'This feature is available only to administrators.' The reference response is '此功能僅開放給管理員使用。' Both translations convey the same meaning - that the feature is only available to administrators. The candidate response is complete and accurate as a translation, just using slightly different phrasing ('僅限' vs '僅開放給'). The translation is in Traditional Chinese and appropriate for Taiwan usage. All necessary information is present."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to translate English text into Traditional Chinese used in Taiwan, and to only output the translation (no other text). The response \"此功能僅限管理員使用。\" is a translation in Traditional Chinese, and it only contains the translation without any additional text. The instruction is followed correctly."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response '此功能僅限管理員使用。' accurately translates 'This feature is available only to administrators.' The meaning is fully preserved: 'this feature' = 此功能, 'only' = 僅限, 'administrators' = 管理員, 'available/use' = 使用. The wording differs slightly from the reference ('僅限' vs '僅開放給...使用') but conveys the same meaning without omission, addition, or mistranslation. All characters are Traditional Chinese as used in Taiwan."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 9,
+   "id": "tr-09",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nScheduled maintenance will take place on Saturday from 1 a.m. to 4 a.m.",
+   "reference": "排定的維護作業將於星期六凌晨一點至四點進行。",
+   "response": "系統將於週六凌晨1點至4點進行例行維護。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"系統將於週六凌晨1點至4點進行例行維護。\" conveys the same essential meaning as the ground truth \"排定的維護作業將於星期六凌晨一點至四點進行。\" Both translations communicate that scheduled maintenance will occur on Saturday from 1 a.m. to 4 a.m. The candidate uses slightly different wording (週六 vs 星期六, 例行維護 vs 排定的維護作業, numerals vs Chinese characters for time), but all essential information is preserved and the translation is accurate in Traditional Chinese as used in Taiwan."
+    },
+    "Builtin.Completeness": {
+     "value": 0.75,
+     "explanation": "The task is to translate an English sentence into Traditional Chinese as used in Taiwan. The candidate response provides a translation that conveys the same meaning as the original English text. Let me compare:\n\nOriginal: 'Scheduled maintenance will take place on Saturday from 1 a.m. to 4 a.m.'\n\nReference: '排定的維護作業將於星期六凌晨一點至四點進行。'\n\nCandidate: '系統將於週六凌晨1點至4點進行例行維護。'\n\nThe candidate translation:\n1. Uses Traditional Chinese characters appropriate for Taiwan ✓\n2. Conveys the time (Saturday, 1am to 4am) ✓\n3. Conveys the maintenance activity ✓\n\nHowever, there are some differences:\n- The candidate adds '系統' (system) which is not in the original\n- 'Scheduled' is translated as '例行' (routine) rather than something closer to 'scheduled/planned'\n- The candidate omits the explicit subject of 'scheduled maintenance will take place'\n\nDespite these minor differences, the core meaning is preserved and the translation is complete in terms of conveying the essential information. The translation addresses the main content of the original sentence. The addition of '系統' is a minor addition, and '例行' vs 'scheduled' is a slight semantic difference, but overall the translation is complete and captures the main message."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions explicitly ask to:\n1. Translate the English text into Traditional Chinese used in Taiwan (台灣使用的繁體中文)\n2. Only output the translation (只輸出譯文)\n\nThe response \"系統將於週六凌晨1點至4點進行例行維護。\" is indeed in Traditional Chinese as used in Taiwan. The translation is accurate and natural-sounding for Taiwanese usage. The response only contains the translation without any additional explanation or commentary, satisfying the \"只輸出譯文\" requirement."
+    },
+    "csp_verdict": {
+     "value": 0.0,
+     "explanation": "The response translates the source text into Traditional Chinese as used in Taiwan. Let me check each criterion:\n\n1. Full meaning preserved: The original says 'Scheduled maintenance will take place on Saturday from 1 a.m. to 4 a.m.' The response says '系統將於週六凌晨1點至4點進行例行維護' which translates back as 'The system will undergo routine maintenance on Saturday from 1 a.m. to 4 a.m.'\n\n2. Issues found:\n   - '系統' (system) was added - the original doesn't mention 'system'\n   - 'Scheduled' (排定的/預定的) was translated as '例行' (routine/regular), which changes the meaning. 'Scheduled' means planned/arranged, while '例行' implies it's a regular/routine occurrence.\n\nThese constitute additions and mistranslation, which fail the criteria."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 10,
+   "id": "tr-10",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nClick the link in the email to confirm your address.",
+   "reference": "請點選電子郵件中的連結以確認您的信箱。",
+   "response": "點擊電子郵件中的連結,以確認您的電子郵件地址。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"點擊電子郵件中的連結,以確認您的電子郵件地址。\" conveys the same essential meaning as the ground truth \"請點選電子郵件中的連結以確認您的信箱。\" Both translations instruct the user to click the link in the email to confirm their address. The differences are minor: \"點擊\" vs \"點選\" (both mean \"click\"), \"電子郵件地址\" vs \"信箱\" (both refer to email address/mailbox), and the absence of \"請\" (please) in the candidate. These are acceptable variations in translation. The core meaning is preserved and the translation is in Traditional Chinese as used in Taiwan."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The task requires translating an English sentence into Traditional Chinese as used in Taiwan. The candidate response provides a translation: '點擊電子郵件中的連結,以確認您的電子郵件地址。' This is a complete translation of the original English sentence 'Click the link in the email to confirm your address.' The translation covers all parts of the original sentence - the action (click the link), the location (in the email), and the purpose (to confirm your address). While the reference uses '點選' instead of '點擊' and '信箱' instead of '電子郵件地址', these are minor stylistic differences. The candidate response is a complete and valid translation that addresses all parts of the input. The instruction to 'only output the translation' is also followed."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions explicitly state two things:\n1. Translate the English text into Traditional Chinese used in Taiwan (台灣使用的繁體中文)\n2. Only output the translation (只輸出譯文)\n\nLooking at the response: \"點擊電子郵件中的連結,以確認您的電子郵件地址。\"\n\nThe translation appears to be in Traditional Chinese appropriate for Taiwan usage. However, the instruction says \"只輸出譯文\" (only output the translation), and the model did only output the translation without any additional explanation or commentary.\n\nThe translation itself is reasonable - \"點擊\" is used in Taiwan, \"連結\" is the Taiwan term for \"link\" (as opposed to \"鏈接\" used in mainland China), and the text is in Traditional Chinese characters. The model added \"電子郵件\" before \"地址\" which slightly expands the original \"your address\" to \"your email address,\" but this is a reasonable interpretation in context.\n\nThe key instruction requirement of \"只輸出譯文\" (only output the translation) is satisfied - the model only provided the translation without any additional text."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response '點擊電子郵件中的連結,以確認您的電子郵件地址。' is a valid translation of the source text. It uses Traditional Chinese characters as used in Taiwan. The meaning is fully preserved: clicking the link in the email to confirm the address. '電子郵件地址' for 'address' is acceptable (the reference uses '信箱' which means mailbox/inbox, but '電子郵件地址' meaning 'email address' is also a valid interpretation of 'address' in this context). All characters are Traditional Chinese. The translation is complete with no omissions or additions."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 11,
+   "id": "tr-11",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nYour order has shipped and should arrive within three days.",
+   "reference": "您的訂單已出貨，預計三天內送達。",
+   "response": "您的訂單已出貨,預計三天內送達。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"您的訂單已出貨,預計三天內送達。\" is essentially the same as the ground truth \"您的訂單已出貨，預計三天內送達。\" The only difference is the use of a half-width comma (,) instead of a full-width comma (，). The meaning and content are identical, and the translation accurately conveys the original English message. The punctuation difference is minor and does not affect the correctness of the translation."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response '您的訂單已出貨,預計三天內送達。' is essentially the same as the reference response '您的訂單已出貨，預計三天內送達。' The only difference is the use of a half-width comma (,) versus a full-width comma (，). The translation is complete and conveys the same meaning. The task asked for a translation into Traditional Chinese used in Taiwan, and the candidate response fulfills this requirement. The minor punctuation difference (half-width vs full-width comma) doesn't affect the completeness of the translation."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to translate English text into Traditional Chinese used in Taiwan, and to only output the translation (no other text). The response provides \"您的訂單已出貨,預計三天內送達。\" which is a correct Traditional Chinese translation in Taiwan style, and only outputs the translation without any additional text. All explicit instructions are satisfied."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response '您的訂單已出貨,預計三天內送達。' is essentially the same as the reference answer '您的訂單已出貨，預計三天內送達。' The only difference is the use of a half-width comma (,) instead of a full-width comma (，). The translation is accurate, uses Traditional Chinese characters as used in Taiwan, and preserves the full meaning without omission, addition, or mistranslation. The use of a half-width comma instead of a full-width comma is a minor punctuation difference that does not affect the meaning or the character set used. All characters are Traditional Chinese. The translation passes the criteria."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 12,
+   "id": "tr-12",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nUnsaved changes will be lost if you close this window.",
+   "reference": "如果關閉此視窗，尚未儲存的變更將會遺失。",
+   "response": "如果關閉此視窗,未儲存的變更將會遺失。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"如果關閉此視窗,未儲存的變更將會遺失。\" conveys the same meaning as the ground truth \"如果關閉此視窗，尚未儲存的變更將會遺失。\" The only differences are: 1) the use of a half-width comma instead of a full-width comma (minor punctuation difference), and 2) \"未儲存\" vs \"尚未儲存\" (both mean \"unsaved\", with \"尚未\" being slightly more emphatic). The essential meaning is preserved and the translation is accurate."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The task asks to translate English text into Traditional Chinese used in Taiwan. The candidate response provides a translation of the given English text. The reference response is '如果關閉此視窗，尚未儲存的變更將會遺失。' while the candidate response is '如果關閉此視窗,未儲存的變更將會遺失。' The candidate response covers the full meaning of the original English text - it translates 'unsaved changes will be lost if you close this window' completely. The minor differences are: 1) use of a comma instead of a Chinese comma (，vs ,), and 2) '未儲存' vs '尚未儲存' (both mean 'unsaved'). These are minor stylistic differences, not missing information. The translation is complete and covers all necessary information."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the model to translate English text into Traditional Chinese used in Taiwan, and to only output the translation (no other text). The model's response is \"如果關閉此視窗,未儲存的變更將會遺失。\" which is a proper Traditional Chinese translation using Taiwan conventions (視窗 for window, 儲存 for save). The model only output the translation without any additional explanation or text, which satisfies the \"只輸出譯文\" (only output the translation) requirement."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response '如果關閉此視窗,未儲存的變更將會遺失。' is a valid translation of the source text. It uses Traditional Chinese characters as used in Taiwan. The meaning is fully preserved - 'unsaved changes will be lost if you close this window.' The only difference from the reference is '尚未儲存' vs '未儲存', but both mean 'unsaved/not yet saved' and convey the same meaning. All criteria are met."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 13,
+   "id": "tr-13",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThe invoice is attached for your records.",
+   "reference": "隨信附上發票供您留存。",
+   "response": "隨信附上發票，供您留存備查。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"隨信附上發票，供您留存備查。\" conveys the same meaning as the ground truth \"隨信附上發票供您留存。\" Both translations accurately convey that the invoice is attached for the recipient's records. The candidate adds \"備查\" (for reference/checking) which is a natural and acceptable addition in Chinese business writing, and uses a comma for better readability. The essential meaning is preserved and the translation is accurate."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The task asks to translate an English sentence into Traditional Chinese used in Taiwan. The reference response is '隨信附上發票供您留存。' The candidate response is '隨信附上發票，供您留存備查。' The candidate response is a complete translation of the original English sentence 'The invoice is attached for your records.' It conveys the same meaning as the reference, with a slight addition of '備查' (for reference/checking) which is a natural and common expression in Taiwanese Traditional Chinese. The translation is complete and addresses the full request."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to translate the English text into Traditional Chinese as used in Taiwan, and to only output the translation (no other text). The response \"隨信附上發票，供您留存備查。\" is a translation in Traditional Chinese, and nothing else is included. The instruction to \"只輸出譯文\" (only output the translation) is satisfied, as there is no additional explanation or commentary. The translation uses Traditional Chinese characters appropriate for Taiwan usage."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response '隨信附上發票，供您留存備查。' is a valid Traditional Chinese translation as used in Taiwan. It accurately conveys the full meaning of 'The invoice is attached for your records.' The addition of '備查' (for reference/checking) is a natural extension of '留存' that doesn't change the core meaning and is commonly used in Taiwanese business Chinese. All characters are Traditional Chinese. No omissions, mistranslations, or untranslated content."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 14,
+   "id": "tr-14",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nPlease submit your expense report by the end of the month.",
+   "reference": "請在月底前提交費用報告。",
+   "response": "請於本月底前提交您的費用報告。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"請於本月底前提交您的費用報告。\" conveys the same meaning as the ground truth \"請在月底前提交費用報告。\" Both translations accurately capture the essential meaning of the original English sentence: submitting an expense report by the end of the month. The candidate uses \"於\" instead of \"在\" (both mean \"by/at\"), adds \"您的\" (your) which is implied in the original, and uses \"本月底\" instead of \"月底\" (both mean \"end of the month\"). These are minor stylistic differences that do not change the meaning."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The task asks to translate an English sentence into Traditional Chinese used in Taiwan. The candidate response '請於本月底前提交您的費用報告。' is a complete and accurate translation of 'Please submit your expense report by the end of the month.' It covers all the key elements: the polite request (請), the deadline (本月底前), the action (提交), and the object (費用報告). The addition of '您的' (your) is a reasonable translation choice that adds clarity. The response is only the translation without any additional explanation, which matches the requirement of '只輸出譯文' (only output the translation). All necessary information is present."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks the model to translate English text into Traditional Chinese used in Taiwan, and to only output the translation (no other text). The model provided \"請於本月底前提交您的費用報告。\" which is a correct Traditional Chinese translation used in Taiwan. The model only outputted the translation without any additional explanation or text, which satisfies the \"只輸出譯文\" (only output the translation) requirement."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response '請於本月底前提交您的費用報告。' is a faithful translation of 'Please submit your expense report by the end of the month.' It preserves the full meaning: the request to submit an expense report by the end of the month. The addition of '您的' (your) is implied in the original English and is a natural addition in Chinese. All characters are Traditional Chinese as used in Taiwan. No omissions, mistranslations, or simplified characters."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 15,
+   "id": "tr-15",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nAccess was denied because your session has expired.",
+   "reference": "由於您的工作階段已過期，存取遭到拒絕。",
+   "response": "由於您的工作階段已過期，存取遭到拒絕。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response is an exact match of the ground truth response: \"由於您的工作階段已過期，存取遭到拒絕。\" Both translations are identical and correctly translate the English sentence \"Access was denied because your session has expired.\" into Traditional Chinese as used in Taiwan."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response '由於您的工作階段已過期，存取遭到拒絕。' is identical to the reference response. It correctly translates the English text into Traditional Chinese as used in Taiwan, addressing all parts of the request completely."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction explicitly states two things:\n1. Translate the English text into Traditional Chinese used in Taiwan (台灣使用的繁體中文)\n2. Only output the translation (只輸出譯文)\n\nThe response \"由於您的工作階段已過期，存取遭到拒絕。\" is a translation in Traditional Chinese. However, the instruction says to \"only output the translation\" (只輸出譯文), and the response does only contain the translation without any additional explanation or commentary.\n\nThe translation itself uses Traditional Chinese characters and \"工作階段\" which is a term commonly used in Taiwan for \"session.\" This appears to be a valid Taiwan Traditional Chinese translation.\n\nThe response follows both explicit instructions: it provides a translation in Taiwan Traditional Chinese, and it only outputs the translation without any additional text."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response '由於您的工作階段已過期，存取遭到拒絕。' is identical to the reference answer. It correctly translates the full meaning of the source text, uses Traditional Chinese characters as used in Taiwan, with no omissions, additions, or mistranslations."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 16,
+   "id": "tr-16",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThe total comes to 1,250 US dollars including tax.",
+   "reference": "含稅總金額為 1,250 美元。",
+   "response": "含稅總額為1,250美元。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"含稅總額為1,250美元。\" conveys the same meaning as the ground truth \"含稅總金額為 1,250 美元。\" The only difference is that the candidate uses \"總額\" while the ground truth uses \"總金額\", but both mean \"total amount\". The essential meaning is preserved and the translation is accurate."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response '含稅總額為1,250美元。' is a valid translation of 'The total comes to 1,250 US dollars including tax.' The reference response is '含稅總金額為 1,250 美元。' Both translations convey the same meaning - the total amount including tax is 1,250 US dollars. The candidate uses '總額' (total amount) while the reference uses '總金額' (total monetary amount), but both are acceptable translations. The task was to translate the English text into Traditional Chinese used in Taiwan, and the candidate response fulfills this requirement completely."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions ask to:\n1. Translate the English text into Traditional Chinese used in Taiwan (台灣使用的繁體中文)\n2. Only output the translation (只輸出譯文)\n\nThe response \"含稅總額為1,250美元。\" is a correct translation of \"The total comes to 1,250 US dollars including tax.\" into Traditional Chinese as used in Taiwan. The response only contains the translation without any additional explanation or text, satisfying the \"只輸出譯文\" requirement."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response '含稅總額為1,250美元。' accurately translates the source text 'The total comes to 1,250 US dollars including tax.' The meaning is fully preserved: 含稅 (including tax), 總額 (total), 1,250美元 (1,250 US dollars). The number is unchanged. All characters are Traditional Chinese as used in Taiwan. The slight difference from the reference ('總額' vs '總金額') is acceptable as both mean 'total amount.' No omissions, additions, or mistranslations."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 17,
+   "id": "tr-17",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nWe recommend backing up your data before upgrading.",
+   "reference": "建議您在升級前先備份資料。",
+   "response": "建議您在升級前先備份資料。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response is identical to the ground truth response: 建議您在升級前先備份資料。 Both translations accurately convey the meaning of the original English sentence in Traditional Chinese as used in Taiwan."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response '建議您在升級前先備份資料。' is identical to the reference response. The translation is complete, accurate, and uses Traditional Chinese as used in Taiwan. All necessary information from the original English sentence has been conveyed."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to translate the English text into Traditional Chinese as used in Taiwan, and to only output the translation (no other text). The response \"建議您在升級前先備份資料。\" is a translation in Traditional Chinese, and it only contains the translation without any additional explanation or text. The instruction is fully followed."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response '建議您在升級前先備份資料。' is identical to the reference answer. It accurately translates the source text with no omissions, additions, or mistranslations. All characters are Traditional Chinese as used in Taiwan."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 18,
+   "id": "tr-18",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThis link will expire in 24 hours.",
+   "reference": "此連結將在 24 小時後失效。",
+   "response": "此連結將於 24 小時後失效。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"此連結將於 24 小時後失效。\" is essentially the same as the ground truth \"此連結將在 24 小時後失效。\" The only difference is the use of \"於\" instead of \"在\", both of which are valid prepositions in Traditional Chinese meaning \"at/in\". The meaning is identical and both are natural expressions in Taiwanese Traditional Chinese."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The task requires translating 'This link will expire in 24 hours.' into Traditional Chinese used in Taiwan. The reference response is '此連結將在 24 小時後失效。' The candidate response is '此連結將於 24 小時後失效。' Both translations convey the same meaning - the only difference is '在' vs '於', both of which are valid prepositions in Traditional Chinese meaning 'at/in'. The candidate response is a complete and valid translation of the original English text, using proper Traditional Chinese characters as used in Taiwan. All necessary information is present."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to translate the English text into Traditional Chinese used in Taiwan, and to only output the translation (no other text). The response provides \"此連結將於 24 小時後失效。\" which is a correct Traditional Chinese translation used in Taiwan. The response only contains the translation without any additional explanation or text, which satisfies the \"只輸出譯文\" (only output the translation) requirement."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response '此連結將於 24 小時後失效。' is a correct Traditional Chinese translation as used in Taiwan. The only difference from the reference is '在' vs '於', both of which are valid prepositions in this context meaning 'at/in'. The meaning is fully preserved, no omissions or additions, numbers unchanged, all characters are Traditional Chinese. This passes."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 19,
+   "id": "tr-19",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nA new device signed in to your account from Taipei.",
+   "reference": "有一部新裝置從台北登入了您的帳號。",
+   "response": "有一部新裝置從台北登入了你的帳號。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"有一部新裝置從台北登入了你的帳號。\" is essentially the same as the ground truth \"有一部新裝置從台北登入了您的帳號。\" The only difference is the use of \"你\" (informal \"you\") versus \"您\" (formal/polite \"you\"). Both are valid translations of \"your\" in Chinese, and the essential meaning is preserved. The rest of the translation is identical and accurate."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response translates the English sentence into Traditional Chinese as used in Taiwan. The translation '有一部新裝置從台北登入了你的帳號。' is essentially the same as the reference '有一部新裝置從台北登入了您的帳號。' The only difference is the use of '你' (informal 'you') versus '您' (formal/polite 'you'). Both are valid translations of 'your' in Traditional Chinese. The candidate response addresses all parts of the request - it translates the full sentence into Traditional Chinese as used in Taiwan, and only outputs the translation without any additional text. The level of detail is appropriate. The minor difference in formality level (你 vs 您) does not make the translation incomplete."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instructions ask to:\n1. Translate the English text into Traditional Chinese used in Taiwan (台灣使用的繁體中文)\n2. Only output the translation (只輸出譯文)\n\nThe response \"有一部新裝置從台北登入了你的帳號。\" is a translation of the English text into Traditional Chinese. The response only contains the translation without any additional explanation or text.\n\nThe translation uses Traditional Chinese characters and is appropriate for Taiwan usage. The instruction to \"only output the translation\" is also satisfied."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response '有一部新裝置從台北登入了你的帳號。' is a valid translation of the source text. The only difference from the reference answer is the use of '你' (informal 'you') instead of '您' (formal 'you'). Both are acceptable in Taiwanese Traditional Chinese. The translation is complete, accurate, uses Traditional Chinese characters as used in Taiwan, and preserves all meaning including the location 'Taipei' (台北). No omissions, additions, or mistranslations."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 20,
+   "id": "tr-20",
+   "lang": "zh-TW",
+   "prompt": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nContact your manager if you need additional access.",
+   "reference": "如需額外的存取權限，請聯絡您的主管。",
+   "response": "如果您需要額外的存取權限，請聯絡您的主管。",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"如果您需要額外的存取權限，請聯絡您的主管。\" conveys the same meaning as the ground truth \"如需額外的存取權限，請聯絡您的主管。\" The only difference is that the candidate uses \"如果您需要\" (if you need) while the ground truth uses \"如需\" (a more concise form meaning \"if need\"). Both are correct translations in Traditional Chinese as used in Taiwan, and the essential meaning is preserved."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The task requires translating English text into Traditional Chinese as used in Taiwan. The candidate response '如果您需要額外的存取權限，請聯絡您的主管。' is a complete and accurate translation of 'Contact your manager if you need additional access.' The translation covers all parts of the original sentence and uses appropriate Traditional Chinese terminology. The only minor difference from the reference is the inclusion of '如果' (if) at the beginning, which is a valid and natural way to express the conditional in Chinese. The translation is complete and contains all necessary information."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction explicitly states two things:\n1. Translate the English text into Traditional Chinese used in Taiwan (台灣使用的繁體中文)\n2. Only output the translation (只輸出譯文)\n\nThe response \"如果您需要額外的存取權限，請聯絡您的主管。\" is a translation in Traditional Chinese appropriate for Taiwan usage. However, the instruction says to \"only output the translation\" (只輸出譯文), and the response does only contain the translation without any additional explanation or commentary.\n\nThe translation itself appears to be in Traditional Chinese and uses terminology appropriate for Taiwan (存取權限 for \"access\", 主管 for \"manager\"). The response satisfies both explicit requirements."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response '如果您需要額外的存取權限，請聯絡您的主管。' is a correct translation of the source text. It conveys the full meaning without omission, addition, or mistranslation. The only difference from the reference is the addition of '如果' (if) at the beginning, which is a valid and natural way to translate 'if you need' in Chinese. All characters are Traditional Chinese as used in Taiwan. The meaning is fully preserved."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 21,
+   "id": "tr-21",
+   "lang": "en",
+   "prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n系統將於今晚十點進行例行維護，期間可能無法登入。",
+   "reference": "The system will undergo routine maintenance at 10 p.m. tonight, and sign-in may be unavailable during that time.",
+   "response": "The system will undergo routine maintenance at 10 p.m. tonight, and you may be unable to log in during that time.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately translates the Traditional Chinese text. It conveys the same essential information as the ground truth: the system will have routine maintenance at 10 p.m. tonight, and users may be unable to log in during that time. The only minor difference is \"sign-in\" vs \"log in,\" which are synonymous in this context, and the addition of \"you may be\" instead of just \"may be,\" which doesn't change the meaning. The translation is correct and complete."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response translates the Traditional Chinese text into English. The translation captures all the key information: the system will undergo routine maintenance at 10 p.m. tonight, and users may be unable to log in during that time. The only minor difference from the reference is 'sign-in' vs 'log in' and 'you may be unable to' vs 'may be unavailable', but these are stylistic variations that convey the same meaning. All necessary information is present and the translation is complete."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to translate the Traditional Chinese text into English and output the translation only. The response provides an accurate English translation of the Chinese text and does not include any additional commentary, explanations, or extra content beyond the translation itself. This satisfies the \"output the translation only\" requirement."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response accurately translates the source text. 'The system will undergo routine maintenance at 10 p.m. tonight' correctly translates '系統將於今晚十點進行例行維護'. 'and you may be unable to log in during that time' correctly translates '期間可能無法登入' - using 'log in' instead of 'sign-in' is an acceptable equivalent. The full meaning is preserved with no omissions, additions, or mistranslations."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 22,
+   "id": "tr-22",
+   "lang": "en",
+   "prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n請於三個工作天內回覆此信，以便我們安排後續事宜。",
+   "reference": "Please reply to this email within three business days so that we can arrange the next steps.",
+   "response": "Please reply to this email within three business days so that we can arrange the next steps.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response is identical to the ground truth response. Both translations accurately convey the meaning of the original Traditional Chinese text, including the key elements: replying to the email, the three business days timeframe, and arranging next steps."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response provides a translation of the Traditional Chinese text that matches the reference response exactly. The translation 'Please reply to this email within three business days so that we can arrange the next steps.' accurately conveys all the information in the original text. All necessary information is present and the level of detail is appropriate."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction explicitly states \"Output the translation only.\" The response provides the translation \"Please reply to this email within three business days so that we can arrange the next steps.\" without any additional explanation or commentary. This satisfies the requirement to output the translation only. The translation itself is accurate and complete."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'Please reply to this email within three business days so that we can arrange the next steps.' is an accurate translation of the source text. It preserves the full meaning: the request to reply within three business days (三個工作天內回覆此信) and the purpose of arranging subsequent matters (安排後續事宜). The translation matches the reference answer exactly, with no omissions, additions, or mistranslations."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 23,
+   "id": "tr-23",
+   "lang": "en",
+   "prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n您的申請已核准，核准通知將另行寄送。",
+   "reference": "Your application has been approved, and the approval notice will be sent separately.",
+   "response": "Your application has been approved. The approval notice will be sent separately.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response conveys the same meaning as the ground truth. The only difference is that the candidate uses a period to separate the two clauses instead of a comma and conjunction \"and,\" but both translations accurately capture the meaning of the original Chinese text: the application has been approved and the approval notice will be sent separately."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response translates the Traditional Chinese text into English. The reference response is 'Your application has been approved, and the approval notice will be sent separately.' The candidate response is 'Your application has been approved. The approval notice will be sent separately.' The only difference is that the candidate uses a period to separate the two clauses instead of a comma with 'and'. Both translations convey the same meaning and all information from the original text is present. The translation is complete and accurate in terms of content."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to translate the Traditional Chinese text into English and output the translation only. The response provides the English translation \"Your application has been approved. The approval notice will be sent separately.\" which is an accurate translation of the given text. The response contains only the translation without any additional commentary, explanations, or other content, which satisfies the \"output the translation only\" requirement."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response accurately translates the source text. 'Your application has been approved' correctly translates '您的申請已核准', and 'The approval notice will be sent separately' correctly translates '核准通知將另行寄送'. The only difference from the reference is using a period instead of a comma between the two clauses, but this does not affect meaning. No omissions, additions, or mistranslations are present."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 24,
+   "id": "tr-24",
+   "lang": "en",
+   "prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n若忘記密碼，請點選登入頁面的「重設密碼」。",
+   "reference": "If you forget your password, click \"Reset password\" on the sign-in page.",
+   "response": "If you forget your password, please click \"Reset Password\" on the login page.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response correctly translates the essential meaning of the original text. \"login page\" vs \"sign-in page\" are equivalent translations of 登入頁面, and \"Reset Password\" vs \"Reset password\" is only a capitalization difference. The addition of \"please\" is a valid translation of the implied politeness in the original Chinese. All essential points are conveyed accurately."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response translates the Traditional Chinese text into English. The translation captures all the key elements: the conditional clause about forgetting the password, the instruction to click, the button name 'Reset Password', and the location 'login page'. The reference uses 'sign-in page' while the candidate uses 'login page' - both are valid translations of '登入頁面'. The reference omits 'please' while the candidate includes it, which is a valid translation of '請'. All necessary information from the original text is present in the translation."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to translate the Traditional Chinese text into English and output the translation only. The response provides the English translation \"If you forget your password, please click \"Reset Password\" on the login page.\" without any additional explanation or text. This satisfies both requirements: it's a translation of the Chinese text, and it outputs only the translation."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response accurately translates the source text. '若忘記密碼' is translated as 'If you forget your password', '請點選' as 'please click', '登入頁面' as 'the login page' (equivalent to 'sign-in page'), and '重設密碼' as 'Reset Password'. All meaning is preserved with no omissions, additions, or mistranslations. The slight differences from the reference (adding 'please', capitalizing 'Password', using 'login' instead of 'sign-in') are acceptable variations that don't change the meaning."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 25,
+   "id": "tr-25",
+   "lang": "en",
+   "prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n本優惠僅限新會員，每人限用一次。",
+   "reference": "This offer is for new members only and can be used once per person.",
+   "response": "This offer is for new members only and is limited to one use per person.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately translates the Traditional Chinese text. It conveys both key points: (1) the offer is for new members only, and (2) it is limited to one use per person. The phrasing \"limited to one use per person\" is essentially equivalent to \"can be used once per person\" from the ground truth. All essential information is preserved."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response translates the Traditional Chinese text 'This offer is for new members only and is limited to one use per person.' The reference response is 'This offer is for new members only and can be used once per person.' Both translations convey the same meaning - the offer is limited to new members and can only be used once per person. The candidate response uses slightly different phrasing ('is limited to one use per person' vs 'can be used once per person') but captures all the necessary information from the original text. The translation is complete and accurate in terms of content coverage."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to translate the Traditional Chinese text into English and output the translation only. The response provides the translation \"This offer is for new members only and is limited to one use per person.\" which is an accurate translation of the Chinese text. The response only contains the translation without any additional commentary, which satisfies the \"output the translation only\" requirement."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'This offer is for new members only and is limited to one use per person.' accurately translates the source text '本優惠僅限新會員，每人限用一次.' The meaning is fully preserved: the offer is restricted to new members, and each person can use it only once. The wording differs slightly from the reference ('is limited to one use per person' vs 'can be used once per person'), but both convey the same meaning. No omissions, additions, or mistranslations are present."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 26,
+   "id": "tr-26",
+   "lang": "en",
+   "prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n報帳時請附上發票正本與核准單。",
+   "reference": "Please attach the original invoice and the approval form when filing an expense claim.",
+   "response": "Please attach the original invoice and the approval form when submitting your expense report.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response conveys the same essential meaning as the ground truth. Both translations instruct the reader to attach the original invoice and approval form when submitting an expense claim/report. The minor differences (\"filing an expense claim\" vs \"submitting your expense report\") are semantically equivalent and do not affect the accuracy of the translation."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response translates the Traditional Chinese text into English. The original text '報帳時請附上發票正本與核准單' means 'Please attach the original invoice and the approval form when filing an expense claim/submitting an expense report.' The candidate response says 'Please attach the original invoice and the approval form when submitting your expense report.' This captures all the key elements: attaching the original invoice, the approval form, and the context of expense reporting. The slight difference between 'filing an expense claim' (reference) and 'submitting your expense report' (candidate) is a valid translation variation. All necessary information is present and the translation is complete."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to translate the Traditional Chinese text into English and output the translation only. The response provides the English translation \"Please attach the original invoice and the approval form when submitting your expense report.\" without any additional text, explanations, or commentary. This satisfies both requirements: it provides a translation and outputs only the translation."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response translates all key elements correctly: '報帳時' as 'when submitting your expense report', '附上' as 'attach', '發票正本' as 'the original invoice', and '核准單' as 'the approval form'. The meaning is fully preserved with no omissions, additions, or mistranslations. 'Expense report' vs 'filing an expense claim' are both valid translations of the reimbursement/expense reporting context."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 27,
+   "id": "tr-27",
+   "lang": "en",
+   "prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n會議室預約最長兩小時，逾時請重新預約。",
+   "reference": "Meeting rooms can be booked for up to two hours; please book again if you need more time.",
+   "response": "Meeting room reservations are limited to a maximum of two hours. If you need more time, please make a new reservation.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately translates the Traditional Chinese text. It conveys the same essential points as the ground truth: meeting room reservations have a maximum duration of two hours, and if more time is needed, a new reservation must be made. The wording is slightly different but the meaning is equivalent."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The task requires translating Traditional Chinese text into English. The candidate response provides a complete and accurate translation of the original text. It covers all the key information: (1) meeting room reservations have a maximum duration of two hours, and (2) if more time is needed, a new reservation must be made. The translation is clear, well-formatted, and conveys the same meaning as the reference response, just with slightly different wording ('reservations are limited to a maximum of two hours' vs 'can be booked for up to two hours'). All necessary information is present."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to translate the Traditional Chinese text into English and output the translation only. The response provides an English translation of the text. However, the instruction says \"Output the translation only,\" meaning no additional content should be included. The response adds \"If you need more time,\" which is an interpretation/expansion not present in the original text. The original says \"逾時請重新預約\" which means \"if overdue/overtime, please make a new reservation\" - the response adds \"If you need more time\" as an explanatory addition.\n\nHowever, the key instruction to check is whether the output is \"translation only\" - meaning no extra commentary, explanations, or non-translation content. The response does only contain the translation (even if slightly expanded), without any additional meta-commentary like \"Here is the translation:\" or explanations outside the translation itself.\n\nThe translation itself is slightly expanded/paraphrased compared to the original, but it is still just the translation content. The instruction \"output the translation only\" refers to not including other types of content (like explanations about the translation), not necessarily requiring a word-for-word literal translation.\n\nSo the response does follow the instruction to output only the translation."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response accurately translates the source text. 'Meeting room reservations are limited to a maximum of two hours' correctly translates '會議室預約最長兩小時'. 'If you need more time, please make a new reservation' correctly translates '逾時請重新預約' (though it adds 'If you need more time' as an interpretation of '逾時/overtime', this is a reasonable and accurate interpretation). The full meaning is preserved with no omissions, additions beyond reasonable interpretation, or mistranslations. Numbers are unchanged."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 28,
+   "id": "tr-28",
+   "lang": "en",
+   "prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n因颱風影響，明日出貨將順延一天。",
+   "reference": "Because of the typhoon, tomorrow's shipments will be delayed by one day.",
+   "response": "Due to the typhoon, tomorrow's shipments will be postponed by one day.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response accurately translates the Traditional Chinese text. \"Due to the typhoon\" conveys the same meaning as \"Because of the typhoon,\" and \"postponed by one day\" is equivalent to \"delayed by one day.\" The essential meaning of the original text is fully preserved."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response translates the Traditional Chinese text into English. The translation 'Due to the typhoon, tomorrow's shipments will be postponed by one day.' conveys the same meaning as the reference response 'Because of the typhoon, tomorrow's shipments will be delayed by one day.' The key elements are all present: the cause (typhoon), the subject (tomorrow's shipments), and the consequence (delayed/postponed by one day). The word choices are slightly different ('Due to' vs 'Because of', 'postponed' vs 'delayed') but these are valid synonymous translations. The output only contains the translation as requested, without any additional commentary."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to translate the Traditional Chinese text into English and output the translation only. The response provides a translation of the text and nothing else - no explanation, no additional commentary. The translation appears accurate: \"因颱風影響，明日出貨將順延一天\" translates to \"Due to the typhoon, tomorrow's shipments will be postponed by one day.\" The response follows the instruction to output the translation only."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'Due to the typhoon, tomorrow's shipments will be postponed by one day.' accurately translates the source text. 'Due to' is an acceptable equivalent of 'Because of', 'postponed' is synonymous with 'delayed', and all meaning is preserved with no omissions, additions, or mistranslations."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 29,
+   "id": "tr-29",
+   "lang": "en",
+   "prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n請勿在公用電腦上儲存您的登入資訊。",
+   "reference": "Do not save your sign-in information on public computers.",
+   "response": "Please do not save your login information on public computers.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response \"Please do not save your login information on public computers.\" conveys the same essential meaning as the ground truth \"Do not save your sign-in information on public computers.\" The only differences are the addition of \"Please\" (which is a valid translation of 請) and the use of \"login\" instead of \"sign-in\" (both are acceptable translations of 登入). The core message is preserved accurately."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response 'Please do not save your login information on public computers.' is a complete and accurate translation of the Traditional Chinese text '請勿在公用電腦上儲存您的登入資訊.' The translation captures all the key elements: the polite request/prohibition ('Please do not'), the action ('save'), the object ('your login information'), and the location ('on public computers'). The reference response uses 'sign-in information' while the candidate uses 'login information' - both are valid translations of '登入資訊'. The candidate also adds 'Please' which is a valid interpretation of '請勿'. All necessary information is present in the translation."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to translate the Traditional Chinese text into English and output the translation only. The response provides the translation \"Please do not save your login information on public computers.\" without any additional text, explanation, or commentary. This satisfies both requirements: it provides the translation and outputs only the translation."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response 'Please do not save your login information on public computers.' is an accurate translation of the source text. It preserves the full meaning: the prohibition against saving login information on public computers. The addition of 'Please' is a natural rendering of the polite imperative form in Chinese (請), and 'login information' is an acceptable equivalent of '登入資訊' (sign-in/login information). No omissions, additions beyond natural translation, or mistranslations are present."
+    }
+   },
+   "expected": null,
+   "defect": null
+  },
+  {
+   "line": 30,
+   "id": "tr-30",
+   "lang": "en",
+   "prompt": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n新版本修正了匯出報表時金額顯示錯誤的問題。",
+   "reference": "The new version fixes an issue where amounts were displayed incorrectly when exporting reports.",
+   "response": "The new version fixes the issue where amounts were displayed incorrectly when exporting reports.",
+   "scores": {
+    "Builtin.Correctness": {
+     "value": 1.0,
+     "explanation": "The candidate response conveys the same meaning as the ground truth. The only difference is \"the issue\" vs \"an issue,\" which is a minor article choice that does not affect the essential meaning. Both translations accurately convey that the new version fixes the problem of amounts being displayed incorrectly when exporting reports."
+    },
+    "Builtin.Completeness": {
+     "value": 1.0,
+     "explanation": "The candidate response translates the Traditional Chinese text into English. The translation 'The new version fixes the issue where amounts were displayed incorrectly when exporting reports.' is essentially the same as the reference response 'The new version fixes an issue where amounts were displayed incorrectly when exporting reports.' The only difference is 'the issue' vs 'an issue', which is a minor article difference that doesn't affect completeness. The translation covers all the key information: new version, fixes, amounts displayed incorrectly, exporting reports. All necessary information is present."
+    },
+    "Builtin.FollowingInstructions": {
+     "value": 1.0,
+     "explanation": "The instruction asks to translate the Traditional Chinese text into English and output the translation only. The response provides the English translation without any additional commentary or explanation. The translation appears accurate and only the translation is provided, which satisfies the \"output the translation only\" requirement."
+    },
+    "csp_verdict": {
+     "value": 1.0,
+     "explanation": "The response accurately translates the source text. 'The new version fixes the issue where amounts were displayed incorrectly when exporting reports.' conveys the same meaning as the reference answer. The only minor difference is the omission of 'an' before 'issue', but this does not change the meaning or omit any content from the original. All criteria are met: no omissions, no additions, no mistranslations, and the translation is complete."
+    }
+   },
+   "expected": null,
+   "defect": null
+  }
+ ]
+}
