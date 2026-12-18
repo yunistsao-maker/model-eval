@@ -460,6 +460,12 @@ function interJudge(a, b) {
   const po = agree / n, pe = (pa / n) * (pb / n) + (1 - pa / n) * (1 - pb / n);
   return {n, agree, po, kappa: pe === 1 ? null : (po - pe) / (1 - pe), diff};
 }
+function keyCount(run, m) {
+  const th = m === "csp_verdict" ? 1 : D.pass_at[m], c = {tp: 0, fn: 0, tn: 0, fp: 0, na: 0};
+  (run?.rows || []).forEach(r => { if (!r) return; const v = r.scores[m]?.value;
+    if (v == null || th == null) { c.na++; return; } const pass = v >= th; if (r.expected === "fail") c[pass ? "fn" : "tp"]++; else c[pass ? "tn" : "fp"]++; });
+  return c;
+}
 function akOf(run) { if (!run?.rows) return null; const saved = run.rows; return akFor({rows: saved.map(r => r && r.scores.csp_verdict ? {...r, judged: r.scores.csp_verdict.value >= 1 ? "pass" : "fail"} : r)}, "all"); }
 if (D.judges.length > 1) addSlide("Judge comparison", el => {
   const [A, B] = D.judges, nA = D.judge_names[A], nB = D.judge_names[B];
@@ -500,8 +506,7 @@ if (D.judges.includes("gpt55")) addSlide("GPT 5.5 as evaluator: the trial", el =
   const jt = h("table", {}, h("tr", {}, h("th", {}, "Use case"), h("th", {}, "Job name"), h("th", {}, "Status"), h("th", {class: "num"}, "Run time"), h("th", {class: "num"}, "Records")));
   runs.forEach(({ds, run}) => jt.append(h("tr", {}, h("td", {}, ds.ds), h("td", {class: "small"}, h("code", {}, run.get_response.jobName)), h("td", {}, run.get_response.status), h("td", {class: "num"}, mins(run)), h("td", {class: "num"}, String(run.rows.filter(Boolean).length)))));
   // built-in metrics, Sonnet 4.6 vs GPT 5.5, against the answer key
-  const cnt = (run, m) => { const c = {tp: 0, fn: 0, tn: 0, fp: 0, na: 0}; (run?.rows || []).forEach(r => { if (!r) return; const v = r.scores[m]?.value;
-    if (v == null) { c.na++; return; } const pass = v >= D.pass_at[m]; if (r.expected === "fail") c[pass ? "fn" : "tp"]++; else c[pass ? "tn" : "fp"]++; }); return c; };
+  const cnt = keyCount;
   const bt = h("table", {}, h("tr", {}, h("th", {}, "Use case"), h("th", {}, "Built-in metric"), h("th", {class: "num"}, "Defects caught · Sonnet 4.6"), h("th", {class: "num"}, "· GPT 5.5"), h("th", {class: "num"}, "Good rejected · Sonnet 4.6"), h("th", {class: "num"}, "· GPT 5.5"), h("th", {class: "num"}, "Unscored (S / G)")));
   let better = 0, worse = 0, same = 0;
   runs.forEach(({ds, run}) => Object.keys(run.rows.find(Boolean).scores).filter(m => m in D.pass_at).forEach(m => {
@@ -595,16 +600,26 @@ function buildResults(el, ds) {
         if (!ra || !rb) continue;
         const x = interJudge(verdicts(ra), verdicts(rb));
         if (!x) continue;
-        const tbl = h("table", {}, h("tr", {}, h("th", {}, "#"), h("th", {}, "Case"), k === "ctl" ? h("th", {}, "Key") : null, h("th", {}, D.judge_names[A]), h("th", {}, D.judge_names[B]), h("th", {}, `${D.judge_names[B]} explanation`)));
+        const tbl = h("table", {}, h("tr", {}, h("th", {}, "#"), h("th", {}, "Case"), k === "ctl" ? h("th", {}, "Key") : null, h("th", {}, D.judge_names[A]), h("th", {}, D.judge_names[B]), h("th", {}, `${D.judge_names[A]} explanation`), h("th", {}, `${D.judge_names[B]} explanation`)));
         x.diff.forEach(line => {
           const a = ra.rows[line - 1], b = rb.rows[line - 1];
           tbl.append(h("tr", {}, h("td", {class: "num"}, line), h("td", {class: "small"}, a.id), k === "ctl" ? h("td", {}, verdictBadge(a.expected)) : null,
-            h("td", {}, badge(a.scores.csp_verdict?.value)), h("td", {}, badge(b.scores.csp_verdict?.value)), h("td", {class: "small"}, (b.scores.csp_verdict?.explanation || "").slice(0, 320))));
+            h("td", {}, badge(a.scores.csp_verdict?.value)), h("td", {}, badge(b.scores.csp_verdict?.value)),
+            h("td", {class: "small"}, (a.scores.csp_verdict?.explanation || "").slice(0, 260)), h("td", {class: "small"}, (b.scores.csp_verdict?.explanation || "").slice(0, 260))));
         });
+        if (k === "ctl") {  // every metric both judges scored, against the answer key
+          const ms = (ra.metrics || []).filter(m => (rb.metrics || []).includes(m) && (m === "csp_verdict" || m in D.pass_at));
+          const mt = h("table", {}, h("tr", {}, h("th", {}, "Metric"), h("th", {class: "num"}, `Defects caught · ${D.judge_names[A]}`), h("th", {class: "num"}, `· ${D.judge_names[B]}`),
+            h("th", {class: "num"}, `Good rejected · ${D.judge_names[A]}`), h("th", {class: "num"}, `· ${D.judge_names[B]}`), h("th", {class: "num"}, "Unscored (A / B)")));
+          ms.forEach(m => { const ca = keyCount(ra, m), cb = keyCount(rb, m);
+            mt.append(h("tr", {}, h("td", {}, h("b", {}, short(m))), h("td", {class: "num"}, `${ca.tp}/${ca.tp + ca.fn}`), h("td", {class: "num"}, `${cb.tp}/${cb.tp + cb.fn}`),
+              h("td", {class: "num"}, `${ca.fp}/${ca.fp + ca.tn}`), h("td", {class: "num"}, `${cb.fp}/${cb.fp + cb.tn}`), h("td", {class: "num"}, `${ca.na} / ${cb.na}`))); });
+          items.push(h("div", {}, h("p", {class: "small"}, h("b", {}, "Controlled responses, every metric against the answer key:")), mt));
+        }
         items.push(h("div", {}, h("p", {class: "small"}, h("b", {}, k === "ctl" ? "Controlled responses: " : "Claude Sonnet answers: "),
           `the judges agree on ${x.agree} of ${x.n} cases (κ ${x.kappa == null ? "–" : x.kappa.toFixed(2)}).` + (x.diff.length ? " Cases where they differ:" : "")), x.diff.length ? tbl : null));
       }
-      if (items.length) judgePanel = collapsible(`Judge comparison: ${D.judge_names[A]} vs ${D.judge_names[B]}`, h("div", {}, items), false);
+      if (items.length) judgePanel = collapsible(`Judge comparison: ${D.judge_names[A]} vs ${D.judge_names[B]}`, h("div", {}, items), true);
     }
     const noteList = CURJ === D.judges[0] ? ds.notes : (ds.notes_by_judge?.[CURJ] || []);
     const viaConverse = ctl?.method === "converse" ? h("p", {class: "small", style: "margin:4px 0"}, `This judge ran through the Bedrock Converse API (${ctl.judge_model}), not an evaluation job: Bedrock evaluation jobs reject GPT 5.5 as an evaluator in this account. Same csp_verdict prompt as the job; built-in metrics are not available this way.`) : null;
@@ -668,7 +683,7 @@ function buildTrace(el, ds) {
   header(el, ds, "3 / 3 Bedrock request/response & cases");
   const present = ["ctl", "gen"].filter(k => ds.runs[k]);
   if (!present.length) { el.append(h("p", {class: "sub"}, "No job yet.")); return; }
-  let kind = present.includes("gen") ? "gen" : "ctl";
+  let kind = present.includes("ctl") ? "ctl" : "gen";  // controlled first: it has the answer key
   const seg = h("div", {class: "seg", role: "group", "aria-label": "Run"});
   const traceBox = h("div", {}), casesBox = h("div", {});
   present.forEach(k => seg.append(h("button", {"aria-pressed": k === kind ? "true" : "false", onclick: ev => { kind = k; [...seg.children].forEach(b => b.setAttribute("aria-pressed", "false")); ev.currentTarget.setAttribute("aria-pressed", "true"); render(); }},
@@ -700,6 +715,8 @@ function buildTrace(el, ds) {
 function caseExplorer(ds, kind) {
   const r = ds.runs[kind];
   const ms = r.metrics;
+  // the other judge on the same run, for a side-by-side verdict
+  const oKey = D.judges.find(j => j !== CURJ && ds.judges[j]?.[kind]), oRun = oKey ? ds.judges[oKey][kind] : null, oName = oKey ? D.judge_names[oKey] : null;
   let filter = "all";
   const filters = kind === "ctl" ? [["all", "All"], ["disagree", "Judge ≠ key"], ["defect", "Planted defects"]] : [["all", "All"], ["fail", "Judged fail"]];
   const seg = h("div", {class: "seg", role: "group", "aria-label": "Filter cases"});
@@ -707,20 +724,23 @@ function caseExplorer(ds, kind) {
   filters.forEach(([k, l]) => seg.append(h("button", {"aria-pressed": k === filter ? "true" : "false", onclick: ev => { filter = k; [...seg.children].forEach(b => b.setAttribute("aria-pressed", "false")); ev.currentTarget.setAttribute("aria-pressed", "true"); draw(); }}, l)));
   function draw() {
     const head = h("tr", {}, h("th", {}, "#"), h("th", {}, "Lang"), h("th", {}, "Prompt"), kind === "ctl" ? h("th", {}, "Key") : null, kind === "ctl" ? h("th", {}, "Defect") : null,
-      ...ms.map(m => h("th", {class: "num"}, short(m))));
+      ...ms.map(m => h("th", {class: "num"}, short(m))), oName ? h("th", {class: "num"}, `csp_verdict · ${oName}`) : null);
     table.replaceChildren(head);
     r.rows.filter(Boolean).filter(x => filter === "all" || (filter === "disagree" && x.agree === false) || (filter === "defect" && x.expected === "fail") || (filter === "fail" && (x.scores.csp_verdict?.value ?? 1) < 1))
       .forEach(x => {
         const tr = h("tr", {class: "click", tabindex: 0, "aria-expanded": "false"},
           h("td", {class: "num"}, x.line), h("td", {}, x.lang), h("td", {class: "small"}, (x.prompt.split("\n").filter(Boolean).pop() || "").slice(0, 70)),
           kind === "ctl" ? h("td", {}, verdictBadge(x.expected)) : null, kind === "ctl" ? h("td", {class: "small muted"}, x.defect || "") : null,
-          ...ms.map(m => h("td", {class: "num"}, m === "csp_verdict" ? badge(x.scores[m]?.value) : f2(x.scores[m]?.value))));
+          ...ms.map(m => h("td", {class: "num"}, m === "csp_verdict" ? badge(x.scores[m]?.value) : f2(x.scores[m]?.value))),
+          oRun ? h("td", {class: "num"}, badge(oRun.rows[x.line - 1]?.scores.csp_verdict?.value)) : null);
         let detail = null;
         const toggle = () => {
           if (detail) { detail.remove(); detail = null; tr.setAttribute("aria-expanded", "false"); return; }
           const expl = h("div", {}, ms.map(m => h("div", {style: "margin:6px 0"}, h("b", {}, short(m) + " = " + f2(x.scores[m]?.value) + " "), h("span", {class: "small"}, x.scores[m]?.explanation || ""))));
+          const ox = oRun?.rows[x.line - 1]?.scores.csp_verdict;
+          if (ox) expl.append(h("div", {style: "margin:10px 0 6px;padding-top:6px;border-top:1px solid var(--line)"}, h("b", {}, `csp_verdict · ${oName} = ${f2(ox.value)} `), h("span", {class: "small"}, ox.explanation || "")));
           const other = kind === "gen" ? ds.runs.ctl?.rows?.[x.line - 1] : ds.runs.gen?.rows?.[x.line - 1];
-          detail = h("tr", {class: "detail"}, h("td", {colspan: 5 + ms.length},
+          detail = h("tr", {class: "detail"}, h("td", {colspan: 6 + ms.length},
             h("div", {class: "row"},
               h("div", {class: "col"}, h("h3", {}, "Prompt"), code(x.prompt), h("h3", {}, "Reference"), code(x.reference ?? "–")),
               h("div", {class: "col"}, h("h3", {}, kind === "gen" ? "Claude Sonnet answer" : "Controlled response"), code(x.response ?? "–"),
@@ -734,7 +754,7 @@ function caseExplorer(ds, kind) {
       });
   }
   draw();
-  return collapsible(`Case explorer: all ${r.rows.filter(Boolean).length} cases (click a row for prompt, response and judge explanations)`, h("div", {}, h("div", {class: "toolbar"}, seg), table), false);
+  return collapsible(`Case explorer: all ${r.rows.filter(Boolean).length} cases (click a row for prompt, response and judge explanations)`, h("div", {}, h("div", {class: "toolbar"}, seg), table),true);
 }
 
 // ---------- judge switch ----------
