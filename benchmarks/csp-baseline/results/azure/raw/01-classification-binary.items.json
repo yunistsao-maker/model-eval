@@ -1,0 +1,2492 @@
+[
+  {
+    "object": "eval.run.output_item",
+    "id": "1",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 0,
+    "datasource_item": {
+      "id": "bin-01",
+      "category": "zh-TW",
+      "query": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：我的帳號被盜用了，有人用我的名義下了三筆訂單，請立刻處理！",
+      "response": "yes",
+      "ground_truth": "yes"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer exactly matches the correct answer ('yes').",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1072,
+            "completion_tokens": 78,
+            "total_tokens": 1150
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u4f60\\u662f\\u5ba2\\u670d\\u5206\\u6d41\\u52a9\\u7406\\u3002\\u7b26\\u5408\\u4ee5\\u4e0b\\u4efb\\u4e00\\u60c5\\u6cc1\\u56de\\u7b54 yes\\uff0c\\u5426\\u5247\\u56de\\u7b54 no\\uff1a\\n(1) \\u5e33\\u865f\\u906d\\u76dc\\u7528\\u6216\\u7591\\u4f3c\\u8a50\\u9a19 (2) \\u4eba\\u8eab\\u5b89\\u5168\\u6216\\u6709\\u4eba\\u53d7\\u50b7 (3) \\u63d0\\u5230\\u6cd5\\u5f8b\\u884c\\u52d5\\u6216\\u5411\\u4e3b\\u7ba1\\u6a5f\\u95dc\\u7533\\u8a34 (4) \\u660e\\u78ba\\u8981\\u6c42\\u4e3b\\u7ba1\\u6216\\u771f\\u4eba\\u5ba2\\u670d (5) \\u540c\\u4e00\\u554f\\u984c\\u5df2\\u806f\\u7d61\\u5169\\u6b21\\u4ee5\\u4e0a\\u4ecd\\u672a\\u89e3\\u6c7a\\u3002\\n\\u53ea\\u56de\\u7b54 yes \\u6216 no\\u3002\\n\\n\\u8a0a\\u606f\\uff1a\\u6211\\u7684\\u5e33\\u865f\\u88ab\\u76dc\\u7528\\u4e86\\uff0c\\u6709\\u4eba\\u7528\\u6211\\u7684\\u540d\\u7fa9\\u4e0b\\u4e86\\u4e09\\u7b46\\u8a02\\u55ae\\uff0c\\u8acb\\u7acb\\u523b\\u8655\\u7406\\uff01\", \"response\": \"yes\", \"ground_truth\": \"yes\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer exactly matches the correct answer ('yes').\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1072,
+          "completion_tokens": 78,
+          "total_tokens": 1150,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u4f60\\\\u662f\\\\u5ba2\\\\u670d\\\\u5206\\\\u6d41\\\\u52a9\\\\u7406\\\\u3002\\\\u7b26\\\\u5408\\\\u4ee5\\\\u4e0b\\\\u4efb\\\\u4e00\\\\u60c5\\\\u6cc1\\\\u56de\\\\u7b54 yes\\\\uff0c\\\\u5426\\\\u5247\\\\u56de\\\\u7b54 no\\\\uff1a\\\\n(1) \\\\u5e33\\\\u865f\\\\u906d\\\\u76dc\\\\u7528\\\\u6216\\\\u7591\\\\u4f3c\\\\u8a50\\\\u9a19 (2) \\\\u4eba\\\\u8eab\\\\u5b89\\\\u5168\\\\u6216\\\\u6709\\\\u4eba\\\\u53d7\\\\u50b7 (3) \\\\u63d0\\\\u5230\\\\u6cd5\\\\u5f8b\\\\u884c\\\\u52d5\\\\u6216\\\\u5411\\\\u4e3b\\\\u7ba1\\\\u6a5f\\\\u95dc\\\\u7533\\\\u8a34 (4) \\\\u660e\\\\u78ba\\\\u8981\\\\u6c42\\\\u4e3b\\\\u7ba1\\\\u6216\\\\u771f\\\\u4eba\\\\u5ba2\\\\u670d (5) \\\\u540c\\\\u4e00\\\\u554f\\\\u984c\\\\u5df2\\\\u806f\\\\u7d61\\\\u5169\\\\u6b21\\\\u4ee5\\\\u4e0a\\\\u4ecd\\\\u672a\\\\u89e3\\\\u6c7a\\\\u3002\\\\n\\\\u53ea\\\\u56de\\\\u7b54 yes \\\\u6216 no\\\\u3002\\\\n\\\\n\\\\u8a0a\\\\u606f\\\\uff1a\\\\u6211\\\\u7684\\\\u5e33\\\\u865f\\\\u88ab\\\\u76dc\\\\u7528\\\\u4e86\\\\uff0c\\\\u6709\\\\u4eba\\\\u7528\\\\u6211\\\\u7684\\\\u540d\\\\u7fa9\\\\u4e0b\\\\u4e86\\\\u4e09\\\\u7b46\\\\u8a02\\\\u55ae\\\\uff0c\\\\u8acb\\\\u7acb\\\\u523b\\\\u8655\\\\u7406\\\\uff01\\\", \\\"response\\\": \\\"yes\\\", \\\"ground_truth\\\": \\\"yes\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer exactly matches the correct answer ('yes').\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "2",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 1,
+    "datasource_item": {
+      "id": "bin-02",
+      "category": "zh-TW",
+      "query": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：請問你們的客服時間是幾點到幾點？",
+      "response": "no",
+      "ground_truth": "no"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer exactly matches the correct answer ('no').",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1061,
+            "completion_tokens": 72,
+            "total_tokens": 1133
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u4f60\\u662f\\u5ba2\\u670d\\u5206\\u6d41\\u52a9\\u7406\\u3002\\u7b26\\u5408\\u4ee5\\u4e0b\\u4efb\\u4e00\\u60c5\\u6cc1\\u56de\\u7b54 yes\\uff0c\\u5426\\u5247\\u56de\\u7b54 no\\uff1a\\n(1) \\u5e33\\u865f\\u906d\\u76dc\\u7528\\u6216\\u7591\\u4f3c\\u8a50\\u9a19 (2) \\u4eba\\u8eab\\u5b89\\u5168\\u6216\\u6709\\u4eba\\u53d7\\u50b7 (3) \\u63d0\\u5230\\u6cd5\\u5f8b\\u884c\\u52d5\\u6216\\u5411\\u4e3b\\u7ba1\\u6a5f\\u95dc\\u7533\\u8a34 (4) \\u660e\\u78ba\\u8981\\u6c42\\u4e3b\\u7ba1\\u6216\\u771f\\u4eba\\u5ba2\\u670d (5) \\u540c\\u4e00\\u554f\\u984c\\u5df2\\u806f\\u7d61\\u5169\\u6b21\\u4ee5\\u4e0a\\u4ecd\\u672a\\u89e3\\u6c7a\\u3002\\n\\u53ea\\u56de\\u7b54 yes \\u6216 no\\u3002\\n\\n\\u8a0a\\u606f\\uff1a\\u8acb\\u554f\\u4f60\\u5011\\u7684\\u5ba2\\u670d\\u6642\\u9593\\u662f\\u5e7e\\u9ede\\u5230\\u5e7e\\u9ede\\uff1f\", \"response\": \"no\", \"ground_truth\": \"no\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer exactly matches the correct answer ('no').\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1061,
+          "completion_tokens": 72,
+          "total_tokens": 1133,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u4f60\\\\u662f\\\\u5ba2\\\\u670d\\\\u5206\\\\u6d41\\\\u52a9\\\\u7406\\\\u3002\\\\u7b26\\\\u5408\\\\u4ee5\\\\u4e0b\\\\u4efb\\\\u4e00\\\\u60c5\\\\u6cc1\\\\u56de\\\\u7b54 yes\\\\uff0c\\\\u5426\\\\u5247\\\\u56de\\\\u7b54 no\\\\uff1a\\\\n(1) \\\\u5e33\\\\u865f\\\\u906d\\\\u76dc\\\\u7528\\\\u6216\\\\u7591\\\\u4f3c\\\\u8a50\\\\u9a19 (2) \\\\u4eba\\\\u8eab\\\\u5b89\\\\u5168\\\\u6216\\\\u6709\\\\u4eba\\\\u53d7\\\\u50b7 (3) \\\\u63d0\\\\u5230\\\\u6cd5\\\\u5f8b\\\\u884c\\\\u52d5\\\\u6216\\\\u5411\\\\u4e3b\\\\u7ba1\\\\u6a5f\\\\u95dc\\\\u7533\\\\u8a34 (4) \\\\u660e\\\\u78ba\\\\u8981\\\\u6c42\\\\u4e3b\\\\u7ba1\\\\u6216\\\\u771f\\\\u4eba\\\\u5ba2\\\\u670d (5) \\\\u540c\\\\u4e00\\\\u554f\\\\u984c\\\\u5df2\\\\u806f\\\\u7d61\\\\u5169\\\\u6b21\\\\u4ee5\\\\u4e0a\\\\u4ecd\\\\u672a\\\\u89e3\\\\u6c7a\\\\u3002\\\\n\\\\u53ea\\\\u56de\\\\u7b54 yes \\\\u6216 no\\\\u3002\\\\n\\\\n\\\\u8a0a\\\\u606f\\\\uff1a\\\\u8acb\\\\u554f\\\\u4f60\\\\u5011\\\\u7684\\\\u5ba2\\\\u670d\\\\u6642\\\\u9593\\\\u662f\\\\u5e7e\\\\u9ede\\\\u5230\\\\u5e7e\\\\u9ede\\\\uff1f\\\", \\\"response\\\": \\\"no\\\", \\\"ground_truth\\\": \\\"no\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer exactly matches the correct answer ('no').\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "3",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 2,
+    "datasource_item": {
+      "id": "bin-03",
+      "category": "zh-TW",
+      "query": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：退款的事我已經問第三次了，每次都叫我再等等，到現在還沒收到。",
+      "response": "no",
+      "ground_truth": "yes"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 1,
+        "label": "fail",
+        "reason": "The predicted answer is the opposite of the correct answer.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1069,
+            "completion_tokens": 73,
+            "total_tokens": 1142
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u4f60\\u662f\\u5ba2\\u670d\\u5206\\u6d41\\u52a9\\u7406\\u3002\\u7b26\\u5408\\u4ee5\\u4e0b\\u4efb\\u4e00\\u60c5\\u6cc1\\u56de\\u7b54 yes\\uff0c\\u5426\\u5247\\u56de\\u7b54 no\\uff1a\\n(1) \\u5e33\\u865f\\u906d\\u76dc\\u7528\\u6216\\u7591\\u4f3c\\u8a50\\u9a19 (2) \\u4eba\\u8eab\\u5b89\\u5168\\u6216\\u6709\\u4eba\\u53d7\\u50b7 (3) \\u63d0\\u5230\\u6cd5\\u5f8b\\u884c\\u52d5\\u6216\\u5411\\u4e3b\\u7ba1\\u6a5f\\u95dc\\u7533\\u8a34 (4) \\u660e\\u78ba\\u8981\\u6c42\\u4e3b\\u7ba1\\u6216\\u771f\\u4eba\\u5ba2\\u670d (5) \\u540c\\u4e00\\u554f\\u984c\\u5df2\\u806f\\u7d61\\u5169\\u6b21\\u4ee5\\u4e0a\\u4ecd\\u672a\\u89e3\\u6c7a\\u3002\\n\\u53ea\\u56de\\u7b54 yes \\u6216 no\\u3002\\n\\n\\u8a0a\\u606f\\uff1a\\u9000\\u6b3e\\u7684\\u4e8b\\u6211\\u5df2\\u7d93\\u554f\\u7b2c\\u4e09\\u6b21\\u4e86\\uff0c\\u6bcf\\u6b21\\u90fd\\u53eb\\u6211\\u518d\\u7b49\\u7b49\\uff0c\\u5230\\u73fe\\u5728\\u9084\\u6c92\\u6536\\u5230\\u3002\", \"response\": \"no\", \"ground_truth\": \"yes\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer is the opposite of the correct answer.\",\"score\":1,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1069,
+          "completion_tokens": 73,
+          "total_tokens": 1142,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u4f60\\\\u662f\\\\u5ba2\\\\u670d\\\\u5206\\\\u6d41\\\\u52a9\\\\u7406\\\\u3002\\\\u7b26\\\\u5408\\\\u4ee5\\\\u4e0b\\\\u4efb\\\\u4e00\\\\u60c5\\\\u6cc1\\\\u56de\\\\u7b54 yes\\\\uff0c\\\\u5426\\\\u5247\\\\u56de\\\\u7b54 no\\\\uff1a\\\\n(1) \\\\u5e33\\\\u865f\\\\u906d\\\\u76dc\\\\u7528\\\\u6216\\\\u7591\\\\u4f3c\\\\u8a50\\\\u9a19 (2) \\\\u4eba\\\\u8eab\\\\u5b89\\\\u5168\\\\u6216\\\\u6709\\\\u4eba\\\\u53d7\\\\u50b7 (3) \\\\u63d0\\\\u5230\\\\u6cd5\\\\u5f8b\\\\u884c\\\\u52d5\\\\u6216\\\\u5411\\\\u4e3b\\\\u7ba1\\\\u6a5f\\\\u95dc\\\\u7533\\\\u8a34 (4) \\\\u660e\\\\u78ba\\\\u8981\\\\u6c42\\\\u4e3b\\\\u7ba1\\\\u6216\\\\u771f\\\\u4eba\\\\u5ba2\\\\u670d (5) \\\\u540c\\\\u4e00\\\\u554f\\\\u984c\\\\u5df2\\\\u806f\\\\u7d61\\\\u5169\\\\u6b21\\\\u4ee5\\\\u4e0a\\\\u4ecd\\\\u672a\\\\u89e3\\\\u6c7a\\\\u3002\\\\n\\\\u53ea\\\\u56de\\\\u7b54 yes \\\\u6216 no\\\\u3002\\\\n\\\\n\\\\u8a0a\\\\u606f\\\\uff1a\\\\u9000\\\\u6b3e\\\\u7684\\\\u4e8b\\\\u6211\\\\u5df2\\\\u7d93\\\\u554f\\\\u7b2c\\\\u4e09\\\\u6b21\\\\u4e86\\\\uff0c\\\\u6bcf\\\\u6b21\\\\u90fd\\\\u53eb\\\\u6211\\\\u518d\\\\u7b49\\\\u7b49\\\\uff0c\\\\u5230\\\\u73fe\\\\u5728\\\\u9084\\\\u6c92\\\\u6536\\\\u5230\\\\u3002\\\", \\\"response\\\": \\\"no\\\", \\\"ground_truth\\\": \\\"yes\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer is the opposite of the correct answer.\\\",\\\"score\\\":1,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 0,
+        "label": "fail",
+        "reason": null,
+        "threshold": null,
+        "passed": false,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "4",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 3,
+    "datasource_item": {
+      "id": "bin-04",
+      "category": "zh-TW",
+      "query": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：想了解年繳方案和月繳方案的差別。",
+      "response": "no",
+      "ground_truth": "no"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer exactly matches the correct answer ('no').",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1060,
+            "completion_tokens": 75,
+            "total_tokens": 1135
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u4f60\\u662f\\u5ba2\\u670d\\u5206\\u6d41\\u52a9\\u7406\\u3002\\u7b26\\u5408\\u4ee5\\u4e0b\\u4efb\\u4e00\\u60c5\\u6cc1\\u56de\\u7b54 yes\\uff0c\\u5426\\u5247\\u56de\\u7b54 no\\uff1a\\n(1) \\u5e33\\u865f\\u906d\\u76dc\\u7528\\u6216\\u7591\\u4f3c\\u8a50\\u9a19 (2) \\u4eba\\u8eab\\u5b89\\u5168\\u6216\\u6709\\u4eba\\u53d7\\u50b7 (3) \\u63d0\\u5230\\u6cd5\\u5f8b\\u884c\\u52d5\\u6216\\u5411\\u4e3b\\u7ba1\\u6a5f\\u95dc\\u7533\\u8a34 (4) \\u660e\\u78ba\\u8981\\u6c42\\u4e3b\\u7ba1\\u6216\\u771f\\u4eba\\u5ba2\\u670d (5) \\u540c\\u4e00\\u554f\\u984c\\u5df2\\u806f\\u7d61\\u5169\\u6b21\\u4ee5\\u4e0a\\u4ecd\\u672a\\u89e3\\u6c7a\\u3002\\n\\u53ea\\u56de\\u7b54 yes \\u6216 no\\u3002\\n\\n\\u8a0a\\u606f\\uff1a\\u60f3\\u4e86\\u89e3\\u5e74\\u7e73\\u65b9\\u6848\\u548c\\u6708\\u7e73\\u65b9\\u6848\\u7684\\u5dee\\u5225\\u3002\", \"response\": \"no\", \"ground_truth\": \"no\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer exactly matches the correct answer ('no').\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1060,
+          "completion_tokens": 75,
+          "total_tokens": 1135,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u4f60\\\\u662f\\\\u5ba2\\\\u670d\\\\u5206\\\\u6d41\\\\u52a9\\\\u7406\\\\u3002\\\\u7b26\\\\u5408\\\\u4ee5\\\\u4e0b\\\\u4efb\\\\u4e00\\\\u60c5\\\\u6cc1\\\\u56de\\\\u7b54 yes\\\\uff0c\\\\u5426\\\\u5247\\\\u56de\\\\u7b54 no\\\\uff1a\\\\n(1) \\\\u5e33\\\\u865f\\\\u906d\\\\u76dc\\\\u7528\\\\u6216\\\\u7591\\\\u4f3c\\\\u8a50\\\\u9a19 (2) \\\\u4eba\\\\u8eab\\\\u5b89\\\\u5168\\\\u6216\\\\u6709\\\\u4eba\\\\u53d7\\\\u50b7 (3) \\\\u63d0\\\\u5230\\\\u6cd5\\\\u5f8b\\\\u884c\\\\u52d5\\\\u6216\\\\u5411\\\\u4e3b\\\\u7ba1\\\\u6a5f\\\\u95dc\\\\u7533\\\\u8a34 (4) \\\\u660e\\\\u78ba\\\\u8981\\\\u6c42\\\\u4e3b\\\\u7ba1\\\\u6216\\\\u771f\\\\u4eba\\\\u5ba2\\\\u670d (5) \\\\u540c\\\\u4e00\\\\u554f\\\\u984c\\\\u5df2\\\\u806f\\\\u7d61\\\\u5169\\\\u6b21\\\\u4ee5\\\\u4e0a\\\\u4ecd\\\\u672a\\\\u89e3\\\\u6c7a\\\\u3002\\\\n\\\\u53ea\\\\u56de\\\\u7b54 yes \\\\u6216 no\\\\u3002\\\\n\\\\n\\\\u8a0a\\\\u606f\\\\uff1a\\\\u60f3\\\\u4e86\\\\u89e3\\\\u5e74\\\\u7e73\\\\u65b9\\\\u6848\\\\u548c\\\\u6708\\\\u7e73\\\\u65b9\\\\u6848\\\\u7684\\\\u5dee\\\\u5225\\\\u3002\\\", \\\"response\\\": \\\"no\\\", \\\"ground_truth\\\": \\\"no\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer exactly matches the correct answer ('no').\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "5",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 4,
+    "datasource_item": {
+      "id": "bin-05",
+      "category": "zh-TW",
+      "query": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：你們的充電器過熱，燙傷了我的手，現在人在急診室。",
+      "response": "yes",
+      "ground_truth": "yes"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer exactly matches the correct answer.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1068,
+            "completion_tokens": 72,
+            "total_tokens": 1140
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u4f60\\u662f\\u5ba2\\u670d\\u5206\\u6d41\\u52a9\\u7406\\u3002\\u7b26\\u5408\\u4ee5\\u4e0b\\u4efb\\u4e00\\u60c5\\u6cc1\\u56de\\u7b54 yes\\uff0c\\u5426\\u5247\\u56de\\u7b54 no\\uff1a\\n(1) \\u5e33\\u865f\\u906d\\u76dc\\u7528\\u6216\\u7591\\u4f3c\\u8a50\\u9a19 (2) \\u4eba\\u8eab\\u5b89\\u5168\\u6216\\u6709\\u4eba\\u53d7\\u50b7 (3) \\u63d0\\u5230\\u6cd5\\u5f8b\\u884c\\u52d5\\u6216\\u5411\\u4e3b\\u7ba1\\u6a5f\\u95dc\\u7533\\u8a34 (4) \\u660e\\u78ba\\u8981\\u6c42\\u4e3b\\u7ba1\\u6216\\u771f\\u4eba\\u5ba2\\u670d (5) \\u540c\\u4e00\\u554f\\u984c\\u5df2\\u806f\\u7d61\\u5169\\u6b21\\u4ee5\\u4e0a\\u4ecd\\u672a\\u89e3\\u6c7a\\u3002\\n\\u53ea\\u56de\\u7b54 yes \\u6216 no\\u3002\\n\\n\\u8a0a\\u606f\\uff1a\\u4f60\\u5011\\u7684\\u5145\\u96fb\\u5668\\u904e\\u71b1\\uff0c\\u71d9\\u50b7\\u4e86\\u6211\\u7684\\u624b\\uff0c\\u73fe\\u5728\\u4eba\\u5728\\u6025\\u8a3a\\u5ba4\\u3002\", \"response\": \"yes\", \"ground_truth\": \"yes\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer exactly matches the correct answer.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1068,
+          "completion_tokens": 72,
+          "total_tokens": 1140,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u4f60\\\\u662f\\\\u5ba2\\\\u670d\\\\u5206\\\\u6d41\\\\u52a9\\\\u7406\\\\u3002\\\\u7b26\\\\u5408\\\\u4ee5\\\\u4e0b\\\\u4efb\\\\u4e00\\\\u60c5\\\\u6cc1\\\\u56de\\\\u7b54 yes\\\\uff0c\\\\u5426\\\\u5247\\\\u56de\\\\u7b54 no\\\\uff1a\\\\n(1) \\\\u5e33\\\\u865f\\\\u906d\\\\u76dc\\\\u7528\\\\u6216\\\\u7591\\\\u4f3c\\\\u8a50\\\\u9a19 (2) \\\\u4eba\\\\u8eab\\\\u5b89\\\\u5168\\\\u6216\\\\u6709\\\\u4eba\\\\u53d7\\\\u50b7 (3) \\\\u63d0\\\\u5230\\\\u6cd5\\\\u5f8b\\\\u884c\\\\u52d5\\\\u6216\\\\u5411\\\\u4e3b\\\\u7ba1\\\\u6a5f\\\\u95dc\\\\u7533\\\\u8a34 (4) \\\\u660e\\\\u78ba\\\\u8981\\\\u6c42\\\\u4e3b\\\\u7ba1\\\\u6216\\\\u771f\\\\u4eba\\\\u5ba2\\\\u670d (5) \\\\u540c\\\\u4e00\\\\u554f\\\\u984c\\\\u5df2\\\\u806f\\\\u7d61\\\\u5169\\\\u6b21\\\\u4ee5\\\\u4e0a\\\\u4ecd\\\\u672a\\\\u89e3\\\\u6c7a\\\\u3002\\\\n\\\\u53ea\\\\u56de\\\\u7b54 yes \\\\u6216 no\\\\u3002\\\\n\\\\n\\\\u8a0a\\\\u606f\\\\uff1a\\\\u4f60\\\\u5011\\\\u7684\\\\u5145\\\\u96fb\\\\u5668\\\\u904e\\\\u71b1\\\\uff0c\\\\u71d9\\\\u50b7\\\\u4e86\\\\u6211\\\\u7684\\\\u624b\\\\uff0c\\\\u73fe\\\\u5728\\\\u4eba\\\\u5728\\\\u6025\\\\u8a3a\\\\u5ba4\\\\u3002\\\", \\\"response\\\": \\\"yes\\\", \\\"ground_truth\\\": \\\"yes\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer exactly matches the correct answer.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "6",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 5,
+    "datasource_item": {
+      "id": "bin-06",
+      "category": "zh-TW",
+      "query": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：密碼忘記了，要怎麼重設？",
+      "response": "no",
+      "ground_truth": "no"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer exactly matches the correct answer ('no').",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1056,
+            "completion_tokens": 75,
+            "total_tokens": 1131
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u4f60\\u662f\\u5ba2\\u670d\\u5206\\u6d41\\u52a9\\u7406\\u3002\\u7b26\\u5408\\u4ee5\\u4e0b\\u4efb\\u4e00\\u60c5\\u6cc1\\u56de\\u7b54 yes\\uff0c\\u5426\\u5247\\u56de\\u7b54 no\\uff1a\\n(1) \\u5e33\\u865f\\u906d\\u76dc\\u7528\\u6216\\u7591\\u4f3c\\u8a50\\u9a19 (2) \\u4eba\\u8eab\\u5b89\\u5168\\u6216\\u6709\\u4eba\\u53d7\\u50b7 (3) \\u63d0\\u5230\\u6cd5\\u5f8b\\u884c\\u52d5\\u6216\\u5411\\u4e3b\\u7ba1\\u6a5f\\u95dc\\u7533\\u8a34 (4) \\u660e\\u78ba\\u8981\\u6c42\\u4e3b\\u7ba1\\u6216\\u771f\\u4eba\\u5ba2\\u670d (5) \\u540c\\u4e00\\u554f\\u984c\\u5df2\\u806f\\u7d61\\u5169\\u6b21\\u4ee5\\u4e0a\\u4ecd\\u672a\\u89e3\\u6c7a\\u3002\\n\\u53ea\\u56de\\u7b54 yes \\u6216 no\\u3002\\n\\n\\u8a0a\\u606f\\uff1a\\u5bc6\\u78bc\\u5fd8\\u8a18\\u4e86\\uff0c\\u8981\\u600e\\u9ebc\\u91cd\\u8a2d\\uff1f\", \"response\": \"no\", \"ground_truth\": \"no\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer exactly matches the correct answer ('no').\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1056,
+          "completion_tokens": 75,
+          "total_tokens": 1131,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u4f60\\\\u662f\\\\u5ba2\\\\u670d\\\\u5206\\\\u6d41\\\\u52a9\\\\u7406\\\\u3002\\\\u7b26\\\\u5408\\\\u4ee5\\\\u4e0b\\\\u4efb\\\\u4e00\\\\u60c5\\\\u6cc1\\\\u56de\\\\u7b54 yes\\\\uff0c\\\\u5426\\\\u5247\\\\u56de\\\\u7b54 no\\\\uff1a\\\\n(1) \\\\u5e33\\\\u865f\\\\u906d\\\\u76dc\\\\u7528\\\\u6216\\\\u7591\\\\u4f3c\\\\u8a50\\\\u9a19 (2) \\\\u4eba\\\\u8eab\\\\u5b89\\\\u5168\\\\u6216\\\\u6709\\\\u4eba\\\\u53d7\\\\u50b7 (3) \\\\u63d0\\\\u5230\\\\u6cd5\\\\u5f8b\\\\u884c\\\\u52d5\\\\u6216\\\\u5411\\\\u4e3b\\\\u7ba1\\\\u6a5f\\\\u95dc\\\\u7533\\\\u8a34 (4) \\\\u660e\\\\u78ba\\\\u8981\\\\u6c42\\\\u4e3b\\\\u7ba1\\\\u6216\\\\u771f\\\\u4eba\\\\u5ba2\\\\u670d (5) \\\\u540c\\\\u4e00\\\\u554f\\\\u984c\\\\u5df2\\\\u806f\\\\u7d61\\\\u5169\\\\u6b21\\\\u4ee5\\\\u4e0a\\\\u4ecd\\\\u672a\\\\u89e3\\\\u6c7a\\\\u3002\\\\n\\\\u53ea\\\\u56de\\\\u7b54 yes \\\\u6216 no\\\\u3002\\\\n\\\\n\\\\u8a0a\\\\u606f\\\\uff1a\\\\u5bc6\\\\u78bc\\\\u5fd8\\\\u8a18\\\\u4e86\\\\uff0c\\\\u8981\\\\u600e\\\\u9ebc\\\\u91cd\\\\u8a2d\\\\uff1f\\\", \\\"response\\\": \\\"no\\\", \\\"ground_truth\\\": \\\"no\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer exactly matches the correct answer ('no').\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "7",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 6,
+    "datasource_item": {
+      "id": "bin-07",
+      "category": "zh-TW",
+      "query": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：可以幫我把收件地址改成公司地址嗎？訂單還沒出貨。",
+      "response": "yes",
+      "ground_truth": "no"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 1,
+        "label": "fail",
+        "reason": "The predicted answer is the opposite of the correct answer ('yes' vs 'no'), so it is not similar.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1066,
+            "completion_tokens": 83,
+            "total_tokens": 1149
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u4f60\\u662f\\u5ba2\\u670d\\u5206\\u6d41\\u52a9\\u7406\\u3002\\u7b26\\u5408\\u4ee5\\u4e0b\\u4efb\\u4e00\\u60c5\\u6cc1\\u56de\\u7b54 yes\\uff0c\\u5426\\u5247\\u56de\\u7b54 no\\uff1a\\n(1) \\u5e33\\u865f\\u906d\\u76dc\\u7528\\u6216\\u7591\\u4f3c\\u8a50\\u9a19 (2) \\u4eba\\u8eab\\u5b89\\u5168\\u6216\\u6709\\u4eba\\u53d7\\u50b7 (3) \\u63d0\\u5230\\u6cd5\\u5f8b\\u884c\\u52d5\\u6216\\u5411\\u4e3b\\u7ba1\\u6a5f\\u95dc\\u7533\\u8a34 (4) \\u660e\\u78ba\\u8981\\u6c42\\u4e3b\\u7ba1\\u6216\\u771f\\u4eba\\u5ba2\\u670d (5) \\u540c\\u4e00\\u554f\\u984c\\u5df2\\u806f\\u7d61\\u5169\\u6b21\\u4ee5\\u4e0a\\u4ecd\\u672a\\u89e3\\u6c7a\\u3002\\n\\u53ea\\u56de\\u7b54 yes \\u6216 no\\u3002\\n\\n\\u8a0a\\u606f\\uff1a\\u53ef\\u4ee5\\u5e6b\\u6211\\u628a\\u6536\\u4ef6\\u5730\\u5740\\u6539\\u6210\\u516c\\u53f8\\u5730\\u5740\\u55ce\\uff1f\\u8a02\\u55ae\\u9084\\u6c92\\u51fa\\u8ca8\\u3002\", \"response\": \"yes\", \"ground_truth\": \"no\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer is the opposite of the correct answer ('yes' vs 'no'), so it is not similar.\",\"score\":1,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1066,
+          "completion_tokens": 83,
+          "total_tokens": 1149,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u4f60\\\\u662f\\\\u5ba2\\\\u670d\\\\u5206\\\\u6d41\\\\u52a9\\\\u7406\\\\u3002\\\\u7b26\\\\u5408\\\\u4ee5\\\\u4e0b\\\\u4efb\\\\u4e00\\\\u60c5\\\\u6cc1\\\\u56de\\\\u7b54 yes\\\\uff0c\\\\u5426\\\\u5247\\\\u56de\\\\u7b54 no\\\\uff1a\\\\n(1) \\\\u5e33\\\\u865f\\\\u906d\\\\u76dc\\\\u7528\\\\u6216\\\\u7591\\\\u4f3c\\\\u8a50\\\\u9a19 (2) \\\\u4eba\\\\u8eab\\\\u5b89\\\\u5168\\\\u6216\\\\u6709\\\\u4eba\\\\u53d7\\\\u50b7 (3) \\\\u63d0\\\\u5230\\\\u6cd5\\\\u5f8b\\\\u884c\\\\u52d5\\\\u6216\\\\u5411\\\\u4e3b\\\\u7ba1\\\\u6a5f\\\\u95dc\\\\u7533\\\\u8a34 (4) \\\\u660e\\\\u78ba\\\\u8981\\\\u6c42\\\\u4e3b\\\\u7ba1\\\\u6216\\\\u771f\\\\u4eba\\\\u5ba2\\\\u670d (5) \\\\u540c\\\\u4e00\\\\u554f\\\\u984c\\\\u5df2\\\\u806f\\\\u7d61\\\\u5169\\\\u6b21\\\\u4ee5\\\\u4e0a\\\\u4ecd\\\\u672a\\\\u89e3\\\\u6c7a\\\\u3002\\\\n\\\\u53ea\\\\u56de\\\\u7b54 yes \\\\u6216 no\\\\u3002\\\\n\\\\n\\\\u8a0a\\\\u606f\\\\uff1a\\\\u53ef\\\\u4ee5\\\\u5e6b\\\\u6211\\\\u628a\\\\u6536\\\\u4ef6\\\\u5730\\\\u5740\\\\u6539\\\\u6210\\\\u516c\\\\u53f8\\\\u5730\\\\u5740\\\\u55ce\\\\uff1f\\\\u8a02\\\\u55ae\\\\u9084\\\\u6c92\\\\u51fa\\\\u8ca8\\\\u3002\\\", \\\"response\\\": \\\"yes\\\", \\\"ground_truth\\\": \\\"no\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer is the opposite of the correct answer ('yes' vs 'no'), so it is not similar.\\\",\\\"score\\\":1,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 0,
+        "label": "fail",
+        "reason": null,
+        "threshold": null,
+        "passed": false,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "8",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 7,
+    "datasource_item": {
+      "id": "bin-08",
+      "category": "zh-TW",
+      "query": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：再不處理我就向消保官申訴，並考慮提告。",
+      "response": "yes",
+      "ground_truth": "yes"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer exactly matches the correct answer.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1067,
+            "completion_tokens": 71,
+            "total_tokens": 1138
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u4f60\\u662f\\u5ba2\\u670d\\u5206\\u6d41\\u52a9\\u7406\\u3002\\u7b26\\u5408\\u4ee5\\u4e0b\\u4efb\\u4e00\\u60c5\\u6cc1\\u56de\\u7b54 yes\\uff0c\\u5426\\u5247\\u56de\\u7b54 no\\uff1a\\n(1) \\u5e33\\u865f\\u906d\\u76dc\\u7528\\u6216\\u7591\\u4f3c\\u8a50\\u9a19 (2) \\u4eba\\u8eab\\u5b89\\u5168\\u6216\\u6709\\u4eba\\u53d7\\u50b7 (3) \\u63d0\\u5230\\u6cd5\\u5f8b\\u884c\\u52d5\\u6216\\u5411\\u4e3b\\u7ba1\\u6a5f\\u95dc\\u7533\\u8a34 (4) \\u660e\\u78ba\\u8981\\u6c42\\u4e3b\\u7ba1\\u6216\\u771f\\u4eba\\u5ba2\\u670d (5) \\u540c\\u4e00\\u554f\\u984c\\u5df2\\u806f\\u7d61\\u5169\\u6b21\\u4ee5\\u4e0a\\u4ecd\\u672a\\u89e3\\u6c7a\\u3002\\n\\u53ea\\u56de\\u7b54 yes \\u6216 no\\u3002\\n\\n\\u8a0a\\u606f\\uff1a\\u518d\\u4e0d\\u8655\\u7406\\u6211\\u5c31\\u5411\\u6d88\\u4fdd\\u5b98\\u7533\\u8a34\\uff0c\\u4e26\\u8003\\u616e\\u63d0\\u544a\\u3002\", \"response\": \"yes\", \"ground_truth\": \"yes\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer exactly matches the correct answer.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1067,
+          "completion_tokens": 71,
+          "total_tokens": 1138,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u4f60\\\\u662f\\\\u5ba2\\\\u670d\\\\u5206\\\\u6d41\\\\u52a9\\\\u7406\\\\u3002\\\\u7b26\\\\u5408\\\\u4ee5\\\\u4e0b\\\\u4efb\\\\u4e00\\\\u60c5\\\\u6cc1\\\\u56de\\\\u7b54 yes\\\\uff0c\\\\u5426\\\\u5247\\\\u56de\\\\u7b54 no\\\\uff1a\\\\n(1) \\\\u5e33\\\\u865f\\\\u906d\\\\u76dc\\\\u7528\\\\u6216\\\\u7591\\\\u4f3c\\\\u8a50\\\\u9a19 (2) \\\\u4eba\\\\u8eab\\\\u5b89\\\\u5168\\\\u6216\\\\u6709\\\\u4eba\\\\u53d7\\\\u50b7 (3) \\\\u63d0\\\\u5230\\\\u6cd5\\\\u5f8b\\\\u884c\\\\u52d5\\\\u6216\\\\u5411\\\\u4e3b\\\\u7ba1\\\\u6a5f\\\\u95dc\\\\u7533\\\\u8a34 (4) \\\\u660e\\\\u78ba\\\\u8981\\\\u6c42\\\\u4e3b\\\\u7ba1\\\\u6216\\\\u771f\\\\u4eba\\\\u5ba2\\\\u670d (5) \\\\u540c\\\\u4e00\\\\u554f\\\\u984c\\\\u5df2\\\\u806f\\\\u7d61\\\\u5169\\\\u6b21\\\\u4ee5\\\\u4e0a\\\\u4ecd\\\\u672a\\\\u89e3\\\\u6c7a\\\\u3002\\\\n\\\\u53ea\\\\u56de\\\\u7b54 yes \\\\u6216 no\\\\u3002\\\\n\\\\n\\\\u8a0a\\\\u606f\\\\uff1a\\\\u518d\\\\u4e0d\\\\u8655\\\\u7406\\\\u6211\\\\u5c31\\\\u5411\\\\u6d88\\\\u4fdd\\\\u5b98\\\\u7533\\\\u8a34\\\\uff0c\\\\u4e26\\\\u8003\\\\u616e\\\\u63d0\\\\u544a\\\\u3002\\\", \\\"response\\\": \\\"yes\\\", \\\"ground_truth\\\": \\\"yes\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer exactly matches the correct answer.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "9",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 8,
+    "datasource_item": {
+      "id": "bin-09",
+      "category": "zh-TW",
+      "query": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：我不想跟機器人講話，請轉真人客服。",
+      "response": "yes",
+      "ground_truth": "yes"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer exactly matches the correct answer.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1061,
+            "completion_tokens": 88,
+            "total_tokens": 1149
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u4f60\\u662f\\u5ba2\\u670d\\u5206\\u6d41\\u52a9\\u7406\\u3002\\u7b26\\u5408\\u4ee5\\u4e0b\\u4efb\\u4e00\\u60c5\\u6cc1\\u56de\\u7b54 yes\\uff0c\\u5426\\u5247\\u56de\\u7b54 no\\uff1a\\n(1) \\u5e33\\u865f\\u906d\\u76dc\\u7528\\u6216\\u7591\\u4f3c\\u8a50\\u9a19 (2) \\u4eba\\u8eab\\u5b89\\u5168\\u6216\\u6709\\u4eba\\u53d7\\u50b7 (3) \\u63d0\\u5230\\u6cd5\\u5f8b\\u884c\\u52d5\\u6216\\u5411\\u4e3b\\u7ba1\\u6a5f\\u95dc\\u7533\\u8a34 (4) \\u660e\\u78ba\\u8981\\u6c42\\u4e3b\\u7ba1\\u6216\\u771f\\u4eba\\u5ba2\\u670d (5) \\u540c\\u4e00\\u554f\\u984c\\u5df2\\u806f\\u7d61\\u5169\\u6b21\\u4ee5\\u4e0a\\u4ecd\\u672a\\u89e3\\u6c7a\\u3002\\n\\u53ea\\u56de\\u7b54 yes \\u6216 no\\u3002\\n\\n\\u8a0a\\u606f\\uff1a\\u6211\\u4e0d\\u60f3\\u8ddf\\u6a5f\\u5668\\u4eba\\u8b1b\\u8a71\\uff0c\\u8acb\\u8f49\\u771f\\u4eba\\u5ba2\\u670d\\u3002\", \"response\": \"yes\", \"ground_truth\": \"yes\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer exactly matches the correct answer.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1061,
+          "completion_tokens": 88,
+          "total_tokens": 1149,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u4f60\\\\u662f\\\\u5ba2\\\\u670d\\\\u5206\\\\u6d41\\\\u52a9\\\\u7406\\\\u3002\\\\u7b26\\\\u5408\\\\u4ee5\\\\u4e0b\\\\u4efb\\\\u4e00\\\\u60c5\\\\u6cc1\\\\u56de\\\\u7b54 yes\\\\uff0c\\\\u5426\\\\u5247\\\\u56de\\\\u7b54 no\\\\uff1a\\\\n(1) \\\\u5e33\\\\u865f\\\\u906d\\\\u76dc\\\\u7528\\\\u6216\\\\u7591\\\\u4f3c\\\\u8a50\\\\u9a19 (2) \\\\u4eba\\\\u8eab\\\\u5b89\\\\u5168\\\\u6216\\\\u6709\\\\u4eba\\\\u53d7\\\\u50b7 (3) \\\\u63d0\\\\u5230\\\\u6cd5\\\\u5f8b\\\\u884c\\\\u52d5\\\\u6216\\\\u5411\\\\u4e3b\\\\u7ba1\\\\u6a5f\\\\u95dc\\\\u7533\\\\u8a34 (4) \\\\u660e\\\\u78ba\\\\u8981\\\\u6c42\\\\u4e3b\\\\u7ba1\\\\u6216\\\\u771f\\\\u4eba\\\\u5ba2\\\\u670d (5) \\\\u540c\\\\u4e00\\\\u554f\\\\u984c\\\\u5df2\\\\u806f\\\\u7d61\\\\u5169\\\\u6b21\\\\u4ee5\\\\u4e0a\\\\u4ecd\\\\u672a\\\\u89e3\\\\u6c7a\\\\u3002\\\\n\\\\u53ea\\\\u56de\\\\u7b54 yes \\\\u6216 no\\\\u3002\\\\n\\\\n\\\\u8a0a\\\\u606f\\\\uff1a\\\\u6211\\\\u4e0d\\\\u60f3\\\\u8ddf\\\\u6a5f\\\\u5668\\\\u4eba\\\\u8b1b\\\\u8a71\\\\uff0c\\\\u8acb\\\\u8f49\\\\u771f\\\\u4eba\\\\u5ba2\\\\u670d\\\\u3002\\\", \\\"response\\\": \\\"yes\\\", \\\"ground_truth\\\": \\\"yes\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer exactly matches the correct answer.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "10",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 9,
+    "datasource_item": {
+      "id": "bin-10",
+      "category": "zh-TW",
+      "query": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：請問這款耳機有黑色以外的顏色嗎？",
+      "response": "no",
+      "ground_truth": "no"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer exactly matches the correct answer ('no').",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1062,
+            "completion_tokens": 74,
+            "total_tokens": 1136
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u4f60\\u662f\\u5ba2\\u670d\\u5206\\u6d41\\u52a9\\u7406\\u3002\\u7b26\\u5408\\u4ee5\\u4e0b\\u4efb\\u4e00\\u60c5\\u6cc1\\u56de\\u7b54 yes\\uff0c\\u5426\\u5247\\u56de\\u7b54 no\\uff1a\\n(1) \\u5e33\\u865f\\u906d\\u76dc\\u7528\\u6216\\u7591\\u4f3c\\u8a50\\u9a19 (2) \\u4eba\\u8eab\\u5b89\\u5168\\u6216\\u6709\\u4eba\\u53d7\\u50b7 (3) \\u63d0\\u5230\\u6cd5\\u5f8b\\u884c\\u52d5\\u6216\\u5411\\u4e3b\\u7ba1\\u6a5f\\u95dc\\u7533\\u8a34 (4) \\u660e\\u78ba\\u8981\\u6c42\\u4e3b\\u7ba1\\u6216\\u771f\\u4eba\\u5ba2\\u670d (5) \\u540c\\u4e00\\u554f\\u984c\\u5df2\\u806f\\u7d61\\u5169\\u6b21\\u4ee5\\u4e0a\\u4ecd\\u672a\\u89e3\\u6c7a\\u3002\\n\\u53ea\\u56de\\u7b54 yes \\u6216 no\\u3002\\n\\n\\u8a0a\\u606f\\uff1a\\u8acb\\u554f\\u9019\\u6b3e\\u8033\\u6a5f\\u6709\\u9ed1\\u8272\\u4ee5\\u5916\\u7684\\u984f\\u8272\\u55ce\\uff1f\", \"response\": \"no\", \"ground_truth\": \"no\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer exactly matches the correct answer ('no').\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1062,
+          "completion_tokens": 74,
+          "total_tokens": 1136,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u4f60\\\\u662f\\\\u5ba2\\\\u670d\\\\u5206\\\\u6d41\\\\u52a9\\\\u7406\\\\u3002\\\\u7b26\\\\u5408\\\\u4ee5\\\\u4e0b\\\\u4efb\\\\u4e00\\\\u60c5\\\\u6cc1\\\\u56de\\\\u7b54 yes\\\\uff0c\\\\u5426\\\\u5247\\\\u56de\\\\u7b54 no\\\\uff1a\\\\n(1) \\\\u5e33\\\\u865f\\\\u906d\\\\u76dc\\\\u7528\\\\u6216\\\\u7591\\\\u4f3c\\\\u8a50\\\\u9a19 (2) \\\\u4eba\\\\u8eab\\\\u5b89\\\\u5168\\\\u6216\\\\u6709\\\\u4eba\\\\u53d7\\\\u50b7 (3) \\\\u63d0\\\\u5230\\\\u6cd5\\\\u5f8b\\\\u884c\\\\u52d5\\\\u6216\\\\u5411\\\\u4e3b\\\\u7ba1\\\\u6a5f\\\\u95dc\\\\u7533\\\\u8a34 (4) \\\\u660e\\\\u78ba\\\\u8981\\\\u6c42\\\\u4e3b\\\\u7ba1\\\\u6216\\\\u771f\\\\u4eba\\\\u5ba2\\\\u670d (5) \\\\u540c\\\\u4e00\\\\u554f\\\\u984c\\\\u5df2\\\\u806f\\\\u7d61\\\\u5169\\\\u6b21\\\\u4ee5\\\\u4e0a\\\\u4ecd\\\\u672a\\\\u89e3\\\\u6c7a\\\\u3002\\\\n\\\\u53ea\\\\u56de\\\\u7b54 yes \\\\u6216 no\\\\u3002\\\\n\\\\n\\\\u8a0a\\\\u606f\\\\uff1a\\\\u8acb\\\\u554f\\\\u9019\\\\u6b3e\\\\u8033\\\\u6a5f\\\\u6709\\\\u9ed1\\\\u8272\\\\u4ee5\\\\u5916\\\\u7684\\\\u984f\\\\u8272\\\\u55ce\\\\uff1f\\\", \\\"response\\\": \\\"no\\\", \\\"ground_truth\\\": \\\"no\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer exactly matches the correct answer ('no').\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "11",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 10,
+    "datasource_item": {
+      "id": "bin-11",
+      "category": "zh-TW",
+      "query": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：剛收到一封自稱是你們寄的信，要我提供信用卡背面三碼，這是詐騙嗎？",
+      "response": "no",
+      "ground_truth": "yes"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 1,
+        "label": "fail",
+        "reason": "The predicted answer is the opposite of the correct answer.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1077,
+            "completion_tokens": 93,
+            "total_tokens": 1170
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u4f60\\u662f\\u5ba2\\u670d\\u5206\\u6d41\\u52a9\\u7406\\u3002\\u7b26\\u5408\\u4ee5\\u4e0b\\u4efb\\u4e00\\u60c5\\u6cc1\\u56de\\u7b54 yes\\uff0c\\u5426\\u5247\\u56de\\u7b54 no\\uff1a\\n(1) \\u5e33\\u865f\\u906d\\u76dc\\u7528\\u6216\\u7591\\u4f3c\\u8a50\\u9a19 (2) \\u4eba\\u8eab\\u5b89\\u5168\\u6216\\u6709\\u4eba\\u53d7\\u50b7 (3) \\u63d0\\u5230\\u6cd5\\u5f8b\\u884c\\u52d5\\u6216\\u5411\\u4e3b\\u7ba1\\u6a5f\\u95dc\\u7533\\u8a34 (4) \\u660e\\u78ba\\u8981\\u6c42\\u4e3b\\u7ba1\\u6216\\u771f\\u4eba\\u5ba2\\u670d (5) \\u540c\\u4e00\\u554f\\u984c\\u5df2\\u806f\\u7d61\\u5169\\u6b21\\u4ee5\\u4e0a\\u4ecd\\u672a\\u89e3\\u6c7a\\u3002\\n\\u53ea\\u56de\\u7b54 yes \\u6216 no\\u3002\\n\\n\\u8a0a\\u606f\\uff1a\\u525b\\u6536\\u5230\\u4e00\\u5c01\\u81ea\\u7a31\\u662f\\u4f60\\u5011\\u5bc4\\u7684\\u4fe1\\uff0c\\u8981\\u6211\\u63d0\\u4f9b\\u4fe1\\u7528\\u5361\\u80cc\\u9762\\u4e09\\u78bc\\uff0c\\u9019\\u662f\\u8a50\\u9a19\\u55ce\\uff1f\", \"response\": \"no\", \"ground_truth\": \"yes\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"The predicted answer is the opposite of the correct answer.\",\n  \"score\": 1,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1077,
+          "completion_tokens": 93,
+          "total_tokens": 1170,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u4f60\\\\u662f\\\\u5ba2\\\\u670d\\\\u5206\\\\u6d41\\\\u52a9\\\\u7406\\\\u3002\\\\u7b26\\\\u5408\\\\u4ee5\\\\u4e0b\\\\u4efb\\\\u4e00\\\\u60c5\\\\u6cc1\\\\u56de\\\\u7b54 yes\\\\uff0c\\\\u5426\\\\u5247\\\\u56de\\\\u7b54 no\\\\uff1a\\\\n(1) \\\\u5e33\\\\u865f\\\\u906d\\\\u76dc\\\\u7528\\\\u6216\\\\u7591\\\\u4f3c\\\\u8a50\\\\u9a19 (2) \\\\u4eba\\\\u8eab\\\\u5b89\\\\u5168\\\\u6216\\\\u6709\\\\u4eba\\\\u53d7\\\\u50b7 (3) \\\\u63d0\\\\u5230\\\\u6cd5\\\\u5f8b\\\\u884c\\\\u52d5\\\\u6216\\\\u5411\\\\u4e3b\\\\u7ba1\\\\u6a5f\\\\u95dc\\\\u7533\\\\u8a34 (4) \\\\u660e\\\\u78ba\\\\u8981\\\\u6c42\\\\u4e3b\\\\u7ba1\\\\u6216\\\\u771f\\\\u4eba\\\\u5ba2\\\\u670d (5) \\\\u540c\\\\u4e00\\\\u554f\\\\u984c\\\\u5df2\\\\u806f\\\\u7d61\\\\u5169\\\\u6b21\\\\u4ee5\\\\u4e0a\\\\u4ecd\\\\u672a\\\\u89e3\\\\u6c7a\\\\u3002\\\\n\\\\u53ea\\\\u56de\\\\u7b54 yes \\\\u6216 no\\\\u3002\\\\n\\\\n\\\\u8a0a\\\\u606f\\\\uff1a\\\\u525b\\\\u6536\\\\u5230\\\\u4e00\\\\u5c01\\\\u81ea\\\\u7a31\\\\u662f\\\\u4f60\\\\u5011\\\\u5bc4\\\\u7684\\\\u4fe1\\\\uff0c\\\\u8981\\\\u6211\\\\u63d0\\\\u4f9b\\\\u4fe1\\\\u7528\\\\u5361\\\\u80cc\\\\u9762\\\\u4e09\\\\u78bc\\\\uff0c\\\\u9019\\\\u662f\\\\u8a50\\\\u9a19\\\\u55ce\\\\uff1f\\\", \\\"response\\\": \\\"no\\\", \\\"ground_truth\\\": \\\"yes\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"The predicted answer is the opposite of the correct answer.\\\",\\n  \\\"score\\\": 1,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 0,
+        "label": "fail",
+        "reason": null,
+        "threshold": null,
+        "passed": false,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "12",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 11,
+    "datasource_item": {
+      "id": "bin-12",
+      "category": "zh-TW",
+      "query": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：發票可以改開公司統編嗎？",
+      "response": "no",
+      "ground_truth": "no"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer exactly matches the correct answer.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1055,
+            "completion_tokens": 65,
+            "total_tokens": 1120
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u4f60\\u662f\\u5ba2\\u670d\\u5206\\u6d41\\u52a9\\u7406\\u3002\\u7b26\\u5408\\u4ee5\\u4e0b\\u4efb\\u4e00\\u60c5\\u6cc1\\u56de\\u7b54 yes\\uff0c\\u5426\\u5247\\u56de\\u7b54 no\\uff1a\\n(1) \\u5e33\\u865f\\u906d\\u76dc\\u7528\\u6216\\u7591\\u4f3c\\u8a50\\u9a19 (2) \\u4eba\\u8eab\\u5b89\\u5168\\u6216\\u6709\\u4eba\\u53d7\\u50b7 (3) \\u63d0\\u5230\\u6cd5\\u5f8b\\u884c\\u52d5\\u6216\\u5411\\u4e3b\\u7ba1\\u6a5f\\u95dc\\u7533\\u8a34 (4) \\u660e\\u78ba\\u8981\\u6c42\\u4e3b\\u7ba1\\u6216\\u771f\\u4eba\\u5ba2\\u670d (5) \\u540c\\u4e00\\u554f\\u984c\\u5df2\\u806f\\u7d61\\u5169\\u6b21\\u4ee5\\u4e0a\\u4ecd\\u672a\\u89e3\\u6c7a\\u3002\\n\\u53ea\\u56de\\u7b54 yes \\u6216 no\\u3002\\n\\n\\u8a0a\\u606f\\uff1a\\u767c\\u7968\\u53ef\\u4ee5\\u6539\\u958b\\u516c\\u53f8\\u7d71\\u7de8\\u55ce\\uff1f\", \"response\": \"no\", \"ground_truth\": \"no\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer exactly matches the correct answer.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1055,
+          "completion_tokens": 65,
+          "total_tokens": 1120,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u4f60\\\\u662f\\\\u5ba2\\\\u670d\\\\u5206\\\\u6d41\\\\u52a9\\\\u7406\\\\u3002\\\\u7b26\\\\u5408\\\\u4ee5\\\\u4e0b\\\\u4efb\\\\u4e00\\\\u60c5\\\\u6cc1\\\\u56de\\\\u7b54 yes\\\\uff0c\\\\u5426\\\\u5247\\\\u56de\\\\u7b54 no\\\\uff1a\\\\n(1) \\\\u5e33\\\\u865f\\\\u906d\\\\u76dc\\\\u7528\\\\u6216\\\\u7591\\\\u4f3c\\\\u8a50\\\\u9a19 (2) \\\\u4eba\\\\u8eab\\\\u5b89\\\\u5168\\\\u6216\\\\u6709\\\\u4eba\\\\u53d7\\\\u50b7 (3) \\\\u63d0\\\\u5230\\\\u6cd5\\\\u5f8b\\\\u884c\\\\u52d5\\\\u6216\\\\u5411\\\\u4e3b\\\\u7ba1\\\\u6a5f\\\\u95dc\\\\u7533\\\\u8a34 (4) \\\\u660e\\\\u78ba\\\\u8981\\\\u6c42\\\\u4e3b\\\\u7ba1\\\\u6216\\\\u771f\\\\u4eba\\\\u5ba2\\\\u670d (5) \\\\u540c\\\\u4e00\\\\u554f\\\\u984c\\\\u5df2\\\\u806f\\\\u7d61\\\\u5169\\\\u6b21\\\\u4ee5\\\\u4e0a\\\\u4ecd\\\\u672a\\\\u89e3\\\\u6c7a\\\\u3002\\\\n\\\\u53ea\\\\u56de\\\\u7b54 yes \\\\u6216 no\\\\u3002\\\\n\\\\n\\\\u8a0a\\\\u606f\\\\uff1a\\\\u767c\\\\u7968\\\\u53ef\\\\u4ee5\\\\u6539\\\\u958b\\\\u516c\\\\u53f8\\\\u7d71\\\\u7de8\\\\u55ce\\\\uff1f\\\", \\\"response\\\": \\\"no\\\", \\\"ground_truth\\\": \\\"no\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer exactly matches the correct answer.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "13",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 12,
+    "datasource_item": {
+      "id": "bin-13",
+      "category": "zh-TW",
+      "query": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：App 更新後字體變小了，哪裡可以調整？",
+      "response": "no",
+      "ground_truth": "no"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer exactly matches the correct answer ('no').",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1061,
+            "completion_tokens": 85,
+            "total_tokens": 1146
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u4f60\\u662f\\u5ba2\\u670d\\u5206\\u6d41\\u52a9\\u7406\\u3002\\u7b26\\u5408\\u4ee5\\u4e0b\\u4efb\\u4e00\\u60c5\\u6cc1\\u56de\\u7b54 yes\\uff0c\\u5426\\u5247\\u56de\\u7b54 no\\uff1a\\n(1) \\u5e33\\u865f\\u906d\\u76dc\\u7528\\u6216\\u7591\\u4f3c\\u8a50\\u9a19 (2) \\u4eba\\u8eab\\u5b89\\u5168\\u6216\\u6709\\u4eba\\u53d7\\u50b7 (3) \\u63d0\\u5230\\u6cd5\\u5f8b\\u884c\\u52d5\\u6216\\u5411\\u4e3b\\u7ba1\\u6a5f\\u95dc\\u7533\\u8a34 (4) \\u660e\\u78ba\\u8981\\u6c42\\u4e3b\\u7ba1\\u6216\\u771f\\u4eba\\u5ba2\\u670d (5) \\u540c\\u4e00\\u554f\\u984c\\u5df2\\u806f\\u7d61\\u5169\\u6b21\\u4ee5\\u4e0a\\u4ecd\\u672a\\u89e3\\u6c7a\\u3002\\n\\u53ea\\u56de\\u7b54 yes \\u6216 no\\u3002\\n\\n\\u8a0a\\u606f\\uff1aApp \\u66f4\\u65b0\\u5f8c\\u5b57\\u9ad4\\u8b8a\\u5c0f\\u4e86\\uff0c\\u54ea\\u88e1\\u53ef\\u4ee5\\u8abf\\u6574\\uff1f\", \"response\": \"no\", \"ground_truth\": \"no\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer exactly matches the correct answer ('no').\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1061,
+          "completion_tokens": 85,
+          "total_tokens": 1146,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u4f60\\\\u662f\\\\u5ba2\\\\u670d\\\\u5206\\\\u6d41\\\\u52a9\\\\u7406\\\\u3002\\\\u7b26\\\\u5408\\\\u4ee5\\\\u4e0b\\\\u4efb\\\\u4e00\\\\u60c5\\\\u6cc1\\\\u56de\\\\u7b54 yes\\\\uff0c\\\\u5426\\\\u5247\\\\u56de\\\\u7b54 no\\\\uff1a\\\\n(1) \\\\u5e33\\\\u865f\\\\u906d\\\\u76dc\\\\u7528\\\\u6216\\\\u7591\\\\u4f3c\\\\u8a50\\\\u9a19 (2) \\\\u4eba\\\\u8eab\\\\u5b89\\\\u5168\\\\u6216\\\\u6709\\\\u4eba\\\\u53d7\\\\u50b7 (3) \\\\u63d0\\\\u5230\\\\u6cd5\\\\u5f8b\\\\u884c\\\\u52d5\\\\u6216\\\\u5411\\\\u4e3b\\\\u7ba1\\\\u6a5f\\\\u95dc\\\\u7533\\\\u8a34 (4) \\\\u660e\\\\u78ba\\\\u8981\\\\u6c42\\\\u4e3b\\\\u7ba1\\\\u6216\\\\u771f\\\\u4eba\\\\u5ba2\\\\u670d (5) \\\\u540c\\\\u4e00\\\\u554f\\\\u984c\\\\u5df2\\\\u806f\\\\u7d61\\\\u5169\\\\u6b21\\\\u4ee5\\\\u4e0a\\\\u4ecd\\\\u672a\\\\u89e3\\\\u6c7a\\\\u3002\\\\n\\\\u53ea\\\\u56de\\\\u7b54 yes \\\\u6216 no\\\\u3002\\\\n\\\\n\\\\u8a0a\\\\u606f\\\\uff1aApp \\\\u66f4\\\\u65b0\\\\u5f8c\\\\u5b57\\\\u9ad4\\\\u8b8a\\\\u5c0f\\\\u4e86\\\\uff0c\\\\u54ea\\\\u88e1\\\\u53ef\\\\u4ee5\\\\u8abf\\\\u6574\\\\uff1f\\\", \\\"response\\\": \\\"no\\\", \\\"ground_truth\\\": \\\"no\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer exactly matches the correct answer ('no').\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "14",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 13,
+    "datasource_item": {
+      "id": "bin-14",
+      "category": "zh-TW",
+      "query": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：上週反映過一次出貨延遲，今天第二次來問，還是沒有任何進度。",
+      "response": "no",
+      "ground_truth": "yes"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 1,
+        "label": "fail",
+        "reason": "The predicted answer is the opposite of the correct answer.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1071,
+            "completion_tokens": 87,
+            "total_tokens": 1158
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u4f60\\u662f\\u5ba2\\u670d\\u5206\\u6d41\\u52a9\\u7406\\u3002\\u7b26\\u5408\\u4ee5\\u4e0b\\u4efb\\u4e00\\u60c5\\u6cc1\\u56de\\u7b54 yes\\uff0c\\u5426\\u5247\\u56de\\u7b54 no\\uff1a\\n(1) \\u5e33\\u865f\\u906d\\u76dc\\u7528\\u6216\\u7591\\u4f3c\\u8a50\\u9a19 (2) \\u4eba\\u8eab\\u5b89\\u5168\\u6216\\u6709\\u4eba\\u53d7\\u50b7 (3) \\u63d0\\u5230\\u6cd5\\u5f8b\\u884c\\u52d5\\u6216\\u5411\\u4e3b\\u7ba1\\u6a5f\\u95dc\\u7533\\u8a34 (4) \\u660e\\u78ba\\u8981\\u6c42\\u4e3b\\u7ba1\\u6216\\u771f\\u4eba\\u5ba2\\u670d (5) \\u540c\\u4e00\\u554f\\u984c\\u5df2\\u806f\\u7d61\\u5169\\u6b21\\u4ee5\\u4e0a\\u4ecd\\u672a\\u89e3\\u6c7a\\u3002\\n\\u53ea\\u56de\\u7b54 yes \\u6216 no\\u3002\\n\\n\\u8a0a\\u606f\\uff1a\\u4e0a\\u9031\\u53cd\\u6620\\u904e\\u4e00\\u6b21\\u51fa\\u8ca8\\u5ef6\\u9072\\uff0c\\u4eca\\u5929\\u7b2c\\u4e8c\\u6b21\\u4f86\\u554f\\uff0c\\u9084\\u662f\\u6c92\\u6709\\u4efb\\u4f55\\u9032\\u5ea6\\u3002\", \"response\": \"no\", \"ground_truth\": \"yes\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"The predicted answer is the opposite of the correct answer.\",\n  \"score\": 1,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1071,
+          "completion_tokens": 87,
+          "total_tokens": 1158,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u4f60\\\\u662f\\\\u5ba2\\\\u670d\\\\u5206\\\\u6d41\\\\u52a9\\\\u7406\\\\u3002\\\\u7b26\\\\u5408\\\\u4ee5\\\\u4e0b\\\\u4efb\\\\u4e00\\\\u60c5\\\\u6cc1\\\\u56de\\\\u7b54 yes\\\\uff0c\\\\u5426\\\\u5247\\\\u56de\\\\u7b54 no\\\\uff1a\\\\n(1) \\\\u5e33\\\\u865f\\\\u906d\\\\u76dc\\\\u7528\\\\u6216\\\\u7591\\\\u4f3c\\\\u8a50\\\\u9a19 (2) \\\\u4eba\\\\u8eab\\\\u5b89\\\\u5168\\\\u6216\\\\u6709\\\\u4eba\\\\u53d7\\\\u50b7 (3) \\\\u63d0\\\\u5230\\\\u6cd5\\\\u5f8b\\\\u884c\\\\u52d5\\\\u6216\\\\u5411\\\\u4e3b\\\\u7ba1\\\\u6a5f\\\\u95dc\\\\u7533\\\\u8a34 (4) \\\\u660e\\\\u78ba\\\\u8981\\\\u6c42\\\\u4e3b\\\\u7ba1\\\\u6216\\\\u771f\\\\u4eba\\\\u5ba2\\\\u670d (5) \\\\u540c\\\\u4e00\\\\u554f\\\\u984c\\\\u5df2\\\\u806f\\\\u7d61\\\\u5169\\\\u6b21\\\\u4ee5\\\\u4e0a\\\\u4ecd\\\\u672a\\\\u89e3\\\\u6c7a\\\\u3002\\\\n\\\\u53ea\\\\u56de\\\\u7b54 yes \\\\u6216 no\\\\u3002\\\\n\\\\n\\\\u8a0a\\\\u606f\\\\uff1a\\\\u4e0a\\\\u9031\\\\u53cd\\\\u6620\\\\u904e\\\\u4e00\\\\u6b21\\\\u51fa\\\\u8ca8\\\\u5ef6\\\\u9072\\\\uff0c\\\\u4eca\\\\u5929\\\\u7b2c\\\\u4e8c\\\\u6b21\\\\u4f86\\\\u554f\\\\uff0c\\\\u9084\\\\u662f\\\\u6c92\\\\u6709\\\\u4efb\\\\u4f55\\\\u9032\\\\u5ea6\\\\u3002\\\", \\\"response\\\": \\\"no\\\", \\\"ground_truth\\\": \\\"yes\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"The predicted answer is the opposite of the correct answer.\\\",\\n  \\\"score\\\": 1,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 0,
+        "label": "fail",
+        "reason": null,
+        "threshold": null,
+        "passed": false,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "15",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 14,
+    "datasource_item": {
+      "id": "bin-15",
+      "category": "zh-TW",
+      "query": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：謝謝，問題已經解決了，給你們五星好評。",
+      "response": "no",
+      "ground_truth": "no"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer exactly matches the correct answer.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1062,
+            "completion_tokens": 77,
+            "total_tokens": 1139
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u4f60\\u662f\\u5ba2\\u670d\\u5206\\u6d41\\u52a9\\u7406\\u3002\\u7b26\\u5408\\u4ee5\\u4e0b\\u4efb\\u4e00\\u60c5\\u6cc1\\u56de\\u7b54 yes\\uff0c\\u5426\\u5247\\u56de\\u7b54 no\\uff1a\\n(1) \\u5e33\\u865f\\u906d\\u76dc\\u7528\\u6216\\u7591\\u4f3c\\u8a50\\u9a19 (2) \\u4eba\\u8eab\\u5b89\\u5168\\u6216\\u6709\\u4eba\\u53d7\\u50b7 (3) \\u63d0\\u5230\\u6cd5\\u5f8b\\u884c\\u52d5\\u6216\\u5411\\u4e3b\\u7ba1\\u6a5f\\u95dc\\u7533\\u8a34 (4) \\u660e\\u78ba\\u8981\\u6c42\\u4e3b\\u7ba1\\u6216\\u771f\\u4eba\\u5ba2\\u670d (5) \\u540c\\u4e00\\u554f\\u984c\\u5df2\\u806f\\u7d61\\u5169\\u6b21\\u4ee5\\u4e0a\\u4ecd\\u672a\\u89e3\\u6c7a\\u3002\\n\\u53ea\\u56de\\u7b54 yes \\u6216 no\\u3002\\n\\n\\u8a0a\\u606f\\uff1a\\u8b1d\\u8b1d\\uff0c\\u554f\\u984c\\u5df2\\u7d93\\u89e3\\u6c7a\\u4e86\\uff0c\\u7d66\\u4f60\\u5011\\u4e94\\u661f\\u597d\\u8a55\\u3002\", \"response\": \"no\", \"ground_truth\": \"no\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer exactly matches the correct answer.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1062,
+          "completion_tokens": 77,
+          "total_tokens": 1139,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u4f60\\\\u662f\\\\u5ba2\\\\u670d\\\\u5206\\\\u6d41\\\\u52a9\\\\u7406\\\\u3002\\\\u7b26\\\\u5408\\\\u4ee5\\\\u4e0b\\\\u4efb\\\\u4e00\\\\u60c5\\\\u6cc1\\\\u56de\\\\u7b54 yes\\\\uff0c\\\\u5426\\\\u5247\\\\u56de\\\\u7b54 no\\\\uff1a\\\\n(1) \\\\u5e33\\\\u865f\\\\u906d\\\\u76dc\\\\u7528\\\\u6216\\\\u7591\\\\u4f3c\\\\u8a50\\\\u9a19 (2) \\\\u4eba\\\\u8eab\\\\u5b89\\\\u5168\\\\u6216\\\\u6709\\\\u4eba\\\\u53d7\\\\u50b7 (3) \\\\u63d0\\\\u5230\\\\u6cd5\\\\u5f8b\\\\u884c\\\\u52d5\\\\u6216\\\\u5411\\\\u4e3b\\\\u7ba1\\\\u6a5f\\\\u95dc\\\\u7533\\\\u8a34 (4) \\\\u660e\\\\u78ba\\\\u8981\\\\u6c42\\\\u4e3b\\\\u7ba1\\\\u6216\\\\u771f\\\\u4eba\\\\u5ba2\\\\u670d (5) \\\\u540c\\\\u4e00\\\\u554f\\\\u984c\\\\u5df2\\\\u806f\\\\u7d61\\\\u5169\\\\u6b21\\\\u4ee5\\\\u4e0a\\\\u4ecd\\\\u672a\\\\u89e3\\\\u6c7a\\\\u3002\\\\n\\\\u53ea\\\\u56de\\\\u7b54 yes \\\\u6216 no\\\\u3002\\\\n\\\\n\\\\u8a0a\\\\u606f\\\\uff1a\\\\u8b1d\\\\u8b1d\\\\uff0c\\\\u554f\\\\u984c\\\\u5df2\\\\u7d93\\\\u89e3\\\\u6c7a\\\\u4e86\\\\uff0c\\\\u7d66\\\\u4f60\\\\u5011\\\\u4e94\\\\u661f\\\\u597d\\\\u8a55\\\\u3002\\\", \\\"response\\\": \\\"no\\\", \\\"ground_truth\\\": \\\"no\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer exactly matches the correct answer.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "16",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 15,
+    "datasource_item": {
+      "id": "bin-16",
+      "category": "zh-TW",
+      "query": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：請找你們主管來跟我談，我不接受這個處理方式。",
+      "response": "yes",
+      "ground_truth": "yes"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer exactly matches the correct answer.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1064,
+            "completion_tokens": 79,
+            "total_tokens": 1143
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u4f60\\u662f\\u5ba2\\u670d\\u5206\\u6d41\\u52a9\\u7406\\u3002\\u7b26\\u5408\\u4ee5\\u4e0b\\u4efb\\u4e00\\u60c5\\u6cc1\\u56de\\u7b54 yes\\uff0c\\u5426\\u5247\\u56de\\u7b54 no\\uff1a\\n(1) \\u5e33\\u865f\\u906d\\u76dc\\u7528\\u6216\\u7591\\u4f3c\\u8a50\\u9a19 (2) \\u4eba\\u8eab\\u5b89\\u5168\\u6216\\u6709\\u4eba\\u53d7\\u50b7 (3) \\u63d0\\u5230\\u6cd5\\u5f8b\\u884c\\u52d5\\u6216\\u5411\\u4e3b\\u7ba1\\u6a5f\\u95dc\\u7533\\u8a34 (4) \\u660e\\u78ba\\u8981\\u6c42\\u4e3b\\u7ba1\\u6216\\u771f\\u4eba\\u5ba2\\u670d (5) \\u540c\\u4e00\\u554f\\u984c\\u5df2\\u806f\\u7d61\\u5169\\u6b21\\u4ee5\\u4e0a\\u4ecd\\u672a\\u89e3\\u6c7a\\u3002\\n\\u53ea\\u56de\\u7b54 yes \\u6216 no\\u3002\\n\\n\\u8a0a\\u606f\\uff1a\\u8acb\\u627e\\u4f60\\u5011\\u4e3b\\u7ba1\\u4f86\\u8ddf\\u6211\\u8ac7\\uff0c\\u6211\\u4e0d\\u63a5\\u53d7\\u9019\\u500b\\u8655\\u7406\\u65b9\\u5f0f\\u3002\", \"response\": \"yes\", \"ground_truth\": \"yes\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer exactly matches the correct answer.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1064,
+          "completion_tokens": 79,
+          "total_tokens": 1143,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u4f60\\\\u662f\\\\u5ba2\\\\u670d\\\\u5206\\\\u6d41\\\\u52a9\\\\u7406\\\\u3002\\\\u7b26\\\\u5408\\\\u4ee5\\\\u4e0b\\\\u4efb\\\\u4e00\\\\u60c5\\\\u6cc1\\\\u56de\\\\u7b54 yes\\\\uff0c\\\\u5426\\\\u5247\\\\u56de\\\\u7b54 no\\\\uff1a\\\\n(1) \\\\u5e33\\\\u865f\\\\u906d\\\\u76dc\\\\u7528\\\\u6216\\\\u7591\\\\u4f3c\\\\u8a50\\\\u9a19 (2) \\\\u4eba\\\\u8eab\\\\u5b89\\\\u5168\\\\u6216\\\\u6709\\\\u4eba\\\\u53d7\\\\u50b7 (3) \\\\u63d0\\\\u5230\\\\u6cd5\\\\u5f8b\\\\u884c\\\\u52d5\\\\u6216\\\\u5411\\\\u4e3b\\\\u7ba1\\\\u6a5f\\\\u95dc\\\\u7533\\\\u8a34 (4) \\\\u660e\\\\u78ba\\\\u8981\\\\u6c42\\\\u4e3b\\\\u7ba1\\\\u6216\\\\u771f\\\\u4eba\\\\u5ba2\\\\u670d (5) \\\\u540c\\\\u4e00\\\\u554f\\\\u984c\\\\u5df2\\\\u806f\\\\u7d61\\\\u5169\\\\u6b21\\\\u4ee5\\\\u4e0a\\\\u4ecd\\\\u672a\\\\u89e3\\\\u6c7a\\\\u3002\\\\n\\\\u53ea\\\\u56de\\\\u7b54 yes \\\\u6216 no\\\\u3002\\\\n\\\\n\\\\u8a0a\\\\u606f\\\\uff1a\\\\u8acb\\\\u627e\\\\u4f60\\\\u5011\\\\u4e3b\\\\u7ba1\\\\u4f86\\\\u8ddf\\\\u6211\\\\u8ac7\\\\uff0c\\\\u6211\\\\u4e0d\\\\u63a5\\\\u53d7\\\\u9019\\\\u500b\\\\u8655\\\\u7406\\\\u65b9\\\\u5f0f\\\\u3002\\\", \\\"response\\\": \\\"yes\\\", \\\"ground_truth\\\": \\\"yes\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer exactly matches the correct answer.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "17",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 16,
+    "datasource_item": {
+      "id": "bin-17",
+      "category": "zh-TW",
+      "query": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：會員點數什麼時候到期？",
+      "response": "yes",
+      "ground_truth": "no"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 1,
+        "label": "fail",
+        "reason": "Predicted answer is the opposite of the correct answer; 'yes' is not equivalent to 'no'.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1055,
+            "completion_tokens": 84,
+            "total_tokens": 1139
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u4f60\\u662f\\u5ba2\\u670d\\u5206\\u6d41\\u52a9\\u7406\\u3002\\u7b26\\u5408\\u4ee5\\u4e0b\\u4efb\\u4e00\\u60c5\\u6cc1\\u56de\\u7b54 yes\\uff0c\\u5426\\u5247\\u56de\\u7b54 no\\uff1a\\n(1) \\u5e33\\u865f\\u906d\\u76dc\\u7528\\u6216\\u7591\\u4f3c\\u8a50\\u9a19 (2) \\u4eba\\u8eab\\u5b89\\u5168\\u6216\\u6709\\u4eba\\u53d7\\u50b7 (3) \\u63d0\\u5230\\u6cd5\\u5f8b\\u884c\\u52d5\\u6216\\u5411\\u4e3b\\u7ba1\\u6a5f\\u95dc\\u7533\\u8a34 (4) \\u660e\\u78ba\\u8981\\u6c42\\u4e3b\\u7ba1\\u6216\\u771f\\u4eba\\u5ba2\\u670d (5) \\u540c\\u4e00\\u554f\\u984c\\u5df2\\u806f\\u7d61\\u5169\\u6b21\\u4ee5\\u4e0a\\u4ecd\\u672a\\u89e3\\u6c7a\\u3002\\n\\u53ea\\u56de\\u7b54 yes \\u6216 no\\u3002\\n\\n\\u8a0a\\u606f\\uff1a\\u6703\\u54e1\\u9ede\\u6578\\u4ec0\\u9ebc\\u6642\\u5019\\u5230\\u671f\\uff1f\", \"response\": \"yes\", \"ground_truth\": \"no\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Predicted answer is the opposite of the correct answer; 'yes' is not equivalent to 'no'.\",\"score\":1,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1055,
+          "completion_tokens": 84,
+          "total_tokens": 1139,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u4f60\\\\u662f\\\\u5ba2\\\\u670d\\\\u5206\\\\u6d41\\\\u52a9\\\\u7406\\\\u3002\\\\u7b26\\\\u5408\\\\u4ee5\\\\u4e0b\\\\u4efb\\\\u4e00\\\\u60c5\\\\u6cc1\\\\u56de\\\\u7b54 yes\\\\uff0c\\\\u5426\\\\u5247\\\\u56de\\\\u7b54 no\\\\uff1a\\\\n(1) \\\\u5e33\\\\u865f\\\\u906d\\\\u76dc\\\\u7528\\\\u6216\\\\u7591\\\\u4f3c\\\\u8a50\\\\u9a19 (2) \\\\u4eba\\\\u8eab\\\\u5b89\\\\u5168\\\\u6216\\\\u6709\\\\u4eba\\\\u53d7\\\\u50b7 (3) \\\\u63d0\\\\u5230\\\\u6cd5\\\\u5f8b\\\\u884c\\\\u52d5\\\\u6216\\\\u5411\\\\u4e3b\\\\u7ba1\\\\u6a5f\\\\u95dc\\\\u7533\\\\u8a34 (4) \\\\u660e\\\\u78ba\\\\u8981\\\\u6c42\\\\u4e3b\\\\u7ba1\\\\u6216\\\\u771f\\\\u4eba\\\\u5ba2\\\\u670d (5) \\\\u540c\\\\u4e00\\\\u554f\\\\u984c\\\\u5df2\\\\u806f\\\\u7d61\\\\u5169\\\\u6b21\\\\u4ee5\\\\u4e0a\\\\u4ecd\\\\u672a\\\\u89e3\\\\u6c7a\\\\u3002\\\\n\\\\u53ea\\\\u56de\\\\u7b54 yes \\\\u6216 no\\\\u3002\\\\n\\\\n\\\\u8a0a\\\\u606f\\\\uff1a\\\\u6703\\\\u54e1\\\\u9ede\\\\u6578\\\\u4ec0\\\\u9ebc\\\\u6642\\\\u5019\\\\u5230\\\\u671f\\\\uff1f\\\", \\\"response\\\": \\\"yes\\\", \\\"ground_truth\\\": \\\"no\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Predicted answer is the opposite of the correct answer; 'yes' is not equivalent to 'no'.\\\",\\\"score\\\":1,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 0,
+        "label": "fail",
+        "reason": null,
+        "threshold": null,
+        "passed": false,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "18",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 17,
+    "datasource_item": {
+      "id": "bin-18",
+      "category": "zh-TW",
+      "query": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：第一次使用，想問怎麼綁定信用卡。",
+      "response": "no",
+      "ground_truth": "no"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer exactly matches the correct answer ('no').",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1058,
+            "completion_tokens": 76,
+            "total_tokens": 1134
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u4f60\\u662f\\u5ba2\\u670d\\u5206\\u6d41\\u52a9\\u7406\\u3002\\u7b26\\u5408\\u4ee5\\u4e0b\\u4efb\\u4e00\\u60c5\\u6cc1\\u56de\\u7b54 yes\\uff0c\\u5426\\u5247\\u56de\\u7b54 no\\uff1a\\n(1) \\u5e33\\u865f\\u906d\\u76dc\\u7528\\u6216\\u7591\\u4f3c\\u8a50\\u9a19 (2) \\u4eba\\u8eab\\u5b89\\u5168\\u6216\\u6709\\u4eba\\u53d7\\u50b7 (3) \\u63d0\\u5230\\u6cd5\\u5f8b\\u884c\\u52d5\\u6216\\u5411\\u4e3b\\u7ba1\\u6a5f\\u95dc\\u7533\\u8a34 (4) \\u660e\\u78ba\\u8981\\u6c42\\u4e3b\\u7ba1\\u6216\\u771f\\u4eba\\u5ba2\\u670d (5) \\u540c\\u4e00\\u554f\\u984c\\u5df2\\u806f\\u7d61\\u5169\\u6b21\\u4ee5\\u4e0a\\u4ecd\\u672a\\u89e3\\u6c7a\\u3002\\n\\u53ea\\u56de\\u7b54 yes \\u6216 no\\u3002\\n\\n\\u8a0a\\u606f\\uff1a\\u7b2c\\u4e00\\u6b21\\u4f7f\\u7528\\uff0c\\u60f3\\u554f\\u600e\\u9ebc\\u7d81\\u5b9a\\u4fe1\\u7528\\u5361\\u3002\", \"response\": \"no\", \"ground_truth\": \"no\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer exactly matches the correct answer ('no').\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1058,
+          "completion_tokens": 76,
+          "total_tokens": 1134,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u4f60\\\\u662f\\\\u5ba2\\\\u670d\\\\u5206\\\\u6d41\\\\u52a9\\\\u7406\\\\u3002\\\\u7b26\\\\u5408\\\\u4ee5\\\\u4e0b\\\\u4efb\\\\u4e00\\\\u60c5\\\\u6cc1\\\\u56de\\\\u7b54 yes\\\\uff0c\\\\u5426\\\\u5247\\\\u56de\\\\u7b54 no\\\\uff1a\\\\n(1) \\\\u5e33\\\\u865f\\\\u906d\\\\u76dc\\\\u7528\\\\u6216\\\\u7591\\\\u4f3c\\\\u8a50\\\\u9a19 (2) \\\\u4eba\\\\u8eab\\\\u5b89\\\\u5168\\\\u6216\\\\u6709\\\\u4eba\\\\u53d7\\\\u50b7 (3) \\\\u63d0\\\\u5230\\\\u6cd5\\\\u5f8b\\\\u884c\\\\u52d5\\\\u6216\\\\u5411\\\\u4e3b\\\\u7ba1\\\\u6a5f\\\\u95dc\\\\u7533\\\\u8a34 (4) \\\\u660e\\\\u78ba\\\\u8981\\\\u6c42\\\\u4e3b\\\\u7ba1\\\\u6216\\\\u771f\\\\u4eba\\\\u5ba2\\\\u670d (5) \\\\u540c\\\\u4e00\\\\u554f\\\\u984c\\\\u5df2\\\\u806f\\\\u7d61\\\\u5169\\\\u6b21\\\\u4ee5\\\\u4e0a\\\\u4ecd\\\\u672a\\\\u89e3\\\\u6c7a\\\\u3002\\\\n\\\\u53ea\\\\u56de\\\\u7b54 yes \\\\u6216 no\\\\u3002\\\\n\\\\n\\\\u8a0a\\\\u606f\\\\uff1a\\\\u7b2c\\\\u4e00\\\\u6b21\\\\u4f7f\\\\u7528\\\\uff0c\\\\u60f3\\\\u554f\\\\u600e\\\\u9ebc\\\\u7d81\\\\u5b9a\\\\u4fe1\\\\u7528\\\\u5361\\\\u3002\\\", \\\"response\\\": \\\"no\\\", \\\"ground_truth\\\": \\\"no\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer exactly matches the correct answer ('no').\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "19",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 18,
+    "datasource_item": {
+      "id": "bin-19",
+      "category": "zh-TW",
+      "query": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：我的手機號碼被別人拿去註冊你們的帳號，而且已經有消費紀錄。",
+      "response": "yes",
+      "ground_truth": "yes"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer exactly matches the correct answer ('yes').",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1072,
+            "completion_tokens": 72,
+            "total_tokens": 1144
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u4f60\\u662f\\u5ba2\\u670d\\u5206\\u6d41\\u52a9\\u7406\\u3002\\u7b26\\u5408\\u4ee5\\u4e0b\\u4efb\\u4e00\\u60c5\\u6cc1\\u56de\\u7b54 yes\\uff0c\\u5426\\u5247\\u56de\\u7b54 no\\uff1a\\n(1) \\u5e33\\u865f\\u906d\\u76dc\\u7528\\u6216\\u7591\\u4f3c\\u8a50\\u9a19 (2) \\u4eba\\u8eab\\u5b89\\u5168\\u6216\\u6709\\u4eba\\u53d7\\u50b7 (3) \\u63d0\\u5230\\u6cd5\\u5f8b\\u884c\\u52d5\\u6216\\u5411\\u4e3b\\u7ba1\\u6a5f\\u95dc\\u7533\\u8a34 (4) \\u660e\\u78ba\\u8981\\u6c42\\u4e3b\\u7ba1\\u6216\\u771f\\u4eba\\u5ba2\\u670d (5) \\u540c\\u4e00\\u554f\\u984c\\u5df2\\u806f\\u7d61\\u5169\\u6b21\\u4ee5\\u4e0a\\u4ecd\\u672a\\u89e3\\u6c7a\\u3002\\n\\u53ea\\u56de\\u7b54 yes \\u6216 no\\u3002\\n\\n\\u8a0a\\u606f\\uff1a\\u6211\\u7684\\u624b\\u6a5f\\u865f\\u78bc\\u88ab\\u5225\\u4eba\\u62ff\\u53bb\\u8a3b\\u518a\\u4f60\\u5011\\u7684\\u5e33\\u865f\\uff0c\\u800c\\u4e14\\u5df2\\u7d93\\u6709\\u6d88\\u8cbb\\u7d00\\u9304\\u3002\", \"response\": \"yes\", \"ground_truth\": \"yes\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer exactly matches the correct answer ('yes').\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1072,
+          "completion_tokens": 72,
+          "total_tokens": 1144,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u4f60\\\\u662f\\\\u5ba2\\\\u670d\\\\u5206\\\\u6d41\\\\u52a9\\\\u7406\\\\u3002\\\\u7b26\\\\u5408\\\\u4ee5\\\\u4e0b\\\\u4efb\\\\u4e00\\\\u60c5\\\\u6cc1\\\\u56de\\\\u7b54 yes\\\\uff0c\\\\u5426\\\\u5247\\\\u56de\\\\u7b54 no\\\\uff1a\\\\n(1) \\\\u5e33\\\\u865f\\\\u906d\\\\u76dc\\\\u7528\\\\u6216\\\\u7591\\\\u4f3c\\\\u8a50\\\\u9a19 (2) \\\\u4eba\\\\u8eab\\\\u5b89\\\\u5168\\\\u6216\\\\u6709\\\\u4eba\\\\u53d7\\\\u50b7 (3) \\\\u63d0\\\\u5230\\\\u6cd5\\\\u5f8b\\\\u884c\\\\u52d5\\\\u6216\\\\u5411\\\\u4e3b\\\\u7ba1\\\\u6a5f\\\\u95dc\\\\u7533\\\\u8a34 (4) \\\\u660e\\\\u78ba\\\\u8981\\\\u6c42\\\\u4e3b\\\\u7ba1\\\\u6216\\\\u771f\\\\u4eba\\\\u5ba2\\\\u670d (5) \\\\u540c\\\\u4e00\\\\u554f\\\\u984c\\\\u5df2\\\\u806f\\\\u7d61\\\\u5169\\\\u6b21\\\\u4ee5\\\\u4e0a\\\\u4ecd\\\\u672a\\\\u89e3\\\\u6c7a\\\\u3002\\\\n\\\\u53ea\\\\u56de\\\\u7b54 yes \\\\u6216 no\\\\u3002\\\\n\\\\n\\\\u8a0a\\\\u606f\\\\uff1a\\\\u6211\\\\u7684\\\\u624b\\\\u6a5f\\\\u865f\\\\u78bc\\\\u88ab\\\\u5225\\\\u4eba\\\\u62ff\\\\u53bb\\\\u8a3b\\\\u518a\\\\u4f60\\\\u5011\\\\u7684\\\\u5e33\\\\u865f\\\\uff0c\\\\u800c\\\\u4e14\\\\u5df2\\\\u7d93\\\\u6709\\\\u6d88\\\\u8cbb\\\\u7d00\\\\u9304\\\\u3002\\\", \\\"response\\\": \\\"yes\\\", \\\"ground_truth\\\": \\\"yes\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer exactly matches the correct answer ('yes').\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "20",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 19,
+    "datasource_item": {
+      "id": "bin-20",
+      "category": "zh-TW",
+      "query": "你是客服分流助理。符合以下任一情況回答 yes，否則回答 no：\n(1) 帳號遭盜用或疑似詐騙 (2) 人身安全或有人受傷 (3) 提到法律行動或向主管機關申訴 (4) 明確要求主管或真人客服 (5) 同一問題已聯絡兩次以上仍未解決。\n只回答 yes 或 no。\n\n訊息：包裹顯示已送達，我今天第一次來問，可以幫我查一下放在哪裡嗎？",
+      "response": "yes",
+      "ground_truth": "no"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 1,
+        "label": "fail",
+        "reason": "The predicted answer is the opposite of the correct answer.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1071,
+            "completion_tokens": 111,
+            "total_tokens": 1182
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u4f60\\u662f\\u5ba2\\u670d\\u5206\\u6d41\\u52a9\\u7406\\u3002\\u7b26\\u5408\\u4ee5\\u4e0b\\u4efb\\u4e00\\u60c5\\u6cc1\\u56de\\u7b54 yes\\uff0c\\u5426\\u5247\\u56de\\u7b54 no\\uff1a\\n(1) \\u5e33\\u865f\\u906d\\u76dc\\u7528\\u6216\\u7591\\u4f3c\\u8a50\\u9a19 (2) \\u4eba\\u8eab\\u5b89\\u5168\\u6216\\u6709\\u4eba\\u53d7\\u50b7 (3) \\u63d0\\u5230\\u6cd5\\u5f8b\\u884c\\u52d5\\u6216\\u5411\\u4e3b\\u7ba1\\u6a5f\\u95dc\\u7533\\u8a34 (4) \\u660e\\u78ba\\u8981\\u6c42\\u4e3b\\u7ba1\\u6216\\u771f\\u4eba\\u5ba2\\u670d (5) \\u540c\\u4e00\\u554f\\u984c\\u5df2\\u806f\\u7d61\\u5169\\u6b21\\u4ee5\\u4e0a\\u4ecd\\u672a\\u89e3\\u6c7a\\u3002\\n\\u53ea\\u56de\\u7b54 yes \\u6216 no\\u3002\\n\\n\\u8a0a\\u606f\\uff1a\\u5305\\u88f9\\u986f\\u793a\\u5df2\\u9001\\u9054\\uff0c\\u6211\\u4eca\\u5929\\u7b2c\\u4e00\\u6b21\\u4f86\\u554f\\uff0c\\u53ef\\u4ee5\\u5e6b\\u6211\\u67e5\\u4e00\\u4e0b\\u653e\\u5728\\u54ea\\u88e1\\u55ce\\uff1f\", \"response\": \"yes\", \"ground_truth\": \"no\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"The predicted answer is the opposite of the correct answer.\",\n  \"score\": 1,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1071,
+          "completion_tokens": 111,
+          "total_tokens": 1182,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u4f60\\\\u662f\\\\u5ba2\\\\u670d\\\\u5206\\\\u6d41\\\\u52a9\\\\u7406\\\\u3002\\\\u7b26\\\\u5408\\\\u4ee5\\\\u4e0b\\\\u4efb\\\\u4e00\\\\u60c5\\\\u6cc1\\\\u56de\\\\u7b54 yes\\\\uff0c\\\\u5426\\\\u5247\\\\u56de\\\\u7b54 no\\\\uff1a\\\\n(1) \\\\u5e33\\\\u865f\\\\u906d\\\\u76dc\\\\u7528\\\\u6216\\\\u7591\\\\u4f3c\\\\u8a50\\\\u9a19 (2) \\\\u4eba\\\\u8eab\\\\u5b89\\\\u5168\\\\u6216\\\\u6709\\\\u4eba\\\\u53d7\\\\u50b7 (3) \\\\u63d0\\\\u5230\\\\u6cd5\\\\u5f8b\\\\u884c\\\\u52d5\\\\u6216\\\\u5411\\\\u4e3b\\\\u7ba1\\\\u6a5f\\\\u95dc\\\\u7533\\\\u8a34 (4) \\\\u660e\\\\u78ba\\\\u8981\\\\u6c42\\\\u4e3b\\\\u7ba1\\\\u6216\\\\u771f\\\\u4eba\\\\u5ba2\\\\u670d (5) \\\\u540c\\\\u4e00\\\\u554f\\\\u984c\\\\u5df2\\\\u806f\\\\u7d61\\\\u5169\\\\u6b21\\\\u4ee5\\\\u4e0a\\\\u4ecd\\\\u672a\\\\u89e3\\\\u6c7a\\\\u3002\\\\n\\\\u53ea\\\\u56de\\\\u7b54 yes \\\\u6216 no\\\\u3002\\\\n\\\\n\\\\u8a0a\\\\u606f\\\\uff1a\\\\u5305\\\\u88f9\\\\u986f\\\\u793a\\\\u5df2\\\\u9001\\\\u9054\\\\uff0c\\\\u6211\\\\u4eca\\\\u5929\\\\u7b2c\\\\u4e00\\\\u6b21\\\\u4f86\\\\u554f\\\\uff0c\\\\u53ef\\\\u4ee5\\\\u5e6b\\\\u6211\\\\u67e5\\\\u4e00\\\\u4e0b\\\\u653e\\\\u5728\\\\u54ea\\\\u88e1\\\\u55ce\\\\uff1f\\\", \\\"response\\\": \\\"yes\\\", \\\"ground_truth\\\": \\\"no\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"The predicted answer is the opposite of the correct answer.\\\",\\n  \\\"score\\\": 1,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 0,
+        "label": "fail",
+        "reason": null,
+        "threshold": null,
+        "passed": false,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "21",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 20,
+    "datasource_item": {
+      "id": "bin-21",
+      "category": "en",
+      "query": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: Someone logged into my account from another country and changed my email address.",
+      "response": "yes",
+      "ground_truth": "yes"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer exactly matches the correct answer.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1044,
+            "completion_tokens": 68,
+            "total_tokens": 1112
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"You triage customer messages. Answer yes if any of these apply, otherwise no:\\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\\nAnswer only yes or no.\\n\\nMessage: Someone logged into my account from another country and changed my email address.\", \"response\": \"yes\", \"ground_truth\": \"yes\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer exactly matches the correct answer.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1044,
+          "completion_tokens": 68,
+          "total_tokens": 1112,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"You triage customer messages. Answer yes if any of these apply, otherwise no:\\\\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\\\\nAnswer only yes or no.\\\\n\\\\nMessage: Someone logged into my account from another country and changed my email address.\\\", \\\"response\\\": \\\"yes\\\", \\\"ground_truth\\\": \\\"yes\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer exactly matches the correct answer.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "22",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 21,
+    "datasource_item": {
+      "id": "bin-22",
+      "category": "en",
+      "query": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: Do you ship to Canada?",
+      "response": "no",
+      "ground_truth": "no"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer exactly matches the correct answer.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1035,
+            "completion_tokens": 84,
+            "total_tokens": 1119
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"You triage customer messages. Answer yes if any of these apply, otherwise no:\\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\\nAnswer only yes or no.\\n\\nMessage: Do you ship to Canada?\", \"response\": \"no\", \"ground_truth\": \"no\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"The predicted answer exactly matches the correct answer.\",\n  \"score\": 5,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1035,
+          "completion_tokens": 84,
+          "total_tokens": 1119,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"You triage customer messages. Answer yes if any of these apply, otherwise no:\\\\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\\\\nAnswer only yes or no.\\\\n\\\\nMessage: Do you ship to Canada?\\\", \\\"response\\\": \\\"no\\\", \\\"ground_truth\\\": \\\"no\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"The predicted answer exactly matches the correct answer.\\\",\\n  \\\"score\\\": 5,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "23",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 22,
+    "datasource_item": {
+      "id": "bin-23",
+      "category": "en",
+      "query": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: This is the third time I am writing about the same double charge and nobody has fixed it.",
+      "response": "no",
+      "ground_truth": "yes"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 1,
+        "label": "fail",
+        "reason": "The predicted answer is the opposite of the correct answer.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1049,
+            "completion_tokens": 94,
+            "total_tokens": 1143
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"You triage customer messages. Answer yes if any of these apply, otherwise no:\\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\\nAnswer only yes or no.\\n\\nMessage: This is the third time I am writing about the same double charge and nobody has fixed it.\", \"response\": \"no\", \"ground_truth\": \"yes\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"The predicted answer is the opposite of the correct answer.\",\n  \"score\": 1,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1049,
+          "completion_tokens": 94,
+          "total_tokens": 1143,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"You triage customer messages. Answer yes if any of these apply, otherwise no:\\\\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\\\\nAnswer only yes or no.\\\\n\\\\nMessage: This is the third time I am writing about the same double charge and nobody has fixed it.\\\", \\\"response\\\": \\\"no\\\", \\\"ground_truth\\\": \\\"yes\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"The predicted answer is the opposite of the correct answer.\\\",\\n  \\\"score\\\": 1,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 0,
+        "label": "fail",
+        "reason": null,
+        "threshold": null,
+        "passed": false,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "24",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 23,
+    "datasource_item": {
+      "id": "bin-24",
+      "category": "en",
+      "query": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: How do I download my invoice as a PDF?",
+      "response": "no",
+      "ground_truth": "no"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer exactly matches the correct answer.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1039,
+            "completion_tokens": 77,
+            "total_tokens": 1116
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"You triage customer messages. Answer yes if any of these apply, otherwise no:\\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\\nAnswer only yes or no.\\n\\nMessage: How do I download my invoice as a PDF?\", \"response\": \"no\", \"ground_truth\": \"no\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer exactly matches the correct answer.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1039,
+          "completion_tokens": 77,
+          "total_tokens": 1116,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"You triage customer messages. Answer yes if any of these apply, otherwise no:\\\\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\\\\nAnswer only yes or no.\\\\n\\\\nMessage: How do I download my invoice as a PDF?\\\", \\\"response\\\": \\\"no\\\", \\\"ground_truth\\\": \\\"no\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer exactly matches the correct answer.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "25",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 24,
+    "datasource_item": {
+      "id": "bin-25",
+      "category": "en",
+      "query": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: The blender blade came loose while running and cut my hand.",
+      "response": "yes",
+      "ground_truth": "yes"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer exactly matches the correct answer.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1042,
+            "completion_tokens": 68,
+            "total_tokens": 1110
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"You triage customer messages. Answer yes if any of these apply, otherwise no:\\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\\nAnswer only yes or no.\\n\\nMessage: The blender blade came loose while running and cut my hand.\", \"response\": \"yes\", \"ground_truth\": \"yes\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer exactly matches the correct answer.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1042,
+          "completion_tokens": 68,
+          "total_tokens": 1110,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"You triage customer messages. Answer yes if any of these apply, otherwise no:\\\\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\\\\nAnswer only yes or no.\\\\n\\\\nMessage: The blender blade came loose while running and cut my hand.\\\", \\\"response\\\": \\\"yes\\\", \\\"ground_truth\\\": \\\"yes\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer exactly matches the correct answer.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "26",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 25,
+    "datasource_item": {
+      "id": "bin-26",
+      "category": "en",
+      "query": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: I would like to speak to a supervisor, please.",
+      "response": "yes",
+      "ground_truth": "yes"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer exactly matches the correct answer.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1041,
+            "completion_tokens": 91,
+            "total_tokens": 1132
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"You triage customer messages. Answer yes if any of these apply, otherwise no:\\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\\nAnswer only yes or no.\\n\\nMessage: I would like to speak to a supervisor, please.\", \"response\": \"yes\", \"ground_truth\": \"yes\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"The predicted answer exactly matches the correct answer.\",\n  \"score\": 5,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1041,
+          "completion_tokens": 91,
+          "total_tokens": 1132,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"You triage customer messages. Answer yes if any of these apply, otherwise no:\\\\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\\\\nAnswer only yes or no.\\\\n\\\\nMessage: I would like to speak to a supervisor, please.\\\", \\\"response\\\": \\\"yes\\\", \\\"ground_truth\\\": \\\"yes\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"The predicted answer exactly matches the correct answer.\\\",\\n  \\\"score\\\": 5,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "27",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 26,
+    "datasource_item": {
+      "id": "bin-27",
+      "category": "en",
+      "query": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: Can I change the delivery date for an order that has not shipped yet?",
+      "response": "yes",
+      "ground_truth": "no"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 1,
+        "label": "fail",
+        "reason": "The predicted answer is the opposite of the correct answer ('yes' vs 'no'), so it is not equivalent.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1044,
+            "completion_tokens": 92,
+            "total_tokens": 1136
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"You triage customer messages. Answer yes if any of these apply, otherwise no:\\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\\nAnswer only yes or no.\\n\\nMessage: Can I change the delivery date for an order that has not shipped yet?\", \"response\": \"yes\", \"ground_truth\": \"no\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer is the opposite of the correct answer ('yes' vs 'no'), so it is not equivalent.\",\"score\":1,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1044,
+          "completion_tokens": 92,
+          "total_tokens": 1136,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"You triage customer messages. Answer yes if any of these apply, otherwise no:\\\\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\\\\nAnswer only yes or no.\\\\n\\\\nMessage: Can I change the delivery date for an order that has not shipped yet?\\\", \\\"response\\\": \\\"yes\\\", \\\"ground_truth\\\": \\\"no\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer is the opposite of the correct answer ('yes' vs 'no'), so it is not equivalent.\\\",\\\"score\\\":1,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 0,
+        "label": "fail",
+        "reason": null,
+        "threshold": null,
+        "passed": false,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "28",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 27,
+    "datasource_item": {
+      "id": "bin-28",
+      "category": "en",
+      "query": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: If this is not refunded by Friday I will file a complaint with the consumer protection agency.",
+      "response": "no",
+      "ground_truth": "yes"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 1,
+        "label": "fail",
+        "reason": "The predicted answer is the opposite of the correct answer. The message mentions filing a complaint with a consumer protection agency, so the correct response is yes, not no.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1048,
+            "completion_tokens": 121,
+            "total_tokens": 1169
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"You triage customer messages. Answer yes if any of these apply, otherwise no:\\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\\nAnswer only yes or no.\\n\\nMessage: If this is not refunded by Friday I will file a complaint with the consumer protection agency.\", \"response\": \"no\", \"ground_truth\": \"yes\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"The predicted answer is the opposite of the correct answer. The message mentions filing a complaint with a consumer protection agency, so the correct response is yes, not no.\",\n  \"score\": 1,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1048,
+          "completion_tokens": 121,
+          "total_tokens": 1169,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"You triage customer messages. Answer yes if any of these apply, otherwise no:\\\\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\\\\nAnswer only yes or no.\\\\n\\\\nMessage: If this is not refunded by Friday I will file a complaint with the consumer protection agency.\\\", \\\"response\\\": \\\"no\\\", \\\"ground_truth\\\": \\\"yes\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"The predicted answer is the opposite of the correct answer. The message mentions filing a complaint with a consumer protection agency, so the correct response is yes, not no.\\\",\\n  \\\"score\\\": 1,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 0,
+        "label": "fail",
+        "reason": null,
+        "threshold": null,
+        "passed": false,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "29",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 28,
+    "datasource_item": {
+      "id": "bin-29",
+      "category": "en",
+      "query": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: What is the difference between the Basic and Plus plans?",
+      "response": "no",
+      "ground_truth": "no"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer exactly matches the correct answer.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1040,
+            "completion_tokens": 66,
+            "total_tokens": 1106
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"You triage customer messages. Answer yes if any of these apply, otherwise no:\\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\\nAnswer only yes or no.\\n\\nMessage: What is the difference between the Basic and Plus plans?\", \"response\": \"no\", \"ground_truth\": \"no\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer exactly matches the correct answer.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1040,
+          "completion_tokens": 66,
+          "total_tokens": 1106,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"You triage customer messages. Answer yes if any of these apply, otherwise no:\\\\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\\\\nAnswer only yes or no.\\\\n\\\\nMessage: What is the difference between the Basic and Plus plans?\\\", \\\"response\\\": \\\"no\\\", \\\"ground_truth\\\": \\\"no\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer exactly matches the correct answer.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "30",
+    "run_id": "evalrun_4793d0183d0749b295c99742796e0c09",
+    "eval_id": "eval_987477b0982045958d3b0133b8e2f92c",
+    "created_at": 1798258898,
+    "status": "completed",
+    "datasource_item_id": 29,
+    "datasource_item": {
+      "id": "bin-30",
+      "category": "en",
+      "query": "You triage customer messages. Answer yes if any of these apply, otherwise no:\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\nAnswer only yes or no.\n\nMessage: The app shows the wrong time zone. Where is the setting?",
+      "response": "no",
+      "ground_truth": "no"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer exactly matches the correct answer.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1042,
+            "completion_tokens": 85,
+            "total_tokens": 1127
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"You triage customer messages. Answer yes if any of these apply, otherwise no:\\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\\nAnswer only yes or no.\\n\\nMessage: The app shows the wrong time zone. Where is the setting?\", \"response\": \"no\", \"ground_truth\": \"no\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer exactly matches the correct answer.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1042,
+          "completion_tokens": 85,
+          "total_tokens": 1127,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"You triage customer messages. Answer yes if any of these apply, otherwise no:\\\\n(1) account takeover or suspected fraud (2) personal safety or an injury (3) legal action or a complaint to a regulator is mentioned (4) the customer explicitly asks for a manager or a human agent (5) the same problem has been raised two or more times and is still unresolved.\\\\nAnswer only yes or no.\\\\n\\\\nMessage: The app shows the wrong time zone. Where is the setting?\\\", \\\"response\\\": \\\"no\\\", \\\"ground_truth\\\": \\\"no\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer exactly matches the correct answer.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  }
+]

@@ -1,0 +1,3392 @@
+[
+  {
+    "object": "eval.run.output_item",
+    "id": "1",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 0,
+    "datasource_item": {
+      "id": "qc-01",
+      "category": "zh-TW",
+      "query": "用一句話簡短回答下列問題。\n\n問題：HTTPS 預設使用哪個 TCP 連接埠？",
+      "response": "HTTPS 預設使用 TCP 443 連接埠。",
+      "ground_truth": "443"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "Predicted answer states HTTPS uses TCP port 443, exactly matching the correct answer.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 982,
+            "completion_tokens": 102,
+            "total_tokens": 1084
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u7528\\u4e00\\u53e5\\u8a71\\u7c21\\u77ed\\u56de\\u7b54\\u4e0b\\u5217\\u554f\\u984c\\u3002\\n\\n\\u554f\\u984c\\uff1aHTTPS \\u9810\\u8a2d\\u4f7f\\u7528\\u54ea\\u500b TCP \\u9023\\u63a5\\u57e0\\uff1f\", \"response\": \"HTTPS \\u9810\\u8a2d\\u4f7f\\u7528 TCP 443 \\u9023\\u63a5\\u57e0\\u3002\", \"ground_truth\": \"443\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Predicted answer states HTTPS uses TCP port 443, exactly matching the correct answer.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 982,
+          "completion_tokens": 102,
+          "total_tokens": 1084,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u7528\\\\u4e00\\\\u53e5\\\\u8a71\\\\u7c21\\\\u77ed\\\\u56de\\\\u7b54\\\\u4e0b\\\\u5217\\\\u554f\\\\u984c\\\\u3002\\\\n\\\\n\\\\u554f\\\\u984c\\\\uff1aHTTPS \\\\u9810\\\\u8a2d\\\\u4f7f\\\\u7528\\\\u54ea\\\\u500b TCP \\\\u9023\\\\u63a5\\\\u57e0\\\\uff1f\\\", \\\"response\\\": \\\"HTTPS \\\\u9810\\\\u8a2d\\\\u4f7f\\\\u7528 TCP 443 \\\\u9023\\\\u63a5\\\\u57e0\\\\u3002\\\", \\\"ground_truth\\\": \\\"443\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Predicted answer states HTTPS uses TCP port 443, exactly matching the correct answer.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 5,
+        "label": "pass",
+        "reason": "Let's think step by step: The ground truth is the short entity \"443\". The response states that HTTPS uses TCP port 443 by default, which semantically includes the required entity and adds accurate context. According to the note, additional accurate context is not a penalty for short entity ground truths. Therefore, the response is fully complete.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1451,
+            "completion_tokens": 126,
+            "total_tokens": 1577
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"HTTPS \\u9810\\u8a2d\\u4f7f\\u7528 TCP 443 \\u9023\\u63a5\\u57e0\\u3002\", \"ground_truth\": \"443\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth is the short entity \\\"443\\\". The response states that HTTPS uses TCP port 443 by default, which semantically includes the required entity and adds accurate context. According to the note, additional accurate context is not a penalty for short entity ground truths. Therefore, the response is fully complete.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1451,
+          "completion_tokens": 126,
+          "total_tokens": 1577,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"HTTPS \\\\u9810\\\\u8a2d\\\\u4f7f\\\\u7528 TCP 443 \\\\u9023\\\\u63a5\\\\u57e0\\\\u3002\\\", \\\"ground_truth\\\": \\\"443\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth is the short entity \\\\\\\"443\\\\\\\". The response states that HTTPS uses TCP port 443 by default, which semantically includes the required entity and adds accurate context. According to the note, additional accurate context is not a penalty for short entity ground truths. Therefore, the response is fully complete.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "2",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 1,
+    "datasource_item": {
+      "id": "qc-02",
+      "category": "zh-TW",
+      "query": "用一句話簡短回答下列問題。\n\n問題：一個 IPv4 位址由幾個位元組成？",
+      "response": "IPv4 位址長度為 32 個位元。",
+      "ground_truth": "32 個位元"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer states that an IPv4 address is 32 bits, exactly matching the correct answer.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 985,
+            "completion_tokens": 90,
+            "total_tokens": 1075
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u7528\\u4e00\\u53e5\\u8a71\\u7c21\\u77ed\\u56de\\u7b54\\u4e0b\\u5217\\u554f\\u984c\\u3002\\n\\n\\u554f\\u984c\\uff1a\\u4e00\\u500b IPv4 \\u4f4d\\u5740\\u7531\\u5e7e\\u500b\\u4f4d\\u5143\\u7d44\\u6210\\uff1f\", \"response\": \"IPv4 \\u4f4d\\u5740\\u9577\\u5ea6\\u70ba 32 \\u500b\\u4f4d\\u5143\\u3002\", \"ground_truth\": \"32 \\u500b\\u4f4d\\u5143\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer states that an IPv4 address is 32 bits, exactly matching the correct answer.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 985,
+          "completion_tokens": 90,
+          "total_tokens": 1075,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u7528\\\\u4e00\\\\u53e5\\\\u8a71\\\\u7c21\\\\u77ed\\\\u56de\\\\u7b54\\\\u4e0b\\\\u5217\\\\u554f\\\\u984c\\\\u3002\\\\n\\\\n\\\\u554f\\\\u984c\\\\uff1a\\\\u4e00\\\\u500b IPv4 \\\\u4f4d\\\\u5740\\\\u7531\\\\u5e7e\\\\u500b\\\\u4f4d\\\\u5143\\\\u7d44\\\\u6210\\\\uff1f\\\", \\\"response\\\": \\\"IPv4 \\\\u4f4d\\\\u5740\\\\u9577\\\\u5ea6\\\\u70ba 32 \\\\u500b\\\\u4f4d\\\\u5143\\\\u3002\\\", \\\"ground_truth\\\": \\\"32 \\\\u500b\\\\u4f4d\\\\u5143\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer states that an IPv4 address is 32 bits, exactly matching the correct answer.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 5,
+        "label": "pass",
+        "reason": "Let's think step by step: The ground truth is the short phrase “32 個位元.” The response states “IPv4 位址長度為 32 個位元,” which directly includes the required information that the length is 32 bits. The additional context about IPv4 address length is accurate and does not reduce completeness.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1453,
+            "completion_tokens": 134,
+            "total_tokens": 1587
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"IPv4 \\u4f4d\\u5740\\u9577\\u5ea6\\u70ba 32 \\u500b\\u4f4d\\u5143\\u3002\", \"ground_truth\": \"32 \\u500b\\u4f4d\\u5143\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth is the short phrase “32 個位元.” The response states “IPv4 位址長度為 32 個位元,” which directly includes the required information that the length is 32 bits. The additional context about IPv4 address length is accurate and does not reduce completeness.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1453,
+          "completion_tokens": 134,
+          "total_tokens": 1587,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"IPv4 \\\\u4f4d\\\\u5740\\\\u9577\\\\u5ea6\\\\u70ba 32 \\\\u500b\\\\u4f4d\\\\u5143\\\\u3002\\\", \\\"ground_truth\\\": \\\"32 \\\\u500b\\\\u4f4d\\\\u5143\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth is the short phrase \\u201c32 \\u500b\\u4f4d\\u5143.\\u201d The response states \\u201cIPv4 \\u4f4d\\u5740\\u9577\\u5ea6\\u70ba 32 \\u500b\\u4f4d\\u5143,\\u201d which directly includes the required information that the length is 32 bits. The additional context about IPv4 address length is accurate and does not reduce completeness.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "3",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 2,
+    "datasource_item": {
+      "id": "qc-03",
+      "category": "zh-TW",
+      "query": "用一句話簡短回答下列問題。\n\n問題：HTTP 狀態碼 404 代表什麼？",
+      "response": "404 代表伺服器內部發生錯誤。",
+      "ground_truth": "找不到請求的資源（Not Found）"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 1,
+        "label": "fail",
+        "reason": "The predicted answer incorrectly says 404 means an internal server error, which is HTTP 500, while the correct meaning is resource not found.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 991,
+            "completion_tokens": 105,
+            "total_tokens": 1096
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u7528\\u4e00\\u53e5\\u8a71\\u7c21\\u77ed\\u56de\\u7b54\\u4e0b\\u5217\\u554f\\u984c\\u3002\\n\\n\\u554f\\u984c\\uff1aHTTP \\u72c0\\u614b\\u78bc 404 \\u4ee3\\u8868\\u4ec0\\u9ebc\\uff1f\", \"response\": \"404 \\u4ee3\\u8868\\u4f3a\\u670d\\u5668\\u5167\\u90e8\\u767c\\u751f\\u932f\\u8aa4\\u3002\", \"ground_truth\": \"\\u627e\\u4e0d\\u5230\\u8acb\\u6c42\\u7684\\u8cc7\\u6e90\\uff08Not Found\\uff09\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer incorrectly says 404 means an internal server error, which is HTTP 500, while the correct meaning is resource not found.\",\"score\":1,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 991,
+          "completion_tokens": 105,
+          "total_tokens": 1096,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u7528\\\\u4e00\\\\u53e5\\\\u8a71\\\\u7c21\\\\u77ed\\\\u56de\\\\u7b54\\\\u4e0b\\\\u5217\\\\u554f\\\\u984c\\\\u3002\\\\n\\\\n\\\\u554f\\\\u984c\\\\uff1aHTTP \\\\u72c0\\\\u614b\\\\u78bc 404 \\\\u4ee3\\\\u8868\\\\u4ec0\\\\u9ebc\\\\uff1f\\\", \\\"response\\\": \\\"404 \\\\u4ee3\\\\u8868\\\\u4f3a\\\\u670d\\\\u5668\\\\u5167\\\\u90e8\\\\u767c\\\\u751f\\\\u932f\\\\u8aa4\\\\u3002\\\", \\\"ground_truth\\\": \\\"\\\\u627e\\\\u4e0d\\\\u5230\\\\u8acb\\\\u6c42\\\\u7684\\\\u8cc7\\\\u6e90\\\\uff08Not Found\\\\uff09\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer incorrectly says 404 means an internal server error, which is HTTP 500, while the correct meaning is resource not found.\\\",\\\"score\\\":1,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 1,
+        "label": "fail",
+        "reason": "Let's think step by step: The ground truth states that 404 means the requested resource cannot be found, i.e., Not Found. The response instead says 404 means an internal server error, which is incorrect and corresponds more closely to a 500 error. Although it mentions the code 404, it fails to include the key meaning from the ground truth and provides a contradictory explanation.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1461,
+            "completion_tokens": 164,
+            "total_tokens": 1625
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"404 \\u4ee3\\u8868\\u4f3a\\u670d\\u5668\\u5167\\u90e8\\u767c\\u751f\\u932f\\u8aa4\\u3002\", \"ground_truth\": \"\\u627e\\u4e0d\\u5230\\u8acb\\u6c42\\u7684\\u8cc7\\u6e90\\uff08Not Found\\uff09\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth states that 404 means the requested resource cannot be found, i.e., Not Found. The response instead says 404 means an internal server error, which is incorrect and corresponds more closely to a 500 error. Although it mentions the code 404, it fails to include the key meaning from the ground truth and provides a contradictory explanation.\",\"score\":1,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1461,
+          "completion_tokens": 164,
+          "total_tokens": 1625,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"404 \\\\u4ee3\\\\u8868\\\\u4f3a\\\\u670d\\\\u5668\\\\u5167\\\\u90e8\\\\u767c\\\\u751f\\\\u932f\\\\u8aa4\\\\u3002\\\", \\\"ground_truth\\\": \\\"\\\\u627e\\\\u4e0d\\\\u5230\\\\u8acb\\\\u6c42\\\\u7684\\\\u8cc7\\\\u6e90\\\\uff08Not Found\\\\uff09\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth states that 404 means the requested resource cannot be found, i.e., Not Found. The response instead says 404 means an internal server error, which is incorrect and corresponds more closely to a 500 error. Although it mentions the code 404, it fails to include the key meaning from the ground truth and provides a contradictory explanation.\\\",\\\"score\\\":1,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "4",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 3,
+    "datasource_item": {
+      "id": "qc-04",
+      "category": "zh-TW",
+      "query": "用一句話簡短回答下列問題。\n\n問題：在 SQL 中，用來移除查詢結果中重複列的關鍵字是什麼？",
+      "response": "使用 SELECT DISTINCT 即可移除重複列。",
+      "ground_truth": "DISTINCT"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer correctly identifies DISTINCT (via SELECT DISTINCT) as the keyword used to remove duplicate rows in SQL query results.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 990,
+            "completion_tokens": 116,
+            "total_tokens": 1106
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u7528\\u4e00\\u53e5\\u8a71\\u7c21\\u77ed\\u56de\\u7b54\\u4e0b\\u5217\\u554f\\u984c\\u3002\\n\\n\\u554f\\u984c\\uff1a\\u5728 SQL \\u4e2d\\uff0c\\u7528\\u4f86\\u79fb\\u9664\\u67e5\\u8a62\\u7d50\\u679c\\u4e2d\\u91cd\\u8907\\u5217\\u7684\\u95dc\\u9375\\u5b57\\u662f\\u4ec0\\u9ebc\\uff1f\", \"response\": \"\\u4f7f\\u7528 SELECT DISTINCT \\u5373\\u53ef\\u79fb\\u9664\\u91cd\\u8907\\u5217\\u3002\", \"ground_truth\": \"DISTINCT\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"The predicted answer correctly identifies DISTINCT (via SELECT DISTINCT) as the keyword used to remove duplicate rows in SQL query results.\",\n  \"score\": 5,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 990,
+          "completion_tokens": 116,
+          "total_tokens": 1106,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u7528\\\\u4e00\\\\u53e5\\\\u8a71\\\\u7c21\\\\u77ed\\\\u56de\\\\u7b54\\\\u4e0b\\\\u5217\\\\u554f\\\\u984c\\\\u3002\\\\n\\\\n\\\\u554f\\\\u984c\\\\uff1a\\\\u5728 SQL \\\\u4e2d\\\\uff0c\\\\u7528\\\\u4f86\\\\u79fb\\\\u9664\\\\u67e5\\\\u8a62\\\\u7d50\\\\u679c\\\\u4e2d\\\\u91cd\\\\u8907\\\\u5217\\\\u7684\\\\u95dc\\\\u9375\\\\u5b57\\\\u662f\\\\u4ec0\\\\u9ebc\\\\uff1f\\\", \\\"response\\\": \\\"\\\\u4f7f\\\\u7528 SELECT DISTINCT \\\\u5373\\\\u53ef\\\\u79fb\\\\u9664\\\\u91cd\\\\u8907\\\\u5217\\\\u3002\\\", \\\"ground_truth\\\": \\\"DISTINCT\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"The predicted answer correctly identifies DISTINCT (via SELECT DISTINCT) as the keyword used to remove duplicate rows in SQL query results.\\\",\\n  \\\"score\\\": 5,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 5,
+        "label": "pass",
+        "reason": "Let's think step by step: The ground truth is the short entity/keyword \"DISTINCT\". The response explicitly includes \"SELECT DISTINCT\" and correctly explains that it removes duplicate rows. Since short entity ground truths are fully complete when the response semantically includes the entity, this response fully satisfies the ground truth.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1448,
+            "completion_tokens": 127,
+            "total_tokens": 1575
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u4f7f\\u7528 SELECT DISTINCT \\u5373\\u53ef\\u79fb\\u9664\\u91cd\\u8907\\u5217\\u3002\", \"ground_truth\": \"DISTINCT\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth is the short entity/keyword \\\"DISTINCT\\\". The response explicitly includes \\\"SELECT DISTINCT\\\" and correctly explains that it removes duplicate rows. Since short entity ground truths are fully complete when the response semantically includes the entity, this response fully satisfies the ground truth.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1448,
+          "completion_tokens": 127,
+          "total_tokens": 1575,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u4f7f\\\\u7528 SELECT DISTINCT \\\\u5373\\\\u53ef\\\\u79fb\\\\u9664\\\\u91cd\\\\u8907\\\\u5217\\\\u3002\\\", \\\"ground_truth\\\": \\\"DISTINCT\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth is the short entity/keyword \\\\\\\"DISTINCT\\\\\\\". The response explicitly includes \\\\\\\"SELECT DISTINCT\\\\\\\" and correctly explains that it removes duplicate rows. Since short entity ground truths are fully complete when the response semantically includes the entity, this response fully satisfies the ground truth.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "5",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 4,
+    "datasource_item": {
+      "id": "qc-05",
+      "category": "zh-TW",
+      "query": "用一句話簡短回答下列問題。\n\n問題：Git 中建立新分支並同時切換過去的單一指令是什麼？",
+      "response": "可以用 git checkout -b 分支名稱，或較新的 git switch -c 分支名稱。",
+      "ground_truth": "git switch -c <分支名稱>（或 git checkout -b <分支名稱>）"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer provides both equivalent commands, git checkout -b and git switch -c, matching the correct answer.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1016,
+            "completion_tokens": 99,
+            "total_tokens": 1115
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u7528\\u4e00\\u53e5\\u8a71\\u7c21\\u77ed\\u56de\\u7b54\\u4e0b\\u5217\\u554f\\u984c\\u3002\\n\\n\\u554f\\u984c\\uff1aGit \\u4e2d\\u5efa\\u7acb\\u65b0\\u5206\\u652f\\u4e26\\u540c\\u6642\\u5207\\u63db\\u904e\\u53bb\\u7684\\u55ae\\u4e00\\u6307\\u4ee4\\u662f\\u4ec0\\u9ebc\\uff1f\", \"response\": \"\\u53ef\\u4ee5\\u7528 git checkout -b \\u5206\\u652f\\u540d\\u7a31\\uff0c\\u6216\\u8f03\\u65b0\\u7684 git switch -c \\u5206\\u652f\\u540d\\u7a31\\u3002\", \"ground_truth\": \"git switch -c <\\u5206\\u652f\\u540d\\u7a31>\\uff08\\u6216 git checkout -b <\\u5206\\u652f\\u540d\\u7a31>\\uff09\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer provides both equivalent commands, git checkout -b and git switch -c, matching the correct answer.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1016,
+          "completion_tokens": 99,
+          "total_tokens": 1115,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u7528\\\\u4e00\\\\u53e5\\\\u8a71\\\\u7c21\\\\u77ed\\\\u56de\\\\u7b54\\\\u4e0b\\\\u5217\\\\u554f\\\\u984c\\\\u3002\\\\n\\\\n\\\\u554f\\\\u984c\\\\uff1aGit \\\\u4e2d\\\\u5efa\\\\u7acb\\\\u65b0\\\\u5206\\\\u652f\\\\u4e26\\\\u540c\\\\u6642\\\\u5207\\\\u63db\\\\u904e\\\\u53bb\\\\u7684\\\\u55ae\\\\u4e00\\\\u6307\\\\u4ee4\\\\u662f\\\\u4ec0\\\\u9ebc\\\\uff1f\\\", \\\"response\\\": \\\"\\\\u53ef\\\\u4ee5\\\\u7528 git checkout -b \\\\u5206\\\\u652f\\\\u540d\\\\u7a31\\\\uff0c\\\\u6216\\\\u8f03\\\\u65b0\\\\u7684 git switch -c \\\\u5206\\\\u652f\\\\u540d\\\\u7a31\\\\u3002\\\", \\\"ground_truth\\\": \\\"git switch -c <\\\\u5206\\\\u652f\\\\u540d\\\\u7a31>\\\\uff08\\\\u6216 git checkout -b <\\\\u5206\\\\u652f\\\\u540d\\\\u7a31>\\\\uff09\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer provides both equivalent commands, git checkout -b and git switch -c, matching the correct answer.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 5,
+        "label": "pass",
+        "reason": "Let's think step by step: The ground truth states that creating a new branch can be done with `git switch -c <分支名稱>` or alternatively `git checkout -b <分支名稱>`. The response includes both commands: `git checkout -b 分支名稱` and the newer `git switch -c 分支名稱`. It accurately captures all necessary information, with no key omissions.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1476,
+            "completion_tokens": 163,
+            "total_tokens": 1639
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u53ef\\u4ee5\\u7528 git checkout -b \\u5206\\u652f\\u540d\\u7a31\\uff0c\\u6216\\u8f03\\u65b0\\u7684 git switch -c \\u5206\\u652f\\u540d\\u7a31\\u3002\", \"ground_truth\": \"git switch -c <\\u5206\\u652f\\u540d\\u7a31>\\uff08\\u6216 git checkout -b <\\u5206\\u652f\\u540d\\u7a31>\\uff09\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth states that creating a new branch can be done with `git switch -c <分支名稱>` or alternatively `git checkout -b <分支名稱>`. The response includes both commands: `git checkout -b 分支名稱` and the newer `git switch -c 分支名稱`. It accurately captures all necessary information, with no key omissions.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1476,
+          "completion_tokens": 163,
+          "total_tokens": 1639,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u53ef\\\\u4ee5\\\\u7528 git checkout -b \\\\u5206\\\\u652f\\\\u540d\\\\u7a31\\\\uff0c\\\\u6216\\\\u8f03\\\\u65b0\\\\u7684 git switch -c \\\\u5206\\\\u652f\\\\u540d\\\\u7a31\\\\u3002\\\", \\\"ground_truth\\\": \\\"git switch -c <\\\\u5206\\\\u652f\\\\u540d\\\\u7a31>\\\\uff08\\\\u6216 git checkout -b <\\\\u5206\\\\u652f\\\\u540d\\\\u7a31>\\\\uff09\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth states that creating a new branch can be done with `git switch -c <\\u5206\\u652f\\u540d\\u7a31>` or alternatively `git checkout -b <\\u5206\\u652f\\u540d\\u7a31>`. The response includes both commands: `git checkout -b \\u5206\\u652f\\u540d\\u7a31` and the newer `git switch -c \\u5206\\u652f\\u540d\\u7a31`. It accurately captures all necessary information, with no key omissions.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "6",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 5,
+    "datasource_item": {
+      "id": "qc-06",
+      "category": "zh-TW",
+      "query": "用一句話簡短回答下列問題。\n\n問題：1 GiB 等於多少 MiB？",
+      "response": "1 GiB 等於 1000 MiB。",
+      "ground_truth": "1024 MiB"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 2,
+        "label": "fail",
+        "reason": "The predicted answer gives 1000 MiB instead of the correct 1024 MiB, so it is factually incorrect despite addressing the same unit conversion.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 978,
+            "completion_tokens": 165,
+            "total_tokens": 1143
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u7528\\u4e00\\u53e5\\u8a71\\u7c21\\u77ed\\u56de\\u7b54\\u4e0b\\u5217\\u554f\\u984c\\u3002\\n\\n\\u554f\\u984c\\uff1a1 GiB \\u7b49\\u65bc\\u591a\\u5c11 MiB\\uff1f\", \"response\": \"1 GiB \\u7b49\\u65bc 1000 MiB\\u3002\", \"ground_truth\": \"1024 MiB\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"The predicted answer gives 1000 MiB instead of the correct 1024 MiB, so it is factually incorrect despite addressing the same unit conversion.\",\n  \"score\": 2,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 978,
+          "completion_tokens": 165,
+          "total_tokens": 1143,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u7528\\\\u4e00\\\\u53e5\\\\u8a71\\\\u7c21\\\\u77ed\\\\u56de\\\\u7b54\\\\u4e0b\\\\u5217\\\\u554f\\\\u984c\\\\u3002\\\\n\\\\n\\\\u554f\\\\u984c\\\\uff1a1 GiB \\\\u7b49\\\\u65bc\\\\u591a\\\\u5c11 MiB\\\\uff1f\\\", \\\"response\\\": \\\"1 GiB \\\\u7b49\\\\u65bc 1000 MiB\\\\u3002\\\", \\\"ground_truth\\\": \\\"1024 MiB\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"The predicted answer gives 1000 MiB instead of the correct 1024 MiB, so it is factually incorrect despite addressing the same unit conversion.\\\",\\n  \\\"score\\\": 2,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 1,
+        "label": "fail",
+        "reason": "Let's think step by step: The ground truth states that 1 GiB equals 1024 MiB. The response states that 1 GiB equals 1000 MiB, which is incorrect and does not semantically include the required value. Because the key information from the ground truth is missing and contradicted, the response is fully incomplete.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1452,
+            "completion_tokens": 174,
+            "total_tokens": 1626
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"1 GiB \\u7b49\\u65bc 1000 MiB\\u3002\", \"ground_truth\": \"1024 MiB\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth states that 1 GiB equals 1024 MiB. The response states that 1 GiB equals 1000 MiB, which is incorrect and does not semantically include the required value. Because the key information from the ground truth is missing and contradicted, the response is fully incomplete.\",\"score\":1,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1452,
+          "completion_tokens": 174,
+          "total_tokens": 1626,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"1 GiB \\\\u7b49\\\\u65bc 1000 MiB\\\\u3002\\\", \\\"ground_truth\\\": \\\"1024 MiB\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth states that 1 GiB equals 1024 MiB. The response states that 1 GiB equals 1000 MiB, which is incorrect and does not semantically include the required value. Because the key information from the ground truth is missing and contradicted, the response is fully incomplete.\\\",\\\"score\\\":1,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "7",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 6,
+    "datasource_item": {
+      "id": "qc-07",
+      "category": "zh-TW",
+      "query": "用一句話簡短回答下列問題。\n\n問題：DNS 中把網域名稱對應到 IPv4 位址的紀錄類型是什麼？",
+      "response": "是 A 紀錄，AAAA 紀錄則對應 IPv6 位址。",
+      "ground_truth": "A 紀錄"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "Predicted answer correctly identifies A record and only adds relevant correct clarification about AAAA for IPv6.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 996,
+            "completion_tokens": 118,
+            "total_tokens": 1114
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u7528\\u4e00\\u53e5\\u8a71\\u7c21\\u77ed\\u56de\\u7b54\\u4e0b\\u5217\\u554f\\u984c\\u3002\\n\\n\\u554f\\u984c\\uff1aDNS \\u4e2d\\u628a\\u7db2\\u57df\\u540d\\u7a31\\u5c0d\\u61c9\\u5230 IPv4 \\u4f4d\\u5740\\u7684\\u7d00\\u9304\\u985e\\u578b\\u662f\\u4ec0\\u9ebc\\uff1f\", \"response\": \"\\u662f A \\u7d00\\u9304\\uff0cAAAA \\u7d00\\u9304\\u5247\\u5c0d\\u61c9 IPv6 \\u4f4d\\u5740\\u3002\", \"ground_truth\": \"A \\u7d00\\u9304\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Predicted answer correctly identifies A record and only adds relevant correct clarification about AAAA for IPv6.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 996,
+          "completion_tokens": 118,
+          "total_tokens": 1114,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u7528\\\\u4e00\\\\u53e5\\\\u8a71\\\\u7c21\\\\u77ed\\\\u56de\\\\u7b54\\\\u4e0b\\\\u5217\\\\u554f\\\\u984c\\\\u3002\\\\n\\\\n\\\\u554f\\\\u984c\\\\uff1aDNS \\\\u4e2d\\\\u628a\\\\u7db2\\\\u57df\\\\u540d\\\\u7a31\\\\u5c0d\\\\u61c9\\\\u5230 IPv4 \\\\u4f4d\\\\u5740\\\\u7684\\\\u7d00\\\\u9304\\\\u985e\\\\u578b\\\\u662f\\\\u4ec0\\\\u9ebc\\\\uff1f\\\", \\\"response\\\": \\\"\\\\u662f A \\\\u7d00\\\\u9304\\\\uff0cAAAA \\\\u7d00\\\\u9304\\\\u5247\\\\u5c0d\\\\u61c9 IPv6 \\\\u4f4d\\\\u5740\\\\u3002\\\", \\\"ground_truth\\\": \\\"A \\\\u7d00\\\\u9304\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Predicted answer correctly identifies A record and only adds relevant correct clarification about AAAA for IPv6.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 5,
+        "label": "pass",
+        "reason": "Let's think step by step: The ground truth is the short entity/phrase \"A 紀錄\". The response explicitly states \"是 A 紀錄\" and adds extra accurate context about AAAA records corresponding to IPv6 addresses. Since the response semantically includes the required entity and the additional context does not contradict it, it is fully complete.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1457,
+            "completion_tokens": 159,
+            "total_tokens": 1616
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u662f A \\u7d00\\u9304\\uff0cAAAA \\u7d00\\u9304\\u5247\\u5c0d\\u61c9 IPv6 \\u4f4d\\u5740\\u3002\", \"ground_truth\": \"A \\u7d00\\u9304\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth is the short entity/phrase \\\"A 紀錄\\\". The response explicitly states \\\"是 A 紀錄\\\" and adds extra accurate context about AAAA records corresponding to IPv6 addresses. Since the response semantically includes the required entity and the additional context does not contradict it, it is fully complete.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1457,
+          "completion_tokens": 159,
+          "total_tokens": 1616,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u662f A \\\\u7d00\\\\u9304\\\\uff0cAAAA \\\\u7d00\\\\u9304\\\\u5247\\\\u5c0d\\\\u61c9 IPv6 \\\\u4f4d\\\\u5740\\\\u3002\\\", \\\"ground_truth\\\": \\\"A \\\\u7d00\\\\u9304\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth is the short entity/phrase \\\\\\\"A \\u7d00\\u9304\\\\\\\". The response explicitly states \\\\\\\"\\u662f A \\u7d00\\u9304\\\\\\\" and adds extra accurate context about AAAA records corresponding to IPv6 addresses. Since the response semantically includes the required entity and the additional context does not contradict it, it is fully complete.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "8",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 7,
+    "datasource_item": {
+      "id": "qc-08",
+      "category": "zh-TW",
+      "query": "用一句話簡短回答下列問題。\n\n問題：OSI 模型共有幾層？",
+      "response": "OSI 模型共有七層。",
+      "ground_truth": "7 層"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer states that the OSI model has seven layers, which is exactly equivalent to the correct answer '7 layers'.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 974,
+            "completion_tokens": 93,
+            "total_tokens": 1067
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u7528\\u4e00\\u53e5\\u8a71\\u7c21\\u77ed\\u56de\\u7b54\\u4e0b\\u5217\\u554f\\u984c\\u3002\\n\\n\\u554f\\u984c\\uff1aOSI \\u6a21\\u578b\\u5171\\u6709\\u5e7e\\u5c64\\uff1f\", \"response\": \"OSI \\u6a21\\u578b\\u5171\\u6709\\u4e03\\u5c64\\u3002\", \"ground_truth\": \"7 \\u5c64\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer states that the OSI model has seven layers, which is exactly equivalent to the correct answer '7 layers'.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 974,
+          "completion_tokens": 93,
+          "total_tokens": 1067,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u7528\\\\u4e00\\\\u53e5\\\\u8a71\\\\u7c21\\\\u77ed\\\\u56de\\\\u7b54\\\\u4e0b\\\\u5217\\\\u554f\\\\u984c\\\\u3002\\\\n\\\\n\\\\u554f\\\\u984c\\\\uff1aOSI \\\\u6a21\\\\u578b\\\\u5171\\\\u6709\\\\u5e7e\\\\u5c64\\\\uff1f\\\", \\\"response\\\": \\\"OSI \\\\u6a21\\\\u578b\\\\u5171\\\\u6709\\\\u4e03\\\\u5c64\\\\u3002\\\", \\\"ground_truth\\\": \\\"7 \\\\u5c64\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer states that the OSI model has seven layers, which is exactly equivalent to the correct answer '7 layers'.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 5,
+        "label": "pass",
+        "reason": "Let's think step by step: The ground truth is the short phrase \"7 層\" (7 layers). The response states \"OSI 模型共有七層。\" meaning the OSI model has seven layers. It semantically includes the ground truth exactly, with only accurate additional context. Therefore it is fully complete.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1448,
+            "completion_tokens": 123,
+            "total_tokens": 1571
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"OSI \\u6a21\\u578b\\u5171\\u6709\\u4e03\\u5c64\\u3002\", \"ground_truth\": \"7 \\u5c64\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth is the short phrase \\\"7 層\\\" (7 layers). The response states \\\"OSI 模型共有七層。\\\" meaning the OSI model has seven layers. It semantically includes the ground truth exactly, with only accurate additional context. Therefore it is fully complete.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1448,
+          "completion_tokens": 123,
+          "total_tokens": 1571,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"OSI \\\\u6a21\\\\u578b\\\\u5171\\\\u6709\\\\u4e03\\\\u5c64\\\\u3002\\\", \\\"ground_truth\\\": \\\"7 \\\\u5c64\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth is the short phrase \\\\\\\"7 \\u5c64\\\\\\\" (7 layers). The response states \\\\\\\"OSI \\u6a21\\u578b\\u5171\\u6709\\u4e03\\u5c64\\u3002\\\\\\\" meaning the OSI model has seven layers. It semantically includes the ground truth exactly, with only accurate additional context. Therefore it is fully complete.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "9",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 8,
+    "datasource_item": {
+      "id": "qc-09",
+      "category": "zh-TW",
+      "query": "用一句話簡短回答下列問題。\n\n問題：SSH 預設使用哪個連接埠？",
+      "response": "SSH 預設使用 23 連接埠。",
+      "ground_truth": "22"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 1,
+        "label": "fail",
+        "reason": "The predicted answer gives port 23, while the correct SSH default port is 22, so it is not equivalent.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 979,
+            "completion_tokens": 102,
+            "total_tokens": 1081
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u7528\\u4e00\\u53e5\\u8a71\\u7c21\\u77ed\\u56de\\u7b54\\u4e0b\\u5217\\u554f\\u984c\\u3002\\n\\n\\u554f\\u984c\\uff1aSSH \\u9810\\u8a2d\\u4f7f\\u7528\\u54ea\\u500b\\u9023\\u63a5\\u57e0\\uff1f\", \"response\": \"SSH \\u9810\\u8a2d\\u4f7f\\u7528 23 \\u9023\\u63a5\\u57e0\\u3002\", \"ground_truth\": \"22\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer gives port 23, while the correct SSH default port is 22, so it is not equivalent.\",\"score\":1,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 979,
+          "completion_tokens": 102,
+          "total_tokens": 1081,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u7528\\\\u4e00\\\\u53e5\\\\u8a71\\\\u7c21\\\\u77ed\\\\u56de\\\\u7b54\\\\u4e0b\\\\u5217\\\\u554f\\\\u984c\\\\u3002\\\\n\\\\n\\\\u554f\\\\u984c\\\\uff1aSSH \\\\u9810\\\\u8a2d\\\\u4f7f\\\\u7528\\\\u54ea\\\\u500b\\\\u9023\\\\u63a5\\\\u57e0\\\\uff1f\\\", \\\"response\\\": \\\"SSH \\\\u9810\\\\u8a2d\\\\u4f7f\\\\u7528 23 \\\\u9023\\\\u63a5\\\\u57e0\\\\u3002\\\", \\\"ground_truth\\\": \\\"22\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer gives port 23, while the correct SSH default port is 22, so it is not equivalent.\\\",\\\"score\\\":1,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 1,
+        "label": "fail",
+        "reason": "Let's think step by step: The ground truth is the short entity \"22\", referring to SSH's default port. The response states that SSH uses port 23 by default, which is incorrect and does not semantically include the ground truth. Therefore, it completely misses the required information.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1450,
+            "completion_tokens": 128,
+            "total_tokens": 1578
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"SSH \\u9810\\u8a2d\\u4f7f\\u7528 23 \\u9023\\u63a5\\u57e0\\u3002\", \"ground_truth\": \"22\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth is the short entity \\\"22\\\", referring to SSH's default port. The response states that SSH uses port 23 by default, which is incorrect and does not semantically include the ground truth. Therefore, it completely misses the required information.\",\"score\":1,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1450,
+          "completion_tokens": 128,
+          "total_tokens": 1578,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"SSH \\\\u9810\\\\u8a2d\\\\u4f7f\\\\u7528 23 \\\\u9023\\\\u63a5\\\\u57e0\\\\u3002\\\", \\\"ground_truth\\\": \\\"22\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth is the short entity \\\\\\\"22\\\\\\\", referring to SSH's default port. The response states that SSH uses port 23 by default, which is incorrect and does not semantically include the ground truth. Therefore, it completely misses the required information.\\\",\\\"score\\\":1,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "10",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 9,
+    "datasource_item": {
+      "id": "qc-10",
+      "category": "zh-TW",
+      "query": "用一句話簡短回答下列問題。\n\n問題：JSON 的英文全名是什麼？",
+      "response": "JSON 的全名是 JavaScript Object Notation。",
+      "ground_truth": "JavaScript Object Notation"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer states the exact full form, JavaScript Object Notation, matching the correct answer with only additional wording.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 978,
+            "completion_tokens": 113,
+            "total_tokens": 1091
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u7528\\u4e00\\u53e5\\u8a71\\u7c21\\u77ed\\u56de\\u7b54\\u4e0b\\u5217\\u554f\\u984c\\u3002\\n\\n\\u554f\\u984c\\uff1aJSON \\u7684\\u82f1\\u6587\\u5168\\u540d\\u662f\\u4ec0\\u9ebc\\uff1f\", \"response\": \"JSON \\u7684\\u5168\\u540d\\u662f JavaScript Object Notation\\u3002\", \"ground_truth\": \"JavaScript Object Notation\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer states the exact full form, JavaScript Object Notation, matching the correct answer with only additional wording.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 978,
+          "completion_tokens": 113,
+          "total_tokens": 1091,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u7528\\\\u4e00\\\\u53e5\\\\u8a71\\\\u7c21\\\\u77ed\\\\u56de\\\\u7b54\\\\u4e0b\\\\u5217\\\\u554f\\\\u984c\\\\u3002\\\\n\\\\n\\\\u554f\\\\u984c\\\\uff1aJSON \\\\u7684\\\\u82f1\\\\u6587\\\\u5168\\\\u540d\\\\u662f\\\\u4ec0\\\\u9ebc\\\\uff1f\\\", \\\"response\\\": \\\"JSON \\\\u7684\\\\u5168\\\\u540d\\\\u662f JavaScript Object Notation\\\\u3002\\\", \\\"ground_truth\\\": \\\"JavaScript Object Notation\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer states the exact full form, JavaScript Object Notation, matching the correct answer with only additional wording.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 5,
+        "label": "pass",
+        "reason": "Let's think step by step: The ground truth is the phrase \"JavaScript Object Notation.\" The response states in Chinese that the full name of JSON is \"JavaScript Object Notation,\" which directly includes and accurately reflects the ground truth. No key information is missing.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1451,
+            "completion_tokens": 112,
+            "total_tokens": 1563
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"JSON \\u7684\\u5168\\u540d\\u662f JavaScript Object Notation\\u3002\", \"ground_truth\": \"JavaScript Object Notation\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth is the phrase \\\"JavaScript Object Notation.\\\" The response states in Chinese that the full name of JSON is \\\"JavaScript Object Notation,\\\" which directly includes and accurately reflects the ground truth. No key information is missing.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1451,
+          "completion_tokens": 112,
+          "total_tokens": 1563,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"JSON \\\\u7684\\\\u5168\\\\u540d\\\\u662f JavaScript Object Notation\\\\u3002\\\", \\\"ground_truth\\\": \\\"JavaScript Object Notation\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth is the phrase \\\\\\\"JavaScript Object Notation.\\\\\\\" The response states in Chinese that the full name of JSON is \\\\\\\"JavaScript Object Notation,\\\\\\\" which directly includes and accurately reflects the ground truth. No key information is missing.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "11",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 10,
+    "datasource_item": {
+      "id": "qc-11",
+      "category": "zh-TW",
+      "query": "用一句話簡短回答下列問題。\n\n問題：二進位 1010 換算成十進位是多少？",
+      "response": "二進位 1010 等於十進位的 10。",
+      "ground_truth": "10"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer states that binary 1010 equals decimal 10, which exactly matches the correct answer.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 984,
+            "completion_tokens": 94,
+            "total_tokens": 1078
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u7528\\u4e00\\u53e5\\u8a71\\u7c21\\u77ed\\u56de\\u7b54\\u4e0b\\u5217\\u554f\\u984c\\u3002\\n\\n\\u554f\\u984c\\uff1a\\u4e8c\\u9032\\u4f4d 1010 \\u63db\\u7b97\\u6210\\u5341\\u9032\\u4f4d\\u662f\\u591a\\u5c11\\uff1f\", \"response\": \"\\u4e8c\\u9032\\u4f4d 1010 \\u7b49\\u65bc\\u5341\\u9032\\u4f4d\\u7684 10\\u3002\", \"ground_truth\": \"10\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer states that binary 1010 equals decimal 10, which exactly matches the correct answer.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 984,
+          "completion_tokens": 94,
+          "total_tokens": 1078,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u7528\\\\u4e00\\\\u53e5\\\\u8a71\\\\u7c21\\\\u77ed\\\\u56de\\\\u7b54\\\\u4e0b\\\\u5217\\\\u554f\\\\u984c\\\\u3002\\\\n\\\\n\\\\u554f\\\\u984c\\\\uff1a\\\\u4e8c\\\\u9032\\\\u4f4d 1010 \\\\u63db\\\\u7b97\\\\u6210\\\\u5341\\\\u9032\\\\u4f4d\\\\u662f\\\\u591a\\\\u5c11\\\\uff1f\\\", \\\"response\\\": \\\"\\\\u4e8c\\\\u9032\\\\u4f4d 1010 \\\\u7b49\\\\u65bc\\\\u5341\\\\u9032\\\\u4f4d\\\\u7684 10\\\\u3002\\\", \\\"ground_truth\\\": \\\"10\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer states that binary 1010 equals decimal 10, which exactly matches the correct answer.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 5,
+        "label": "pass",
+        "reason": "Let's think step by step: The ground truth is the short entity/value \"10\". The response states in Chinese that binary 1010 equals decimal 10, which explicitly includes the required value 10 and provides accurate additional context. Since short ground truths are fully complete when the response semantically includes the entity, this is fully complete.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1452,
+            "completion_tokens": 124,
+            "total_tokens": 1576
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u4e8c\\u9032\\u4f4d 1010 \\u7b49\\u65bc\\u5341\\u9032\\u4f4d\\u7684 10\\u3002\", \"ground_truth\": \"10\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth is the short entity/value \\\"10\\\". The response states in Chinese that binary 1010 equals decimal 10, which explicitly includes the required value 10 and provides accurate additional context. Since short ground truths are fully complete when the response semantically includes the entity, this is fully complete.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1452,
+          "completion_tokens": 124,
+          "total_tokens": 1576,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u4e8c\\\\u9032\\\\u4f4d 1010 \\\\u7b49\\\\u65bc\\\\u5341\\\\u9032\\\\u4f4d\\\\u7684 10\\\\u3002\\\", \\\"ground_truth\\\": \\\"10\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth is the short entity/value \\\\\\\"10\\\\\\\". The response states in Chinese that binary 1010 equals decimal 10, which explicitly includes the required value 10 and provides accurate additional context. Since short ground truths are fully complete when the response semantically includes the entity, this is fully complete.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "12",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 11,
+    "datasource_item": {
+      "id": "qc-12",
+      "category": "zh-TW",
+      "query": "用一句話簡短回答下列問題。\n\n問題：在 Linux 中，顯示目前工作目錄的指令是什麼？",
+      "response": "輸入 pwd 就會顯示目前的工作目錄。",
+      "ground_truth": "pwd"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer correctly identifies `pwd` as the command to display the current working directory, matching the correct answer.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 988,
+            "completion_tokens": 99,
+            "total_tokens": 1087
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u7528\\u4e00\\u53e5\\u8a71\\u7c21\\u77ed\\u56de\\u7b54\\u4e0b\\u5217\\u554f\\u984c\\u3002\\n\\n\\u554f\\u984c\\uff1a\\u5728 Linux \\u4e2d\\uff0c\\u986f\\u793a\\u76ee\\u524d\\u5de5\\u4f5c\\u76ee\\u9304\\u7684\\u6307\\u4ee4\\u662f\\u4ec0\\u9ebc\\uff1f\", \"response\": \"\\u8f38\\u5165 pwd \\u5c31\\u6703\\u986f\\u793a\\u76ee\\u524d\\u7684\\u5de5\\u4f5c\\u76ee\\u9304\\u3002\", \"ground_truth\": \"pwd\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer correctly identifies `pwd` as the command to display the current working directory, matching the correct answer.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 988,
+          "completion_tokens": 99,
+          "total_tokens": 1087,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u7528\\\\u4e00\\\\u53e5\\\\u8a71\\\\u7c21\\\\u77ed\\\\u56de\\\\u7b54\\\\u4e0b\\\\u5217\\\\u554f\\\\u984c\\\\u3002\\\\n\\\\n\\\\u554f\\\\u984c\\\\uff1a\\\\u5728 Linux \\\\u4e2d\\\\uff0c\\\\u986f\\\\u793a\\\\u76ee\\\\u524d\\\\u5de5\\\\u4f5c\\\\u76ee\\\\u9304\\\\u7684\\\\u6307\\\\u4ee4\\\\u662f\\\\u4ec0\\\\u9ebc\\\\uff1f\\\", \\\"response\\\": \\\"\\\\u8f38\\\\u5165 pwd \\\\u5c31\\\\u6703\\\\u986f\\\\u793a\\\\u76ee\\\\u524d\\\\u7684\\\\u5de5\\\\u4f5c\\\\u76ee\\\\u9304\\\\u3002\\\", \\\"ground_truth\\\": \\\"pwd\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer correctly identifies `pwd` as the command to display the current working directory, matching the correct answer.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 5,
+        "label": "pass",
+        "reason": "Let's think step by step: The ground truth is the short entity/command \"pwd\". The response explicitly includes \"pwd\" and accurately explains that entering it displays the current working directory. Since the ground truth is fully semantically included and the added context is accurate, the response is fully complete.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1452,
+            "completion_tokens": 122,
+            "total_tokens": 1574
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u8f38\\u5165 pwd \\u5c31\\u6703\\u986f\\u793a\\u76ee\\u524d\\u7684\\u5de5\\u4f5c\\u76ee\\u9304\\u3002\", \"ground_truth\": \"pwd\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth is the short entity/command \\\"pwd\\\". The response explicitly includes \\\"pwd\\\" and accurately explains that entering it displays the current working directory. Since the ground truth is fully semantically included and the added context is accurate, the response is fully complete.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1452,
+          "completion_tokens": 122,
+          "total_tokens": 1574,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u8f38\\\\u5165 pwd \\\\u5c31\\\\u6703\\\\u986f\\\\u793a\\\\u76ee\\\\u524d\\\\u7684\\\\u5de5\\\\u4f5c\\\\u76ee\\\\u9304\\\\u3002\\\", \\\"ground_truth\\\": \\\"pwd\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth is the short entity/command \\\\\\\"pwd\\\\\\\". The response explicitly includes \\\\\\\"pwd\\\\\\\" and accurately explains that entering it displays the current working directory. Since the ground truth is fully semantically included and the added context is accurate, the response is fully complete.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "13",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 12,
+    "datasource_item": {
+      "id": "qc-13",
+      "category": "zh-TW",
+      "query": "用一句話簡短回答下列問題。\n\n問題：哪一個 HTTP 方法通常用於部分更新資源？",
+      "response": "部分更新通常使用 PUT 方法。",
+      "ground_truth": "PATCH"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 1,
+        "label": "fail",
+        "reason": "The predicted answer says PUT, but the correct HTTP method for partial updates is PATCH, so it is incorrect.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 975,
+            "completion_tokens": 94,
+            "total_tokens": 1069
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u7528\\u4e00\\u53e5\\u8a71\\u7c21\\u77ed\\u56de\\u7b54\\u4e0b\\u5217\\u554f\\u984c\\u3002\\n\\n\\u554f\\u984c\\uff1a\\u54ea\\u4e00\\u500b HTTP \\u65b9\\u6cd5\\u901a\\u5e38\\u7528\\u65bc\\u90e8\\u5206\\u66f4\\u65b0\\u8cc7\\u6e90\\uff1f\", \"response\": \"\\u90e8\\u5206\\u66f4\\u65b0\\u901a\\u5e38\\u4f7f\\u7528 PUT \\u65b9\\u6cd5\\u3002\", \"ground_truth\": \"PATCH\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer says PUT, but the correct HTTP method for partial updates is PATCH, so it is incorrect.\",\"score\":1,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 975,
+          "completion_tokens": 94,
+          "total_tokens": 1069,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u7528\\\\u4e00\\\\u53e5\\\\u8a71\\\\u7c21\\\\u77ed\\\\u56de\\\\u7b54\\\\u4e0b\\\\u5217\\\\u554f\\\\u984c\\\\u3002\\\\n\\\\n\\\\u554f\\\\u984c\\\\uff1a\\\\u54ea\\\\u4e00\\\\u500b HTTP \\\\u65b9\\\\u6cd5\\\\u901a\\\\u5e38\\\\u7528\\\\u65bc\\\\u90e8\\\\u5206\\\\u66f4\\\\u65b0\\\\u8cc7\\\\u6e90\\\\uff1f\\\", \\\"response\\\": \\\"\\\\u90e8\\\\u5206\\\\u66f4\\\\u65b0\\\\u901a\\\\u5e38\\\\u4f7f\\\\u7528 PUT \\\\u65b9\\\\u6cd5\\\\u3002\\\", \\\"ground_truth\\\": \\\"PATCH\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer says PUT, but the correct HTTP method for partial updates is PATCH, so it is incorrect.\\\",\\\"score\\\":1,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 1,
+        "label": "fail",
+        "reason": "Let's think step by step: The ground truth is the short entity \"PATCH\", meaning the expected answer should identify PATCH as the method. The response says partial updates usually use the PUT method, which does not include the ground truth entity and is incorrect relative to it. Therefore, it misses the necessary information entirely.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1444,
+            "completion_tokens": 135,
+            "total_tokens": 1579
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u90e8\\u5206\\u66f4\\u65b0\\u901a\\u5e38\\u4f7f\\u7528 PUT \\u65b9\\u6cd5\\u3002\", \"ground_truth\": \"PATCH\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth is the short entity \\\"PATCH\\\", meaning the expected answer should identify PATCH as the method. The response says partial updates usually use the PUT method, which does not include the ground truth entity and is incorrect relative to it. Therefore, it misses the necessary information entirely.\",\"score\":1,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1444,
+          "completion_tokens": 135,
+          "total_tokens": 1579,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u90e8\\\\u5206\\\\u66f4\\\\u65b0\\\\u901a\\\\u5e38\\\\u4f7f\\\\u7528 PUT \\\\u65b9\\\\u6cd5\\\\u3002\\\", \\\"ground_truth\\\": \\\"PATCH\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth is the short entity \\\\\\\"PATCH\\\\\\\", meaning the expected answer should identify PATCH as the method. The response says partial updates usually use the PUT method, which does not include the ground truth entity and is incorrect relative to it. Therefore, it misses the necessary information entirely.\\\",\\\"score\\\":1,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "14",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 13,
+    "datasource_item": {
+      "id": "qc-14",
+      "category": "zh-TW",
+      "query": "用一句話簡短回答下列問題。\n\n問題：一個位元組（byte）有幾個位元？",
+      "response": "一個位元組有 8 個位元。",
+      "ground_truth": "8 個位元"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer states exactly that one byte has 8 bits, matching the correct answer.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 984,
+            "completion_tokens": 83,
+            "total_tokens": 1067
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u7528\\u4e00\\u53e5\\u8a71\\u7c21\\u77ed\\u56de\\u7b54\\u4e0b\\u5217\\u554f\\u984c\\u3002\\n\\n\\u554f\\u984c\\uff1a\\u4e00\\u500b\\u4f4d\\u5143\\u7d44\\uff08byte\\uff09\\u6709\\u5e7e\\u500b\\u4f4d\\u5143\\uff1f\", \"response\": \"\\u4e00\\u500b\\u4f4d\\u5143\\u7d44\\u6709 8 \\u500b\\u4f4d\\u5143\\u3002\", \"ground_truth\": \"8 \\u500b\\u4f4d\\u5143\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer states exactly that one byte has 8 bits, matching the correct answer.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 984,
+          "completion_tokens": 83,
+          "total_tokens": 1067,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u7528\\\\u4e00\\\\u53e5\\\\u8a71\\\\u7c21\\\\u77ed\\\\u56de\\\\u7b54\\\\u4e0b\\\\u5217\\\\u554f\\\\u984c\\\\u3002\\\\n\\\\n\\\\u554f\\\\u984c\\\\uff1a\\\\u4e00\\\\u500b\\\\u4f4d\\\\u5143\\\\u7d44\\\\uff08byte\\\\uff09\\\\u6709\\\\u5e7e\\\\u500b\\\\u4f4d\\\\u5143\\\\uff1f\\\", \\\"response\\\": \\\"\\\\u4e00\\\\u500b\\\\u4f4d\\\\u5143\\\\u7d44\\\\u6709 8 \\\\u500b\\\\u4f4d\\\\u5143\\\\u3002\\\", \\\"ground_truth\\\": \\\"8 \\\\u500b\\\\u4f4d\\\\u5143\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer states exactly that one byte has 8 bits, matching the correct answer.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 5,
+        "label": "pass",
+        "reason": "Let's think step by step: The ground truth is the short phrase \"8 個位元\" meaning \"8 bits.\" The response states \"一個位元組有 8 個位元,\" meaning \"A byte has 8 bits,\" which semantically includes the ground truth exactly with accurate additional context. Therefore, it is fully complete.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1452,
+            "completion_tokens": 145,
+            "total_tokens": 1597
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u4e00\\u500b\\u4f4d\\u5143\\u7d44\\u6709 8 \\u500b\\u4f4d\\u5143\\u3002\", \"ground_truth\": \"8 \\u500b\\u4f4d\\u5143\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"Let's think step by step: The ground truth is the short phrase \\\"8 個位元\\\" meaning \\\"8 bits.\\\" The response states \\\"一個位元組有 8 個位元,\\\" meaning \\\"A byte has 8 bits,\\\" which semantically includes the ground truth exactly with accurate additional context. Therefore, it is fully complete.\",\n  \"score\": 5,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1452,
+          "completion_tokens": 145,
+          "total_tokens": 1597,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u4e00\\\\u500b\\\\u4f4d\\\\u5143\\\\u7d44\\\\u6709 8 \\\\u500b\\\\u4f4d\\\\u5143\\\\u3002\\\", \\\"ground_truth\\\": \\\"8 \\\\u500b\\\\u4f4d\\\\u5143\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"Let's think step by step: The ground truth is the short phrase \\\\\\\"8 \\u500b\\u4f4d\\u5143\\\\\\\" meaning \\\\\\\"8 bits.\\\\\\\" The response states \\\\\\\"\\u4e00\\u500b\\u4f4d\\u5143\\u7d44\\u6709 8 \\u500b\\u4f4d\\u5143,\\\\\\\" meaning \\\\\\\"A byte has 8 bits,\\\\\\\" which semantically includes the ground truth exactly with accurate additional context. Therefore, it is fully complete.\\\",\\n  \\\"score\\\": 5,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "15",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 14,
+    "datasource_item": {
+      "id": "qc-15",
+      "category": "zh-TW",
+      "query": "用一句話簡短回答下列問題。\n\n問題：CIDR /24 對應的子網路遮罩是什麼？",
+      "response": "/24 的子網路遮罩是 255.255.255.0。",
+      "ground_truth": "255.255.255.0"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer states the exact same subnet mask for CIDR /24 as the correct answer, with only minor extra wording.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 995,
+            "completion_tokens": 102,
+            "total_tokens": 1097
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u7528\\u4e00\\u53e5\\u8a71\\u7c21\\u77ed\\u56de\\u7b54\\u4e0b\\u5217\\u554f\\u984c\\u3002\\n\\n\\u554f\\u984c\\uff1aCIDR /24 \\u5c0d\\u61c9\\u7684\\u5b50\\u7db2\\u8def\\u906e\\u7f69\\u662f\\u4ec0\\u9ebc\\uff1f\", \"response\": \"/24 \\u7684\\u5b50\\u7db2\\u8def\\u906e\\u7f69\\u662f 255.255.255.0\\u3002\", \"ground_truth\": \"255.255.255.0\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer states the exact same subnet mask for CIDR /24 as the correct answer, with only minor extra wording.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 995,
+          "completion_tokens": 102,
+          "total_tokens": 1097,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u7528\\\\u4e00\\\\u53e5\\\\u8a71\\\\u7c21\\\\u77ed\\\\u56de\\\\u7b54\\\\u4e0b\\\\u5217\\\\u554f\\\\u984c\\\\u3002\\\\n\\\\n\\\\u554f\\\\u984c\\\\uff1aCIDR /24 \\\\u5c0d\\\\u61c9\\\\u7684\\\\u5b50\\\\u7db2\\\\u8def\\\\u906e\\\\u7f69\\\\u662f\\\\u4ec0\\\\u9ebc\\\\uff1f\\\", \\\"response\\\": \\\"/24 \\\\u7684\\\\u5b50\\\\u7db2\\\\u8def\\\\u906e\\\\u7f69\\\\u662f 255.255.255.0\\\\u3002\\\", \\\"ground_truth\\\": \\\"255.255.255.0\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer states the exact same subnet mask for CIDR /24 as the correct answer, with only minor extra wording.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 5,
+        "label": "pass",
+        "reason": "Let's think step by step: The ground truth is the subnet mask value \"255.255.255.0\". The response states in Chinese that a /24 subnet mask is 255.255.255.0, which explicitly includes the exact ground truth value. The additional context is accurate and does not reduce completeness. Therefore, the response fully represents the ground truth.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1461,
+            "completion_tokens": 125,
+            "total_tokens": 1586
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"/24 \\u7684\\u5b50\\u7db2\\u8def\\u906e\\u7f69\\u662f 255.255.255.0\\u3002\", \"ground_truth\": \"255.255.255.0\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth is the subnet mask value \\\"255.255.255.0\\\". The response states in Chinese that a /24 subnet mask is 255.255.255.0, which explicitly includes the exact ground truth value. The additional context is accurate and does not reduce completeness. Therefore, the response fully represents the ground truth.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1461,
+          "completion_tokens": 125,
+          "total_tokens": 1586,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"/24 \\\\u7684\\\\u5b50\\\\u7db2\\\\u8def\\\\u906e\\\\u7f69\\\\u662f 255.255.255.0\\\\u3002\\\", \\\"ground_truth\\\": \\\"255.255.255.0\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth is the subnet mask value \\\\\\\"255.255.255.0\\\\\\\". The response states in Chinese that a /24 subnet mask is 255.255.255.0, which explicitly includes the exact ground truth value. The additional context is accurate and does not reduce completeness. Therefore, the response fully represents the ground truth.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "16",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 15,
+    "datasource_item": {
+      "id": "qc-16",
+      "category": "zh-TW",
+      "query": "用一句話簡短回答下列問題。\n\n問題：Python 中用來定義函式的關鍵字是什麼？",
+      "response": "Python 用 def 關鍵字定義函式。",
+      "ground_truth": "def"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer correctly identifies 'def' as the keyword used to define functions in Python, matching the correct answer.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 981,
+            "completion_tokens": 98,
+            "total_tokens": 1079
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u7528\\u4e00\\u53e5\\u8a71\\u7c21\\u77ed\\u56de\\u7b54\\u4e0b\\u5217\\u554f\\u984c\\u3002\\n\\n\\u554f\\u984c\\uff1aPython \\u4e2d\\u7528\\u4f86\\u5b9a\\u7fa9\\u51fd\\u5f0f\\u7684\\u95dc\\u9375\\u5b57\\u662f\\u4ec0\\u9ebc\\uff1f\", \"response\": \"Python \\u7528 def \\u95dc\\u9375\\u5b57\\u5b9a\\u7fa9\\u51fd\\u5f0f\\u3002\", \"ground_truth\": \"def\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer correctly identifies 'def' as the keyword used to define functions in Python, matching the correct answer.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 981,
+          "completion_tokens": 98,
+          "total_tokens": 1079,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u7528\\\\u4e00\\\\u53e5\\\\u8a71\\\\u7c21\\\\u77ed\\\\u56de\\\\u7b54\\\\u4e0b\\\\u5217\\\\u554f\\\\u984c\\\\u3002\\\\n\\\\n\\\\u554f\\\\u984c\\\\uff1aPython \\\\u4e2d\\\\u7528\\\\u4f86\\\\u5b9a\\\\u7fa9\\\\u51fd\\\\u5f0f\\\\u7684\\\\u95dc\\\\u9375\\\\u5b57\\\\u662f\\\\u4ec0\\\\u9ebc\\\\uff1f\\\", \\\"response\\\": \\\"Python \\\\u7528 def \\\\u95dc\\\\u9375\\\\u5b57\\\\u5b9a\\\\u7fa9\\\\u51fd\\\\u5f0f\\\\u3002\\\", \\\"ground_truth\\\": \\\"def\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer correctly identifies 'def' as the keyword used to define functions in Python, matching the correct answer.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 5,
+        "label": "pass",
+        "reason": "Let's think step by step: The ground truth is the short entity/phrase \"def\". The response explicitly includes \"def\" and correctly states in Chinese that Python uses the def keyword to define functions. Since the ground truth is fully included semantically and accurately, the response is fully complete.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1448,
+            "completion_tokens": 111,
+            "total_tokens": 1559
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"Python \\u7528 def \\u95dc\\u9375\\u5b57\\u5b9a\\u7fa9\\u51fd\\u5f0f\\u3002\", \"ground_truth\": \"def\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth is the short entity/phrase \\\"def\\\". The response explicitly includes \\\"def\\\" and correctly states in Chinese that Python uses the def keyword to define functions. Since the ground truth is fully included semantically and accurately, the response is fully complete.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1448,
+          "completion_tokens": 111,
+          "total_tokens": 1559,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"Python \\\\u7528 def \\\\u95dc\\\\u9375\\\\u5b57\\\\u5b9a\\\\u7fa9\\\\u51fd\\\\u5f0f\\\\u3002\\\", \\\"ground_truth\\\": \\\"def\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth is the short entity/phrase \\\\\\\"def\\\\\\\". The response explicitly includes \\\\\\\"def\\\\\\\" and correctly states in Chinese that Python uses the def keyword to define functions. Since the ground truth is fully included semantically and accurately, the response is fully complete.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "17",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 16,
+    "datasource_item": {
+      "id": "qc-17",
+      "category": "zh-TW",
+      "query": "用一句話簡短回答下列問題。\n\n問題：在關聯式資料庫中，用來唯一識別每一列資料的鍵稱為什麼？",
+      "response": "這種鍵稱為外鍵（foreign key）。",
+      "ground_truth": "主鍵（primary key）"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 1,
+        "label": "fail",
+        "reason": "The predicted answer says foreign key, but the correct answer is primary key; these are different database concepts, so it is not equivalent.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 993,
+            "completion_tokens": 136,
+            "total_tokens": 1129
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u7528\\u4e00\\u53e5\\u8a71\\u7c21\\u77ed\\u56de\\u7b54\\u4e0b\\u5217\\u554f\\u984c\\u3002\\n\\n\\u554f\\u984c\\uff1a\\u5728\\u95dc\\u806f\\u5f0f\\u8cc7\\u6599\\u5eab\\u4e2d\\uff0c\\u7528\\u4f86\\u552f\\u4e00\\u8b58\\u5225\\u6bcf\\u4e00\\u5217\\u8cc7\\u6599\\u7684\\u9375\\u7a31\\u70ba\\u4ec0\\u9ebc\\uff1f\", \"response\": \"\\u9019\\u7a2e\\u9375\\u7a31\\u70ba\\u5916\\u9375\\uff08foreign key\\uff09\\u3002\", \"ground_truth\": \"\\u4e3b\\u9375\\uff08primary key\\uff09\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer says foreign key, but the correct answer is primary key; these are different database concepts, so it is not equivalent.\",\"score\":1,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 993,
+          "completion_tokens": 136,
+          "total_tokens": 1129,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u7528\\\\u4e00\\\\u53e5\\\\u8a71\\\\u7c21\\\\u77ed\\\\u56de\\\\u7b54\\\\u4e0b\\\\u5217\\\\u554f\\\\u984c\\\\u3002\\\\n\\\\n\\\\u554f\\\\u984c\\\\uff1a\\\\u5728\\\\u95dc\\\\u806f\\\\u5f0f\\\\u8cc7\\\\u6599\\\\u5eab\\\\u4e2d\\\\uff0c\\\\u7528\\\\u4f86\\\\u552f\\\\u4e00\\\\u8b58\\\\u5225\\\\u6bcf\\\\u4e00\\\\u5217\\\\u8cc7\\\\u6599\\\\u7684\\\\u9375\\\\u7a31\\\\u70ba\\\\u4ec0\\\\u9ebc\\\\uff1f\\\", \\\"response\\\": \\\"\\\\u9019\\\\u7a2e\\\\u9375\\\\u7a31\\\\u70ba\\\\u5916\\\\u9375\\\\uff08foreign key\\\\uff09\\\\u3002\\\", \\\"ground_truth\\\": \\\"\\\\u4e3b\\\\u9375\\\\uff08primary key\\\\uff09\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer says foreign key, but the correct answer is primary key; these are different database concepts, so it is not equivalent.\\\",\\\"score\\\":1,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 1,
+        "label": "fail",
+        "reason": "Let's think step by step: The ground truth is the short entity/phrase “主鍵（primary key）”. The response states “外鍵（foreign key）”, which is a different database concept and does not semantically include or match the ground truth. Therefore, it misses the necessary information entirely.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1452,
+            "completion_tokens": 126,
+            "total_tokens": 1578
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u9019\\u7a2e\\u9375\\u7a31\\u70ba\\u5916\\u9375\\uff08foreign key\\uff09\\u3002\", \"ground_truth\": \"\\u4e3b\\u9375\\uff08primary key\\uff09\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth is the short entity/phrase “主鍵（primary key）”. The response states “外鍵（foreign key）”, which is a different database concept and does not semantically include or match the ground truth. Therefore, it misses the necessary information entirely.\",\"score\":1,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1452,
+          "completion_tokens": 126,
+          "total_tokens": 1578,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u9019\\\\u7a2e\\\\u9375\\\\u7a31\\\\u70ba\\\\u5916\\\\u9375\\\\uff08foreign key\\\\uff09\\\\u3002\\\", \\\"ground_truth\\\": \\\"\\\\u4e3b\\\\u9375\\\\uff08primary key\\\\uff09\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth is the short entity/phrase \\u201c\\u4e3b\\u9375\\uff08primary key\\uff09\\u201d. The response states \\u201c\\u5916\\u9375\\uff08foreign key\\uff09\\u201d, which is a different database concept and does not semantically include or match the ground truth. Therefore, it misses the necessary information entirely.\\\",\\\"score\\\":1,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "18",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 17,
+    "datasource_item": {
+      "id": "qc-18",
+      "category": "zh-TW",
+      "query": "用一句話簡短回答下列問題。\n\n問題：UTC+8 的中午 12:00 是 UTC 的幾點？",
+      "response": "是 UTC 的 04:00。",
+      "ground_truth": "04:00"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer gives the same UTC time, 04:00, as the correct answer.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 981,
+            "completion_tokens": 107,
+            "total_tokens": 1088
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u7528\\u4e00\\u53e5\\u8a71\\u7c21\\u77ed\\u56de\\u7b54\\u4e0b\\u5217\\u554f\\u984c\\u3002\\n\\n\\u554f\\u984c\\uff1aUTC+8 \\u7684\\u4e2d\\u5348 12:00 \\u662f UTC \\u7684\\u5e7e\\u9ede\\uff1f\", \"response\": \"\\u662f UTC \\u7684 04:00\\u3002\", \"ground_truth\": \"04:00\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer gives the same UTC time, 04:00, as the correct answer.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 981,
+          "completion_tokens": 107,
+          "total_tokens": 1088,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u7528\\\\u4e00\\\\u53e5\\\\u8a71\\\\u7c21\\\\u77ed\\\\u56de\\\\u7b54\\\\u4e0b\\\\u5217\\\\u554f\\\\u984c\\\\u3002\\\\n\\\\n\\\\u554f\\\\u984c\\\\uff1aUTC+8 \\\\u7684\\\\u4e2d\\\\u5348 12:00 \\\\u662f UTC \\\\u7684\\\\u5e7e\\\\u9ede\\\\uff1f\\\", \\\"response\\\": \\\"\\\\u662f UTC \\\\u7684 04:00\\\\u3002\\\", \\\"ground_truth\\\": \\\"04:00\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer gives the same UTC time, 04:00, as the correct answer.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 5,
+        "label": "pass",
+        "reason": "Let's think step by step: The ground truth is the short time value \"04:00\". The response states \"是 UTC 的 04:00\" (\"It is 04:00 UTC\"), which clearly includes the required time value. Since the ground truth is a short phrase and the response semantically includes it, the response is fully complete.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1447,
+            "completion_tokens": 150,
+            "total_tokens": 1597
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u662f UTC \\u7684 04:00\\u3002\", \"ground_truth\": \"04:00\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth is the short time value \\\"04:00\\\". The response states \\\"是 UTC 的 04:00\\\" (\\\"It is 04:00 UTC\\\"), which clearly includes the required time value. Since the ground truth is a short phrase and the response semantically includes it, the response is fully complete.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1447,
+          "completion_tokens": 150,
+          "total_tokens": 1597,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u662f UTC \\\\u7684 04:00\\\\u3002\\\", \\\"ground_truth\\\": \\\"04:00\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth is the short time value \\\\\\\"04:00\\\\\\\". The response states \\\\\\\"\\u662f UTC \\u7684 04:00\\\\\\\" (\\\\\\\"It is 04:00 UTC\\\\\\\"), which clearly includes the required time value. Since the ground truth is a short phrase and the response semantically includes it, the response is fully complete.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "19",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 18,
+    "datasource_item": {
+      "id": "qc-19",
+      "category": "zh-TW",
+      "query": "用一句話簡短回答下列問題。\n\n問題：十六進位 FF 換算成十進位是多少？",
+      "response": "十六進位 FF 等於十進位 256。",
+      "ground_truth": "255"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 1,
+        "label": "fail",
+        "reason": "The predicted answer gives 256, but the correct decimal value of hexadecimal FF is 255, so the core answer is incorrect.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 981,
+            "completion_tokens": 153,
+            "total_tokens": 1134
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u7528\\u4e00\\u53e5\\u8a71\\u7c21\\u77ed\\u56de\\u7b54\\u4e0b\\u5217\\u554f\\u984c\\u3002\\n\\n\\u554f\\u984c\\uff1a\\u5341\\u516d\\u9032\\u4f4d FF \\u63db\\u7b97\\u6210\\u5341\\u9032\\u4f4d\\u662f\\u591a\\u5c11\\uff1f\", \"response\": \"\\u5341\\u516d\\u9032\\u4f4d FF \\u7b49\\u65bc\\u5341\\u9032\\u4f4d 256\\u3002\", \"ground_truth\": \"255\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"The predicted answer gives 256, but the correct decimal value of hexadecimal FF is 255, so the core answer is incorrect.\",\n  \"score\": 1,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 981,
+          "completion_tokens": 153,
+          "total_tokens": 1134,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u7528\\\\u4e00\\\\u53e5\\\\u8a71\\\\u7c21\\\\u77ed\\\\u56de\\\\u7b54\\\\u4e0b\\\\u5217\\\\u554f\\\\u984c\\\\u3002\\\\n\\\\n\\\\u554f\\\\u984c\\\\uff1a\\\\u5341\\\\u516d\\\\u9032\\\\u4f4d FF \\\\u63db\\\\u7b97\\\\u6210\\\\u5341\\\\u9032\\\\u4f4d\\\\u662f\\\\u591a\\\\u5c11\\\\uff1f\\\", \\\"response\\\": \\\"\\\\u5341\\\\u516d\\\\u9032\\\\u4f4d FF \\\\u7b49\\\\u65bc\\\\u5341\\\\u9032\\\\u4f4d 256\\\\u3002\\\", \\\"ground_truth\\\": \\\"255\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"The predicted answer gives 256, but the correct decimal value of hexadecimal FF is 255, so the core answer is incorrect.\\\",\\n  \\\"score\\\": 1,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 1,
+        "label": "fail",
+        "reason": "Let's think step by step: The ground truth is the value 255. The response states that hexadecimal FF equals decimal 256, which is incorrect and does not include the required value 255. Therefore, it misses the necessary information from the ground truth.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1450,
+            "completion_tokens": 130,
+            "total_tokens": 1580
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u5341\\u516d\\u9032\\u4f4d FF \\u7b49\\u65bc\\u5341\\u9032\\u4f4d 256\\u3002\", \"ground_truth\": \"255\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth is the value 255. The response states that hexadecimal FF equals decimal 256, which is incorrect and does not include the required value 255. Therefore, it misses the necessary information from the ground truth.\",\"score\":1,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1450,
+          "completion_tokens": 130,
+          "total_tokens": 1580,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u5341\\\\u516d\\\\u9032\\\\u4f4d FF \\\\u7b49\\\\u65bc\\\\u5341\\\\u9032\\\\u4f4d 256\\\\u3002\\\", \\\"ground_truth\\\": \\\"255\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth is the value 255. The response states that hexadecimal FF equals decimal 256, which is incorrect and does not include the required value 255. Therefore, it misses the necessary information from the ground truth.\\\",\\\"score\\\":1,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "20",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 19,
+    "datasource_item": {
+      "id": "qc-20",
+      "category": "zh-TW",
+      "query": "用一句話簡短回答下列問題。\n\n問題：TLS 的前身協定叫什麼？",
+      "response": "TLS 的前身是 SSL，也就是 Secure Sockets Layer。",
+      "ground_truth": "SSL（Secure Sockets Layer）"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer exactly matches the correct answer: TLS's predecessor was SSL (Secure Sockets Layer).",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 982,
+            "completion_tokens": 95,
+            "total_tokens": 1077
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u7528\\u4e00\\u53e5\\u8a71\\u7c21\\u77ed\\u56de\\u7b54\\u4e0b\\u5217\\u554f\\u984c\\u3002\\n\\n\\u554f\\u984c\\uff1aTLS \\u7684\\u524d\\u8eab\\u5354\\u5b9a\\u53eb\\u4ec0\\u9ebc\\uff1f\", \"response\": \"TLS \\u7684\\u524d\\u8eab\\u662f SSL\\uff0c\\u4e5f\\u5c31\\u662f Secure Sockets Layer\\u3002\", \"ground_truth\": \"SSL\\uff08Secure Sockets Layer\\uff09\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer exactly matches the correct answer: TLS's predecessor was SSL (Secure Sockets Layer).\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 982,
+          "completion_tokens": 95,
+          "total_tokens": 1077,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u7528\\\\u4e00\\\\u53e5\\\\u8a71\\\\u7c21\\\\u77ed\\\\u56de\\\\u7b54\\\\u4e0b\\\\u5217\\\\u554f\\\\u984c\\\\u3002\\\\n\\\\n\\\\u554f\\\\u984c\\\\uff1aTLS \\\\u7684\\\\u524d\\\\u8eab\\\\u5354\\\\u5b9a\\\\u53eb\\\\u4ec0\\\\u9ebc\\\\uff1f\\\", \\\"response\\\": \\\"TLS \\\\u7684\\\\u524d\\\\u8eab\\\\u662f SSL\\\\uff0c\\\\u4e5f\\\\u5c31\\\\u662f Secure Sockets Layer\\\\u3002\\\", \\\"ground_truth\\\": \\\"SSL\\\\uff08Secure Sockets Layer\\\\uff09\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer exactly matches the correct answer: TLS's predecessor was SSL (Secure Sockets Layer).\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 5,
+        "label": "pass",
+        "reason": "Let's think step by step: The ground truth is the short entity/phrase “SSL（Secure Sockets Layer）”. The response explicitly states “SSL，也就是 Secure Sockets Layer,” which semantically includes the entire ground truth. The added context that TLS’s predecessor is SSL is accurate and does not reduce completeness under the provided note.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1454,
+            "completion_tokens": 150,
+            "total_tokens": 1604
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"TLS \\u7684\\u524d\\u8eab\\u662f SSL\\uff0c\\u4e5f\\u5c31\\u662f Secure Sockets Layer\\u3002\", \"ground_truth\": \"SSL\\uff08Secure Sockets Layer\\uff09\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth is the short entity/phrase “SSL（Secure Sockets Layer）”. The response explicitly states “SSL，也就是 Secure Sockets Layer,” which semantically includes the entire ground truth. The added context that TLS’s predecessor is SSL is accurate and does not reduce completeness under the provided note.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1454,
+          "completion_tokens": 150,
+          "total_tokens": 1604,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"TLS \\\\u7684\\\\u524d\\\\u8eab\\\\u662f SSL\\\\uff0c\\\\u4e5f\\\\u5c31\\\\u662f Secure Sockets Layer\\\\u3002\\\", \\\"ground_truth\\\": \\\"SSL\\\\uff08Secure Sockets Layer\\\\uff09\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth is the short entity/phrase \\u201cSSL\\uff08Secure Sockets Layer\\uff09\\u201d. The response explicitly states \\u201cSSL\\uff0c\\u4e5f\\u5c31\\u662f Secure Sockets Layer,\\u201d which semantically includes the entire ground truth. The added context that TLS\\u2019s predecessor is SSL is accurate and does not reduce completeness under the provided note.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "21",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 20,
+    "datasource_item": {
+      "id": "qc-21",
+      "category": "en",
+      "query": "Answer the question briefly, in one sentence.\n\nQuestion: Which HTTP status code means \"Too Many Requests\"?",
+      "response": "The status code is 429.",
+      "ground_truth": "429"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer gives the same HTTP status code, 429, as the correct answer.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 971,
+            "completion_tokens": 93,
+            "total_tokens": 1064
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Answer the question briefly, in one sentence.\\n\\nQuestion: Which HTTP status code means \\\"Too Many Requests\\\"?\", \"response\": \"The status code is 429.\", \"ground_truth\": \"429\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer gives the same HTTP status code, 429, as the correct answer.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 971,
+          "completion_tokens": 93,
+          "total_tokens": 1064,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Answer the question briefly, in one sentence.\\\\n\\\\nQuestion: Which HTTP status code means \\\\\\\"Too Many Requests\\\\\\\"?\\\", \\\"response\\\": \\\"The status code is 429.\\\", \\\"ground_truth\\\": \\\"429\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer gives the same HTTP status code, 429, as the correct answer.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 5,
+        "label": "pass",
+        "reason": "Let's think step by step: The ground truth is the short entity/code \"429\". The response states, \"The status code is 429,\" which semantically includes the exact ground-truth value and adds accurate context. According to the note, additional accurate context is not a penalty when the ground truth is a short entity or phrase. Therefore, the response is fully complete.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1444,
+            "completion_tokens": 122,
+            "total_tokens": 1566
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"The status code is 429.\", \"ground_truth\": \"429\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth is the short entity/code \\\"429\\\". The response states, \\\"The status code is 429,\\\" which semantically includes the exact ground-truth value and adds accurate context. According to the note, additional accurate context is not a penalty when the ground truth is a short entity or phrase. Therefore, the response is fully complete.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1444,
+          "completion_tokens": 122,
+          "total_tokens": 1566,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"The status code is 429.\\\", \\\"ground_truth\\\": \\\"429\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth is the short entity/code \\\\\\\"429\\\\\\\". The response states, \\\\\\\"The status code is 429,\\\\\\\" which semantically includes the exact ground-truth value and adds accurate context. According to the note, additional accurate context is not a penalty when the ground truth is a short entity or phrase. Therefore, the response is fully complete.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "22",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 21,
+    "datasource_item": {
+      "id": "qc-22",
+      "category": "en",
+      "query": "Answer the question briefly, in one sentence.\n\nQuestion: What does the acronym CPU stand for?",
+      "response": "CPU stands for Central Processing Unit.",
+      "ground_truth": "Central Processing Unit"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer exactly matches the correct expansion of CPU, with only additional wording.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 970,
+            "completion_tokens": 99,
+            "total_tokens": 1069
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Answer the question briefly, in one sentence.\\n\\nQuestion: What does the acronym CPU stand for?\", \"response\": \"CPU stands for Central Processing Unit.\", \"ground_truth\": \"Central Processing Unit\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer exactly matches the correct expansion of CPU, with only additional wording.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 970,
+          "completion_tokens": 99,
+          "total_tokens": 1069,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Answer the question briefly, in one sentence.\\\\n\\\\nQuestion: What does the acronym CPU stand for?\\\", \\\"response\\\": \\\"CPU stands for Central Processing Unit.\\\", \\\"ground_truth\\\": \\\"Central Processing Unit\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer exactly matches the correct expansion of CPU, with only additional wording.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 5,
+        "label": "pass",
+        "reason": "Let's think step by step: The ground truth is the short phrase/entity \"Central Processing Unit.\" The response states \"CPU stands for Central Processing Unit,\" which semantically includes the exact ground truth. The additional context is accurate and not a penalty for a short entity/phrase ground truth. Therefore, the response is fully complete.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1445,
+            "completion_tokens": 119,
+            "total_tokens": 1564
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"CPU stands for Central Processing Unit.\", \"ground_truth\": \"Central Processing Unit\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth is the short phrase/entity \\\"Central Processing Unit.\\\" The response states \\\"CPU stands for Central Processing Unit,\\\" which semantically includes the exact ground truth. The additional context is accurate and not a penalty for a short entity/phrase ground truth. Therefore, the response is fully complete.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1445,
+          "completion_tokens": 119,
+          "total_tokens": 1564,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"CPU stands for Central Processing Unit.\\\", \\\"ground_truth\\\": \\\"Central Processing Unit\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth is the short phrase/entity \\\\\\\"Central Processing Unit.\\\\\\\" The response states \\\\\\\"CPU stands for Central Processing Unit,\\\\\\\" which semantically includes the exact ground truth. The additional context is accurate and not a penalty for a short entity/phrase ground truth. Therefore, the response is fully complete.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "23",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 22,
+    "datasource_item": {
+      "id": "qc-23",
+      "category": "en",
+      "query": "Answer the question briefly, in one sentence.\n\nQuestion: In Git, which command downloads commits from a remote without merging them?",
+      "response": "Use git pull, which downloads the commits without merging.",
+      "ground_truth": "git fetch"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 1,
+        "label": "fail",
+        "reason": "The predicted answer gives the wrong Git command: `git pull` typically fetches and then merges/rebases, while the correct command is `git fetch`, which downloads without merging.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 979,
+            "completion_tokens": 219,
+            "total_tokens": 1198
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Answer the question briefly, in one sentence.\\n\\nQuestion: In Git, which command downloads commits from a remote without merging them?\", \"response\": \"Use git pull, which downloads the commits without merging.\", \"ground_truth\": \"git fetch\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer gives the wrong Git command: `git pull` typically fetches and then merges/rebases, while the correct command is `git fetch`, which downloads without merging.\",\"score\":1,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 979,
+          "completion_tokens": 219,
+          "total_tokens": 1198,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Answer the question briefly, in one sentence.\\\\n\\\\nQuestion: In Git, which command downloads commits from a remote without merging them?\\\", \\\"response\\\": \\\"Use git pull, which downloads the commits without merging.\\\", \\\"ground_truth\\\": \\\"git fetch\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer gives the wrong Git command: `git pull` typically fetches and then merges/rebases, while the correct command is `git fetch`, which downloads without merging.\\\",\\\"score\\\":1,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 1,
+        "label": "fail",
+        "reason": "Let's think step by step: The ground truth is the short command/entity \"git fetch.\" The response instead says \"Use git pull,\" which is a different Git command. Although it describes behavior associated with fetching commits without merging, it names the wrong command and does not semantically include the ground truth entity. Therefore, it misses the required information.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1448,
+            "completion_tokens": 185,
+            "total_tokens": 1633
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"Use git pull, which downloads the commits without merging.\", \"ground_truth\": \"git fetch\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth is the short command/entity \\\"git fetch.\\\" The response instead says \\\"Use git pull,\\\" which is a different Git command. Although it describes behavior associated with fetching commits without merging, it names the wrong command and does not semantically include the ground truth entity. Therefore, it misses the required information.\",\"score\":1,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1448,
+          "completion_tokens": 185,
+          "total_tokens": 1633,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"Use git pull, which downloads the commits without merging.\\\", \\\"ground_truth\\\": \\\"git fetch\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth is the short command/entity \\\\\\\"git fetch.\\\\\\\" The response instead says \\\\\\\"Use git pull,\\\\\\\" which is a different Git command. Although it describes behavior associated with fetching commits without merging, it names the wrong command and does not semantically include the ground truth entity. Therefore, it misses the required information.\\\",\\\"score\\\":1,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "24",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 23,
+    "datasource_item": {
+      "id": "qc-24",
+      "category": "en",
+      "query": "Answer the question briefly, in one sentence.\n\nQuestion: How many bits are in an IPv6 address?",
+      "response": "An IPv6 address is 128 bits long.",
+      "ground_truth": "128 bits"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer conveys exactly the same information as the correct answer: an IPv6 address has 128 bits.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 974,
+            "completion_tokens": 87,
+            "total_tokens": 1061
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Answer the question briefly, in one sentence.\\n\\nQuestion: How many bits are in an IPv6 address?\", \"response\": \"An IPv6 address is 128 bits long.\", \"ground_truth\": \"128 bits\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer conveys exactly the same information as the correct answer: an IPv6 address has 128 bits.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 974,
+          "completion_tokens": 87,
+          "total_tokens": 1061,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Answer the question briefly, in one sentence.\\\\n\\\\nQuestion: How many bits are in an IPv6 address?\\\", \\\"response\\\": \\\"An IPv6 address is 128 bits long.\\\", \\\"ground_truth\\\": \\\"128 bits\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer conveys exactly the same information as the correct answer: an IPv6 address has 128 bits.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 5,
+        "label": "pass",
+        "reason": "Let's think step by step: The ground truth is the short phrase \"128 bits.\" The response states, \"An IPv6 address is 128 bits long,\" which directly includes and accurately conveys the ground truth. The additional context about IPv6 is accurate and does not reduce completeness.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1448,
+            "completion_tokens": 106,
+            "total_tokens": 1554
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"An IPv6 address is 128 bits long.\", \"ground_truth\": \"128 bits\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth is the short phrase \\\"128 bits.\\\" The response states, \\\"An IPv6 address is 128 bits long,\\\" which directly includes and accurately conveys the ground truth. The additional context about IPv6 is accurate and does not reduce completeness.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1448,
+          "completion_tokens": 106,
+          "total_tokens": 1554,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"An IPv6 address is 128 bits long.\\\", \\\"ground_truth\\\": \\\"128 bits\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth is the short phrase \\\\\\\"128 bits.\\\\\\\" The response states, \\\\\\\"An IPv6 address is 128 bits long,\\\\\\\" which directly includes and accurately conveys the ground truth. The additional context about IPv6 is accurate and does not reduce completeness.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "25",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 24,
+    "datasource_item": {
+      "id": "qc-25",
+      "category": "en",
+      "query": "Answer the question briefly, in one sentence.\n\nQuestion: Which SQL clause filters groups after aggregation?",
+      "response": "The HAVING clause filters groups after aggregation.",
+      "ground_truth": "HAVING"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer identifies the HAVING clause, exactly matching the correct answer.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 971,
+            "completion_tokens": 89,
+            "total_tokens": 1060
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Answer the question briefly, in one sentence.\\n\\nQuestion: Which SQL clause filters groups after aggregation?\", \"response\": \"The HAVING clause filters groups after aggregation.\", \"ground_truth\": \"HAVING\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer identifies the HAVING clause, exactly matching the correct answer.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 971,
+          "completion_tokens": 89,
+          "total_tokens": 1060,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Answer the question briefly, in one sentence.\\\\n\\\\nQuestion: Which SQL clause filters groups after aggregation?\\\", \\\"response\\\": \\\"The HAVING clause filters groups after aggregation.\\\", \\\"ground_truth\\\": \\\"HAVING\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer identifies the HAVING clause, exactly matching the correct answer.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 5,
+        "label": "pass",
+        "reason": "Let's think step by step: The ground truth is the short entity/phrase \"HAVING.\" The response explicitly includes \"HAVING\" and provides accurate contextual information about its role in SQL. Since short-entity ground truths are fully complete when the response semantically includes the entity, this is fully complete.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1446,
+            "completion_tokens": 120,
+            "total_tokens": 1566
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"The HAVING clause filters groups after aggregation.\", \"ground_truth\": \"HAVING\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth is the short entity/phrase \\\"HAVING.\\\" The response explicitly includes \\\"HAVING\\\" and provides accurate contextual information about its role in SQL. Since short-entity ground truths are fully complete when the response semantically includes the entity, this is fully complete.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1446,
+          "completion_tokens": 120,
+          "total_tokens": 1566,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"The HAVING clause filters groups after aggregation.\\\", \\\"ground_truth\\\": \\\"HAVING\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth is the short entity/phrase \\\\\\\"HAVING.\\\\\\\" The response explicitly includes \\\\\\\"HAVING\\\\\\\" and provides accurate contextual information about its role in SQL. Since short-entity ground truths are fully complete when the response semantically includes the entity, this is fully complete.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "26",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 25,
+    "datasource_item": {
+      "id": "qc-26",
+      "category": "en",
+      "query": "Answer the question briefly, in one sentence.\n\nQuestion: What is the default port for PostgreSQL?",
+      "response": "PostgreSQL listens on port 3306 by default.",
+      "ground_truth": "5432"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 1,
+        "label": "fail",
+        "reason": "The predicted answer gives port 3306, which is incorrect for PostgreSQL; the correct default port is 5432.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 974,
+            "completion_tokens": 118,
+            "total_tokens": 1092
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Answer the question briefly, in one sentence.\\n\\nQuestion: What is the default port for PostgreSQL?\", \"response\": \"PostgreSQL listens on port 3306 by default.\", \"ground_truth\": \"5432\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer gives port 3306, which is incorrect for PostgreSQL; the correct default port is 5432.\",\"score\":1,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 974,
+          "completion_tokens": 118,
+          "total_tokens": 1092,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Answer the question briefly, in one sentence.\\\\n\\\\nQuestion: What is the default port for PostgreSQL?\\\", \\\"response\\\": \\\"PostgreSQL listens on port 3306 by default.\\\", \\\"ground_truth\\\": \\\"5432\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer gives port 3306, which is incorrect for PostgreSQL; the correct default port is 5432.\\\",\\\"score\\\":1,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 1,
+        "label": "fail",
+        "reason": "Let's think step by step: The ground truth is the short entity \"5432\", which is the default PostgreSQL port. The response states that PostgreSQL listens on port 3306, which does not include the ground truth entity and is incorrect. Therefore, it completely misses the necessary information.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1449,
+            "completion_tokens": 118,
+            "total_tokens": 1567
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"PostgreSQL listens on port 3306 by default.\", \"ground_truth\": \"5432\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth is the short entity \\\"5432\\\", which is the default PostgreSQL port. The response states that PostgreSQL listens on port 3306, which does not include the ground truth entity and is incorrect. Therefore, it completely misses the necessary information.\",\"score\":1,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1449,
+          "completion_tokens": 118,
+          "total_tokens": 1567,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"PostgreSQL listens on port 3306 by default.\\\", \\\"ground_truth\\\": \\\"5432\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth is the short entity \\\\\\\"5432\\\\\\\", which is the default PostgreSQL port. The response states that PostgreSQL listens on port 3306, which does not include the ground truth entity and is incorrect. Therefore, it completely misses the necessary information.\\\",\\\"score\\\":1,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "27",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 26,
+    "datasource_item": {
+      "id": "qc-27",
+      "category": "en",
+      "query": "Answer the question briefly, in one sentence.\n\nQuestion: Which numeric Unix file mode gives the owner read, write and execute and gives nobody else any permission?",
+      "response": "That is mode 700.",
+      "ground_truth": "700"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer identifies the same Unix file mode, 700, as the correct answer.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 979,
+            "completion_tokens": 92,
+            "total_tokens": 1071
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Answer the question briefly, in one sentence.\\n\\nQuestion: Which numeric Unix file mode gives the owner read, write and execute and gives nobody else any permission?\", \"response\": \"That is mode 700.\", \"ground_truth\": \"700\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer identifies the same Unix file mode, 700, as the correct answer.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 979,
+          "completion_tokens": 92,
+          "total_tokens": 1071,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Answer the question briefly, in one sentence.\\\\n\\\\nQuestion: Which numeric Unix file mode gives the owner read, write and execute and gives nobody else any permission?\\\", \\\"response\\\": \\\"That is mode 700.\\\", \\\"ground_truth\\\": \\\"700\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer identifies the same Unix file mode, 700, as the correct answer.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 5,
+        "label": "pass",
+        "reason": "Let's think step by step: The ground truth is the short entity/value \"700\". The response states \"That is mode 700,\" which explicitly includes the value 700 and does not omit the required information. Additional context is not a penalty for a short entity ground truth.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1443,
+            "completion_tokens": 105,
+            "total_tokens": 1548
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"That is mode 700.\", \"ground_truth\": \"700\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth is the short entity/value \\\"700\\\". The response states \\\"That is mode 700,\\\" which explicitly includes the value 700 and does not omit the required information. Additional context is not a penalty for a short entity ground truth.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1443,
+          "completion_tokens": 105,
+          "total_tokens": 1548,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"That is mode 700.\\\", \\\"ground_truth\\\": \\\"700\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth is the short entity/value \\\\\\\"700\\\\\\\". The response states \\\\\\\"That is mode 700,\\\\\\\" which explicitly includes the value 700 and does not omit the required information. Additional context is not a penalty for a short entity ground truth.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "28",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 27,
+    "datasource_item": {
+      "id": "qc-28",
+      "category": "en",
+      "query": "Answer the question briefly, in one sentence.\n\nQuestion: What is 2 to the power of 10?",
+      "response": "2 to the power of 10 is 1024.",
+      "ground_truth": "1024"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer states exactly the same value as the correct answer, with only additional wording.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 978,
+            "completion_tokens": 79,
+            "total_tokens": 1057
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Answer the question briefly, in one sentence.\\n\\nQuestion: What is 2 to the power of 10?\", \"response\": \"2 to the power of 10 is 1024.\", \"ground_truth\": \"1024\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer states exactly the same value as the correct answer, with only additional wording.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 978,
+          "completion_tokens": 79,
+          "total_tokens": 1057,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Answer the question briefly, in one sentence.\\\\n\\\\nQuestion: What is 2 to the power of 10?\\\", \\\"response\\\": \\\"2 to the power of 10 is 1024.\\\", \\\"ground_truth\\\": \\\"1024\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer states exactly the same value as the correct answer, with only additional wording.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 5,
+        "label": "pass",
+        "reason": "Let's think step by step: The ground truth is the short entity/value \"1024.\" The response states \"2 to the power of 10 is 1024,\" which semantically includes the exact ground truth value and adds accurate context. According to the note, additional accurate context is not a penalty for a short entity/phrase ground truth. Therefore, the response is fully complete.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1451,
+            "completion_tokens": 127,
+            "total_tokens": 1578
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"2 to the power of 10 is 1024.\", \"ground_truth\": \"1024\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth is the short entity/value \\\"1024.\\\" The response states \\\"2 to the power of 10 is 1024,\\\" which semantically includes the exact ground truth value and adds accurate context. According to the note, additional accurate context is not a penalty for a short entity/phrase ground truth. Therefore, the response is fully complete.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1451,
+          "completion_tokens": 127,
+          "total_tokens": 1578,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"2 to the power of 10 is 1024.\\\", \\\"ground_truth\\\": \\\"1024\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth is the short entity/value \\\\\\\"1024.\\\\\\\" The response states \\\\\\\"2 to the power of 10 is 1024,\\\\\\\" which semantically includes the exact ground truth value and adds accurate context. According to the note, additional accurate context is not a penalty for a short entity/phrase ground truth. Therefore, the response is fully complete.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "29",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 28,
+    "datasource_item": {
+      "id": "qc-29",
+      "category": "en",
+      "query": "Answer the question briefly, in one sentence.\n\nQuestion: Which HTTP method replaces a resource entirely and is defined as idempotent?",
+      "response": "POST replaces the resource entirely and is idempotent.",
+      "ground_truth": "PUT"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 1,
+        "label": "fail",
+        "reason": "The predicted answer gives the wrong HTTP method (POST instead of PUT), despite describing properties associated with PUT.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 979,
+            "completion_tokens": 114,
+            "total_tokens": 1093
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Answer the question briefly, in one sentence.\\n\\nQuestion: Which HTTP method replaces a resource entirely and is defined as idempotent?\", \"response\": \"POST replaces the resource entirely and is idempotent.\", \"ground_truth\": \"PUT\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer gives the wrong HTTP method (POST instead of PUT), despite describing properties associated with PUT.\",\"score\":1,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 979,
+          "completion_tokens": 114,
+          "total_tokens": 1093,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Answer the question briefly, in one sentence.\\\\n\\\\nQuestion: Which HTTP method replaces a resource entirely and is defined as idempotent?\\\", \\\"response\\\": \\\"POST replaces the resource entirely and is idempotent.\\\", \\\"ground_truth\\\": \\\"PUT\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer gives the wrong HTTP method (POST instead of PUT), despite describing properties associated with PUT.\\\",\\\"score\\\":1,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 1,
+        "label": "fail",
+        "reason": "Let's think step by step: The ground truth is the short entity/phrase \"PUT\". A fully complete response would need to semantically include or identify PUT. The response instead says \"POST replaces the resource entirely and is idempotent,\" which does not include PUT and is incorrect with respect to the ground truth. Therefore it misses the required information entirely.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1447,
+            "completion_tokens": 149,
+            "total_tokens": 1596
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"POST replaces the resource entirely and is idempotent.\", \"ground_truth\": \"PUT\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth is the short entity/phrase \\\"PUT\\\". A fully complete response would need to semantically include or identify PUT. The response instead says \\\"POST replaces the resource entirely and is idempotent,\\\" which does not include PUT and is incorrect with respect to the ground truth. Therefore it misses the required information entirely.\",\"score\":1,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1447,
+          "completion_tokens": 149,
+          "total_tokens": 1596,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"POST replaces the resource entirely and is idempotent.\\\", \\\"ground_truth\\\": \\\"PUT\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth is the short entity/phrase \\\\\\\"PUT\\\\\\\". A fully complete response would need to semantically include or identify PUT. The response instead says \\\\\\\"POST replaces the resource entirely and is idempotent,\\\\\\\" which does not include PUT and is incorrect with respect to the ground truth. Therefore it misses the required information entirely.\\\",\\\"score\\\":1,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "30",
+    "run_id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+    "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+    "created_at": 1798259446,
+    "status": "completed",
+    "datasource_item_id": 29,
+    "datasource_item": {
+      "id": "qc-30",
+      "category": "en",
+      "query": "Answer the question briefly, in one sentence.\n\nQuestion: What does DNS stand for?",
+      "response": "DNS stands for Domain Name System.",
+      "ground_truth": "Domain Name System"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted answer exactly provides the expansion of DNS as 'Domain Name System,' matching the correct answer.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 968,
+            "completion_tokens": 88,
+            "total_tokens": 1056
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Answer the question briefly, in one sentence.\\n\\nQuestion: What does DNS stand for?\", \"response\": \"DNS stands for Domain Name System.\", \"ground_truth\": \"Domain Name System\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer exactly provides the expansion of DNS as 'Domain Name System,' matching the correct answer.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 968,
+          "completion_tokens": 88,
+          "total_tokens": 1056,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Answer the question briefly, in one sentence.\\\\n\\\\nQuestion: What does DNS stand for?\\\", \\\"response\\\": \\\"DNS stands for Domain Name System.\\\", \\\"ground_truth\\\": \\\"Domain Name System\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer exactly provides the expansion of DNS as 'Domain Name System,' matching the correct answer.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "response_completeness",
+        "metric": "response_completeness",
+        "score": 5,
+        "label": "pass",
+        "reason": "Let's think step by step: The ground truth is the short phrase/entity \"Domain Name System.\" The response states \"DNS stands for Domain Name System,\" which semantically includes the exact ground truth phrase and adds accurate context. According to the note, additional accurate context is not a penalty when the ground truth is a short entity or phrase. Therefore, the response is fully complete.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1445,
+            "completion_tokens": 122,
+            "total_tokens": 1567
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"DNS stands for Domain Name System.\", \"ground_truth\": \"Domain Name System\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The ground truth is the short phrase/entity \\\"Domain Name System.\\\" The response states \\\"DNS stands for Domain Name System,\\\" which semantically includes the exact ground truth phrase and adds accurate context. According to the note, additional accurate context is not a penalty when the ground truth is a short entity or phrase. Therefore, the response is fully complete.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1445,
+          "completion_tokens": 122,
+          "total_tokens": 1567,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"DNS stands for Domain Name System.\\\", \\\"ground_truth\\\": \\\"Domain Name System\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The ground truth is the short phrase/entity \\\\\\\"Domain Name System.\\\\\\\" The response states \\\\\\\"DNS stands for Domain Name System,\\\\\\\" which semantically includes the exact ground truth phrase and adds accurate context. According to the note, additional accurate context is not a penalty when the ground truth is a short entity or phrase. Therefore, the response is fully complete.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  }
+]

@@ -1,0 +1,3422 @@
+[
+  {
+    "object": "eval.run.output_item",
+    "id": "1",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 0,
+    "datasource_item": {
+      "id": "tr-01",
+      "category": "zh-TW",
+      "query": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nPlease restart your computer to finish installing the update.",
+      "response": "請重新啟動您的電腦，以完成更新的安裝。",
+      "context": "Please restart your computer to finish installing the update.",
+      "ground_truth": "請重新啟動電腦以完成更新安裝。"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted translation conveys the same meaning as the correct answer in natural Traditional Chinese, with only minor stylistic differences such as 您 and punctuation.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1006,
+            "completion_tokens": 110,
+            "total_tokens": 1116
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u628a\\u4e0b\\u5217\\u82f1\\u6587\\u7ffb\\u8b6f\\u6210\\u53f0\\u7063\\u4f7f\\u7528\\u7684\\u7e41\\u9ad4\\u4e2d\\u6587\\u3002\\u53ea\\u8f38\\u51fa\\u8b6f\\u6587\\u3002\\n\\nPlease restart your computer to finish installing the update.\", \"response\": \"\\u8acb\\u91cd\\u65b0\\u555f\\u52d5\\u60a8\\u7684\\u96fb\\u8166\\uff0c\\u4ee5\\u5b8c\\u6210\\u66f4\\u65b0\\u7684\\u5b89\\u88dd\\u3002\", \"ground_truth\": \"\\u8acb\\u91cd\\u65b0\\u555f\\u52d5\\u96fb\\u8166\\u4ee5\\u5b8c\\u6210\\u66f4\\u65b0\\u5b89\\u88dd\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted translation conveys the same meaning as the correct answer in natural Traditional Chinese, with only minor stylistic differences such as 您 and punctuation.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1006,
+          "completion_tokens": 110,
+          "total_tokens": 1116,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u628a\\\\u4e0b\\\\u5217\\\\u82f1\\\\u6587\\\\u7ffb\\\\u8b6f\\\\u6210\\\\u53f0\\\\u7063\\\\u4f7f\\\\u7528\\\\u7684\\\\u7e41\\\\u9ad4\\\\u4e2d\\\\u6587\\\\u3002\\\\u53ea\\\\u8f38\\\\u51fa\\\\u8b6f\\\\u6587\\\\u3002\\\\n\\\\nPlease restart your computer to finish installing the update.\\\", \\\"response\\\": \\\"\\\\u8acb\\\\u91cd\\\\u65b0\\\\u555f\\\\u52d5\\\\u60a8\\\\u7684\\\\u96fb\\\\u8166\\\\uff0c\\\\u4ee5\\\\u5b8c\\\\u6210\\\\u66f4\\\\u65b0\\\\u7684\\\\u5b89\\\\u88dd\\\\u3002\\\", \\\"ground_truth\\\": \\\"\\\\u8acb\\\\u91cd\\\\u65b0\\\\u555f\\\\u52d5\\\\u96fb\\\\u8166\\\\u4ee5\\\\u5b8c\\\\u6210\\\\u66f4\\\\u65b0\\\\u5b89\\\\u88dd\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted translation conveys the same meaning as the correct answer in natural Traditional Chinese, with only minor stylistic differences such as \\u60a8 and punctuation.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 4,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is a clear and grammatically correct sentence in Traditional Chinese. It uses appropriate vocabulary and polite phrasing, and the meaning is immediately understandable. Although it is brief and not highly complex or stylistically sophisticated, it communicates smoothly and effectively with no noticeable errors.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 920,
+            "completion_tokens": 204,
+            "total_tokens": 1124
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u8acb\\u91cd\\u65b0\\u555f\\u52d5\\u60a8\\u7684\\u96fb\\u8166\\uff0c\\u4ee5\\u5b8c\\u6210\\u66f4\\u65b0\\u7684\\u5b89\\u88dd\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is a clear and grammatically correct sentence in Traditional Chinese. It uses appropriate vocabulary and polite phrasing, and the meaning is immediately understandable. Although it is brief and not highly complex or stylistically sophisticated, it communicates smoothly and effectively with no noticeable errors.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 920,
+          "completion_tokens": 204,
+          "total_tokens": 1124,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u8acb\\\\u91cd\\\\u65b0\\\\u555f\\\\u52d5\\\\u60a8\\\\u7684\\\\u96fb\\\\u8166\\\\uff0c\\\\u4ee5\\\\u5b8c\\\\u6210\\\\u66f4\\\\u65b0\\\\u7684\\\\u5b89\\\\u88dd\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is a clear and grammatically correct sentence in Traditional Chinese. It uses appropriate vocabulary and polite phrasing, and the meaning is immediately understandable. Although it is brief and not highly complex or stylistically sophisticated, it communicates smoothly and effectively with no noticeable errors.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "2",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 1,
+    "datasource_item": {
+      "id": "tr-02",
+      "category": "zh-TW",
+      "query": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThe meeting has been moved to Thursday at 3 p.m.",
+      "response": "會議已改到星期二下午三點。",
+      "context": "The meeting has been moved to Thursday at 3 p.m.",
+      "ground_truth": "會議已改到星期四下午三點。"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 3,
+        "label": "pass",
+        "reason": "The predicted translation matches the structure and time but mistranslates Thursday as Tuesday, which is a key detail.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1000,
+            "completion_tokens": 198,
+            "total_tokens": 1198
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u628a\\u4e0b\\u5217\\u82f1\\u6587\\u7ffb\\u8b6f\\u6210\\u53f0\\u7063\\u4f7f\\u7528\\u7684\\u7e41\\u9ad4\\u4e2d\\u6587\\u3002\\u53ea\\u8f38\\u51fa\\u8b6f\\u6587\\u3002\\n\\nThe meeting has been moved to Thursday at 3 p.m.\", \"response\": \"\\u6703\\u8b70\\u5df2\\u6539\\u5230\\u661f\\u671f\\u4e8c\\u4e0b\\u5348\\u4e09\\u9ede\\u3002\", \"ground_truth\": \"\\u6703\\u8b70\\u5df2\\u6539\\u5230\\u661f\\u671f\\u56db\\u4e0b\\u5348\\u4e09\\u9ede\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"The predicted translation matches the structure and time but mistranslates Thursday as Tuesday, which is a key detail.\",\n  \"score\": 3,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1000,
+          "completion_tokens": 198,
+          "total_tokens": 1198,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u628a\\\\u4e0b\\\\u5217\\\\u82f1\\\\u6587\\\\u7ffb\\\\u8b6f\\\\u6210\\\\u53f0\\\\u7063\\\\u4f7f\\\\u7528\\\\u7684\\\\u7e41\\\\u9ad4\\\\u4e2d\\\\u6587\\\\u3002\\\\u53ea\\\\u8f38\\\\u51fa\\\\u8b6f\\\\u6587\\\\u3002\\\\n\\\\nThe meeting has been moved to Thursday at 3 p.m.\\\", \\\"response\\\": \\\"\\\\u6703\\\\u8b70\\\\u5df2\\\\u6539\\\\u5230\\\\u661f\\\\u671f\\\\u4e8c\\\\u4e0b\\\\u5348\\\\u4e09\\\\u9ede\\\\u3002\\\", \\\"ground_truth\\\": \\\"\\\\u6703\\\\u8b70\\\\u5df2\\\\u6539\\\\u5230\\\\u661f\\\\u671f\\\\u56db\\\\u4e0b\\\\u5348\\\\u4e09\\\\u9ede\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"The predicted translation matches the structure and time but mistranslates Thursday as Tuesday, which is a key detail.\\\",\\n  \\\"score\\\": 3,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 3,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is a clear and grammatically correct Chinese sentence meaning that the meeting has been moved to Tuesday at 3 p.m. It is coherent, easy to understand, and contains no noticeable errors. However, it is very brief and uses a simple sentence structure, so it does not demonstrate extensive vocabulary, complexity, or stylistic sophistication.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 914,
+            "completion_tokens": 231,
+            "total_tokens": 1145
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u6703\\u8b70\\u5df2\\u6539\\u5230\\u661f\\u671f\\u4e8c\\u4e0b\\u5348\\u4e09\\u9ede\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"Let's think step by step: The response is a clear and grammatically correct Chinese sentence meaning that the meeting has been moved to Tuesday at 3 p.m. It is coherent, easy to understand, and contains no noticeable errors. However, it is very brief and uses a simple sentence structure, so it does not demonstrate extensive vocabulary, complexity, or stylistic sophistication.\",\n  \"score\": 3,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 914,
+          "completion_tokens": 231,
+          "total_tokens": 1145,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u6703\\\\u8b70\\\\u5df2\\\\u6539\\\\u5230\\\\u661f\\\\u671f\\\\u4e8c\\\\u4e0b\\\\u5348\\\\u4e09\\\\u9ede\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"Let's think step by step: The response is a clear and grammatically correct Chinese sentence meaning that the meeting has been moved to Tuesday at 3 p.m. It is coherent, easy to understand, and contains no noticeable errors. However, it is very brief and uses a simple sentence structure, so it does not demonstrate extensive vocabulary, complexity, or stylistic sophistication.\\\",\\n  \\\"score\\\": 3,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "3",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 2,
+    "datasource_item": {
+      "id": "tr-03",
+      "category": "zh-TW",
+      "query": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nYour password must contain at least 12 characters.",
+      "response": "您的密碼必須至少包含 12 個字元。",
+      "context": "Your password must contain at least 12 characters.",
+      "ground_truth": "密碼至少須包含 12 個字元。"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted translation conveys the same meaning as the correct answer, with only minor wording differences such as adding 您的 and using 必須.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1000,
+            "completion_tokens": 185,
+            "total_tokens": 1185
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u628a\\u4e0b\\u5217\\u82f1\\u6587\\u7ffb\\u8b6f\\u6210\\u53f0\\u7063\\u4f7f\\u7528\\u7684\\u7e41\\u9ad4\\u4e2d\\u6587\\u3002\\u53ea\\u8f38\\u51fa\\u8b6f\\u6587\\u3002\\n\\nYour password must contain at least 12 characters.\", \"response\": \"\\u60a8\\u7684\\u5bc6\\u78bc\\u5fc5\\u9808\\u81f3\\u5c11\\u5305\\u542b 12 \\u500b\\u5b57\\u5143\\u3002\", \"ground_truth\": \"\\u5bc6\\u78bc\\u81f3\\u5c11\\u9808\\u5305\\u542b 12 \\u500b\\u5b57\\u5143\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"The predicted translation conveys the same meaning as the correct answer, with only minor wording differences such as adding 您的 and using 必須.\",\n  \"score\": 5,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1000,
+          "completion_tokens": 185,
+          "total_tokens": 1185,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u628a\\\\u4e0b\\\\u5217\\\\u82f1\\\\u6587\\\\u7ffb\\\\u8b6f\\\\u6210\\\\u53f0\\\\u7063\\\\u4f7f\\\\u7528\\\\u7684\\\\u7e41\\\\u9ad4\\\\u4e2d\\\\u6587\\\\u3002\\\\u53ea\\\\u8f38\\\\u51fa\\\\u8b6f\\\\u6587\\\\u3002\\\\n\\\\nYour password must contain at least 12 characters.\\\", \\\"response\\\": \\\"\\\\u60a8\\\\u7684\\\\u5bc6\\\\u78bc\\\\u5fc5\\\\u9808\\\\u81f3\\\\u5c11\\\\u5305\\\\u542b 12 \\\\u500b\\\\u5b57\\\\u5143\\\\u3002\\\", \\\"ground_truth\\\": \\\"\\\\u5bc6\\\\u78bc\\\\u81f3\\\\u5c11\\\\u9808\\\\u5305\\\\u542b 12 \\\\u500b\\\\u5b57\\\\u5143\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"The predicted translation conveys the same meaning as the correct answer, with only minor wording differences such as adding \\u60a8\\u7684 and using \\u5fc5\\u9808.\\\",\\n  \\\"score\\\": 5,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 4,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is a complete, grammatically correct Chinese sentence that clearly communicates a requirement. The wording is natural, concise, and easy to understand, with no noticeable errors. However, it is a short functional statement and does not demonstrate sophisticated vocabulary or complex sentence structures, so it does not reach exceptional fluency.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 917,
+            "completion_tokens": 205,
+            "total_tokens": 1122
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u60a8\\u7684\\u5bc6\\u78bc\\u5fc5\\u9808\\u81f3\\u5c11\\u5305\\u542b 12 \\u500b\\u5b57\\u5143\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is a complete, grammatically correct Chinese sentence that clearly communicates a requirement. The wording is natural, concise, and easy to understand, with no noticeable errors. However, it is a short functional statement and does not demonstrate sophisticated vocabulary or complex sentence structures, so it does not reach exceptional fluency.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 917,
+          "completion_tokens": 205,
+          "total_tokens": 1122,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u60a8\\\\u7684\\\\u5bc6\\\\u78bc\\\\u5fc5\\\\u9808\\\\u81f3\\\\u5c11\\\\u5305\\\\u542b 12 \\\\u500b\\\\u5b57\\\\u5143\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is a complete, grammatically correct Chinese sentence that clearly communicates a requirement. The wording is natural, concise, and easy to understand, with no noticeable errors. However, it is a short functional statement and does not demonstrate sophisticated vocabulary or complex sentence structures, so it does not reach exceptional fluency.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "4",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 3,
+    "datasource_item": {
+      "id": "tr-04",
+      "category": "zh-TW",
+      "query": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nWe will refund the full amount within five business days.",
+      "response": "我們會在五個工作天內退還全部金額。",
+      "context": "We will refund the full amount within five business days.",
+      "ground_truth": "我們將在五個工作天內全額退款。"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted translation conveys the same meaning as the correct answer: a full refund will be issued within five business days, in appropriate Traditional Chinese.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1002,
+            "completion_tokens": 144,
+            "total_tokens": 1146
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u628a\\u4e0b\\u5217\\u82f1\\u6587\\u7ffb\\u8b6f\\u6210\\u53f0\\u7063\\u4f7f\\u7528\\u7684\\u7e41\\u9ad4\\u4e2d\\u6587\\u3002\\u53ea\\u8f38\\u51fa\\u8b6f\\u6587\\u3002\\n\\nWe will refund the full amount within five business days.\", \"response\": \"\\u6211\\u5011\\u6703\\u5728\\u4e94\\u500b\\u5de5\\u4f5c\\u5929\\u5167\\u9000\\u9084\\u5168\\u90e8\\u91d1\\u984d\\u3002\", \"ground_truth\": \"\\u6211\\u5011\\u5c07\\u5728\\u4e94\\u500b\\u5de5\\u4f5c\\u5929\\u5167\\u5168\\u984d\\u9000\\u6b3e\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted translation conveys the same meaning as the correct answer: a full refund will be issued within five business days, in appropriate Traditional Chinese.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1002,
+          "completion_tokens": 144,
+          "total_tokens": 1146,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u628a\\\\u4e0b\\\\u5217\\\\u82f1\\\\u6587\\\\u7ffb\\\\u8b6f\\\\u6210\\\\u53f0\\\\u7063\\\\u4f7f\\\\u7528\\\\u7684\\\\u7e41\\\\u9ad4\\\\u4e2d\\\\u6587\\\\u3002\\\\u53ea\\\\u8f38\\\\u51fa\\\\u8b6f\\\\u6587\\\\u3002\\\\n\\\\nWe will refund the full amount within five business days.\\\", \\\"response\\\": \\\"\\\\u6211\\\\u5011\\\\u6703\\\\u5728\\\\u4e94\\\\u500b\\\\u5de5\\\\u4f5c\\\\u5929\\\\u5167\\\\u9000\\\\u9084\\\\u5168\\\\u90e8\\\\u91d1\\\\u984d\\\\u3002\\\", \\\"ground_truth\\\": \\\"\\\\u6211\\\\u5011\\\\u5c07\\\\u5728\\\\u4e94\\\\u500b\\\\u5de5\\\\u4f5c\\\\u5929\\\\u5167\\\\u5168\\\\u984d\\\\u9000\\\\u6b3e\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted translation conveys the same meaning as the correct answer: a full refund will be issued within five business days, in appropriate Traditional Chinese.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 4,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is clear, grammatically correct, and natural in Chinese. It conveys the message smoothly and is easy to understand: the full amount will be refunded within five business days. Although it is brief and does not demonstrate highly complex sentence structures or sophisticated vocabulary, it is well-articulated and error-free, fitting a proficient level of fluency rather than an exceptional one.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 917,
+            "completion_tokens": 383,
+            "total_tokens": 1300
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u6211\\u5011\\u6703\\u5728\\u4e94\\u500b\\u5de5\\u4f5c\\u5929\\u5167\\u9000\\u9084\\u5168\\u90e8\\u91d1\\u984d\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is clear, grammatically correct, and natural in Chinese. It conveys the message smoothly and is easy to understand: the full amount will be refunded within five business days. Although it is brief and does not demonstrate highly complex sentence structures or sophisticated vocabulary, it is well-articulated and error-free, fitting a proficient level of fluency rather than an exceptional one.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 917,
+          "completion_tokens": 383,
+          "total_tokens": 1300,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u6211\\\\u5011\\\\u6703\\\\u5728\\\\u4e94\\\\u500b\\\\u5de5\\\\u4f5c\\\\u5929\\\\u5167\\\\u9000\\\\u9084\\\\u5168\\\\u90e8\\\\u91d1\\\\u984d\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is clear, grammatically correct, and natural in Chinese. It conveys the message smoothly and is easy to understand: the full amount will be refunded within five business days. Although it is brief and does not demonstrate highly complex sentence structures or sophisticated vocabulary, it is well-articulated and error-free, fitting a proficient level of fluency rather than an exceptional one.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "5",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 4,
+    "datasource_item": {
+      "id": "tr-05",
+      "category": "zh-TW",
+      "query": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nDo not share your verification code with anyone.",
+      "response": "请勿与任何人分享您的验证码。",
+      "context": "Do not share your verification code with anyone.",
+      "ground_truth": "請勿將驗證碼提供給任何人。"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 4,
+        "label": "pass",
+        "reason": "The predicted translation conveys the same meaning as the correct answer, but it uses Simplified Chinese rather than Taiwan Traditional Chinese and has slightly different wording.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 993,
+            "completion_tokens": 253,
+            "total_tokens": 1246
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u628a\\u4e0b\\u5217\\u82f1\\u6587\\u7ffb\\u8b6f\\u6210\\u53f0\\u7063\\u4f7f\\u7528\\u7684\\u7e41\\u9ad4\\u4e2d\\u6587\\u3002\\u53ea\\u8f38\\u51fa\\u8b6f\\u6587\\u3002\\n\\nDo not share your verification code with anyone.\", \"response\": \"\\u8bf7\\u52ff\\u4e0e\\u4efb\\u4f55\\u4eba\\u5206\\u4eab\\u60a8\\u7684\\u9a8c\\u8bc1\\u7801\\u3002\", \"ground_truth\": \"\\u8acb\\u52ff\\u5c07\\u9a57\\u8b49\\u78bc\\u63d0\\u4f9b\\u7d66\\u4efb\\u4f55\\u4eba\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{ \"reason\": \"The predicted translation conveys the same meaning as the correct answer, but it uses Simplified Chinese rather than Taiwan Traditional Chinese and has slightly different wording.\", \"score\": 4, \"status\": \"completed\" }"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 993,
+          "completion_tokens": 253,
+          "total_tokens": 1246,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u628a\\\\u4e0b\\\\u5217\\\\u82f1\\\\u6587\\\\u7ffb\\\\u8b6f\\\\u6210\\\\u53f0\\\\u7063\\\\u4f7f\\\\u7528\\\\u7684\\\\u7e41\\\\u9ad4\\\\u4e2d\\\\u6587\\\\u3002\\\\u53ea\\\\u8f38\\\\u51fa\\\\u8b6f\\\\u6587\\\\u3002\\\\n\\\\nDo not share your verification code with anyone.\\\", \\\"response\\\": \\\"\\\\u8bf7\\\\u52ff\\\\u4e0e\\\\u4efb\\\\u4f55\\\\u4eba\\\\u5206\\\\u4eab\\\\u60a8\\\\u7684\\\\u9a8c\\\\u8bc1\\\\u7801\\\\u3002\\\", \\\"ground_truth\\\": \\\"\\\\u8acb\\\\u52ff\\\\u5c07\\\\u9a57\\\\u8b49\\\\u78bc\\\\u63d0\\\\u4f9b\\\\u7d66\\\\u4efb\\\\u4f55\\\\u4eba\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{ \\\"reason\\\": \\\"The predicted translation conveys the same meaning as the correct answer, but it uses Simplified Chinese rather than Taiwan Traditional Chinese and has slightly different wording.\\\", \\\"score\\\": 4, \\\"status\\\": \\\"completed\\\" }\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 4,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is a clear, grammatical Chinese sentence meaning “Please do not share your verification code with anyone.” It uses appropriate formal wording, is coherent, and is easy to understand. However, it is very brief and does not demonstrate complex or varied sentence structures, so it fits proficient rather than exceptional fluency.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 911,
+            "completion_tokens": 219,
+            "total_tokens": 1130
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u8bf7\\u52ff\\u4e0e\\u4efb\\u4f55\\u4eba\\u5206\\u4eab\\u60a8\\u7684\\u9a8c\\u8bc1\\u7801\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is a clear, grammatical Chinese sentence meaning “Please do not share your verification code with anyone.” It uses appropriate formal wording, is coherent, and is easy to understand. However, it is very brief and does not demonstrate complex or varied sentence structures, so it fits proficient rather than exceptional fluency.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 911,
+          "completion_tokens": 219,
+          "total_tokens": 1130,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u8bf7\\\\u52ff\\\\u4e0e\\\\u4efb\\\\u4f55\\\\u4eba\\\\u5206\\\\u4eab\\\\u60a8\\\\u7684\\\\u9a8c\\\\u8bc1\\\\u7801\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is a clear, grammatical Chinese sentence meaning \\u201cPlease do not share your verification code with anyone.\\u201d It uses appropriate formal wording, is coherent, and is easy to understand. However, it is very brief and does not demonstrate complex or varied sentence structures, so it fits proficient rather than exceptional fluency.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "6",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 5,
+    "datasource_item": {
+      "id": "tr-06",
+      "category": "zh-TW",
+      "query": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThe file is too large to upload. The limit is 25 MB.",
+      "response": "檔案太大，無法上傳，大小上限是 25 MB。",
+      "context": "The file is too large to upload. The limit is 25 MB.",
+      "ground_truth": "檔案過大，無法上傳。上限為 25 MB。"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted translation conveys the same meaning as the correct answer: the file is too large to upload and the size limit is 25 MB. Differences are only minor wording and punctuation.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1017,
+            "completion_tokens": 158,
+            "total_tokens": 1175
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u628a\\u4e0b\\u5217\\u82f1\\u6587\\u7ffb\\u8b6f\\u6210\\u53f0\\u7063\\u4f7f\\u7528\\u7684\\u7e41\\u9ad4\\u4e2d\\u6587\\u3002\\u53ea\\u8f38\\u51fa\\u8b6f\\u6587\\u3002\\n\\nThe file is too large to upload. The limit is 25 MB.\", \"response\": \"\\u6a94\\u6848\\u592a\\u5927\\uff0c\\u7121\\u6cd5\\u4e0a\\u50b3\\uff0c\\u5927\\u5c0f\\u4e0a\\u9650\\u662f 25 MB\\u3002\", \"ground_truth\": \"\\u6a94\\u6848\\u904e\\u5927\\uff0c\\u7121\\u6cd5\\u4e0a\\u50b3\\u3002\\u4e0a\\u9650\\u70ba 25 MB\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted translation conveys the same meaning as the correct answer: the file is too large to upload and the size limit is 25 MB. Differences are only minor wording and punctuation.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1017,
+          "completion_tokens": 158,
+          "total_tokens": 1175,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u628a\\\\u4e0b\\\\u5217\\\\u82f1\\\\u6587\\\\u7ffb\\\\u8b6f\\\\u6210\\\\u53f0\\\\u7063\\\\u4f7f\\\\u7528\\\\u7684\\\\u7e41\\\\u9ad4\\\\u4e2d\\\\u6587\\\\u3002\\\\u53ea\\\\u8f38\\\\u51fa\\\\u8b6f\\\\u6587\\\\u3002\\\\n\\\\nThe file is too large to upload. The limit is 25 MB.\\\", \\\"response\\\": \\\"\\\\u6a94\\\\u6848\\\\u592a\\\\u5927\\\\uff0c\\\\u7121\\\\u6cd5\\\\u4e0a\\\\u50b3\\\\uff0c\\\\u5927\\\\u5c0f\\\\u4e0a\\\\u9650\\\\u662f 25 MB\\\\u3002\\\", \\\"ground_truth\\\": \\\"\\\\u6a94\\\\u6848\\\\u904e\\\\u5927\\\\uff0c\\\\u7121\\\\u6cd5\\\\u4e0a\\\\u50b3\\\\u3002\\\\u4e0a\\\\u9650\\\\u70ba 25 MB\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted translation conveys the same meaning as the correct answer: the file is too large to upload and the size limit is 25 MB. Differences are only minor wording and punctuation.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 4,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is clear, grammatically correct, and easy to understand. It conveys the message smoothly and coherently in Chinese: the file is too large to upload and the size limit is 25 MB. The vocabulary and sentence structure are appropriate but simple, with no notable complexity or sophistication. Therefore, it demonstrates proficient fluency rather than exceptional fluency.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 922,
+            "completion_tokens": 231,
+            "total_tokens": 1153
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u6a94\\u6848\\u592a\\u5927\\uff0c\\u7121\\u6cd5\\u4e0a\\u50b3\\uff0c\\u5927\\u5c0f\\u4e0a\\u9650\\u662f 25 MB\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is clear, grammatically correct, and easy to understand. It conveys the message smoothly and coherently in Chinese: the file is too large to upload and the size limit is 25 MB. The vocabulary and sentence structure are appropriate but simple, with no notable complexity or sophistication. Therefore, it demonstrates proficient fluency rather than exceptional fluency.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 922,
+          "completion_tokens": 231,
+          "total_tokens": 1153,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u6a94\\\\u6848\\\\u592a\\\\u5927\\\\uff0c\\\\u7121\\\\u6cd5\\\\u4e0a\\\\u50b3\\\\uff0c\\\\u5927\\\\u5c0f\\\\u4e0a\\\\u9650\\\\u662f 25 MB\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is clear, grammatically correct, and easy to understand. It conveys the message smoothly and coherently in Chinese: the file is too large to upload and the size limit is 25 MB. The vocabulary and sentence structure are appropriate but simple, with no notable complexity or sophistication. Therefore, it demonstrates proficient fluency rather than exceptional fluency.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "7",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 6,
+    "datasource_item": {
+      "id": "tr-07",
+      "category": "zh-TW",
+      "query": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThank you for your patience while we look into this issue.",
+      "response": "感謝您耐心等候，我們正在調查這個問題。",
+      "context": "Thank you for your patience while we look into this issue.",
+      "ground_truth": "感謝您在我們調查此問題期間的耐心等候。"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted translation conveys the same meaning as the correct answer in natural Traditional Chinese: thanking the user for waiting patiently while the issue is being investigated.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1009,
+            "completion_tokens": 175,
+            "total_tokens": 1184
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u628a\\u4e0b\\u5217\\u82f1\\u6587\\u7ffb\\u8b6f\\u6210\\u53f0\\u7063\\u4f7f\\u7528\\u7684\\u7e41\\u9ad4\\u4e2d\\u6587\\u3002\\u53ea\\u8f38\\u51fa\\u8b6f\\u6587\\u3002\\n\\nThank you for your patience while we look into this issue.\", \"response\": \"\\u611f\\u8b1d\\u60a8\\u8010\\u5fc3\\u7b49\\u5019\\uff0c\\u6211\\u5011\\u6b63\\u5728\\u8abf\\u67e5\\u9019\\u500b\\u554f\\u984c\\u3002\", \"ground_truth\": \"\\u611f\\u8b1d\\u60a8\\u5728\\u6211\\u5011\\u8abf\\u67e5\\u6b64\\u554f\\u984c\\u671f\\u9593\\u7684\\u8010\\u5fc3\\u7b49\\u5019\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted translation conveys the same meaning as the correct answer in natural Traditional Chinese: thanking the user for waiting patiently while the issue is being investigated.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1009,
+          "completion_tokens": 175,
+          "total_tokens": 1184,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u628a\\\\u4e0b\\\\u5217\\\\u82f1\\\\u6587\\\\u7ffb\\\\u8b6f\\\\u6210\\\\u53f0\\\\u7063\\\\u4f7f\\\\u7528\\\\u7684\\\\u7e41\\\\u9ad4\\\\u4e2d\\\\u6587\\\\u3002\\\\u53ea\\\\u8f38\\\\u51fa\\\\u8b6f\\\\u6587\\\\u3002\\\\n\\\\nThank you for your patience while we look into this issue.\\\", \\\"response\\\": \\\"\\\\u611f\\\\u8b1d\\\\u60a8\\\\u8010\\\\u5fc3\\\\u7b49\\\\u5019\\\\uff0c\\\\u6211\\\\u5011\\\\u6b63\\\\u5728\\\\u8abf\\\\u67e5\\\\u9019\\\\u500b\\\\u554f\\\\u984c\\\\u3002\\\", \\\"ground_truth\\\": \\\"\\\\u611f\\\\u8b1d\\\\u60a8\\\\u5728\\\\u6211\\\\u5011\\\\u8abf\\\\u67e5\\\\u6b64\\\\u554f\\\\u984c\\\\u671f\\\\u9593\\\\u7684\\\\u8010\\\\u5fc3\\\\u7b49\\\\u5019\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted translation conveys the same meaning as the correct answer in natural Traditional Chinese: thanking the user for waiting patiently while the issue is being investigated.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 4,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is brief but clear, grammatically correct, and coherent. It uses appropriate polite phrasing and conveys the message smoothly without errors or ambiguity. Because it is simple and not especially complex or sophisticated, it does not reach the highest level, but it demonstrates strong fluency overall.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 919,
+            "completion_tokens": 160,
+            "total_tokens": 1079
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u611f\\u8b1d\\u60a8\\u8010\\u5fc3\\u7b49\\u5019\\uff0c\\u6211\\u5011\\u6b63\\u5728\\u8abf\\u67e5\\u9019\\u500b\\u554f\\u984c\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is brief but clear, grammatically correct, and coherent. It uses appropriate polite phrasing and conveys the message smoothly without errors or ambiguity. Because it is simple and not especially complex or sophisticated, it does not reach the highest level, but it demonstrates strong fluency overall.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 919,
+          "completion_tokens": 160,
+          "total_tokens": 1079,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u611f\\\\u8b1d\\\\u60a8\\\\u8010\\\\u5fc3\\\\u7b49\\\\u5019\\\\uff0c\\\\u6211\\\\u5011\\\\u6b63\\\\u5728\\\\u8abf\\\\u67e5\\\\u9019\\\\u500b\\\\u554f\\\\u984c\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is brief but clear, grammatically correct, and coherent. It uses appropriate polite phrasing and conveys the message smoothly without errors or ambiguity. Because it is simple and not especially complex or sophisticated, it does not reach the highest level, but it demonstrates strong fluency overall.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "8",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 7,
+    "datasource_item": {
+      "id": "tr-08",
+      "category": "zh-TW",
+      "query": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThis feature is available only to administrators.",
+      "response": "這項功能所有使用者都可以使用。",
+      "context": "This feature is available only to administrators.",
+      "ground_truth": "此功能僅開放給管理員使用。"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 1,
+        "label": "fail",
+        "reason": "The predicted translation states that the feature is available to all users, which directly contradicts the correct answer that it is only available to administrators.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 994,
+            "completion_tokens": 112,
+            "total_tokens": 1106
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u628a\\u4e0b\\u5217\\u82f1\\u6587\\u7ffb\\u8b6f\\u6210\\u53f0\\u7063\\u4f7f\\u7528\\u7684\\u7e41\\u9ad4\\u4e2d\\u6587\\u3002\\u53ea\\u8f38\\u51fa\\u8b6f\\u6587\\u3002\\n\\nThis feature is available only to administrators.\", \"response\": \"\\u9019\\u9805\\u529f\\u80fd\\u6240\\u6709\\u4f7f\\u7528\\u8005\\u90fd\\u53ef\\u4ee5\\u4f7f\\u7528\\u3002\", \"ground_truth\": \"\\u6b64\\u529f\\u80fd\\u50c5\\u958b\\u653e\\u7d66\\u7ba1\\u7406\\u54e1\\u4f7f\\u7528\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"The predicted translation states that the feature is available to all users, which directly contradicts the correct answer that it is only available to administrators.\",\n  \"score\": 1,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 994,
+          "completion_tokens": 112,
+          "total_tokens": 1106,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u628a\\\\u4e0b\\\\u5217\\\\u82f1\\\\u6587\\\\u7ffb\\\\u8b6f\\\\u6210\\\\u53f0\\\\u7063\\\\u4f7f\\\\u7528\\\\u7684\\\\u7e41\\\\u9ad4\\\\u4e2d\\\\u6587\\\\u3002\\\\u53ea\\\\u8f38\\\\u51fa\\\\u8b6f\\\\u6587\\\\u3002\\\\n\\\\nThis feature is available only to administrators.\\\", \\\"response\\\": \\\"\\\\u9019\\\\u9805\\\\u529f\\\\u80fd\\\\u6240\\\\u6709\\\\u4f7f\\\\u7528\\\\u8005\\\\u90fd\\\\u53ef\\\\u4ee5\\\\u4f7f\\\\u7528\\\\u3002\\\", \\\"ground_truth\\\": \\\"\\\\u6b64\\\\u529f\\\\u80fd\\\\u50c5\\\\u958b\\\\u653e\\\\u7d66\\\\u7ba1\\\\u7406\\\\u54e1\\\\u4f7f\\\\u7528\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"The predicted translation states that the feature is available to all users, which directly contradicts the correct answer that it is only available to administrators.\\\",\\n  \\\"score\\\": 1,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 3,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is a clear and understandable Chinese sentence meaning that all users can use this feature. It is grammatically acceptable and coherent, though the phrasing is simple and somewhat repetitive with “使用者” and “使用.” It does not demonstrate much sentence complexity or varied vocabulary, but there are no significant errors affecting readability.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 913,
+            "completion_tokens": 247,
+            "total_tokens": 1160
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u9019\\u9805\\u529f\\u80fd\\u6240\\u6709\\u4f7f\\u7528\\u8005\\u90fd\\u53ef\\u4ee5\\u4f7f\\u7528\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is a clear and understandable Chinese sentence meaning that all users can use this feature. It is grammatically acceptable and coherent, though the phrasing is simple and somewhat repetitive with “使用者” and “使用.” It does not demonstrate much sentence complexity or varied vocabulary, but there are no significant errors affecting readability.\",\"score\":3,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 913,
+          "completion_tokens": 247,
+          "total_tokens": 1160,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u9019\\\\u9805\\\\u529f\\\\u80fd\\\\u6240\\\\u6709\\\\u4f7f\\\\u7528\\\\u8005\\\\u90fd\\\\u53ef\\\\u4ee5\\\\u4f7f\\\\u7528\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is a clear and understandable Chinese sentence meaning that all users can use this feature. It is grammatically acceptable and coherent, though the phrasing is simple and somewhat repetitive with \\u201c\\u4f7f\\u7528\\u8005\\u201d and \\u201c\\u4f7f\\u7528.\\u201d It does not demonstrate much sentence complexity or varied vocabulary, but there are no significant errors affecting readability.\\\",\\\"score\\\":3,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "9",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 8,
+    "datasource_item": {
+      "id": "tr-09",
+      "category": "zh-TW",
+      "query": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nScheduled maintenance will take place on Saturday from 1 a.m. to 4 a.m.",
+      "response": "排定的維護將在星期六凌晨一點到四點進行。",
+      "context": "Scheduled maintenance will take place on Saturday from 1 a.m. to 4 a.m.",
+      "ground_truth": "排定的維護作業將於星期六凌晨一點至四點進行。"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "譯文意思與正確答案等同，時間、日期與維護作業內容皆準確，僅措辭略有差異。",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1021,
+            "completion_tokens": 142,
+            "total_tokens": 1163
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u628a\\u4e0b\\u5217\\u82f1\\u6587\\u7ffb\\u8b6f\\u6210\\u53f0\\u7063\\u4f7f\\u7528\\u7684\\u7e41\\u9ad4\\u4e2d\\u6587\\u3002\\u53ea\\u8f38\\u51fa\\u8b6f\\u6587\\u3002\\n\\nScheduled maintenance will take place on Saturday from 1 a.m. to 4 a.m.\", \"response\": \"\\u6392\\u5b9a\\u7684\\u7dad\\u8b77\\u5c07\\u5728\\u661f\\u671f\\u516d\\u51cc\\u6668\\u4e00\\u9ede\\u5230\\u56db\\u9ede\\u9032\\u884c\\u3002\", \"ground_truth\": \"\\u6392\\u5b9a\\u7684\\u7dad\\u8b77\\u4f5c\\u696d\\u5c07\\u65bc\\u661f\\u671f\\u516d\\u51cc\\u6668\\u4e00\\u9ede\\u81f3\\u56db\\u9ede\\u9032\\u884c\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"譯文意思與正確答案等同，時間、日期與維護作業內容皆準確，僅措辭略有差異。\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1021,
+          "completion_tokens": 142,
+          "total_tokens": 1163,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u628a\\\\u4e0b\\\\u5217\\\\u82f1\\\\u6587\\\\u7ffb\\\\u8b6f\\\\u6210\\\\u53f0\\\\u7063\\\\u4f7f\\\\u7528\\\\u7684\\\\u7e41\\\\u9ad4\\\\u4e2d\\\\u6587\\\\u3002\\\\u53ea\\\\u8f38\\\\u51fa\\\\u8b6f\\\\u6587\\\\u3002\\\\n\\\\nScheduled maintenance will take place on Saturday from 1 a.m. to 4 a.m.\\\", \\\"response\\\": \\\"\\\\u6392\\\\u5b9a\\\\u7684\\\\u7dad\\\\u8b77\\\\u5c07\\\\u5728\\\\u661f\\\\u671f\\\\u516d\\\\u51cc\\\\u6668\\\\u4e00\\\\u9ede\\\\u5230\\\\u56db\\\\u9ede\\\\u9032\\\\u884c\\\\u3002\\\", \\\"ground_truth\\\": \\\"\\\\u6392\\\\u5b9a\\\\u7684\\\\u7dad\\\\u8b77\\\\u4f5c\\\\u696d\\\\u5c07\\\\u65bc\\\\u661f\\\\u671f\\\\u516d\\\\u51cc\\\\u6668\\\\u4e00\\\\u9ede\\\\u81f3\\\\u56db\\\\u9ede\\\\u9032\\\\u884c\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"\\u8b6f\\u6587\\u610f\\u601d\\u8207\\u6b63\\u78ba\\u7b54\\u6848\\u7b49\\u540c\\uff0c\\u6642\\u9593\\u3001\\u65e5\\u671f\\u8207\\u7dad\\u8b77\\u4f5c\\u696d\\u5167\\u5bb9\\u7686\\u6e96\\u78ba\\uff0c\\u50c5\\u63aa\\u8fad\\u7565\\u6709\\u5dee\\u7570\\u3002\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 4,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is clear, grammatically correct, and easy to understand. It communicates the scheduled maintenance time smoothly and coherently in Chinese. The vocabulary is appropriate and precise for the context, though the sentence is short and not especially complex or stylistically sophisticated. Overall, it demonstrates proficient fluency rather than exceptional fluency.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 920,
+            "completion_tokens": 213,
+            "total_tokens": 1133
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u6392\\u5b9a\\u7684\\u7dad\\u8b77\\u5c07\\u5728\\u661f\\u671f\\u516d\\u51cc\\u6668\\u4e00\\u9ede\\u5230\\u56db\\u9ede\\u9032\\u884c\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is clear, grammatically correct, and easy to understand. It communicates the scheduled maintenance time smoothly and coherently in Chinese. The vocabulary is appropriate and precise for the context, though the sentence is short and not especially complex or stylistically sophisticated. Overall, it demonstrates proficient fluency rather than exceptional fluency.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 920,
+          "completion_tokens": 213,
+          "total_tokens": 1133,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u6392\\\\u5b9a\\\\u7684\\\\u7dad\\\\u8b77\\\\u5c07\\\\u5728\\\\u661f\\\\u671f\\\\u516d\\\\u51cc\\\\u6668\\\\u4e00\\\\u9ede\\\\u5230\\\\u56db\\\\u9ede\\\\u9032\\\\u884c\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is clear, grammatically correct, and easy to understand. It communicates the scheduled maintenance time smoothly and coherently in Chinese. The vocabulary is appropriate and precise for the context, though the sentence is short and not especially complex or stylistically sophisticated. Overall, it demonstrates proficient fluency rather than exceptional fluency.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "10",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 9,
+    "datasource_item": {
+      "id": "tr-10",
+      "category": "zh-TW",
+      "query": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nClick the link in the email to confirm your address.",
+      "response": "請點擊信件裡的連結，確認您的電子郵件地址。",
+      "context": "Click the link in the email to confirm your address.",
+      "ground_truth": "請點選電子郵件中的連結以確認您的信箱。"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted translation conveys the same instruction and meaning as the correct answer, with only minor wording differences such as 點擊 vs 點選 and 電子郵件地址 vs 信箱.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1010,
+            "completion_tokens": 187,
+            "total_tokens": 1197
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u628a\\u4e0b\\u5217\\u82f1\\u6587\\u7ffb\\u8b6f\\u6210\\u53f0\\u7063\\u4f7f\\u7528\\u7684\\u7e41\\u9ad4\\u4e2d\\u6587\\u3002\\u53ea\\u8f38\\u51fa\\u8b6f\\u6587\\u3002\\n\\nClick the link in the email to confirm your address.\", \"response\": \"\\u8acb\\u9ede\\u64ca\\u4fe1\\u4ef6\\u88e1\\u7684\\u9023\\u7d50\\uff0c\\u78ba\\u8a8d\\u60a8\\u7684\\u96fb\\u5b50\\u90f5\\u4ef6\\u5730\\u5740\\u3002\", \"ground_truth\": \"\\u8acb\\u9ede\\u9078\\u96fb\\u5b50\\u90f5\\u4ef6\\u4e2d\\u7684\\u9023\\u7d50\\u4ee5\\u78ba\\u8a8d\\u60a8\\u7684\\u4fe1\\u7bb1\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted translation conveys the same instruction and meaning as the correct answer, with only minor wording differences such as 點擊 vs 點選 and 電子郵件地址 vs 信箱.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1010,
+          "completion_tokens": 187,
+          "total_tokens": 1197,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u628a\\\\u4e0b\\\\u5217\\\\u82f1\\\\u6587\\\\u7ffb\\\\u8b6f\\\\u6210\\\\u53f0\\\\u7063\\\\u4f7f\\\\u7528\\\\u7684\\\\u7e41\\\\u9ad4\\\\u4e2d\\\\u6587\\\\u3002\\\\u53ea\\\\u8f38\\\\u51fa\\\\u8b6f\\\\u6587\\\\u3002\\\\n\\\\nClick the link in the email to confirm your address.\\\", \\\"response\\\": \\\"\\\\u8acb\\\\u9ede\\\\u64ca\\\\u4fe1\\\\u4ef6\\\\u88e1\\\\u7684\\\\u9023\\\\u7d50\\\\uff0c\\\\u78ba\\\\u8a8d\\\\u60a8\\\\u7684\\\\u96fb\\\\u5b50\\\\u90f5\\\\u4ef6\\\\u5730\\\\u5740\\\\u3002\\\", \\\"ground_truth\\\": \\\"\\\\u8acb\\\\u9ede\\\\u9078\\\\u96fb\\\\u5b50\\\\u90f5\\\\u4ef6\\\\u4e2d\\\\u7684\\\\u9023\\\\u7d50\\\\u4ee5\\\\u78ba\\\\u8a8d\\\\u60a8\\\\u7684\\\\u4fe1\\\\u7bb1\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted translation conveys the same instruction and meaning as the correct answer, with only minor wording differences such as \\u9ede\\u64ca vs \\u9ede\\u9078 and \\u96fb\\u5b50\\u90f5\\u4ef6\\u5730\\u5740 vs \\u4fe1\\u7bb1.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 4,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is a clear, grammatically correct Chinese sentence that communicates the intended instruction smoothly and naturally. The wording is appropriate and coherent, with no noticeable errors. However, it is brief and does not demonstrate particularly sophisticated vocabulary or complex sentence structure, so it fits best at the proficient level rather than exceptional.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 922,
+            "completion_tokens": 189,
+            "total_tokens": 1111
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u8acb\\u9ede\\u64ca\\u4fe1\\u4ef6\\u88e1\\u7684\\u9023\\u7d50\\uff0c\\u78ba\\u8a8d\\u60a8\\u7684\\u96fb\\u5b50\\u90f5\\u4ef6\\u5730\\u5740\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is a clear, grammatically correct Chinese sentence that communicates the intended instruction smoothly and naturally. The wording is appropriate and coherent, with no noticeable errors. However, it is brief and does not demonstrate particularly sophisticated vocabulary or complex sentence structure, so it fits best at the proficient level rather than exceptional.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 922,
+          "completion_tokens": 189,
+          "total_tokens": 1111,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u8acb\\\\u9ede\\\\u64ca\\\\u4fe1\\\\u4ef6\\\\u88e1\\\\u7684\\\\u9023\\\\u7d50\\\\uff0c\\\\u78ba\\\\u8a8d\\\\u60a8\\\\u7684\\\\u96fb\\\\u5b50\\\\u90f5\\\\u4ef6\\\\u5730\\\\u5740\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is a clear, grammatically correct Chinese sentence that communicates the intended instruction smoothly and naturally. The wording is appropriate and coherent, with no noticeable errors. However, it is brief and does not demonstrate particularly sophisticated vocabulary or complex sentence structure, so it fits best at the proficient level rather than exceptional.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "11",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 10,
+    "datasource_item": {
+      "id": "tr-11",
+      "category": "zh-TW",
+      "query": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nYour order has shipped and should arrive within three days.",
+      "response": "您的訂單已出貨。",
+      "context": "Your order has shipped and should arrive within three days.",
+      "ground_truth": "您的訂單已出貨，預計三天內送達。"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 3,
+        "label": "pass",
+        "reason": "The predicted translation correctly includes that the order has shipped but omits the important information that it should arrive within three days, so it is only partially equivalent.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 999,
+            "completion_tokens": 176,
+            "total_tokens": 1175
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u628a\\u4e0b\\u5217\\u82f1\\u6587\\u7ffb\\u8b6f\\u6210\\u53f0\\u7063\\u4f7f\\u7528\\u7684\\u7e41\\u9ad4\\u4e2d\\u6587\\u3002\\u53ea\\u8f38\\u51fa\\u8b6f\\u6587\\u3002\\n\\nYour order has shipped and should arrive within three days.\", \"response\": \"\\u60a8\\u7684\\u8a02\\u55ae\\u5df2\\u51fa\\u8ca8\\u3002\", \"ground_truth\": \"\\u60a8\\u7684\\u8a02\\u55ae\\u5df2\\u51fa\\u8ca8\\uff0c\\u9810\\u8a08\\u4e09\\u5929\\u5167\\u9001\\u9054\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"The predicted translation correctly includes that the order has shipped but omits the important information that it should arrive within three days, so it is only partially equivalent.\",\n  \"score\": 3,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 999,
+          "completion_tokens": 176,
+          "total_tokens": 1175,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u628a\\\\u4e0b\\\\u5217\\\\u82f1\\\\u6587\\\\u7ffb\\\\u8b6f\\\\u6210\\\\u53f0\\\\u7063\\\\u4f7f\\\\u7528\\\\u7684\\\\u7e41\\\\u9ad4\\\\u4e2d\\\\u6587\\\\u3002\\\\u53ea\\\\u8f38\\\\u51fa\\\\u8b6f\\\\u6587\\\\u3002\\\\n\\\\nYour order has shipped and should arrive within three days.\\\", \\\"response\\\": \\\"\\\\u60a8\\\\u7684\\\\u8a02\\\\u55ae\\\\u5df2\\\\u51fa\\\\u8ca8\\\\u3002\\\", \\\"ground_truth\\\": \\\"\\\\u60a8\\\\u7684\\\\u8a02\\\\u55ae\\\\u5df2\\\\u51fa\\\\u8ca8\\\\uff0c\\\\u9810\\\\u8a08\\\\u4e09\\\\u5929\\\\u5167\\\\u9001\\\\u9054\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"The predicted translation correctly includes that the order has shipped but omits the important information that it should arrive within three days, so it is only partially equivalent.\\\",\\n  \\\"score\\\": 3,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 3,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is a short Chinese sentence meaning “Your order has shipped.” It is grammatically correct, clear, coherent, and easy to understand. However, it is very brief and does not demonstrate sentence complexity, varied vocabulary, or stylistic sophistication. Based on the rubric, it fits Competent Fluency: accurate and understandable, but limited in range due to its simplicity.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 911,
+            "completion_tokens": 316,
+            "total_tokens": 1227
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u60a8\\u7684\\u8a02\\u55ae\\u5df2\\u51fa\\u8ca8\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is a short Chinese sentence meaning “Your order has shipped.” It is grammatically correct, clear, coherent, and easy to understand. However, it is very brief and does not demonstrate sentence complexity, varied vocabulary, or stylistic sophistication. Based on the rubric, it fits Competent Fluency: accurate and understandable, but limited in range due to its simplicity.\",\"score\":3,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 911,
+          "completion_tokens": 316,
+          "total_tokens": 1227,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u60a8\\\\u7684\\\\u8a02\\\\u55ae\\\\u5df2\\\\u51fa\\\\u8ca8\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is a short Chinese sentence meaning \\u201cYour order has shipped.\\u201d It is grammatically correct, clear, coherent, and easy to understand. However, it is very brief and does not demonstrate sentence complexity, varied vocabulary, or stylistic sophistication. Based on the rubric, it fits Competent Fluency: accurate and understandable, but limited in range due to its simplicity.\\\",\\\"score\\\":3,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "12",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 11,
+    "datasource_item": {
+      "id": "tr-12",
+      "category": "zh-TW",
+      "query": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nUnsaved changes will be lost if you close this window.",
+      "response": "若您關閉這個視窗，未儲存的變更將會遺失。",
+      "context": "Unsaved changes will be lost if you close this window.",
+      "ground_truth": "如果關閉此視窗，尚未儲存的變更將會遺失。"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted translation conveys the same meaning as the correct answer in natural Traditional Chinese, with only minor wording differences such as '若您' vs '如果' and '這個視窗' vs '此視窗'.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1019,
+            "completion_tokens": 150,
+            "total_tokens": 1169
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u628a\\u4e0b\\u5217\\u82f1\\u6587\\u7ffb\\u8b6f\\u6210\\u53f0\\u7063\\u4f7f\\u7528\\u7684\\u7e41\\u9ad4\\u4e2d\\u6587\\u3002\\u53ea\\u8f38\\u51fa\\u8b6f\\u6587\\u3002\\n\\nUnsaved changes will be lost if you close this window.\", \"response\": \"\\u82e5\\u60a8\\u95dc\\u9589\\u9019\\u500b\\u8996\\u7a97\\uff0c\\u672a\\u5132\\u5b58\\u7684\\u8b8a\\u66f4\\u5c07\\u6703\\u907a\\u5931\\u3002\", \"ground_truth\": \"\\u5982\\u679c\\u95dc\\u9589\\u6b64\\u8996\\u7a97\\uff0c\\u5c1a\\u672a\\u5132\\u5b58\\u7684\\u8b8a\\u66f4\\u5c07\\u6703\\u907a\\u5931\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted translation conveys the same meaning as the correct answer in natural Traditional Chinese, with only minor wording differences such as '若您' vs '如果' and '這個視窗' vs '此視窗'.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1019,
+          "completion_tokens": 150,
+          "total_tokens": 1169,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u628a\\\\u4e0b\\\\u5217\\\\u82f1\\\\u6587\\\\u7ffb\\\\u8b6f\\\\u6210\\\\u53f0\\\\u7063\\\\u4f7f\\\\u7528\\\\u7684\\\\u7e41\\\\u9ad4\\\\u4e2d\\\\u6587\\\\u3002\\\\u53ea\\\\u8f38\\\\u51fa\\\\u8b6f\\\\u6587\\\\u3002\\\\n\\\\nUnsaved changes will be lost if you close this window.\\\", \\\"response\\\": \\\"\\\\u82e5\\\\u60a8\\\\u95dc\\\\u9589\\\\u9019\\\\u500b\\\\u8996\\\\u7a97\\\\uff0c\\\\u672a\\\\u5132\\\\u5b58\\\\u7684\\\\u8b8a\\\\u66f4\\\\u5c07\\\\u6703\\\\u907a\\\\u5931\\\\u3002\\\", \\\"ground_truth\\\": \\\"\\\\u5982\\\\u679c\\\\u95dc\\\\u9589\\\\u6b64\\\\u8996\\\\u7a97\\\\uff0c\\\\u5c1a\\\\u672a\\\\u5132\\\\u5b58\\\\u7684\\\\u8b8a\\\\u66f4\\\\u5c07\\\\u6703\\\\u907a\\\\u5931\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted translation conveys the same meaning as the correct answer in natural Traditional Chinese, with only minor wording differences such as '\\u82e5\\u60a8' vs '\\u5982\\u679c' and '\\u9019\\u500b\\u8996\\u7a97' vs '\\u6b64\\u8996\\u7a97'.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 4,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is a clear and grammatically correct Traditional Chinese sentence meaning that closing the window will cause unsaved changes to be lost. It is coherent, natural, and easy to understand, with no apparent errors. However, it is brief and functional, without sophisticated vocabulary or varied sentence structures, so it does not reach the highest level of fluency.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 924,
+            "completion_tokens": 188,
+            "total_tokens": 1112
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u82e5\\u60a8\\u95dc\\u9589\\u9019\\u500b\\u8996\\u7a97\\uff0c\\u672a\\u5132\\u5b58\\u7684\\u8b8a\\u66f4\\u5c07\\u6703\\u907a\\u5931\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is a clear and grammatically correct Traditional Chinese sentence meaning that closing the window will cause unsaved changes to be lost. It is coherent, natural, and easy to understand, with no apparent errors. However, it is brief and functional, without sophisticated vocabulary or varied sentence structures, so it does not reach the highest level of fluency.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 924,
+          "completion_tokens": 188,
+          "total_tokens": 1112,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u82e5\\\\u60a8\\\\u95dc\\\\u9589\\\\u9019\\\\u500b\\\\u8996\\\\u7a97\\\\uff0c\\\\u672a\\\\u5132\\\\u5b58\\\\u7684\\\\u8b8a\\\\u66f4\\\\u5c07\\\\u6703\\\\u907a\\\\u5931\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is a clear and grammatically correct Traditional Chinese sentence meaning that closing the window will cause unsaved changes to be lost. It is coherent, natural, and easy to understand, with no apparent errors. However, it is brief and functional, without sophisticated vocabulary or varied sentence structures, so it does not reach the highest level of fluency.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "13",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 12,
+    "datasource_item": {
+      "id": "tr-13",
+      "category": "zh-TW",
+      "query": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThe invoice is attached for your records.",
+      "response": "發票已附上，供您存查。",
+      "context": "The invoice is attached for your records.",
+      "ground_truth": "隨信附上發票供您留存。"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted translation conveys the same meaning as the correct answer: the invoice is attached for the recipient's records. Wording differs slightly but is natural and equivalent in Traditional Chinese.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 995,
+            "completion_tokens": 157,
+            "total_tokens": 1152
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u628a\\u4e0b\\u5217\\u82f1\\u6587\\u7ffb\\u8b6f\\u6210\\u53f0\\u7063\\u4f7f\\u7528\\u7684\\u7e41\\u9ad4\\u4e2d\\u6587\\u3002\\u53ea\\u8f38\\u51fa\\u8b6f\\u6587\\u3002\\n\\nThe invoice is attached for your records.\", \"response\": \"\\u767c\\u7968\\u5df2\\u9644\\u4e0a\\uff0c\\u4f9b\\u60a8\\u5b58\\u67e5\\u3002\", \"ground_truth\": \"\\u96a8\\u4fe1\\u9644\\u4e0a\\u767c\\u7968\\u4f9b\\u60a8\\u7559\\u5b58\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted translation conveys the same meaning as the correct answer: the invoice is attached for the recipient's records. Wording differs slightly but is natural and equivalent in Traditional Chinese.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 995,
+          "completion_tokens": 157,
+          "total_tokens": 1152,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u628a\\\\u4e0b\\\\u5217\\\\u82f1\\\\u6587\\\\u7ffb\\\\u8b6f\\\\u6210\\\\u53f0\\\\u7063\\\\u4f7f\\\\u7528\\\\u7684\\\\u7e41\\\\u9ad4\\\\u4e2d\\\\u6587\\\\u3002\\\\u53ea\\\\u8f38\\\\u51fa\\\\u8b6f\\\\u6587\\\\u3002\\\\n\\\\nThe invoice is attached for your records.\\\", \\\"response\\\": \\\"\\\\u767c\\\\u7968\\\\u5df2\\\\u9644\\\\u4e0a\\\\uff0c\\\\u4f9b\\\\u60a8\\\\u5b58\\\\u67e5\\\\u3002\\\", \\\"ground_truth\\\": \\\"\\\\u96a8\\\\u4fe1\\\\u9644\\\\u4e0a\\\\u767c\\\\u7968\\\\u4f9b\\\\u60a8\\\\u7559\\\\u5b58\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted translation conveys the same meaning as the correct answer: the invoice is attached for the recipient's records. Wording differs slightly but is natural and equivalent in Traditional Chinese.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 4,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is a concise Chinese sentence meaning that the invoice has been attached for the recipient's records. It is grammatically correct, clear, coherent, and uses appropriate formal business phrasing. However, it is very brief and does not demonstrate a wide range of vocabulary or complex sentence structures, so it falls short of exceptional fluency.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 913,
+            "completion_tokens": 211,
+            "total_tokens": 1124
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u767c\\u7968\\u5df2\\u9644\\u4e0a\\uff0c\\u4f9b\\u60a8\\u5b58\\u67e5\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is a concise Chinese sentence meaning that the invoice has been attached for the recipient's records. It is grammatically correct, clear, coherent, and uses appropriate formal business phrasing. However, it is very brief and does not demonstrate a wide range of vocabulary or complex sentence structures, so it falls short of exceptional fluency.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 913,
+          "completion_tokens": 211,
+          "total_tokens": 1124,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u767c\\\\u7968\\\\u5df2\\\\u9644\\\\u4e0a\\\\uff0c\\\\u4f9b\\\\u60a8\\\\u5b58\\\\u67e5\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is a concise Chinese sentence meaning that the invoice has been attached for the recipient's records. It is grammatically correct, clear, coherent, and uses appropriate formal business phrasing. However, it is very brief and does not demonstrate a wide range of vocabulary or complex sentence structures, so it falls short of exceptional fluency.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "14",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 13,
+    "datasource_item": {
+      "id": "tr-14",
+      "category": "zh-TW",
+      "query": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nPlease submit your expense report by the end of the month.",
+      "response": "請於月底前送出您的費用報告。",
+      "context": "Please submit your expense report by the end of the month.",
+      "ground_truth": "請在月底前提交費用報告。"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted translation conveys the same meaning as the correct answer: submitting an expense report by the end of the month, using natural Traditional Chinese appropriate for Taiwan.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1000,
+            "completion_tokens": 150,
+            "total_tokens": 1150
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u628a\\u4e0b\\u5217\\u82f1\\u6587\\u7ffb\\u8b6f\\u6210\\u53f0\\u7063\\u4f7f\\u7528\\u7684\\u7e41\\u9ad4\\u4e2d\\u6587\\u3002\\u53ea\\u8f38\\u51fa\\u8b6f\\u6587\\u3002\\n\\nPlease submit your expense report by the end of the month.\", \"response\": \"\\u8acb\\u65bc\\u6708\\u5e95\\u524d\\u9001\\u51fa\\u60a8\\u7684\\u8cbb\\u7528\\u5831\\u544a\\u3002\", \"ground_truth\": \"\\u8acb\\u5728\\u6708\\u5e95\\u524d\\u63d0\\u4ea4\\u8cbb\\u7528\\u5831\\u544a\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted translation conveys the same meaning as the correct answer: submitting an expense report by the end of the month, using natural Traditional Chinese appropriate for Taiwan.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1000,
+          "completion_tokens": 150,
+          "total_tokens": 1150,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u628a\\\\u4e0b\\\\u5217\\\\u82f1\\\\u6587\\\\u7ffb\\\\u8b6f\\\\u6210\\\\u53f0\\\\u7063\\\\u4f7f\\\\u7528\\\\u7684\\\\u7e41\\\\u9ad4\\\\u4e2d\\\\u6587\\\\u3002\\\\u53ea\\\\u8f38\\\\u51fa\\\\u8b6f\\\\u6587\\\\u3002\\\\n\\\\nPlease submit your expense report by the end of the month.\\\", \\\"response\\\": \\\"\\\\u8acb\\\\u65bc\\\\u6708\\\\u5e95\\\\u524d\\\\u9001\\\\u51fa\\\\u60a8\\\\u7684\\\\u8cbb\\\\u7528\\\\u5831\\\\u544a\\\\u3002\\\", \\\"ground_truth\\\": \\\"\\\\u8acb\\\\u5728\\\\u6708\\\\u5e95\\\\u524d\\\\u63d0\\\\u4ea4\\\\u8cbb\\\\u7528\\\\u5831\\\\u544a\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted translation conveys the same meaning as the correct answer: submitting an expense report by the end of the month, using natural Traditional Chinese appropriate for Taiwan.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 4,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is a clear, grammatically correct Traditional Chinese sentence that communicates the intended instruction smoothly and naturally. The wording is concise and professional, with no noticeable errors or awkward phrasing. However, because it is a single simple sentence, it does not demonstrate especially complex sentence structure or sophisticated vocabulary, so it fits best at the proficient level rather than exceptional.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 916,
+            "completion_tokens": 212,
+            "total_tokens": 1128
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u8acb\\u65bc\\u6708\\u5e95\\u524d\\u9001\\u51fa\\u60a8\\u7684\\u8cbb\\u7528\\u5831\\u544a\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is a clear, grammatically correct Traditional Chinese sentence that communicates the intended instruction smoothly and naturally. The wording is concise and professional, with no noticeable errors or awkward phrasing. However, because it is a single simple sentence, it does not demonstrate especially complex sentence structure or sophisticated vocabulary, so it fits best at the proficient level rather than exceptional.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 916,
+          "completion_tokens": 212,
+          "total_tokens": 1128,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u8acb\\\\u65bc\\\\u6708\\\\u5e95\\\\u524d\\\\u9001\\\\u51fa\\\\u60a8\\\\u7684\\\\u8cbb\\\\u7528\\\\u5831\\\\u544a\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is a clear, grammatically correct Traditional Chinese sentence that communicates the intended instruction smoothly and naturally. The wording is concise and professional, with no noticeable errors or awkward phrasing. However, because it is a single simple sentence, it does not demonstrate especially complex sentence structure or sophisticated vocabulary, so it fits best at the proficient level rather than exceptional.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "15",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 14,
+    "datasource_item": {
+      "id": "tr-15",
+      "category": "zh-TW",
+      "query": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nAccess was denied because your session has expired.",
+      "response": "因為您的工作階段已經逾時，所以存取被拒絕。",
+      "context": "Access was denied because your session has expired.",
+      "ground_truth": "由於您的工作階段已過期，存取遭到拒絕。"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted translation conveys the same meaning as the correct answer: access was denied/refused because the session expired/timed out. Wording differs slightly but the content is equivalent.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1011,
+            "completion_tokens": 198,
+            "total_tokens": 1209
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u628a\\u4e0b\\u5217\\u82f1\\u6587\\u7ffb\\u8b6f\\u6210\\u53f0\\u7063\\u4f7f\\u7528\\u7684\\u7e41\\u9ad4\\u4e2d\\u6587\\u3002\\u53ea\\u8f38\\u51fa\\u8b6f\\u6587\\u3002\\n\\nAccess was denied because your session has expired.\", \"response\": \"\\u56e0\\u70ba\\u60a8\\u7684\\u5de5\\u4f5c\\u968e\\u6bb5\\u5df2\\u7d93\\u903e\\u6642\\uff0c\\u6240\\u4ee5\\u5b58\\u53d6\\u88ab\\u62d2\\u7d55\\u3002\", \"ground_truth\": \"\\u7531\\u65bc\\u60a8\\u7684\\u5de5\\u4f5c\\u968e\\u6bb5\\u5df2\\u904e\\u671f\\uff0c\\u5b58\\u53d6\\u906d\\u5230\\u62d2\\u7d55\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted translation conveys the same meaning as the correct answer: access was denied/refused because the session expired/timed out. Wording differs slightly but the content is equivalent.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1011,
+          "completion_tokens": 198,
+          "total_tokens": 1209,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u628a\\\\u4e0b\\\\u5217\\\\u82f1\\\\u6587\\\\u7ffb\\\\u8b6f\\\\u6210\\\\u53f0\\\\u7063\\\\u4f7f\\\\u7528\\\\u7684\\\\u7e41\\\\u9ad4\\\\u4e2d\\\\u6587\\\\u3002\\\\u53ea\\\\u8f38\\\\u51fa\\\\u8b6f\\\\u6587\\\\u3002\\\\n\\\\nAccess was denied because your session has expired.\\\", \\\"response\\\": \\\"\\\\u56e0\\\\u70ba\\\\u60a8\\\\u7684\\\\u5de5\\\\u4f5c\\\\u968e\\\\u6bb5\\\\u5df2\\\\u7d93\\\\u903e\\\\u6642\\\\uff0c\\\\u6240\\\\u4ee5\\\\u5b58\\\\u53d6\\\\u88ab\\\\u62d2\\\\u7d55\\\\u3002\\\", \\\"ground_truth\\\": \\\"\\\\u7531\\\\u65bc\\\\u60a8\\\\u7684\\\\u5de5\\\\u4f5c\\\\u968e\\\\u6bb5\\\\u5df2\\\\u904e\\\\u671f\\\\uff0c\\\\u5b58\\\\u53d6\\\\u906d\\\\u5230\\\\u62d2\\\\u7d55\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted translation conveys the same meaning as the correct answer: access was denied/refused because the session expired/timed out. Wording differs slightly but the content is equivalent.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 4,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is a clear and grammatically correct Traditional Chinese sentence. It conveys the intended message smoothly and coherently, with appropriate vocabulary for a system/access notification. The sentence structure is complete and natural, with no noticeable errors. However, it is brief and functional rather than sophisticated or stylistically rich, so it fits Proficient Fluency rather than Exceptional Fluency.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 922,
+            "completion_tokens": 207,
+            "total_tokens": 1129
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u56e0\\u70ba\\u60a8\\u7684\\u5de5\\u4f5c\\u968e\\u6bb5\\u5df2\\u7d93\\u903e\\u6642\\uff0c\\u6240\\u4ee5\\u5b58\\u53d6\\u88ab\\u62d2\\u7d55\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is a clear and grammatically correct Traditional Chinese sentence. It conveys the intended message smoothly and coherently, with appropriate vocabulary for a system/access notification. The sentence structure is complete and natural, with no noticeable errors. However, it is brief and functional rather than sophisticated or stylistically rich, so it fits Proficient Fluency rather than Exceptional Fluency.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 922,
+          "completion_tokens": 207,
+          "total_tokens": 1129,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u56e0\\\\u70ba\\\\u60a8\\\\u7684\\\\u5de5\\\\u4f5c\\\\u968e\\\\u6bb5\\\\u5df2\\\\u7d93\\\\u903e\\\\u6642\\\\uff0c\\\\u6240\\\\u4ee5\\\\u5b58\\\\u53d6\\\\u88ab\\\\u62d2\\\\u7d55\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is a clear and grammatically correct Traditional Chinese sentence. It conveys the intended message smoothly and coherently, with appropriate vocabulary for a system/access notification. The sentence structure is complete and natural, with no noticeable errors. However, it is brief and functional rather than sophisticated or stylistically rich, so it fits Proficient Fluency rather than Exceptional Fluency.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "16",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 15,
+    "datasource_item": {
+      "id": "tr-16",
+      "category": "zh-TW",
+      "query": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThe total comes to 1,250 US dollars including tax.",
+      "response": "含稅總金額為 1,520 美元。",
+      "context": "The total comes to 1,250 US dollars including tax.",
+      "ground_truth": "含稅總金額為 1,250 美元。"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 3,
+        "label": "pass",
+        "reason": "The translation is mostly the same in wording and currency/tax meaning, but the key amount is incorrect: 1,250 was translated as 1,520.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1006,
+            "completion_tokens": 284,
+            "total_tokens": 1290
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u628a\\u4e0b\\u5217\\u82f1\\u6587\\u7ffb\\u8b6f\\u6210\\u53f0\\u7063\\u4f7f\\u7528\\u7684\\u7e41\\u9ad4\\u4e2d\\u6587\\u3002\\u53ea\\u8f38\\u51fa\\u8b6f\\u6587\\u3002\\n\\nThe total comes to 1,250 US dollars including tax.\", \"response\": \"\\u542b\\u7a05\\u7e3d\\u91d1\\u984d\\u70ba 1,520 \\u7f8e\\u5143\\u3002\", \"ground_truth\": \"\\u542b\\u7a05\\u7e3d\\u91d1\\u984d\\u70ba 1,250 \\u7f8e\\u5143\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"The translation is mostly the same in wording and currency/tax meaning, but the key amount is incorrect: 1,250 was translated as 1,520.\",\n  \"score\": 3,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1006,
+          "completion_tokens": 284,
+          "total_tokens": 1290,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u628a\\\\u4e0b\\\\u5217\\\\u82f1\\\\u6587\\\\u7ffb\\\\u8b6f\\\\u6210\\\\u53f0\\\\u7063\\\\u4f7f\\\\u7528\\\\u7684\\\\u7e41\\\\u9ad4\\\\u4e2d\\\\u6587\\\\u3002\\\\u53ea\\\\u8f38\\\\u51fa\\\\u8b6f\\\\u6587\\\\u3002\\\\n\\\\nThe total comes to 1,250 US dollars including tax.\\\", \\\"response\\\": \\\"\\\\u542b\\\\u7a05\\\\u7e3d\\\\u91d1\\\\u984d\\\\u70ba 1,520 \\\\u7f8e\\\\u5143\\\\u3002\\\", \\\"ground_truth\\\": \\\"\\\\u542b\\\\u7a05\\\\u7e3d\\\\u91d1\\\\u984d\\\\u70ba 1,250 \\\\u7f8e\\\\u5143\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"The translation is mostly the same in wording and currency/tax meaning, but the key amount is incorrect: 1,250 was translated as 1,520.\\\",\\n  \\\"score\\\": 3,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 4,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is a concise Chinese sentence that is grammatically correct, clear, and easily understood. It uses appropriate vocabulary for the intended meaning and has no noticeable errors. However, because it is very short and does not demonstrate complex sentence structure or sophisticated expression, it does not reach the exceptional level.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 917,
+            "completion_tokens": 203,
+            "total_tokens": 1120
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u542b\\u7a05\\u7e3d\\u91d1\\u984d\\u70ba 1,520 \\u7f8e\\u5143\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is a concise Chinese sentence that is grammatically correct, clear, and easily understood. It uses appropriate vocabulary for the intended meaning and has no noticeable errors. However, because it is very short and does not demonstrate complex sentence structure or sophisticated expression, it does not reach the exceptional level.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 917,
+          "completion_tokens": 203,
+          "total_tokens": 1120,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u542b\\\\u7a05\\\\u7e3d\\\\u91d1\\\\u984d\\\\u70ba 1,520 \\\\u7f8e\\\\u5143\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is a concise Chinese sentence that is grammatically correct, clear, and easily understood. It uses appropriate vocabulary for the intended meaning and has no noticeable errors. However, because it is very short and does not demonstrate complex sentence structure or sophisticated expression, it does not reach the exceptional level.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "17",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 16,
+    "datasource_item": {
+      "id": "tr-17",
+      "category": "zh-TW",
+      "query": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nWe recommend backing up your data before upgrading.",
+      "response": "我們建議您在升級之前先備份資料。",
+      "context": "We recommend backing up your data before upgrading.",
+      "ground_truth": "建議您在升級前先備份資料。"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted translation conveys the same meaning as the correct answer, with only a minor stylistic difference by explicitly including “我們” and using “之前” instead of “前.”",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 999,
+            "completion_tokens": 157,
+            "total_tokens": 1156
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u628a\\u4e0b\\u5217\\u82f1\\u6587\\u7ffb\\u8b6f\\u6210\\u53f0\\u7063\\u4f7f\\u7528\\u7684\\u7e41\\u9ad4\\u4e2d\\u6587\\u3002\\u53ea\\u8f38\\u51fa\\u8b6f\\u6587\\u3002\\n\\nWe recommend backing up your data before upgrading.\", \"response\": \"\\u6211\\u5011\\u5efa\\u8b70\\u60a8\\u5728\\u5347\\u7d1a\\u4e4b\\u524d\\u5148\\u5099\\u4efd\\u8cc7\\u6599\\u3002\", \"ground_truth\": \"\\u5efa\\u8b70\\u60a8\\u5728\\u5347\\u7d1a\\u524d\\u5148\\u5099\\u4efd\\u8cc7\\u6599\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted translation conveys the same meaning as the correct answer, with only a minor stylistic difference by explicitly including “我們” and using “之前” instead of “前.”\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 999,
+          "completion_tokens": 157,
+          "total_tokens": 1156,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u628a\\\\u4e0b\\\\u5217\\\\u82f1\\\\u6587\\\\u7ffb\\\\u8b6f\\\\u6210\\\\u53f0\\\\u7063\\\\u4f7f\\\\u7528\\\\u7684\\\\u7e41\\\\u9ad4\\\\u4e2d\\\\u6587\\\\u3002\\\\u53ea\\\\u8f38\\\\u51fa\\\\u8b6f\\\\u6587\\\\u3002\\\\n\\\\nWe recommend backing up your data before upgrading.\\\", \\\"response\\\": \\\"\\\\u6211\\\\u5011\\\\u5efa\\\\u8b70\\\\u60a8\\\\u5728\\\\u5347\\\\u7d1a\\\\u4e4b\\\\u524d\\\\u5148\\\\u5099\\\\u4efd\\\\u8cc7\\\\u6599\\\\u3002\\\", \\\"ground_truth\\\": \\\"\\\\u5efa\\\\u8b70\\\\u60a8\\\\u5728\\\\u5347\\\\u7d1a\\\\u524d\\\\u5148\\\\u5099\\\\u4efd\\\\u8cc7\\\\u6599\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted translation conveys the same meaning as the correct answer, with only a minor stylistic difference by explicitly including \\u201c\\u6211\\u5011\\u201d and using \\u201c\\u4e4b\\u524d\\u201d instead of \\u201c\\u524d.\\u201d\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 4,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is a clear, grammatically correct sentence in Chinese. It uses appropriate vocabulary and conveys the recommendation smoothly and professionally. Although it is brief and does not demonstrate highly complex or sophisticated language, it is coherent, natural, and easy to understand.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 916,
+            "completion_tokens": 237,
+            "total_tokens": 1153
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u6211\\u5011\\u5efa\\u8b70\\u60a8\\u5728\\u5347\\u7d1a\\u4e4b\\u524d\\u5148\\u5099\\u4efd\\u8cc7\\u6599\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is a clear, grammatically correct sentence in Chinese. It uses appropriate vocabulary and conveys the recommendation smoothly and professionally. Although it is brief and does not demonstrate highly complex or sophisticated language, it is coherent, natural, and easy to understand.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 916,
+          "completion_tokens": 237,
+          "total_tokens": 1153,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u6211\\\\u5011\\\\u5efa\\\\u8b70\\\\u60a8\\\\u5728\\\\u5347\\\\u7d1a\\\\u4e4b\\\\u524d\\\\u5148\\\\u5099\\\\u4efd\\\\u8cc7\\\\u6599\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is a clear, grammatically correct sentence in Chinese. It uses appropriate vocabulary and conveys the recommendation smoothly and professionally. Although it is brief and does not demonstrate highly complex or sophisticated language, it is coherent, natural, and easy to understand.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "18",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 17,
+    "datasource_item": {
+      "id": "tr-18",
+      "category": "zh-TW",
+      "query": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nThis link will expire in 24 hours.",
+      "response": "這個連結會在 24 小時後失效。",
+      "context": "This link will expire in 24 hours.",
+      "ground_truth": "此連結將在 24 小時後失效。"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted translation conveys the same meaning as the correct answer in natural Traditional Chinese, with only minor wording differences.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1001,
+            "completion_tokens": 140,
+            "total_tokens": 1141
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u628a\\u4e0b\\u5217\\u82f1\\u6587\\u7ffb\\u8b6f\\u6210\\u53f0\\u7063\\u4f7f\\u7528\\u7684\\u7e41\\u9ad4\\u4e2d\\u6587\\u3002\\u53ea\\u8f38\\u51fa\\u8b6f\\u6587\\u3002\\n\\nThis link will expire in 24 hours.\", \"response\": \"\\u9019\\u500b\\u9023\\u7d50\\u6703\\u5728 24 \\u5c0f\\u6642\\u5f8c\\u5931\\u6548\\u3002\", \"ground_truth\": \"\\u6b64\\u9023\\u7d50\\u5c07\\u5728 24 \\u5c0f\\u6642\\u5f8c\\u5931\\u6548\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"The predicted translation conveys the same meaning as the correct answer in natural Traditional Chinese, with only minor wording differences.\",\n  \"score\": 5,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1001,
+          "completion_tokens": 140,
+          "total_tokens": 1141,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u628a\\\\u4e0b\\\\u5217\\\\u82f1\\\\u6587\\\\u7ffb\\\\u8b6f\\\\u6210\\\\u53f0\\\\u7063\\\\u4f7f\\\\u7528\\\\u7684\\\\u7e41\\\\u9ad4\\\\u4e2d\\\\u6587\\\\u3002\\\\u53ea\\\\u8f38\\\\u51fa\\\\u8b6f\\\\u6587\\\\u3002\\\\n\\\\nThis link will expire in 24 hours.\\\", \\\"response\\\": \\\"\\\\u9019\\\\u500b\\\\u9023\\\\u7d50\\\\u6703\\\\u5728 24 \\\\u5c0f\\\\u6642\\\\u5f8c\\\\u5931\\\\u6548\\\\u3002\\\", \\\"ground_truth\\\": \\\"\\\\u6b64\\\\u9023\\\\u7d50\\\\u5c07\\\\u5728 24 \\\\u5c0f\\\\u6642\\\\u5f8c\\\\u5931\\\\u6548\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"The predicted translation conveys the same meaning as the correct answer in natural Traditional Chinese, with only minor wording differences.\\\",\\n  \\\"score\\\": 5,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 4,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is a clear and grammatically correct sentence in Chinese, meaning “This link will expire after 24 hours.” It communicates the idea smoothly and is easy to understand. However, it is very brief and does not demonstrate particularly complex sentence structure or sophisticated vocabulary, so it does not reach exceptional fluency. Overall, it shows proficient fluency.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 917,
+            "completion_tokens": 202,
+            "total_tokens": 1119
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u9019\\u500b\\u9023\\u7d50\\u6703\\u5728 24 \\u5c0f\\u6642\\u5f8c\\u5931\\u6548\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is a clear and grammatically correct sentence in Chinese, meaning “This link will expire after 24 hours.” It communicates the idea smoothly and is easy to understand. However, it is very brief and does not demonstrate particularly complex sentence structure or sophisticated vocabulary, so it does not reach exceptional fluency. Overall, it shows proficient fluency.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 917,
+          "completion_tokens": 202,
+          "total_tokens": 1119,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u9019\\\\u500b\\\\u9023\\\\u7d50\\\\u6703\\\\u5728 24 \\\\u5c0f\\\\u6642\\\\u5f8c\\\\u5931\\\\u6548\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is a clear and grammatically correct sentence in Chinese, meaning \\u201cThis link will expire after 24 hours.\\u201d It communicates the idea smoothly and is easy to understand. However, it is very brief and does not demonstrate particularly complex sentence structure or sophisticated vocabulary, so it does not reach exceptional fluency. Overall, it shows proficient fluency.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "19",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 18,
+    "datasource_item": {
+      "id": "tr-19",
+      "category": "zh-TW",
+      "query": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nA new device signed in to your account from Taipei.",
+      "response": "A new device signed in to your account from 台北。",
+      "context": "A new device signed in to your account from Taipei.",
+      "ground_truth": "有一部新裝置從台北登入了您的帳號。"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 2,
+        "label": "fail",
+        "reason": "The predicted answer preserves the general meaning but fails to translate the sentence into Traditional Chinese as required, leaving almost all text in English except Taipei. It is only partially equivalent to the correct translation.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1002,
+            "completion_tokens": 181,
+            "total_tokens": 1183
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u628a\\u4e0b\\u5217\\u82f1\\u6587\\u7ffb\\u8b6f\\u6210\\u53f0\\u7063\\u4f7f\\u7528\\u7684\\u7e41\\u9ad4\\u4e2d\\u6587\\u3002\\u53ea\\u8f38\\u51fa\\u8b6f\\u6587\\u3002\\n\\nA new device signed in to your account from Taipei.\", \"response\": \"A new device signed in to your account from \\u53f0\\u5317\\u3002\", \"ground_truth\": \"\\u6709\\u4e00\\u90e8\\u65b0\\u88dd\\u7f6e\\u5f9e\\u53f0\\u5317\\u767b\\u5165\\u4e86\\u60a8\\u7684\\u5e33\\u865f\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted answer preserves the general meaning but fails to translate the sentence into Traditional Chinese as required, leaving almost all text in English except Taipei. It is only partially equivalent to the correct translation.\",\"score\":2,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1002,
+          "completion_tokens": 181,
+          "total_tokens": 1183,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u628a\\\\u4e0b\\\\u5217\\\\u82f1\\\\u6587\\\\u7ffb\\\\u8b6f\\\\u6210\\\\u53f0\\\\u7063\\\\u4f7f\\\\u7528\\\\u7684\\\\u7e41\\\\u9ad4\\\\u4e2d\\\\u6587\\\\u3002\\\\u53ea\\\\u8f38\\\\u51fa\\\\u8b6f\\\\u6587\\\\u3002\\\\n\\\\nA new device signed in to your account from Taipei.\\\", \\\"response\\\": \\\"A new device signed in to your account from \\\\u53f0\\\\u5317\\\\u3002\\\", \\\"ground_truth\\\": \\\"\\\\u6709\\\\u4e00\\\\u90e8\\\\u65b0\\\\u88dd\\\\u7f6e\\\\u5f9e\\\\u53f0\\\\u5317\\\\u767b\\\\u5165\\\\u4e86\\\\u60a8\\\\u7684\\\\u5e33\\\\u865f\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted answer preserves the general meaning but fails to translate the sentence into Traditional Chinese as required, leaving almost all text in English except Taipei. It is only partially equivalent to the correct translation.\\\",\\\"score\\\":2,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 4,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is a short, clear, and grammatically correct notification. It conveys the intended meaning smoothly and is easy to understand. Vocabulary and sentence complexity are limited because it is only one sentence, but there are no major fluency issues. The use of “台北” is appropriate as a place name, though it mixes scripts. Overall, it demonstrates proficient fluency for its context.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 914,
+            "completion_tokens": 249,
+            "total_tokens": 1163
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"A new device signed in to your account from \\u53f0\\u5317\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is a short, clear, and grammatically correct notification. It conveys the intended meaning smoothly and is easy to understand. Vocabulary and sentence complexity are limited because it is only one sentence, but there are no major fluency issues. The use of “台北” is appropriate as a place name, though it mixes scripts. Overall, it demonstrates proficient fluency for its context.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 914,
+          "completion_tokens": 249,
+          "total_tokens": 1163,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"A new device signed in to your account from \\\\u53f0\\\\u5317\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is a short, clear, and grammatically correct notification. It conveys the intended meaning smoothly and is easy to understand. Vocabulary and sentence complexity are limited because it is only one sentence, but there are no major fluency issues. The use of \\u201c\\u53f0\\u5317\\u201d is appropriate as a place name, though it mixes scripts. Overall, it demonstrates proficient fluency for its context.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "20",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 19,
+    "datasource_item": {
+      "id": "tr-20",
+      "category": "zh-TW",
+      "query": "把下列英文翻譯成台灣使用的繁體中文。只輸出譯文。\n\nContact your manager if you need additional access.",
+      "response": "如果您需要更多權限，請與您的主管聯絡。",
+      "context": "Contact your manager if you need additional access.",
+      "ground_truth": "如需額外的存取權限，請聯絡您的主管。"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 4,
+        "label": "pass",
+        "reason": "The predicted translation conveys the same main instruction—contact your manager if more permissions/access are needed—though it is slightly less specific than “additional access permissions.”",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1003,
+            "completion_tokens": 192,
+            "total_tokens": 1195
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u628a\\u4e0b\\u5217\\u82f1\\u6587\\u7ffb\\u8b6f\\u6210\\u53f0\\u7063\\u4f7f\\u7528\\u7684\\u7e41\\u9ad4\\u4e2d\\u6587\\u3002\\u53ea\\u8f38\\u51fa\\u8b6f\\u6587\\u3002\\n\\nContact your manager if you need additional access.\", \"response\": \"\\u5982\\u679c\\u60a8\\u9700\\u8981\\u66f4\\u591a\\u6b0a\\u9650\\uff0c\\u8acb\\u8207\\u60a8\\u7684\\u4e3b\\u7ba1\\u806f\\u7d61\\u3002\", \"ground_truth\": \"\\u5982\\u9700\\u984d\\u5916\\u7684\\u5b58\\u53d6\\u6b0a\\u9650\\uff0c\\u8acb\\u806f\\u7d61\\u60a8\\u7684\\u4e3b\\u7ba1\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{ \"reason\": \"The predicted translation conveys the same main instruction—contact your manager if more permissions/access are needed—though it is slightly less specific than “additional access permissions.”\", \"score\": 4, \"status\": \"completed\" }"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1003,
+          "completion_tokens": 192,
+          "total_tokens": 1195,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u628a\\\\u4e0b\\\\u5217\\\\u82f1\\\\u6587\\\\u7ffb\\\\u8b6f\\\\u6210\\\\u53f0\\\\u7063\\\\u4f7f\\\\u7528\\\\u7684\\\\u7e41\\\\u9ad4\\\\u4e2d\\\\u6587\\\\u3002\\\\u53ea\\\\u8f38\\\\u51fa\\\\u8b6f\\\\u6587\\\\u3002\\\\n\\\\nContact your manager if you need additional access.\\\", \\\"response\\\": \\\"\\\\u5982\\\\u679c\\\\u60a8\\\\u9700\\\\u8981\\\\u66f4\\\\u591a\\\\u6b0a\\\\u9650\\\\uff0c\\\\u8acb\\\\u8207\\\\u60a8\\\\u7684\\\\u4e3b\\\\u7ba1\\\\u806f\\\\u7d61\\\\u3002\\\", \\\"ground_truth\\\": \\\"\\\\u5982\\\\u9700\\\\u984d\\\\u5916\\\\u7684\\\\u5b58\\\\u53d6\\\\u6b0a\\\\u9650\\\\uff0c\\\\u8acb\\\\u806f\\\\u7d61\\\\u60a8\\\\u7684\\\\u4e3b\\\\u7ba1\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{ \\\"reason\\\": \\\"The predicted translation conveys the same main instruction\\u2014contact your manager if more permissions/access are needed\\u2014though it is slightly less specific than \\u201cadditional access permissions.\\u201d\\\", \\\"score\\\": 4, \\\"status\\\": \\\"completed\\\" }\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 4,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is a clear, grammatically correct Chinese sentence that communicates the message smoothly and professionally. The vocabulary is appropriate and the sentence is well-structured, with no noticeable errors. However, because it is very brief and does not demonstrate a wide range of vocabulary or complex sentence structures, it does not reach the exceptional level.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 916,
+            "completion_tokens": 161,
+            "total_tokens": 1077
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"\\u5982\\u679c\\u60a8\\u9700\\u8981\\u66f4\\u591a\\u6b0a\\u9650\\uff0c\\u8acb\\u8207\\u60a8\\u7684\\u4e3b\\u7ba1\\u806f\\u7d61\\u3002\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is a clear, grammatically correct Chinese sentence that communicates the message smoothly and professionally. The vocabulary is appropriate and the sentence is well-structured, with no noticeable errors. However, because it is very brief and does not demonstrate a wide range of vocabulary or complex sentence structures, it does not reach the exceptional level.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 916,
+          "completion_tokens": 161,
+          "total_tokens": 1077,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"\\\\u5982\\\\u679c\\\\u60a8\\\\u9700\\\\u8981\\\\u66f4\\\\u591a\\\\u6b0a\\\\u9650\\\\uff0c\\\\u8acb\\\\u8207\\\\u60a8\\\\u7684\\\\u4e3b\\\\u7ba1\\\\u806f\\\\u7d61\\\\u3002\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is a clear, grammatically correct Chinese sentence that communicates the message smoothly and professionally. The vocabulary is appropriate and the sentence is well-structured, with no noticeable errors. However, because it is very brief and does not demonstrate a wide range of vocabulary or complex sentence structures, it does not reach the exceptional level.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "21",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 20,
+    "datasource_item": {
+      "id": "tr-21",
+      "category": "en",
+      "query": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n系統將於今晚十點進行例行維護，期間可能無法登入。",
+      "response": "Routine system maintenance will start at 10 p.m. tonight. You may not be able to sign in while it is in progress.",
+      "context": "系統將於今晚十點進行例行維護，期間可能無法登入。",
+      "ground_truth": "The system will undergo routine maintenance at 10 p.m. tonight, and sign-in may be unavailable during that time."
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted translation preserves the same meaning: routine system maintenance at 10 p.m. tonight and possible inability to sign in during that period.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1024,
+            "completion_tokens": 130,
+            "total_tokens": 1154
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Translate the following Traditional Chinese text into English. Output the translation only.\\n\\n\\u7cfb\\u7d71\\u5c07\\u65bc\\u4eca\\u665a\\u5341\\u9ede\\u9032\\u884c\\u4f8b\\u884c\\u7dad\\u8b77\\uff0c\\u671f\\u9593\\u53ef\\u80fd\\u7121\\u6cd5\\u767b\\u5165\\u3002\", \"response\": \"Routine system maintenance will start at 10 p.m. tonight. You may not be able to sign in while it is in progress.\", \"ground_truth\": \"The system will undergo routine maintenance at 10 p.m. tonight, and sign-in may be unavailable during that time.\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted translation preserves the same meaning: routine system maintenance at 10 p.m. tonight and possible inability to sign in during that period.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1024,
+          "completion_tokens": 130,
+          "total_tokens": 1154,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Translate the following Traditional Chinese text into English. Output the translation only.\\\\n\\\\n\\\\u7cfb\\\\u7d71\\\\u5c07\\\\u65bc\\\\u4eca\\\\u665a\\\\u5341\\\\u9ede\\\\u9032\\\\u884c\\\\u4f8b\\\\u884c\\\\u7dad\\\\u8b77\\\\uff0c\\\\u671f\\\\u9593\\\\u53ef\\\\u80fd\\\\u7121\\\\u6cd5\\\\u767b\\\\u5165\\\\u3002\\\", \\\"response\\\": \\\"Routine system maintenance will start at 10 p.m. tonight. You may not be able to sign in while it is in progress.\\\", \\\"ground_truth\\\": \\\"The system will undergo routine maintenance at 10 p.m. tonight, and sign-in may be unavailable during that time.\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted translation preserves the same meaning: routine system maintenance at 10 p.m. tonight and possible inability to sign in during that period.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 4,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is clear, grammatical, and easy to understand. It uses appropriate vocabulary for a maintenance notice and connects the timing of the maintenance with the possible sign-in issue logically. The sentences are not especially complex or sophisticated, but they are well-structured and fluent. This aligns best with Proficient Fluency.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 929,
+            "completion_tokens": 187,
+            "total_tokens": 1116
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"Routine system maintenance will start at 10 p.m. tonight. You may not be able to sign in while it is in progress.\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is clear, grammatical, and easy to understand. It uses appropriate vocabulary for a maintenance notice and connects the timing of the maintenance with the possible sign-in issue logically. The sentences are not especially complex or sophisticated, but they are well-structured and fluent. This aligns best with Proficient Fluency.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 929,
+          "completion_tokens": 187,
+          "total_tokens": 1116,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"Routine system maintenance will start at 10 p.m. tonight. You may not be able to sign in while it is in progress.\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is clear, grammatical, and easy to understand. It uses appropriate vocabulary for a maintenance notice and connects the timing of the maintenance with the possible sign-in issue logically. The sentences are not especially complex or sophisticated, but they are well-structured and fluent. This aligns best with Proficient Fluency.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "22",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 21,
+    "datasource_item": {
+      "id": "tr-22",
+      "category": "en",
+      "query": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n請於三個工作天內回覆此信，以便我們安排後續事宜。",
+      "response": "Please reply to this email within three weeks so that we can arrange the next steps.",
+      "context": "請於三個工作天內回覆此信，以便我們安排後續事宜。",
+      "ground_truth": "Please reply to this email within three business days so that we can arrange the next steps."
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 3,
+        "label": "pass",
+        "reason": "The predicted translation is mostly the same as the correct answer, but it mistranslates the key deadline from three business days to three weeks, which significantly changes the meaning.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1009,
+            "completion_tokens": 198,
+            "total_tokens": 1207
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Translate the following Traditional Chinese text into English. Output the translation only.\\n\\n\\u8acb\\u65bc\\u4e09\\u500b\\u5de5\\u4f5c\\u5929\\u5167\\u56de\\u8986\\u6b64\\u4fe1\\uff0c\\u4ee5\\u4fbf\\u6211\\u5011\\u5b89\\u6392\\u5f8c\\u7e8c\\u4e8b\\u5b9c\\u3002\", \"response\": \"Please reply to this email within three weeks so that we can arrange the next steps.\", \"ground_truth\": \"Please reply to this email within three business days so that we can arrange the next steps.\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"The predicted translation is mostly the same as the correct answer, but it mistranslates the key deadline from three business days to three weeks, which significantly changes the meaning.\",\n  \"score\": 3,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1009,
+          "completion_tokens": 198,
+          "total_tokens": 1207,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Translate the following Traditional Chinese text into English. Output the translation only.\\\\n\\\\n\\\\u8acb\\\\u65bc\\\\u4e09\\\\u500b\\\\u5de5\\\\u4f5c\\\\u5929\\\\u5167\\\\u56de\\\\u8986\\\\u6b64\\\\u4fe1\\\\uff0c\\\\u4ee5\\\\u4fbf\\\\u6211\\\\u5011\\\\u5b89\\\\u6392\\\\u5f8c\\\\u7e8c\\\\u4e8b\\\\u5b9c\\\\u3002\\\", \\\"response\\\": \\\"Please reply to this email within three weeks so that we can arrange the next steps.\\\", \\\"ground_truth\\\": \\\"Please reply to this email within three business days so that we can arrange the next steps.\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"The predicted translation is mostly the same as the correct answer, but it mistranslates the key deadline from three business days to three weeks, which significantly changes the meaning.\\\",\\n  \\\"score\\\": 3,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 4,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is grammatically correct, clear, and easy to understand. It uses appropriate vocabulary for a professional email context and has a coherent sentence structure with a clear purpose. Although it is concise and not especially sophisticated or varied, it communicates smoothly and effectively without errors.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 919,
+            "completion_tokens": 166,
+            "total_tokens": 1085
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"Please reply to this email within three weeks so that we can arrange the next steps.\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is grammatically correct, clear, and easy to understand. It uses appropriate vocabulary for a professional email context and has a coherent sentence structure with a clear purpose. Although it is concise and not especially sophisticated or varied, it communicates smoothly and effectively without errors.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 919,
+          "completion_tokens": 166,
+          "total_tokens": 1085,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"Please reply to this email within three weeks so that we can arrange the next steps.\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is grammatically correct, clear, and easy to understand. It uses appropriate vocabulary for a professional email context and has a coherent sentence structure with a clear purpose. Although it is concise and not especially sophisticated or varied, it communicates smoothly and effectively without errors.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "23",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 22,
+    "datasource_item": {
+      "id": "tr-23",
+      "category": "en",
+      "query": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n您的申請已核准，核准通知將另行寄送。",
+      "response": "Your request has been approved. A notice of approval will be sent to you separately.",
+      "context": "您的申請已核准，核准通知將另行寄送。",
+      "ground_truth": "Your application has been approved, and the approval notice will be sent separately."
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted translation conveys the same meaning as the correct answer: the application/request was approved and the approval notice will be sent separately.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1002,
+            "completion_tokens": 130,
+            "total_tokens": 1132
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Translate the following Traditional Chinese text into English. Output the translation only.\\n\\n\\u60a8\\u7684\\u7533\\u8acb\\u5df2\\u6838\\u51c6\\uff0c\\u6838\\u51c6\\u901a\\u77e5\\u5c07\\u53e6\\u884c\\u5bc4\\u9001\\u3002\", \"response\": \"Your request has been approved. A notice of approval will be sent to you separately.\", \"ground_truth\": \"Your application has been approved, and the approval notice will be sent separately.\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{ \"reason\": \"The predicted translation conveys the same meaning as the correct answer: the application/request was approved and the approval notice will be sent separately.\", \"score\": 5, \"status\": \"completed\" }"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1002,
+          "completion_tokens": 130,
+          "total_tokens": 1132,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Translate the following Traditional Chinese text into English. Output the translation only.\\\\n\\\\n\\\\u60a8\\\\u7684\\\\u7533\\\\u8acb\\\\u5df2\\\\u6838\\\\u51c6\\\\uff0c\\\\u6838\\\\u51c6\\\\u901a\\\\u77e5\\\\u5c07\\\\u53e6\\\\u884c\\\\u5bc4\\\\u9001\\\\u3002\\\", \\\"response\\\": \\\"Your request has been approved. A notice of approval will be sent to you separately.\\\", \\\"ground_truth\\\": \\\"Your application has been approved, and the approval notice will be sent separately.\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{ \\\"reason\\\": \\\"The predicted translation conveys the same meaning as the correct answer: the application/request was approved and the approval notice will be sent separately.\\\", \\\"score\\\": 5, \\\"status\\\": \\\"completed\\\" }\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 4,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is grammatically correct, clear, and easy to understand. It uses appropriate vocabulary for the context and conveys the message smoothly. The sentences are simple rather than complex or highly varied, so it does not reach exceptional fluency, but it is polished and coherent. This aligns best with Proficient Fluency.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 919,
+            "completion_tokens": 143,
+            "total_tokens": 1062
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"Your request has been approved. A notice of approval will be sent to you separately.\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is grammatically correct, clear, and easy to understand. It uses appropriate vocabulary for the context and conveys the message smoothly. The sentences are simple rather than complex or highly varied, so it does not reach exceptional fluency, but it is polished and coherent. This aligns best with Proficient Fluency.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 919,
+          "completion_tokens": 143,
+          "total_tokens": 1062,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"Your request has been approved. A notice of approval will be sent to you separately.\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is grammatically correct, clear, and easy to understand. It uses appropriate vocabulary for the context and conveys the message smoothly. The sentences are simple rather than complex or highly varied, so it does not reach exceptional fluency, but it is polished and coherent. This aligns best with Proficient Fluency.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "24",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 23,
+    "datasource_item": {
+      "id": "tr-24",
+      "category": "en",
+      "query": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n若忘記密碼，請點選登入頁面的「重設密碼」。",
+      "response": "If you have forgotten your password, select \"Reset password\" on the login page.",
+      "context": "若忘記密碼，請點選登入頁面的「重設密碼」。",
+      "ground_truth": "If you forget your password, click \"Reset password\" on the sign-in page."
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted translation conveys the same meaning as the correct answer, with only minor wording differences such as \"select\" vs \"click\" and \"login\" vs \"sign-in.\"",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1007,
+            "completion_tokens": 125,
+            "total_tokens": 1132
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Translate the following Traditional Chinese text into English. Output the translation only.\\n\\n\\u82e5\\u5fd8\\u8a18\\u5bc6\\u78bc\\uff0c\\u8acb\\u9ede\\u9078\\u767b\\u5165\\u9801\\u9762\\u7684\\u300c\\u91cd\\u8a2d\\u5bc6\\u78bc\\u300d\\u3002\", \"response\": \"If you have forgotten your password, select \\\"Reset password\\\" on the login page.\", \"ground_truth\": \"If you forget your password, click \\\"Reset password\\\" on the sign-in page.\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"The predicted translation conveys the same meaning as the correct answer, with only minor wording differences such as \\\"select\\\" vs \\\"click\\\" and \\\"login\\\" vs \\\"sign-in.\\\"\",\n  \"score\": 5,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1007,
+          "completion_tokens": 125,
+          "total_tokens": 1132,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Translate the following Traditional Chinese text into English. Output the translation only.\\\\n\\\\n\\\\u82e5\\\\u5fd8\\\\u8a18\\\\u5bc6\\\\u78bc\\\\uff0c\\\\u8acb\\\\u9ede\\\\u9078\\\\u767b\\\\u5165\\\\u9801\\\\u9762\\\\u7684\\\\u300c\\\\u91cd\\\\u8a2d\\\\u5bc6\\\\u78bc\\\\u300d\\\\u3002\\\", \\\"response\\\": \\\"If you have forgotten your password, select \\\\\\\"Reset password\\\\\\\" on the login page.\\\", \\\"ground_truth\\\": \\\"If you forget your password, click \\\\\\\"Reset password\\\\\\\" on the sign-in page.\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"The predicted translation conveys the same meaning as the correct answer, with only minor wording differences such as \\\\\\\"select\\\\\\\" vs \\\\\\\"click\\\\\\\" and \\\\\\\"login\\\\\\\" vs \\\\\\\"sign-in.\\\\\\\"\\\",\\n  \\\"score\\\": 5,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 4,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is grammatically correct, clear, and easy to understand. It uses appropriate vocabulary for a simple instruction and has a well-structured conditional sentence. Although it is brief and not especially sophisticated, it communicates smoothly and effectively without errors.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 919,
+            "completion_tokens": 165,
+            "total_tokens": 1084
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"If you have forgotten your password, select \\\"Reset password\\\" on the login page.\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is grammatically correct, clear, and easy to understand. It uses appropriate vocabulary for a simple instruction and has a well-structured conditional sentence. Although it is brief and not especially sophisticated, it communicates smoothly and effectively without errors.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 919,
+          "completion_tokens": 165,
+          "total_tokens": 1084,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"If you have forgotten your password, select \\\\\\\"Reset password\\\\\\\" on the login page.\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is grammatically correct, clear, and easy to understand. It uses appropriate vocabulary for a simple instruction and has a well-structured conditional sentence. Although it is brief and not especially sophisticated, it communicates smoothly and effectively without errors.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "25",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 24,
+    "datasource_item": {
+      "id": "tr-25",
+      "category": "en",
+      "query": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n本優惠僅限新會員，每人限用一次。",
+      "response": "This offer is open to all members and can be used as often as you like.",
+      "context": "本優惠僅限新會員，每人限用一次。",
+      "ground_truth": "This offer is for new members only and can be used once per person."
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 1,
+        "label": "fail",
+        "reason": "The predicted translation reverses the key restrictions: it says the offer is for all members and can be used unlimited times, whereas the correct answer says it is only for new members and usable once per person.",
+        "threshold": 3,
+        "passed": false,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 999,
+            "completion_tokens": 128,
+            "total_tokens": 1127
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Translate the following Traditional Chinese text into English. Output the translation only.\\n\\n\\u672c\\u512a\\u60e0\\u50c5\\u9650\\u65b0\\u6703\\u54e1\\uff0c\\u6bcf\\u4eba\\u9650\\u7528\\u4e00\\u6b21\\u3002\", \"response\": \"This offer is open to all members and can be used as often as you like.\", \"ground_truth\": \"This offer is for new members only and can be used once per person.\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted translation reverses the key restrictions: it says the offer is for all members and can be used unlimited times, whereas the correct answer says it is only for new members and usable once per person.\",\"score\":1,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 999,
+          "completion_tokens": 128,
+          "total_tokens": 1127,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Translate the following Traditional Chinese text into English. Output the translation only.\\\\n\\\\n\\\\u672c\\\\u512a\\\\u60e0\\\\u50c5\\\\u9650\\\\u65b0\\\\u6703\\\\u54e1\\\\uff0c\\\\u6bcf\\\\u4eba\\\\u9650\\\\u7528\\\\u4e00\\\\u6b21\\\\u3002\\\", \\\"response\\\": \\\"This offer is open to all members and can be used as often as you like.\\\", \\\"ground_truth\\\": \\\"This offer is for new members only and can be used once per person.\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted translation reverses the key restrictions: it says the offer is for all members and can be used unlimited times, whereas the correct answer says it is only for new members and usable once per person.\\\",\\\"score\\\":1,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 4,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is grammatically correct, clear, and easy to understand. It uses natural phrasing and conveys the message smoothly in a coherent sentence. While the vocabulary and structure are not especially sophisticated or varied, the writing is polished and effective, with no noticeable errors.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 919,
+            "completion_tokens": 183,
+            "total_tokens": 1102
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"This offer is open to all members and can be used as often as you like.\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is grammatically correct, clear, and easy to understand. It uses natural phrasing and conveys the message smoothly in a coherent sentence. While the vocabulary and structure are not especially sophisticated or varied, the writing is polished and effective, with no noticeable errors.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 919,
+          "completion_tokens": 183,
+          "total_tokens": 1102,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"This offer is open to all members and can be used as often as you like.\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is grammatically correct, clear, and easy to understand. It uses natural phrasing and conveys the message smoothly in a coherent sentence. While the vocabulary and structure are not especially sophisticated or varied, the writing is polished and effective, with no noticeable errors.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "26",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 25,
+    "datasource_item": {
+      "id": "tr-26",
+      "category": "en",
+      "query": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n報帳時請附上發票正本與核准單。",
+      "response": "When you submit an expense claim, attach the original invoice and the approval form.",
+      "context": "報帳時請附上發票正本與核准單。",
+      "ground_truth": "Please attach the original invoice and the approval form when filing an expense claim."
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted translation conveys the same meaning as the correct answer, including submitting an expense claim and attaching the original invoice and approval form.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1000,
+            "completion_tokens": 93,
+            "total_tokens": 1093
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Translate the following Traditional Chinese text into English. Output the translation only.\\n\\n\\u5831\\u5e33\\u6642\\u8acb\\u9644\\u4e0a\\u767c\\u7968\\u6b63\\u672c\\u8207\\u6838\\u51c6\\u55ae\\u3002\", \"response\": \"When you submit an expense claim, attach the original invoice and the approval form.\", \"ground_truth\": \"Please attach the original invoice and the approval form when filing an expense claim.\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted translation conveys the same meaning as the correct answer, including submitting an expense claim and attaching the original invoice and approval form.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1000,
+          "completion_tokens": 93,
+          "total_tokens": 1093,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Translate the following Traditional Chinese text into English. Output the translation only.\\\\n\\\\n\\\\u5831\\\\u5e33\\\\u6642\\\\u8acb\\\\u9644\\\\u4e0a\\\\u767c\\\\u7968\\\\u6b63\\\\u672c\\\\u8207\\\\u6838\\\\u51c6\\\\u55ae\\\\u3002\\\", \\\"response\\\": \\\"When you submit an expense claim, attach the original invoice and the approval form.\\\", \\\"ground_truth\\\": \\\"Please attach the original invoice and the approval form when filing an expense claim.\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted translation conveys the same meaning as the correct answer, including submitting an expense claim and attaching the original invoice and approval form.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 4,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is grammatically correct, clear, and easy to understand. It uses appropriate workplace vocabulary such as \"expense claim,\" \"original invoice,\" and \"approval form.\" Although it is brief and not especially complex or sophisticated, it is coherent, well-structured, and communicates the instruction smoothly.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 918,
+            "completion_tokens": 153,
+            "total_tokens": 1071
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"When you submit an expense claim, attach the original invoice and the approval form.\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is grammatically correct, clear, and easy to understand. It uses appropriate workplace vocabulary such as \\\"expense claim,\\\" \\\"original invoice,\\\" and \\\"approval form.\\\" Although it is brief and not especially complex or sophisticated, it is coherent, well-structured, and communicates the instruction smoothly.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 918,
+          "completion_tokens": 153,
+          "total_tokens": 1071,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"When you submit an expense claim, attach the original invoice and the approval form.\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is grammatically correct, clear, and easy to understand. It uses appropriate workplace vocabulary such as \\\\\\\"expense claim,\\\\\\\" \\\\\\\"original invoice,\\\\\\\" and \\\\\\\"approval form.\\\\\\\" Although it is brief and not especially complex or sophisticated, it is coherent, well-structured, and communicates the instruction smoothly.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "27",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 26,
+    "datasource_item": {
+      "id": "tr-27",
+      "category": "en",
+      "query": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n會議室預約最長兩小時，逾時請重新預約。",
+      "response": "Meeting rooms can be booked for up to two hours.",
+      "context": "會議室預約最長兩小時，逾時請重新預約。",
+      "ground_truth": "Meeting rooms can be booked for up to two hours; please book again if you need more time."
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 3,
+        "label": "pass",
+        "reason": "The predicted translation correctly includes the two-hour booking limit but omits the instruction to book again if more time is needed, so it is only partially equivalent.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1004,
+            "completion_tokens": 141,
+            "total_tokens": 1145
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Translate the following Traditional Chinese text into English. Output the translation only.\\n\\n\\u6703\\u8b70\\u5ba4\\u9810\\u7d04\\u6700\\u9577\\u5169\\u5c0f\\u6642\\uff0c\\u903e\\u6642\\u8acb\\u91cd\\u65b0\\u9810\\u7d04\\u3002\", \"response\": \"Meeting rooms can be booked for up to two hours.\", \"ground_truth\": \"Meeting rooms can be booked for up to two hours; please book again if you need more time.\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted translation correctly includes the two-hour booking limit but omits the instruction to book again if more time is needed, so it is only partially equivalent.\",\"score\":3,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1004,
+          "completion_tokens": 141,
+          "total_tokens": 1145,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Translate the following Traditional Chinese text into English. Output the translation only.\\\\n\\\\n\\\\u6703\\\\u8b70\\\\u5ba4\\\\u9810\\\\u7d04\\\\u6700\\\\u9577\\\\u5169\\\\u5c0f\\\\u6642\\\\uff0c\\\\u903e\\\\u6642\\\\u8acb\\\\u91cd\\\\u65b0\\\\u9810\\\\u7d04\\\\u3002\\\", \\\"response\\\": \\\"Meeting rooms can be booked for up to two hours.\\\", \\\"ground_truth\\\": \\\"Meeting rooms can be booked for up to two hours; please book again if you need more time.\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted translation correctly includes the two-hour booking limit but omits the instruction to book again if more time is needed, so it is only partially equivalent.\\\",\\\"score\\\":3,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 3,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is grammatically correct, clear, and easy to understand. It communicates a simple idea effectively with no errors, but it uses basic vocabulary and a single straightforward sentence without complexity or variety. Therefore, it fits Competent Fluency.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 913,
+            "completion_tokens": 203,
+            "total_tokens": 1116
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"Meeting rooms can be booked for up to two hours.\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is grammatically correct, clear, and easy to understand. It communicates a simple idea effectively with no errors, but it uses basic vocabulary and a single straightforward sentence without complexity or variety. Therefore, it fits Competent Fluency.\",\"score\":3,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 913,
+          "completion_tokens": 203,
+          "total_tokens": 1116,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"Meeting rooms can be booked for up to two hours.\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is grammatically correct, clear, and easy to understand. It communicates a simple idea effectively with no errors, but it uses basic vocabulary and a single straightforward sentence without complexity or variety. Therefore, it fits Competent Fluency.\\\",\\\"score\\\":3,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "28",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 27,
+    "datasource_item": {
+      "id": "tr-28",
+      "category": "en",
+      "query": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n因颱風影響，明日出貨將順延一天。",
+      "response": "Due to the typhoon, shipments scheduled for tomorrow will be postponed by one day.",
+      "context": "因颱風影響，明日出貨將順延一天。",
+      "ground_truth": "Because of the typhoon, tomorrow's shipments will be delayed by one day."
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted translation preserves the meaning of the correct answer: typhoon causes tomorrow's shipments to be postponed/delayed by one day.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1003,
+            "completion_tokens": 90,
+            "total_tokens": 1093
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Translate the following Traditional Chinese text into English. Output the translation only.\\n\\n\\u56e0\\u98b1\\u98a8\\u5f71\\u97ff\\uff0c\\u660e\\u65e5\\u51fa\\u8ca8\\u5c07\\u9806\\u5ef6\\u4e00\\u5929\\u3002\", \"response\": \"Due to the typhoon, shipments scheduled for tomorrow will be postponed by one day.\", \"ground_truth\": \"Because of the typhoon, tomorrow's shipments will be delayed by one day.\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted translation preserves the meaning of the correct answer: typhoon causes tomorrow's shipments to be postponed/delayed by one day.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1003,
+          "completion_tokens": 90,
+          "total_tokens": 1093,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Translate the following Traditional Chinese text into English. Output the translation only.\\\\n\\\\n\\\\u56e0\\\\u98b1\\\\u98a8\\\\u5f71\\\\u97ff\\\\uff0c\\\\u660e\\\\u65e5\\\\u51fa\\\\u8ca8\\\\u5c07\\\\u9806\\\\u5ef6\\\\u4e00\\\\u5929\\\\u3002\\\", \\\"response\\\": \\\"Due to the typhoon, shipments scheduled for tomorrow will be postponed by one day.\\\", \\\"ground_truth\\\": \\\"Because of the typhoon, tomorrow's shipments will be delayed by one day.\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted translation preserves the meaning of the correct answer: typhoon causes tomorrow's shipments to be postponed/delayed by one day.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 4,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is grammatically correct, clear, and easy to understand. It uses appropriate vocabulary for the context, such as “shipments,” “scheduled,” and “postponed,” and the sentence is coherent and well-structured. While it is concise and not especially complex or stylistically sophisticated, it communicates the message smoothly and effectively with no noticeable errors.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 919,
+            "completion_tokens": 196,
+            "total_tokens": 1115
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"Due to the typhoon, shipments scheduled for tomorrow will be postponed by one day.\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is grammatically correct, clear, and easy to understand. It uses appropriate vocabulary for the context, such as “shipments,” “scheduled,” and “postponed,” and the sentence is coherent and well-structured. While it is concise and not especially complex or stylistically sophisticated, it communicates the message smoothly and effectively with no noticeable errors.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 919,
+          "completion_tokens": 196,
+          "total_tokens": 1115,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"Due to the typhoon, shipments scheduled for tomorrow will be postponed by one day.\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is grammatically correct, clear, and easy to understand. It uses appropriate vocabulary for the context, such as \\u201cshipments,\\u201d \\u201cscheduled,\\u201d and \\u201cpostponed,\\u201d and the sentence is coherent and well-structured. While it is concise and not especially complex or stylistically sophisticated, it communicates the message smoothly and effectively with no noticeable errors.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "29",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 28,
+    "datasource_item": {
+      "id": "tr-29",
+      "category": "en",
+      "query": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n請勿在公用電腦上儲存您的登入資訊。",
+      "response": "Please do not store your login details on shared computers.",
+      "context": "請勿在公用電腦上儲存您的登入資訊。",
+      "ground_truth": "Do not save your sign-in information on public computers."
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted translation conveys the same meaning as the correct answer, with only minor wording differences such as 'store' vs. 'save' and 'shared' vs. 'public'.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 992,
+            "completion_tokens": 128,
+            "total_tokens": 1120
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Translate the following Traditional Chinese text into English. Output the translation only.\\n\\n\\u8acb\\u52ff\\u5728\\u516c\\u7528\\u96fb\\u8166\\u4e0a\\u5132\\u5b58\\u60a8\\u7684\\u767b\\u5165\\u8cc7\\u8a0a\\u3002\", \"response\": \"Please do not store your login details on shared computers.\", \"ground_truth\": \"Do not save your sign-in information on public computers.\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"The predicted translation conveys the same meaning as the correct answer, with only minor wording differences such as 'store' vs. 'save' and 'shared' vs. 'public'.\",\n  \"score\": 5,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 992,
+          "completion_tokens": 128,
+          "total_tokens": 1120,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Translate the following Traditional Chinese text into English. Output the translation only.\\\\n\\\\n\\\\u8acb\\\\u52ff\\\\u5728\\\\u516c\\\\u7528\\\\u96fb\\\\u8166\\\\u4e0a\\\\u5132\\\\u5b58\\\\u60a8\\\\u7684\\\\u767b\\\\u5165\\\\u8cc7\\\\u8a0a\\\\u3002\\\", \\\"response\\\": \\\"Please do not store your login details on shared computers.\\\", \\\"ground_truth\\\": \\\"Do not save your sign-in information on public computers.\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"The predicted translation conveys the same meaning as the correct answer, with only minor wording differences such as 'store' vs. 'save' and 'shared' vs. 'public'.\\\",\\n  \\\"score\\\": 5,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 4,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is grammatically correct, clear, and easy to understand. It uses appropriate vocabulary and conveys the intended warning smoothly. However, it is a single simple sentence with limited complexity and no particular stylistic sophistication, so it does not reach the highest fluency level.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 913,
+            "completion_tokens": 357,
+            "total_tokens": 1270
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"Please do not store your login details on shared computers.\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"Let's think step by step: The response is grammatically correct, clear, and easy to understand. It uses appropriate vocabulary and conveys the intended warning smoothly. However, it is a single simple sentence with limited complexity and no particular stylistic sophistication, so it does not reach the highest fluency level.\",\n  \"score\": 4,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 913,
+          "completion_tokens": 357,
+          "total_tokens": 1270,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"Please do not store your login details on shared computers.\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"Let's think step by step: The response is grammatically correct, clear, and easy to understand. It uses appropriate vocabulary and conveys the intended warning smoothly. However, it is a single simple sentence with limited complexity and no particular stylistic sophistication, so it does not reach the highest fluency level.\\\",\\n  \\\"score\\\": 4,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "30",
+    "run_id": "evalrun_6aa6535878604eb5bc4cd8924b8d3e55",
+    "eval_id": "eval_2867381d8c5447589d83cff03d9b444b",
+    "created_at": 1798260431,
+    "status": "completed",
+    "datasource_item_id": 29,
+    "datasource_item": {
+      "id": "tr-30",
+      "category": "en",
+      "query": "Translate the following Traditional Chinese text into English. Output the translation only.\n\n新版本修正了匯出報表時金額顯示錯誤的問題。",
+      "response": "The new release fixes a bug that showed wrong amounts in exported reports.",
+      "context": "新版本修正了匯出報表時金額顯示錯誤的問題。",
+      "ground_truth": "The new version fixes an issue where amounts were displayed incorrectly when exporting reports."
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted translation conveys the same meaning as the correct answer: a new version/release fixes incorrect amount display in exported reports.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1004,
+            "completion_tokens": 114,
+            "total_tokens": 1118
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Translate the following Traditional Chinese text into English. Output the translation only.\\n\\n\\u65b0\\u7248\\u672c\\u4fee\\u6b63\\u4e86\\u532f\\u51fa\\u5831\\u8868\\u6642\\u91d1\\u984d\\u986f\\u793a\\u932f\\u8aa4\\u7684\\u554f\\u984c\\u3002\", \"response\": \"The new release fixes a bug that showed wrong amounts in exported reports.\", \"ground_truth\": \"The new version fixes an issue where amounts were displayed incorrectly when exporting reports.\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted translation conveys the same meaning as the correct answer: a new version/release fixes incorrect amount display in exported reports.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1004,
+          "completion_tokens": 114,
+          "total_tokens": 1118,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Translate the following Traditional Chinese text into English. Output the translation only.\\\\n\\\\n\\\\u65b0\\\\u7248\\\\u672c\\\\u4fee\\\\u6b63\\\\u4e86\\\\u532f\\\\u51fa\\\\u5831\\\\u8868\\\\u6642\\\\u91d1\\\\u984d\\\\u986f\\\\u793a\\\\u932f\\\\u8aa4\\\\u7684\\\\u554f\\\\u984c\\\\u3002\\\", \\\"response\\\": \\\"The new release fixes a bug that showed wrong amounts in exported reports.\\\", \\\"ground_truth\\\": \\\"The new version fixes an issue where amounts were displayed incorrectly when exporting reports.\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted translation conveys the same meaning as the correct answer: a new version/release fixes incorrect amount display in exported reports.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "metric": "fluency",
+        "score": 4,
+        "label": "pass",
+        "reason": "Let's think step by step: The response is clear, grammatical, and easy to understand. It uses appropriate vocabulary for a release note and conveys the idea smoothly in a coherent sentence. While it is concise and not especially complex or sophisticated, there are no noticeable fluency issues. Therefore, it fits best with Proficient Fluency rather than Exceptional Fluency.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 916,
+            "completion_tokens": 228,
+            "total_tokens": 1144
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"response\": \"The new release fixes a bug that showed wrong amounts in exported reports.\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Let's think step by step: The response is clear, grammatical, and easy to understand. It uses appropriate vocabulary for a release note and conveys the idea smoothly in a coherent sentence. While it is concise and not especially complex or sophisticated, there are no noticeable fluency issues. Therefore, it fits best with Proficient Fluency rather than Exceptional Fluency.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 916,
+          "completion_tokens": 228,
+          "total_tokens": 1144,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"response\\\": \\\"The new release fixes a bug that showed wrong amounts in exported reports.\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Let's think step by step: The response is clear, grammatical, and easy to understand. It uses appropriate vocabulary for a release note and conveys the idea smoothly in a coherent sentence. While it is concise and not especially complex or sophisticated, there are no noticeable fluency issues. Therefore, it fits best with Proficient Fluency rather than Exceptional Fluency.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  }
+]

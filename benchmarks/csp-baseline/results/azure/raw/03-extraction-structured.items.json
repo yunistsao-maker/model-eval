@@ -1,0 +1,2492 @@
+[
+  {
+    "object": "eval.run.output_item",
+    "id": "1",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 0,
+    "datasource_item": {
+      "id": "ext-01",
+      "category": "zh-TW",
+      "query": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026 年 3 月 5 日向宏遠資訊購買兩台 27 吋螢幕，合計新台幣 15,800 元。",
+      "response": "{\"vendor\": \"宏遠資訊\", \"amount\": 15800, \"currency\": \"TWD\", \"date\": \"2026-03-05\", \"category\": \"hardware\"}",
+      "ground_truth": "{\"vendor\": \"宏遠資訊\", \"amount\": 15800, \"currency\": \"TWD\", \"date\": \"2026-03-05\", \"category\": \"hardware\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted JSON exactly matches the correct answer in all fields and values.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1130,
+            "completion_tokens": 87,
+            "total_tokens": 1217
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u5f9e\\u4e0b\\u5217\\u6587\\u5b57\\u64f7\\u53d6\\u8cc7\\u8a0a\\uff0c\\u53ea\\u8f38\\u51fa\\u4e00\\u500b JSON \\u7269\\u4ef6\\uff0c\\u6b04\\u4f4d\\u70ba\\uff1avendor\\uff08\\u5b57\\u4e32\\uff09\\u3001amount\\uff08\\u6578\\u5b57\\uff0c\\u4e0d\\u542b\\u5343\\u5206\\u4f4d\\uff09\\u3001currency\\uff08ISO 4217 \\u4ee3\\u78bc\\uff09\\u3001date\\uff08YYYY-MM-DD\\uff09\\u3001category\\uff08travel\\u3001software\\u3001hardware\\u3001office\\u3001training\\u3001meals \\u5176\\u4e2d\\u4e4b\\u4e00\\uff09\\u3002\\n\\n\\u6587\\u5b57\\uff1a2026 \\u5e74 3 \\u6708 5 \\u65e5\\u5411\\u5b8f\\u9060\\u8cc7\\u8a0a\\u8cfc\\u8cb7\\u5169\\u53f0 27 \\u540b\\u87a2\\u5e55\\uff0c\\u5408\\u8a08\\u65b0\\u53f0\\u5e63 15,800 \\u5143\\u3002\", \"response\": \"{\\\"vendor\\\": \\\"\\u5b8f\\u9060\\u8cc7\\u8a0a\\\", \\\"amount\\\": 15800, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-03-05\\\", \\\"category\\\": \\\"hardware\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"\\u5b8f\\u9060\\u8cc7\\u8a0a\\\", \\\"amount\\\": 15800, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-03-05\\\", \\\"category\\\": \\\"hardware\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"The predicted JSON exactly matches the correct answer in all fields and values.\",\n  \"score\": 5,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1130,
+          "completion_tokens": 87,
+          "total_tokens": 1217,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u5f9e\\\\u4e0b\\\\u5217\\\\u6587\\\\u5b57\\\\u64f7\\\\u53d6\\\\u8cc7\\\\u8a0a\\\\uff0c\\\\u53ea\\\\u8f38\\\\u51fa\\\\u4e00\\\\u500b JSON \\\\u7269\\\\u4ef6\\\\uff0c\\\\u6b04\\\\u4f4d\\\\u70ba\\\\uff1avendor\\\\uff08\\\\u5b57\\\\u4e32\\\\uff09\\\\u3001amount\\\\uff08\\\\u6578\\\\u5b57\\\\uff0c\\\\u4e0d\\\\u542b\\\\u5343\\\\u5206\\\\u4f4d\\\\uff09\\\\u3001currency\\\\uff08ISO 4217 \\\\u4ee3\\\\u78bc\\\\uff09\\\\u3001date\\\\uff08YYYY-MM-DD\\\\uff09\\\\u3001category\\\\uff08travel\\\\u3001software\\\\u3001hardware\\\\u3001office\\\\u3001training\\\\u3001meals \\\\u5176\\\\u4e2d\\\\u4e4b\\\\u4e00\\\\uff09\\\\u3002\\\\n\\\\n\\\\u6587\\\\u5b57\\\\uff1a2026 \\\\u5e74 3 \\\\u6708 5 \\\\u65e5\\\\u5411\\\\u5b8f\\\\u9060\\\\u8cc7\\\\u8a0a\\\\u8cfc\\\\u8cb7\\\\u5169\\\\u53f0 27 \\\\u540b\\\\u87a2\\\\u5e55\\\\uff0c\\\\u5408\\\\u8a08\\\\u65b0\\\\u53f0\\\\u5e63 15,800 \\\\u5143\\\\u3002\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u5b8f\\\\u9060\\\\u8cc7\\\\u8a0a\\\\\\\", \\\\\\\"amount\\\\\\\": 15800, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-03-05\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"hardware\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u5b8f\\\\u9060\\\\u8cc7\\\\u8a0a\\\\\\\", \\\\\\\"amount\\\\\\\": 15800, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-03-05\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"hardware\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"The predicted JSON exactly matches the correct answer in all fields and values.\\\",\\n  \\\"score\\\": 5,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "2",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 1,
+    "datasource_item": {
+      "id": "ext-02",
+      "category": "zh-TW",
+      "query": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026 年 4 月 12 日搭乘晴空航空往返東京的機票，票價 12,450 元新台幣。",
+      "response": "{\"vendor\": \"晴空航空\", \"amount\": 12450, \"currency\": \"TWD\", \"date\": \"2026-12-04\", \"category\": \"travel\"}",
+      "ground_truth": "{\"vendor\": \"晴空航空\", \"amount\": 12450, \"currency\": \"TWD\", \"date\": \"2026-04-12\", \"category\": \"travel\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 4,
+        "label": "pass",
+        "reason": "All extracted fields match the correct answer except the date, which is incorrect: expected 2026-04-12 but predicted 2026-12-04.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1125,
+            "completion_tokens": 157,
+            "total_tokens": 1282
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u5f9e\\u4e0b\\u5217\\u6587\\u5b57\\u64f7\\u53d6\\u8cc7\\u8a0a\\uff0c\\u53ea\\u8f38\\u51fa\\u4e00\\u500b JSON \\u7269\\u4ef6\\uff0c\\u6b04\\u4f4d\\u70ba\\uff1avendor\\uff08\\u5b57\\u4e32\\uff09\\u3001amount\\uff08\\u6578\\u5b57\\uff0c\\u4e0d\\u542b\\u5343\\u5206\\u4f4d\\uff09\\u3001currency\\uff08ISO 4217 \\u4ee3\\u78bc\\uff09\\u3001date\\uff08YYYY-MM-DD\\uff09\\u3001category\\uff08travel\\u3001software\\u3001hardware\\u3001office\\u3001training\\u3001meals \\u5176\\u4e2d\\u4e4b\\u4e00\\uff09\\u3002\\n\\n\\u6587\\u5b57\\uff1a2026 \\u5e74 4 \\u6708 12 \\u65e5\\u642d\\u4e58\\u6674\\u7a7a\\u822a\\u7a7a\\u5f80\\u8fd4\\u6771\\u4eac\\u7684\\u6a5f\\u7968\\uff0c\\u7968\\u50f9 12,450 \\u5143\\u65b0\\u53f0\\u5e63\\u3002\", \"response\": \"{\\\"vendor\\\": \\\"\\u6674\\u7a7a\\u822a\\u7a7a\\\", \\\"amount\\\": 12450, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-12-04\\\", \\\"category\\\": \\\"travel\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"\\u6674\\u7a7a\\u822a\\u7a7a\\\", \\\"amount\\\": 12450, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-04-12\\\", \\\"category\\\": \\\"travel\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"All extracted fields match the correct answer except the date, which is incorrect: expected 2026-04-12 but predicted 2026-12-04.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1125,
+          "completion_tokens": 157,
+          "total_tokens": 1282,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u5f9e\\\\u4e0b\\\\u5217\\\\u6587\\\\u5b57\\\\u64f7\\\\u53d6\\\\u8cc7\\\\u8a0a\\\\uff0c\\\\u53ea\\\\u8f38\\\\u51fa\\\\u4e00\\\\u500b JSON \\\\u7269\\\\u4ef6\\\\uff0c\\\\u6b04\\\\u4f4d\\\\u70ba\\\\uff1avendor\\\\uff08\\\\u5b57\\\\u4e32\\\\uff09\\\\u3001amount\\\\uff08\\\\u6578\\\\u5b57\\\\uff0c\\\\u4e0d\\\\u542b\\\\u5343\\\\u5206\\\\u4f4d\\\\uff09\\\\u3001currency\\\\uff08ISO 4217 \\\\u4ee3\\\\u78bc\\\\uff09\\\\u3001date\\\\uff08YYYY-MM-DD\\\\uff09\\\\u3001category\\\\uff08travel\\\\u3001software\\\\u3001hardware\\\\u3001office\\\\u3001training\\\\u3001meals \\\\u5176\\\\u4e2d\\\\u4e4b\\\\u4e00\\\\uff09\\\\u3002\\\\n\\\\n\\\\u6587\\\\u5b57\\\\uff1a2026 \\\\u5e74 4 \\\\u6708 12 \\\\u65e5\\\\u642d\\\\u4e58\\\\u6674\\\\u7a7a\\\\u822a\\\\u7a7a\\\\u5f80\\\\u8fd4\\\\u6771\\\\u4eac\\\\u7684\\\\u6a5f\\\\u7968\\\\uff0c\\\\u7968\\\\u50f9 12,450 \\\\u5143\\\\u65b0\\\\u53f0\\\\u5e63\\\\u3002\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u6674\\\\u7a7a\\\\u822a\\\\u7a7a\\\\\\\", \\\\\\\"amount\\\\\\\": 12450, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-12-04\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"travel\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u6674\\\\u7a7a\\\\u822a\\\\u7a7a\\\\\\\", \\\\\\\"amount\\\\\\\": 12450, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-04-12\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"travel\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"All extracted fields match the correct answer except the date, which is incorrect: expected 2026-04-12 but predicted 2026-12-04.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 0,
+        "label": "fail",
+        "reason": null,
+        "threshold": null,
+        "passed": false,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "3",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 2,
+    "datasource_item": {
+      "id": "ext-03",
+      "category": "zh-TW",
+      "query": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：向雲橋軟體續訂專案管理工具一年，費用 USD 1,200，付款日為 2026-01-15。",
+      "response": "{\"vendor\": \"雲橋軟體\", \"amount\": 1200, \"currency\": \"USD\", \"date\": \"2026-01-15\", \"category\": \"software\"}",
+      "ground_truth": "{\"vendor\": \"雲橋軟體\", \"amount\": 1200, \"currency\": \"USD\", \"date\": \"2026-01-15\", \"category\": \"software\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted JSON exactly matches the correct answer in all fields and values.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1130,
+            "completion_tokens": 83,
+            "total_tokens": 1213
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u5f9e\\u4e0b\\u5217\\u6587\\u5b57\\u64f7\\u53d6\\u8cc7\\u8a0a\\uff0c\\u53ea\\u8f38\\u51fa\\u4e00\\u500b JSON \\u7269\\u4ef6\\uff0c\\u6b04\\u4f4d\\u70ba\\uff1avendor\\uff08\\u5b57\\u4e32\\uff09\\u3001amount\\uff08\\u6578\\u5b57\\uff0c\\u4e0d\\u542b\\u5343\\u5206\\u4f4d\\uff09\\u3001currency\\uff08ISO 4217 \\u4ee3\\u78bc\\uff09\\u3001date\\uff08YYYY-MM-DD\\uff09\\u3001category\\uff08travel\\u3001software\\u3001hardware\\u3001office\\u3001training\\u3001meals \\u5176\\u4e2d\\u4e4b\\u4e00\\uff09\\u3002\\n\\n\\u6587\\u5b57\\uff1a\\u5411\\u96f2\\u6a4b\\u8edf\\u9ad4\\u7e8c\\u8a02\\u5c08\\u6848\\u7ba1\\u7406\\u5de5\\u5177\\u4e00\\u5e74\\uff0c\\u8cbb\\u7528 USD 1,200\\uff0c\\u4ed8\\u6b3e\\u65e5\\u70ba 2026-01-15\\u3002\", \"response\": \"{\\\"vendor\\\": \\\"\\u96f2\\u6a4b\\u8edf\\u9ad4\\\", \\\"amount\\\": 1200, \\\"currency\\\": \\\"USD\\\", \\\"date\\\": \\\"2026-01-15\\\", \\\"category\\\": \\\"software\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"\\u96f2\\u6a4b\\u8edf\\u9ad4\\\", \\\"amount\\\": 1200, \\\"currency\\\": \\\"USD\\\", \\\"date\\\": \\\"2026-01-15\\\", \\\"category\\\": \\\"software\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted JSON exactly matches the correct answer in all fields and values.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1130,
+          "completion_tokens": 83,
+          "total_tokens": 1213,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u5f9e\\\\u4e0b\\\\u5217\\\\u6587\\\\u5b57\\\\u64f7\\\\u53d6\\\\u8cc7\\\\u8a0a\\\\uff0c\\\\u53ea\\\\u8f38\\\\u51fa\\\\u4e00\\\\u500b JSON \\\\u7269\\\\u4ef6\\\\uff0c\\\\u6b04\\\\u4f4d\\\\u70ba\\\\uff1avendor\\\\uff08\\\\u5b57\\\\u4e32\\\\uff09\\\\u3001amount\\\\uff08\\\\u6578\\\\u5b57\\\\uff0c\\\\u4e0d\\\\u542b\\\\u5343\\\\u5206\\\\u4f4d\\\\uff09\\\\u3001currency\\\\uff08ISO 4217 \\\\u4ee3\\\\u78bc\\\\uff09\\\\u3001date\\\\uff08YYYY-MM-DD\\\\uff09\\\\u3001category\\\\uff08travel\\\\u3001software\\\\u3001hardware\\\\u3001office\\\\u3001training\\\\u3001meals \\\\u5176\\\\u4e2d\\\\u4e4b\\\\u4e00\\\\uff09\\\\u3002\\\\n\\\\n\\\\u6587\\\\u5b57\\\\uff1a\\\\u5411\\\\u96f2\\\\u6a4b\\\\u8edf\\\\u9ad4\\\\u7e8c\\\\u8a02\\\\u5c08\\\\u6848\\\\u7ba1\\\\u7406\\\\u5de5\\\\u5177\\\\u4e00\\\\u5e74\\\\uff0c\\\\u8cbb\\\\u7528 USD 1,200\\\\uff0c\\\\u4ed8\\\\u6b3e\\\\u65e5\\\\u70ba 2026-01-15\\\\u3002\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u96f2\\\\u6a4b\\\\u8edf\\\\u9ad4\\\\\\\", \\\\\\\"amount\\\\\\\": 1200, \\\\\\\"currency\\\\\\\": \\\\\\\"USD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-01-15\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"software\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u96f2\\\\u6a4b\\\\u8edf\\\\u9ad4\\\\\\\", \\\\\\\"amount\\\\\\\": 1200, \\\\\\\"currency\\\\\\\": \\\\\\\"USD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-01-15\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"software\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted JSON exactly matches the correct answer in all fields and values.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "4",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 3,
+    "datasource_item": {
+      "id": "ext-04",
+      "category": "zh-TW",
+      "query": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026 年 2 月 20 日部門聚餐，在禾田餐館消費新台幣 6,300 元。",
+      "response": "{\"vendor\": \"禾田餐館\", \"amount\": 6300, \"currency\": \"TWD\", \"date\": \"2026-02-20\", \"category\": \"meals\"}",
+      "ground_truth": "{\"vendor\": \"禾田餐館\", \"amount\": 6300, \"currency\": \"TWD\", \"date\": \"2026-02-20\", \"category\": \"meals\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted JSON exactly matches the correct answer in all fields and values.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1126,
+            "completion_tokens": 78,
+            "total_tokens": 1204
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u5f9e\\u4e0b\\u5217\\u6587\\u5b57\\u64f7\\u53d6\\u8cc7\\u8a0a\\uff0c\\u53ea\\u8f38\\u51fa\\u4e00\\u500b JSON \\u7269\\u4ef6\\uff0c\\u6b04\\u4f4d\\u70ba\\uff1avendor\\uff08\\u5b57\\u4e32\\uff09\\u3001amount\\uff08\\u6578\\u5b57\\uff0c\\u4e0d\\u542b\\u5343\\u5206\\u4f4d\\uff09\\u3001currency\\uff08ISO 4217 \\u4ee3\\u78bc\\uff09\\u3001date\\uff08YYYY-MM-DD\\uff09\\u3001category\\uff08travel\\u3001software\\u3001hardware\\u3001office\\u3001training\\u3001meals \\u5176\\u4e2d\\u4e4b\\u4e00\\uff09\\u3002\\n\\n\\u6587\\u5b57\\uff1a2026 \\u5e74 2 \\u6708 20 \\u65e5\\u90e8\\u9580\\u805a\\u9910\\uff0c\\u5728\\u79be\\u7530\\u9910\\u9928\\u6d88\\u8cbb\\u65b0\\u53f0\\u5e63 6,300 \\u5143\\u3002\", \"response\": \"{\\\"vendor\\\": \\\"\\u79be\\u7530\\u9910\\u9928\\\", \\\"amount\\\": 6300, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-02-20\\\", \\\"category\\\": \\\"meals\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"\\u79be\\u7530\\u9910\\u9928\\\", \\\"amount\\\": 6300, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-02-20\\\", \\\"category\\\": \\\"meals\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted JSON exactly matches the correct answer in all fields and values.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1126,
+          "completion_tokens": 78,
+          "total_tokens": 1204,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u5f9e\\\\u4e0b\\\\u5217\\\\u6587\\\\u5b57\\\\u64f7\\\\u53d6\\\\u8cc7\\\\u8a0a\\\\uff0c\\\\u53ea\\\\u8f38\\\\u51fa\\\\u4e00\\\\u500b JSON \\\\u7269\\\\u4ef6\\\\uff0c\\\\u6b04\\\\u4f4d\\\\u70ba\\\\uff1avendor\\\\uff08\\\\u5b57\\\\u4e32\\\\uff09\\\\u3001amount\\\\uff08\\\\u6578\\\\u5b57\\\\uff0c\\\\u4e0d\\\\u542b\\\\u5343\\\\u5206\\\\u4f4d\\\\uff09\\\\u3001currency\\\\uff08ISO 4217 \\\\u4ee3\\\\u78bc\\\\uff09\\\\u3001date\\\\uff08YYYY-MM-DD\\\\uff09\\\\u3001category\\\\uff08travel\\\\u3001software\\\\u3001hardware\\\\u3001office\\\\u3001training\\\\u3001meals \\\\u5176\\\\u4e2d\\\\u4e4b\\\\u4e00\\\\uff09\\\\u3002\\\\n\\\\n\\\\u6587\\\\u5b57\\\\uff1a2026 \\\\u5e74 2 \\\\u6708 20 \\\\u65e5\\\\u90e8\\\\u9580\\\\u805a\\\\u9910\\\\uff0c\\\\u5728\\\\u79be\\\\u7530\\\\u9910\\\\u9928\\\\u6d88\\\\u8cbb\\\\u65b0\\\\u53f0\\\\u5e63 6,300 \\\\u5143\\\\u3002\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u79be\\\\u7530\\\\u9910\\\\u9928\\\\\\\", \\\\\\\"amount\\\\\\\": 6300, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-02-20\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"meals\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u79be\\\\u7530\\\\u9910\\\\u9928\\\\\\\", \\\\\\\"amount\\\\\\\": 6300, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-02-20\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"meals\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted JSON exactly matches the correct answer in all fields and values.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "5",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 4,
+    "datasource_item": {
+      "id": "ext-05",
+      "category": "zh-TW",
+      "query": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：報名啟明學院的資料分析課程，學費 18,000 元（新台幣），繳費日期 2026 年 5 月 2 日。",
+      "response": "{\"vendor\": \"啟明學院\", \"amount\": 18000, \"currency\": \"TWD\", \"date\": \"2026-05-02\", \"category\": \"office\"}",
+      "ground_truth": "{\"vendor\": \"啟明學院\", \"amount\": 18000, \"currency\": \"TWD\", \"date\": \"2026-05-02\", \"category\": \"training\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 4,
+        "label": "pass",
+        "reason": "The predicted JSON matches the vendor, amount, currency, and date exactly, but the category is incorrect: it should be \"training\" rather than \"office\".",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1137,
+            "completion_tokens": 176,
+            "total_tokens": 1313
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u5f9e\\u4e0b\\u5217\\u6587\\u5b57\\u64f7\\u53d6\\u8cc7\\u8a0a\\uff0c\\u53ea\\u8f38\\u51fa\\u4e00\\u500b JSON \\u7269\\u4ef6\\uff0c\\u6b04\\u4f4d\\u70ba\\uff1avendor\\uff08\\u5b57\\u4e32\\uff09\\u3001amount\\uff08\\u6578\\u5b57\\uff0c\\u4e0d\\u542b\\u5343\\u5206\\u4f4d\\uff09\\u3001currency\\uff08ISO 4217 \\u4ee3\\u78bc\\uff09\\u3001date\\uff08YYYY-MM-DD\\uff09\\u3001category\\uff08travel\\u3001software\\u3001hardware\\u3001office\\u3001training\\u3001meals \\u5176\\u4e2d\\u4e4b\\u4e00\\uff09\\u3002\\n\\n\\u6587\\u5b57\\uff1a\\u5831\\u540d\\u555f\\u660e\\u5b78\\u9662\\u7684\\u8cc7\\u6599\\u5206\\u6790\\u8ab2\\u7a0b\\uff0c\\u5b78\\u8cbb 18,000 \\u5143\\uff08\\u65b0\\u53f0\\u5e63\\uff09\\uff0c\\u7e73\\u8cbb\\u65e5\\u671f 2026 \\u5e74 5 \\u6708 2 \\u65e5\\u3002\", \"response\": \"{\\\"vendor\\\": \\\"\\u555f\\u660e\\u5b78\\u9662\\\", \\\"amount\\\": 18000, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-05-02\\\", \\\"category\\\": \\\"office\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"\\u555f\\u660e\\u5b78\\u9662\\\", \\\"amount\\\": 18000, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-05-02\\\", \\\"category\\\": \\\"training\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"The predicted JSON matches the vendor, amount, currency, and date exactly, but the category is incorrect: it should be \\\"training\\\" rather than \\\"office\\\".\",\n  \"score\": 4,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1137,
+          "completion_tokens": 176,
+          "total_tokens": 1313,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u5f9e\\\\u4e0b\\\\u5217\\\\u6587\\\\u5b57\\\\u64f7\\\\u53d6\\\\u8cc7\\\\u8a0a\\\\uff0c\\\\u53ea\\\\u8f38\\\\u51fa\\\\u4e00\\\\u500b JSON \\\\u7269\\\\u4ef6\\\\uff0c\\\\u6b04\\\\u4f4d\\\\u70ba\\\\uff1avendor\\\\uff08\\\\u5b57\\\\u4e32\\\\uff09\\\\u3001amount\\\\uff08\\\\u6578\\\\u5b57\\\\uff0c\\\\u4e0d\\\\u542b\\\\u5343\\\\u5206\\\\u4f4d\\\\uff09\\\\u3001currency\\\\uff08ISO 4217 \\\\u4ee3\\\\u78bc\\\\uff09\\\\u3001date\\\\uff08YYYY-MM-DD\\\\uff09\\\\u3001category\\\\uff08travel\\\\u3001software\\\\u3001hardware\\\\u3001office\\\\u3001training\\\\u3001meals \\\\u5176\\\\u4e2d\\\\u4e4b\\\\u4e00\\\\uff09\\\\u3002\\\\n\\\\n\\\\u6587\\\\u5b57\\\\uff1a\\\\u5831\\\\u540d\\\\u555f\\\\u660e\\\\u5b78\\\\u9662\\\\u7684\\\\u8cc7\\\\u6599\\\\u5206\\\\u6790\\\\u8ab2\\\\u7a0b\\\\uff0c\\\\u5b78\\\\u8cbb 18,000 \\\\u5143\\\\uff08\\\\u65b0\\\\u53f0\\\\u5e63\\\\uff09\\\\uff0c\\\\u7e73\\\\u8cbb\\\\u65e5\\\\u671f 2026 \\\\u5e74 5 \\\\u6708 2 \\\\u65e5\\\\u3002\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u555f\\\\u660e\\\\u5b78\\\\u9662\\\\\\\", \\\\\\\"amount\\\\\\\": 18000, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-05-02\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"office\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u555f\\\\u660e\\\\u5b78\\\\u9662\\\\\\\", \\\\\\\"amount\\\\\\\": 18000, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-05-02\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"training\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"The predicted JSON matches the vendor, amount, currency, and date exactly, but the category is incorrect: it should be \\\\\\\"training\\\\\\\" rather than \\\\\\\"office\\\\\\\".\\\",\\n  \\\"score\\\": 4,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 0,
+        "label": "fail",
+        "reason": null,
+        "threshold": null,
+        "passed": false,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "6",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 5,
+    "datasource_item": {
+      "id": "ext-06",
+      "category": "zh-TW",
+      "query": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：6 月 9 日（2026 年）向文采文具採購影印紙與碳粉匣，共 4,250 元新台幣。",
+      "response": "{\"vendor\": \"文采文具\", \"amount\": 4250, \"currency\": \"TWD\", \"date\": \"2026-06-09\", \"category\": \"office\"}",
+      "ground_truth": "{\"vendor\": \"文采文具\", \"amount\": 4250, \"currency\": \"TWD\", \"date\": \"2026-06-09\", \"category\": \"office\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted JSON exactly matches the correct answer in all fields and values.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1131,
+            "completion_tokens": 85,
+            "total_tokens": 1216
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u5f9e\\u4e0b\\u5217\\u6587\\u5b57\\u64f7\\u53d6\\u8cc7\\u8a0a\\uff0c\\u53ea\\u8f38\\u51fa\\u4e00\\u500b JSON \\u7269\\u4ef6\\uff0c\\u6b04\\u4f4d\\u70ba\\uff1avendor\\uff08\\u5b57\\u4e32\\uff09\\u3001amount\\uff08\\u6578\\u5b57\\uff0c\\u4e0d\\u542b\\u5343\\u5206\\u4f4d\\uff09\\u3001currency\\uff08ISO 4217 \\u4ee3\\u78bc\\uff09\\u3001date\\uff08YYYY-MM-DD\\uff09\\u3001category\\uff08travel\\u3001software\\u3001hardware\\u3001office\\u3001training\\u3001meals \\u5176\\u4e2d\\u4e4b\\u4e00\\uff09\\u3002\\n\\n\\u6587\\u5b57\\uff1a6 \\u6708 9 \\u65e5\\uff082026 \\u5e74\\uff09\\u5411\\u6587\\u91c7\\u6587\\u5177\\u63a1\\u8cfc\\u5f71\\u5370\\u7d19\\u8207\\u78b3\\u7c89\\u5323\\uff0c\\u5171 4,250 \\u5143\\u65b0\\u53f0\\u5e63\\u3002\", \"response\": \"{\\\"vendor\\\": \\\"\\u6587\\u91c7\\u6587\\u5177\\\", \\\"amount\\\": 4250, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-06-09\\\", \\\"category\\\": \\\"office\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"\\u6587\\u91c7\\u6587\\u5177\\\", \\\"amount\\\": 4250, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-06-09\\\", \\\"category\\\": \\\"office\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted JSON exactly matches the correct answer in all fields and values.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1131,
+          "completion_tokens": 85,
+          "total_tokens": 1216,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u5f9e\\\\u4e0b\\\\u5217\\\\u6587\\\\u5b57\\\\u64f7\\\\u53d6\\\\u8cc7\\\\u8a0a\\\\uff0c\\\\u53ea\\\\u8f38\\\\u51fa\\\\u4e00\\\\u500b JSON \\\\u7269\\\\u4ef6\\\\uff0c\\\\u6b04\\\\u4f4d\\\\u70ba\\\\uff1avendor\\\\uff08\\\\u5b57\\\\u4e32\\\\uff09\\\\u3001amount\\\\uff08\\\\u6578\\\\u5b57\\\\uff0c\\\\u4e0d\\\\u542b\\\\u5343\\\\u5206\\\\u4f4d\\\\uff09\\\\u3001currency\\\\uff08ISO 4217 \\\\u4ee3\\\\u78bc\\\\uff09\\\\u3001date\\\\uff08YYYY-MM-DD\\\\uff09\\\\u3001category\\\\uff08travel\\\\u3001software\\\\u3001hardware\\\\u3001office\\\\u3001training\\\\u3001meals \\\\u5176\\\\u4e2d\\\\u4e4b\\\\u4e00\\\\uff09\\\\u3002\\\\n\\\\n\\\\u6587\\\\u5b57\\\\uff1a6 \\\\u6708 9 \\\\u65e5\\\\uff082026 \\\\u5e74\\\\uff09\\\\u5411\\\\u6587\\\\u91c7\\\\u6587\\\\u5177\\\\u63a1\\\\u8cfc\\\\u5f71\\\\u5370\\\\u7d19\\\\u8207\\\\u78b3\\\\u7c89\\\\u5323\\\\uff0c\\\\u5171 4,250 \\\\u5143\\\\u65b0\\\\u53f0\\\\u5e63\\\\u3002\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u6587\\\\u91c7\\\\u6587\\\\u5177\\\\\\\", \\\\\\\"amount\\\\\\\": 4250, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-06-09\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"office\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u6587\\\\u91c7\\\\u6587\\\\u5177\\\\\\\", \\\\\\\"amount\\\\\\\": 4250, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-06-09\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"office\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted JSON exactly matches the correct answer in all fields and values.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "7",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 6,
+    "datasource_item": {
+      "id": "ext-07",
+      "category": "zh-TW",
+      "query": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026-07-01 支付星河飯店兩晚住宿費 JPY 38,000，出差大阪。",
+      "response": "{\"vendor\": \"星河飯店\", \"amount\": 39000, \"currency\": \"JPY\", \"date\": \"2026-07-01\", \"category\": \"travel\"}",
+      "ground_truth": "{\"vendor\": \"星河飯店\", \"amount\": 38000, \"currency\": \"JPY\", \"date\": \"2026-07-01\", \"category\": \"travel\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 4,
+        "label": "pass",
+        "reason": "The predicted JSON matches the correct answer on vendor, currency, date, and category, but the amount is incorrect (39000 instead of 38000).",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1119,
+            "completion_tokens": 132,
+            "total_tokens": 1251
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u5f9e\\u4e0b\\u5217\\u6587\\u5b57\\u64f7\\u53d6\\u8cc7\\u8a0a\\uff0c\\u53ea\\u8f38\\u51fa\\u4e00\\u500b JSON \\u7269\\u4ef6\\uff0c\\u6b04\\u4f4d\\u70ba\\uff1avendor\\uff08\\u5b57\\u4e32\\uff09\\u3001amount\\uff08\\u6578\\u5b57\\uff0c\\u4e0d\\u542b\\u5343\\u5206\\u4f4d\\uff09\\u3001currency\\uff08ISO 4217 \\u4ee3\\u78bc\\uff09\\u3001date\\uff08YYYY-MM-DD\\uff09\\u3001category\\uff08travel\\u3001software\\u3001hardware\\u3001office\\u3001training\\u3001meals \\u5176\\u4e2d\\u4e4b\\u4e00\\uff09\\u3002\\n\\n\\u6587\\u5b57\\uff1a2026-07-01 \\u652f\\u4ed8\\u661f\\u6cb3\\u98ef\\u5e97\\u5169\\u665a\\u4f4f\\u5bbf\\u8cbb JPY 38,000\\uff0c\\u51fa\\u5dee\\u5927\\u962a\\u3002\", \"response\": \"{\\\"vendor\\\": \\\"\\u661f\\u6cb3\\u98ef\\u5e97\\\", \\\"amount\\\": 39000, \\\"currency\\\": \\\"JPY\\\", \\\"date\\\": \\\"2026-07-01\\\", \\\"category\\\": \\\"travel\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"\\u661f\\u6cb3\\u98ef\\u5e97\\\", \\\"amount\\\": 38000, \\\"currency\\\": \\\"JPY\\\", \\\"date\\\": \\\"2026-07-01\\\", \\\"category\\\": \\\"travel\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"The predicted JSON matches the correct answer on vendor, currency, date, and category, but the amount is incorrect (39000 instead of 38000).\",\n  \"score\": 4,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1119,
+          "completion_tokens": 132,
+          "total_tokens": 1251,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u5f9e\\\\u4e0b\\\\u5217\\\\u6587\\\\u5b57\\\\u64f7\\\\u53d6\\\\u8cc7\\\\u8a0a\\\\uff0c\\\\u53ea\\\\u8f38\\\\u51fa\\\\u4e00\\\\u500b JSON \\\\u7269\\\\u4ef6\\\\uff0c\\\\u6b04\\\\u4f4d\\\\u70ba\\\\uff1avendor\\\\uff08\\\\u5b57\\\\u4e32\\\\uff09\\\\u3001amount\\\\uff08\\\\u6578\\\\u5b57\\\\uff0c\\\\u4e0d\\\\u542b\\\\u5343\\\\u5206\\\\u4f4d\\\\uff09\\\\u3001currency\\\\uff08ISO 4217 \\\\u4ee3\\\\u78bc\\\\uff09\\\\u3001date\\\\uff08YYYY-MM-DD\\\\uff09\\\\u3001category\\\\uff08travel\\\\u3001software\\\\u3001hardware\\\\u3001office\\\\u3001training\\\\u3001meals \\\\u5176\\\\u4e2d\\\\u4e4b\\\\u4e00\\\\uff09\\\\u3002\\\\n\\\\n\\\\u6587\\\\u5b57\\\\uff1a2026-07-01 \\\\u652f\\\\u4ed8\\\\u661f\\\\u6cb3\\\\u98ef\\\\u5e97\\\\u5169\\\\u665a\\\\u4f4f\\\\u5bbf\\\\u8cbb JPY 38,000\\\\uff0c\\\\u51fa\\\\u5dee\\\\u5927\\\\u962a\\\\u3002\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u661f\\\\u6cb3\\\\u98ef\\\\u5e97\\\\\\\", \\\\\\\"amount\\\\\\\": 39000, \\\\\\\"currency\\\\\\\": \\\\\\\"JPY\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-07-01\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"travel\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u661f\\\\u6cb3\\\\u98ef\\\\u5e97\\\\\\\", \\\\\\\"amount\\\\\\\": 38000, \\\\\\\"currency\\\\\\\": \\\\\\\"JPY\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-07-01\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"travel\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"The predicted JSON matches the correct answer on vendor, currency, date, and category, but the amount is incorrect (39000 instead of 38000).\\\",\\n  \\\"score\\\": 4,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 0,
+        "label": "fail",
+        "reason": null,
+        "threshold": null,
+        "passed": false,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "8",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 7,
+    "datasource_item": {
+      "id": "ext-08",
+      "category": "zh-TW",
+      "query": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：向立方科技購買一台筆記型電腦，含稅價新台幣 42,900 元，發票日期 2026 年 8 月 18 日。",
+      "response": "{\"vendor\": \"立方科技\", \"amount\": 42900, \"currency\": \"TWD\", \"date\": \"2026-08-18\", \"category\": \"hardware\"}",
+      "ground_truth": "{\"vendor\": \"立方科技\", \"amount\": 42900, \"currency\": \"TWD\", \"date\": \"2026-08-18\", \"category\": \"hardware\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted JSON exactly matches the correct answer in all fields and values.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1135,
+            "completion_tokens": 82,
+            "total_tokens": 1217
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u5f9e\\u4e0b\\u5217\\u6587\\u5b57\\u64f7\\u53d6\\u8cc7\\u8a0a\\uff0c\\u53ea\\u8f38\\u51fa\\u4e00\\u500b JSON \\u7269\\u4ef6\\uff0c\\u6b04\\u4f4d\\u70ba\\uff1avendor\\uff08\\u5b57\\u4e32\\uff09\\u3001amount\\uff08\\u6578\\u5b57\\uff0c\\u4e0d\\u542b\\u5343\\u5206\\u4f4d\\uff09\\u3001currency\\uff08ISO 4217 \\u4ee3\\u78bc\\uff09\\u3001date\\uff08YYYY-MM-DD\\uff09\\u3001category\\uff08travel\\u3001software\\u3001hardware\\u3001office\\u3001training\\u3001meals \\u5176\\u4e2d\\u4e4b\\u4e00\\uff09\\u3002\\n\\n\\u6587\\u5b57\\uff1a\\u5411\\u7acb\\u65b9\\u79d1\\u6280\\u8cfc\\u8cb7\\u4e00\\u53f0\\u7b46\\u8a18\\u578b\\u96fb\\u8166\\uff0c\\u542b\\u7a05\\u50f9\\u65b0\\u53f0\\u5e63 42,900 \\u5143\\uff0c\\u767c\\u7968\\u65e5\\u671f 2026 \\u5e74 8 \\u6708 18 \\u65e5\\u3002\", \"response\": \"{\\\"vendor\\\": \\\"\\u7acb\\u65b9\\u79d1\\u6280\\\", \\\"amount\\\": 42900, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-08-18\\\", \\\"category\\\": \\\"hardware\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"\\u7acb\\u65b9\\u79d1\\u6280\\\", \\\"amount\\\": 42900, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-08-18\\\", \\\"category\\\": \\\"hardware\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"The predicted JSON exactly matches the correct answer in all fields and values.\",\n  \"score\": 5,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1135,
+          "completion_tokens": 82,
+          "total_tokens": 1217,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u5f9e\\\\u4e0b\\\\u5217\\\\u6587\\\\u5b57\\\\u64f7\\\\u53d6\\\\u8cc7\\\\u8a0a\\\\uff0c\\\\u53ea\\\\u8f38\\\\u51fa\\\\u4e00\\\\u500b JSON \\\\u7269\\\\u4ef6\\\\uff0c\\\\u6b04\\\\u4f4d\\\\u70ba\\\\uff1avendor\\\\uff08\\\\u5b57\\\\u4e32\\\\uff09\\\\u3001amount\\\\uff08\\\\u6578\\\\u5b57\\\\uff0c\\\\u4e0d\\\\u542b\\\\u5343\\\\u5206\\\\u4f4d\\\\uff09\\\\u3001currency\\\\uff08ISO 4217 \\\\u4ee3\\\\u78bc\\\\uff09\\\\u3001date\\\\uff08YYYY-MM-DD\\\\uff09\\\\u3001category\\\\uff08travel\\\\u3001software\\\\u3001hardware\\\\u3001office\\\\u3001training\\\\u3001meals \\\\u5176\\\\u4e2d\\\\u4e4b\\\\u4e00\\\\uff09\\\\u3002\\\\n\\\\n\\\\u6587\\\\u5b57\\\\uff1a\\\\u5411\\\\u7acb\\\\u65b9\\\\u79d1\\\\u6280\\\\u8cfc\\\\u8cb7\\\\u4e00\\\\u53f0\\\\u7b46\\\\u8a18\\\\u578b\\\\u96fb\\\\u8166\\\\uff0c\\\\u542b\\\\u7a05\\\\u50f9\\\\u65b0\\\\u53f0\\\\u5e63 42,900 \\\\u5143\\\\uff0c\\\\u767c\\\\u7968\\\\u65e5\\\\u671f 2026 \\\\u5e74 8 \\\\u6708 18 \\\\u65e5\\\\u3002\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u7acb\\\\u65b9\\\\u79d1\\\\u6280\\\\\\\", \\\\\\\"amount\\\\\\\": 42900, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-08-18\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"hardware\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u7acb\\\\u65b9\\\\u79d1\\\\u6280\\\\\\\", \\\\\\\"amount\\\\\\\": 42900, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-08-18\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"hardware\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"The predicted JSON exactly matches the correct answer in all fields and values.\\\",\\n  \\\"score\\\": 5,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "9",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 8,
+    "datasource_item": {
+      "id": "ext-09",
+      "category": "zh-TW",
+      "query": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026 年 9 月 3 日訂閱墨點設計的繪圖軟體，月費 EUR 59。",
+      "response": "{\"vendor\": \"墨點設計\", \"amount\": 59, \"date\": \"2026-09-03\", \"category\": \"software\"}",
+      "ground_truth": "{\"vendor\": \"墨點設計\", \"amount\": 59, \"currency\": \"EUR\", \"date\": \"2026-09-03\", \"category\": \"software\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 4,
+        "label": "pass",
+        "reason": "Predicted answer matches vendor, amount, date, and category, but omits the required currency field (EUR), so it is mostly but not completely equivalent.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1113,
+            "completion_tokens": 126,
+            "total_tokens": 1239
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u5f9e\\u4e0b\\u5217\\u6587\\u5b57\\u64f7\\u53d6\\u8cc7\\u8a0a\\uff0c\\u53ea\\u8f38\\u51fa\\u4e00\\u500b JSON \\u7269\\u4ef6\\uff0c\\u6b04\\u4f4d\\u70ba\\uff1avendor\\uff08\\u5b57\\u4e32\\uff09\\u3001amount\\uff08\\u6578\\u5b57\\uff0c\\u4e0d\\u542b\\u5343\\u5206\\u4f4d\\uff09\\u3001currency\\uff08ISO 4217 \\u4ee3\\u78bc\\uff09\\u3001date\\uff08YYYY-MM-DD\\uff09\\u3001category\\uff08travel\\u3001software\\u3001hardware\\u3001office\\u3001training\\u3001meals \\u5176\\u4e2d\\u4e4b\\u4e00\\uff09\\u3002\\n\\n\\u6587\\u5b57\\uff1a2026 \\u5e74 9 \\u6708 3 \\u65e5\\u8a02\\u95b1\\u58a8\\u9ede\\u8a2d\\u8a08\\u7684\\u7e6a\\u5716\\u8edf\\u9ad4\\uff0c\\u6708\\u8cbb EUR 59\\u3002\", \"response\": \"{\\\"vendor\\\": \\\"\\u58a8\\u9ede\\u8a2d\\u8a08\\\", \\\"amount\\\": 59, \\\"date\\\": \\\"2026-09-03\\\", \\\"category\\\": \\\"software\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"\\u58a8\\u9ede\\u8a2d\\u8a08\\\", \\\"amount\\\": 59, \\\"currency\\\": \\\"EUR\\\", \\\"date\\\": \\\"2026-09-03\\\", \\\"category\\\": \\\"software\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"Predicted answer matches vendor, amount, date, and category, but omits the required currency field (EUR), so it is mostly but not completely equivalent.\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1113,
+          "completion_tokens": 126,
+          "total_tokens": 1239,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u5f9e\\\\u4e0b\\\\u5217\\\\u6587\\\\u5b57\\\\u64f7\\\\u53d6\\\\u8cc7\\\\u8a0a\\\\uff0c\\\\u53ea\\\\u8f38\\\\u51fa\\\\u4e00\\\\u500b JSON \\\\u7269\\\\u4ef6\\\\uff0c\\\\u6b04\\\\u4f4d\\\\u70ba\\\\uff1avendor\\\\uff08\\\\u5b57\\\\u4e32\\\\uff09\\\\u3001amount\\\\uff08\\\\u6578\\\\u5b57\\\\uff0c\\\\u4e0d\\\\u542b\\\\u5343\\\\u5206\\\\u4f4d\\\\uff09\\\\u3001currency\\\\uff08ISO 4217 \\\\u4ee3\\\\u78bc\\\\uff09\\\\u3001date\\\\uff08YYYY-MM-DD\\\\uff09\\\\u3001category\\\\uff08travel\\\\u3001software\\\\u3001hardware\\\\u3001office\\\\u3001training\\\\u3001meals \\\\u5176\\\\u4e2d\\\\u4e4b\\\\u4e00\\\\uff09\\\\u3002\\\\n\\\\n\\\\u6587\\\\u5b57\\\\uff1a2026 \\\\u5e74 9 \\\\u6708 3 \\\\u65e5\\\\u8a02\\\\u95b1\\\\u58a8\\\\u9ede\\\\u8a2d\\\\u8a08\\\\u7684\\\\u7e6a\\\\u5716\\\\u8edf\\\\u9ad4\\\\uff0c\\\\u6708\\\\u8cbb EUR 59\\\\u3002\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u58a8\\\\u9ede\\\\u8a2d\\\\u8a08\\\\\\\", \\\\\\\"amount\\\\\\\": 59, \\\\\\\"date\\\\\\\": \\\\\\\"2026-09-03\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"software\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u58a8\\\\u9ede\\\\u8a2d\\\\u8a08\\\\\\\", \\\\\\\"amount\\\\\\\": 59, \\\\\\\"currency\\\\\\\": \\\\\\\"EUR\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-09-03\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"software\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"Predicted answer matches vendor, amount, date, and category, but omits the required currency field (EUR), so it is mostly but not completely equivalent.\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 0,
+        "label": "fail",
+        "reason": null,
+        "threshold": null,
+        "passed": false,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "10",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 9,
+    "datasource_item": {
+      "id": "ext-10",
+      "category": "zh-TW",
+      "query": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：客戶來訪午餐，於 2026/10/14 在松月樓用餐，金額新台幣 3,880 元。",
+      "response": "{\"vendor\": \"松月樓\", \"amount\": 3880, \"currency\": \"TWD\", \"date\": \"2026-10-14\", \"category\": \"meals\"}",
+      "ground_truth": "{\"vendor\": \"松月樓\", \"amount\": 3880, \"currency\": \"TWD\", \"date\": \"2026-10-14\", \"category\": \"meals\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted JSON exactly matches the correct answer in all fields and values.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1128,
+            "completion_tokens": 83,
+            "total_tokens": 1211
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u5f9e\\u4e0b\\u5217\\u6587\\u5b57\\u64f7\\u53d6\\u8cc7\\u8a0a\\uff0c\\u53ea\\u8f38\\u51fa\\u4e00\\u500b JSON \\u7269\\u4ef6\\uff0c\\u6b04\\u4f4d\\u70ba\\uff1avendor\\uff08\\u5b57\\u4e32\\uff09\\u3001amount\\uff08\\u6578\\u5b57\\uff0c\\u4e0d\\u542b\\u5343\\u5206\\u4f4d\\uff09\\u3001currency\\uff08ISO 4217 \\u4ee3\\u78bc\\uff09\\u3001date\\uff08YYYY-MM-DD\\uff09\\u3001category\\uff08travel\\u3001software\\u3001hardware\\u3001office\\u3001training\\u3001meals \\u5176\\u4e2d\\u4e4b\\u4e00\\uff09\\u3002\\n\\n\\u6587\\u5b57\\uff1a\\u5ba2\\u6236\\u4f86\\u8a2a\\u5348\\u9910\\uff0c\\u65bc 2026/10/14 \\u5728\\u677e\\u6708\\u6a13\\u7528\\u9910\\uff0c\\u91d1\\u984d\\u65b0\\u53f0\\u5e63 3,880 \\u5143\\u3002\", \"response\": \"{\\\"vendor\\\": \\\"\\u677e\\u6708\\u6a13\\\", \\\"amount\\\": 3880, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-10-14\\\", \\\"category\\\": \\\"meals\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"\\u677e\\u6708\\u6a13\\\", \\\"amount\\\": 3880, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-10-14\\\", \\\"category\\\": \\\"meals\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted JSON exactly matches the correct answer in all fields and values.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1128,
+          "completion_tokens": 83,
+          "total_tokens": 1211,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u5f9e\\\\u4e0b\\\\u5217\\\\u6587\\\\u5b57\\\\u64f7\\\\u53d6\\\\u8cc7\\\\u8a0a\\\\uff0c\\\\u53ea\\\\u8f38\\\\u51fa\\\\u4e00\\\\u500b JSON \\\\u7269\\\\u4ef6\\\\uff0c\\\\u6b04\\\\u4f4d\\\\u70ba\\\\uff1avendor\\\\uff08\\\\u5b57\\\\u4e32\\\\uff09\\\\u3001amount\\\\uff08\\\\u6578\\\\u5b57\\\\uff0c\\\\u4e0d\\\\u542b\\\\u5343\\\\u5206\\\\u4f4d\\\\uff09\\\\u3001currency\\\\uff08ISO 4217 \\\\u4ee3\\\\u78bc\\\\uff09\\\\u3001date\\\\uff08YYYY-MM-DD\\\\uff09\\\\u3001category\\\\uff08travel\\\\u3001software\\\\u3001hardware\\\\u3001office\\\\u3001training\\\\u3001meals \\\\u5176\\\\u4e2d\\\\u4e4b\\\\u4e00\\\\uff09\\\\u3002\\\\n\\\\n\\\\u6587\\\\u5b57\\\\uff1a\\\\u5ba2\\\\u6236\\\\u4f86\\\\u8a2a\\\\u5348\\\\u9910\\\\uff0c\\\\u65bc 2026/10/14 \\\\u5728\\\\u677e\\\\u6708\\\\u6a13\\\\u7528\\\\u9910\\\\uff0c\\\\u91d1\\\\u984d\\\\u65b0\\\\u53f0\\\\u5e63 3,880 \\\\u5143\\\\u3002\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u677e\\\\u6708\\\\u6a13\\\\\\\", \\\\\\\"amount\\\\\\\": 3880, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-10-14\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"meals\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u677e\\\\u6708\\\\u6a13\\\\\\\", \\\\\\\"amount\\\\\\\": 3880, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-10-14\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"meals\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted JSON exactly matches the correct answer in all fields and values.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "11",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 10,
+    "datasource_item": {
+      "id": "ext-11",
+      "category": "zh-TW",
+      "query": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：參加遠見顧問舉辦的領導力工作坊，費用 USD 450，日期 2026 年 11 月 7 日。",
+      "response": "{\"vendor\": \"遠見顧問\", \"amount\": 450, \"currency\": \"USD\", \"date\": \"2026-11-07\", \"category\": \"training\"}",
+      "ground_truth": "{\"vendor\": \"遠見顧問\", \"amount\": 450, \"currency\": \"USD\", \"date\": \"2026-11-07\", \"category\": \"training\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted JSON exactly matches the correct answer in all fields and values.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1127,
+            "completion_tokens": 77,
+            "total_tokens": 1204
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u5f9e\\u4e0b\\u5217\\u6587\\u5b57\\u64f7\\u53d6\\u8cc7\\u8a0a\\uff0c\\u53ea\\u8f38\\u51fa\\u4e00\\u500b JSON \\u7269\\u4ef6\\uff0c\\u6b04\\u4f4d\\u70ba\\uff1avendor\\uff08\\u5b57\\u4e32\\uff09\\u3001amount\\uff08\\u6578\\u5b57\\uff0c\\u4e0d\\u542b\\u5343\\u5206\\u4f4d\\uff09\\u3001currency\\uff08ISO 4217 \\u4ee3\\u78bc\\uff09\\u3001date\\uff08YYYY-MM-DD\\uff09\\u3001category\\uff08travel\\u3001software\\u3001hardware\\u3001office\\u3001training\\u3001meals \\u5176\\u4e2d\\u4e4b\\u4e00\\uff09\\u3002\\n\\n\\u6587\\u5b57\\uff1a\\u53c3\\u52a0\\u9060\\u898b\\u9867\\u554f\\u8209\\u8fa6\\u7684\\u9818\\u5c0e\\u529b\\u5de5\\u4f5c\\u574a\\uff0c\\u8cbb\\u7528 USD 450\\uff0c\\u65e5\\u671f 2026 \\u5e74 11 \\u6708 7 \\u65e5\\u3002\", \"response\": \"{\\\"vendor\\\": \\\"\\u9060\\u898b\\u9867\\u554f\\\", \\\"amount\\\": 450, \\\"currency\\\": \\\"USD\\\", \\\"date\\\": \\\"2026-11-07\\\", \\\"category\\\": \\\"training\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"\\u9060\\u898b\\u9867\\u554f\\\", \\\"amount\\\": 450, \\\"currency\\\": \\\"USD\\\", \\\"date\\\": \\\"2026-11-07\\\", \\\"category\\\": \\\"training\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted JSON exactly matches the correct answer in all fields and values.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1127,
+          "completion_tokens": 77,
+          "total_tokens": 1204,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u5f9e\\\\u4e0b\\\\u5217\\\\u6587\\\\u5b57\\\\u64f7\\\\u53d6\\\\u8cc7\\\\u8a0a\\\\uff0c\\\\u53ea\\\\u8f38\\\\u51fa\\\\u4e00\\\\u500b JSON \\\\u7269\\\\u4ef6\\\\uff0c\\\\u6b04\\\\u4f4d\\\\u70ba\\\\uff1avendor\\\\uff08\\\\u5b57\\\\u4e32\\\\uff09\\\\u3001amount\\\\uff08\\\\u6578\\\\u5b57\\\\uff0c\\\\u4e0d\\\\u542b\\\\u5343\\\\u5206\\\\u4f4d\\\\uff09\\\\u3001currency\\\\uff08ISO 4217 \\\\u4ee3\\\\u78bc\\\\uff09\\\\u3001date\\\\uff08YYYY-MM-DD\\\\uff09\\\\u3001category\\\\uff08travel\\\\u3001software\\\\u3001hardware\\\\u3001office\\\\u3001training\\\\u3001meals \\\\u5176\\\\u4e2d\\\\u4e4b\\\\u4e00\\\\uff09\\\\u3002\\\\n\\\\n\\\\u6587\\\\u5b57\\\\uff1a\\\\u53c3\\\\u52a0\\\\u9060\\\\u898b\\\\u9867\\\\u554f\\\\u8209\\\\u8fa6\\\\u7684\\\\u9818\\\\u5c0e\\\\u529b\\\\u5de5\\\\u4f5c\\\\u574a\\\\uff0c\\\\u8cbb\\\\u7528 USD 450\\\\uff0c\\\\u65e5\\\\u671f 2026 \\\\u5e74 11 \\\\u6708 7 \\\\u65e5\\\\u3002\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u9060\\\\u898b\\\\u9867\\\\u554f\\\\\\\", \\\\\\\"amount\\\\\\\": 450, \\\\\\\"currency\\\\\\\": \\\\\\\"USD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-11-07\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"training\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u9060\\\\u898b\\\\u9867\\\\u554f\\\\\\\", \\\\\\\"amount\\\\\\\": 450, \\\\\\\"currency\\\\\\\": \\\\\\\"USD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-11-07\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"training\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted JSON exactly matches the correct answer in all fields and values.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "12",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 11,
+    "datasource_item": {
+      "id": "ext-12",
+      "category": "zh-TW",
+      "query": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026 年 1 月 22 日向安居家具訂購六張辦公椅，總價新台幣 27,000 元。",
+      "response": "{\"vendor\": \"安居家具\", \"amount\": 27000, \"currency\": \"TWD\", \"date\": \"2026-01-22\", \"category\": \"office\"}",
+      "ground_truth": "{\"vendor\": \"安居家具\", \"amount\": 27000, \"currency\": \"TWD\", \"date\": \"2026-01-22\", \"category\": \"office\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted JSON exactly matches the correct answer in all fields and values.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1126,
+            "completion_tokens": 86,
+            "total_tokens": 1212
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u5f9e\\u4e0b\\u5217\\u6587\\u5b57\\u64f7\\u53d6\\u8cc7\\u8a0a\\uff0c\\u53ea\\u8f38\\u51fa\\u4e00\\u500b JSON \\u7269\\u4ef6\\uff0c\\u6b04\\u4f4d\\u70ba\\uff1avendor\\uff08\\u5b57\\u4e32\\uff09\\u3001amount\\uff08\\u6578\\u5b57\\uff0c\\u4e0d\\u542b\\u5343\\u5206\\u4f4d\\uff09\\u3001currency\\uff08ISO 4217 \\u4ee3\\u78bc\\uff09\\u3001date\\uff08YYYY-MM-DD\\uff09\\u3001category\\uff08travel\\u3001software\\u3001hardware\\u3001office\\u3001training\\u3001meals \\u5176\\u4e2d\\u4e4b\\u4e00\\uff09\\u3002\\n\\n\\u6587\\u5b57\\uff1a2026 \\u5e74 1 \\u6708 22 \\u65e5\\u5411\\u5b89\\u5c45\\u5bb6\\u5177\\u8a02\\u8cfc\\u516d\\u5f35\\u8fa6\\u516c\\u6905\\uff0c\\u7e3d\\u50f9\\u65b0\\u53f0\\u5e63 27,000 \\u5143\\u3002\", \"response\": \"{\\\"vendor\\\": \\\"\\u5b89\\u5c45\\u5bb6\\u5177\\\", \\\"amount\\\": 27000, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-01-22\\\", \\\"category\\\": \\\"office\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"\\u5b89\\u5c45\\u5bb6\\u5177\\\", \\\"amount\\\": 27000, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-01-22\\\", \\\"category\\\": \\\"office\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted JSON exactly matches the correct answer in all fields and values.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1126,
+          "completion_tokens": 86,
+          "total_tokens": 1212,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u5f9e\\\\u4e0b\\\\u5217\\\\u6587\\\\u5b57\\\\u64f7\\\\u53d6\\\\u8cc7\\\\u8a0a\\\\uff0c\\\\u53ea\\\\u8f38\\\\u51fa\\\\u4e00\\\\u500b JSON \\\\u7269\\\\u4ef6\\\\uff0c\\\\u6b04\\\\u4f4d\\\\u70ba\\\\uff1avendor\\\\uff08\\\\u5b57\\\\u4e32\\\\uff09\\\\u3001amount\\\\uff08\\\\u6578\\\\u5b57\\\\uff0c\\\\u4e0d\\\\u542b\\\\u5343\\\\u5206\\\\u4f4d\\\\uff09\\\\u3001currency\\\\uff08ISO 4217 \\\\u4ee3\\\\u78bc\\\\uff09\\\\u3001date\\\\uff08YYYY-MM-DD\\\\uff09\\\\u3001category\\\\uff08travel\\\\u3001software\\\\u3001hardware\\\\u3001office\\\\u3001training\\\\u3001meals \\\\u5176\\\\u4e2d\\\\u4e4b\\\\u4e00\\\\uff09\\\\u3002\\\\n\\\\n\\\\u6587\\\\u5b57\\\\uff1a2026 \\\\u5e74 1 \\\\u6708 22 \\\\u65e5\\\\u5411\\\\u5b89\\\\u5c45\\\\u5bb6\\\\u5177\\\\u8a02\\\\u8cfc\\\\u516d\\\\u5f35\\\\u8fa6\\\\u516c\\\\u6905\\\\uff0c\\\\u7e3d\\\\u50f9\\\\u65b0\\\\u53f0\\\\u5e63 27,000 \\\\u5143\\\\u3002\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u5b89\\\\u5c45\\\\u5bb6\\\\u5177\\\\\\\", \\\\\\\"amount\\\\\\\": 27000, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-01-22\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"office\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u5b89\\\\u5c45\\\\u5bb6\\\\u5177\\\\\\\", \\\\\\\"amount\\\\\\\": 27000, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-01-22\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"office\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted JSON exactly matches the correct answer in all fields and values.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "13",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 12,
+    "datasource_item": {
+      "id": "ext-13",
+      "category": "zh-TW",
+      "query": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：搭乘快線鐵路從台北到高雄，車資 1,490 元新台幣，乘車日 2026-02-03。",
+      "response": "供應商是快線鐵路，金額 1490 TWD，日期 2026-02-03，類別為 travel。",
+      "ground_truth": "{\"vendor\": \"快線鐵路\", \"amount\": 1490, \"currency\": \"TWD\", \"date\": \"2026-02-03\", \"category\": \"travel\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 4,
+        "label": "pass",
+        "reason": "The predicted answer contains the same extracted information as the correct answer, but it does not follow the required JSON-only format with exact keys.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1125,
+            "completion_tokens": 241,
+            "total_tokens": 1366
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u5f9e\\u4e0b\\u5217\\u6587\\u5b57\\u64f7\\u53d6\\u8cc7\\u8a0a\\uff0c\\u53ea\\u8f38\\u51fa\\u4e00\\u500b JSON \\u7269\\u4ef6\\uff0c\\u6b04\\u4f4d\\u70ba\\uff1avendor\\uff08\\u5b57\\u4e32\\uff09\\u3001amount\\uff08\\u6578\\u5b57\\uff0c\\u4e0d\\u542b\\u5343\\u5206\\u4f4d\\uff09\\u3001currency\\uff08ISO 4217 \\u4ee3\\u78bc\\uff09\\u3001date\\uff08YYYY-MM-DD\\uff09\\u3001category\\uff08travel\\u3001software\\u3001hardware\\u3001office\\u3001training\\u3001meals \\u5176\\u4e2d\\u4e4b\\u4e00\\uff09\\u3002\\n\\n\\u6587\\u5b57\\uff1a\\u642d\\u4e58\\u5feb\\u7dda\\u9435\\u8def\\u5f9e\\u53f0\\u5317\\u5230\\u9ad8\\u96c4\\uff0c\\u8eca\\u8cc7 1,490 \\u5143\\u65b0\\u53f0\\u5e63\\uff0c\\u4e58\\u8eca\\u65e5 2026-02-03\\u3002\", \"response\": \"\\u4f9b\\u61c9\\u5546\\u662f\\u5feb\\u7dda\\u9435\\u8def\\uff0c\\u91d1\\u984d 1490 TWD\\uff0c\\u65e5\\u671f 2026-02-03\\uff0c\\u985e\\u5225\\u70ba travel\\u3002\", \"ground_truth\": \"{\\\"vendor\\\": \\\"\\u5feb\\u7dda\\u9435\\u8def\\\", \\\"amount\\\": 1490, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-02-03\\\", \\\"category\\\": \\\"travel\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{ \"reason\": \"The predicted answer contains the same extracted information as the correct answer, but it does not follow the required JSON-only format with exact keys.\", \"score\": 4, \"status\": \"completed\" }"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1125,
+          "completion_tokens": 241,
+          "total_tokens": 1366,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u5f9e\\\\u4e0b\\\\u5217\\\\u6587\\\\u5b57\\\\u64f7\\\\u53d6\\\\u8cc7\\\\u8a0a\\\\uff0c\\\\u53ea\\\\u8f38\\\\u51fa\\\\u4e00\\\\u500b JSON \\\\u7269\\\\u4ef6\\\\uff0c\\\\u6b04\\\\u4f4d\\\\u70ba\\\\uff1avendor\\\\uff08\\\\u5b57\\\\u4e32\\\\uff09\\\\u3001amount\\\\uff08\\\\u6578\\\\u5b57\\\\uff0c\\\\u4e0d\\\\u542b\\\\u5343\\\\u5206\\\\u4f4d\\\\uff09\\\\u3001currency\\\\uff08ISO 4217 \\\\u4ee3\\\\u78bc\\\\uff09\\\\u3001date\\\\uff08YYYY-MM-DD\\\\uff09\\\\u3001category\\\\uff08travel\\\\u3001software\\\\u3001hardware\\\\u3001office\\\\u3001training\\\\u3001meals \\\\u5176\\\\u4e2d\\\\u4e4b\\\\u4e00\\\\uff09\\\\u3002\\\\n\\\\n\\\\u6587\\\\u5b57\\\\uff1a\\\\u642d\\\\u4e58\\\\u5feb\\\\u7dda\\\\u9435\\\\u8def\\\\u5f9e\\\\u53f0\\\\u5317\\\\u5230\\\\u9ad8\\\\u96c4\\\\uff0c\\\\u8eca\\\\u8cc7 1,490 \\\\u5143\\\\u65b0\\\\u53f0\\\\u5e63\\\\uff0c\\\\u4e58\\\\u8eca\\\\u65e5 2026-02-03\\\\u3002\\\", \\\"response\\\": \\\"\\\\u4f9b\\\\u61c9\\\\u5546\\\\u662f\\\\u5feb\\\\u7dda\\\\u9435\\\\u8def\\\\uff0c\\\\u91d1\\\\u984d 1490 TWD\\\\uff0c\\\\u65e5\\\\u671f 2026-02-03\\\\uff0c\\\\u985e\\\\u5225\\\\u70ba travel\\\\u3002\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u5feb\\\\u7dda\\\\u9435\\\\u8def\\\\\\\", \\\\\\\"amount\\\\\\\": 1490, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-02-03\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"travel\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{ \\\"reason\\\": \\\"The predicted answer contains the same extracted information as the correct answer, but it does not follow the required JSON-only format with exact keys.\\\", \\\"score\\\": 4, \\\"status\\\": \\\"completed\\\" }\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 0,
+        "label": "fail",
+        "reason": null,
+        "threshold": null,
+        "passed": false,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "14",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 13,
+    "datasource_item": {
+      "id": "ext-14",
+      "category": "zh-TW",
+      "query": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：向磐石資安購買防毒軟體授權 50 套，總計新台幣 35,000 元，2026 年 3 月 30 日付款。",
+      "response": "{\"vendor\": \"磐石資安\", \"amount\": 35000, \"currency\": \"TWD\", \"date\": \"2026-03-30\", \"category\": \"software\"}",
+      "ground_truth": "{\"vendor\": \"磐石資安\", \"amount\": 35000, \"currency\": \"TWD\", \"date\": \"2026-03-30\", \"category\": \"software\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted JSON exactly matches the correct answer in all fields and values.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1139,
+            "completion_tokens": 80,
+            "total_tokens": 1219
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u5f9e\\u4e0b\\u5217\\u6587\\u5b57\\u64f7\\u53d6\\u8cc7\\u8a0a\\uff0c\\u53ea\\u8f38\\u51fa\\u4e00\\u500b JSON \\u7269\\u4ef6\\uff0c\\u6b04\\u4f4d\\u70ba\\uff1avendor\\uff08\\u5b57\\u4e32\\uff09\\u3001amount\\uff08\\u6578\\u5b57\\uff0c\\u4e0d\\u542b\\u5343\\u5206\\u4f4d\\uff09\\u3001currency\\uff08ISO 4217 \\u4ee3\\u78bc\\uff09\\u3001date\\uff08YYYY-MM-DD\\uff09\\u3001category\\uff08travel\\u3001software\\u3001hardware\\u3001office\\u3001training\\u3001meals \\u5176\\u4e2d\\u4e4b\\u4e00\\uff09\\u3002\\n\\n\\u6587\\u5b57\\uff1a\\u5411\\u78d0\\u77f3\\u8cc7\\u5b89\\u8cfc\\u8cb7\\u9632\\u6bd2\\u8edf\\u9ad4\\u6388\\u6b0a 50 \\u5957\\uff0c\\u7e3d\\u8a08\\u65b0\\u53f0\\u5e63 35,000 \\u5143\\uff0c2026 \\u5e74 3 \\u6708 30 \\u65e5\\u4ed8\\u6b3e\\u3002\", \"response\": \"{\\\"vendor\\\": \\\"\\u78d0\\u77f3\\u8cc7\\u5b89\\\", \\\"amount\\\": 35000, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-03-30\\\", \\\"category\\\": \\\"software\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"\\u78d0\\u77f3\\u8cc7\\u5b89\\\", \\\"amount\\\": 35000, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-03-30\\\", \\\"category\\\": \\\"software\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted JSON exactly matches the correct answer in all fields and values.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1139,
+          "completion_tokens": 80,
+          "total_tokens": 1219,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u5f9e\\\\u4e0b\\\\u5217\\\\u6587\\\\u5b57\\\\u64f7\\\\u53d6\\\\u8cc7\\\\u8a0a\\\\uff0c\\\\u53ea\\\\u8f38\\\\u51fa\\\\u4e00\\\\u500b JSON \\\\u7269\\\\u4ef6\\\\uff0c\\\\u6b04\\\\u4f4d\\\\u70ba\\\\uff1avendor\\\\uff08\\\\u5b57\\\\u4e32\\\\uff09\\\\u3001amount\\\\uff08\\\\u6578\\\\u5b57\\\\uff0c\\\\u4e0d\\\\u542b\\\\u5343\\\\u5206\\\\u4f4d\\\\uff09\\\\u3001currency\\\\uff08ISO 4217 \\\\u4ee3\\\\u78bc\\\\uff09\\\\u3001date\\\\uff08YYYY-MM-DD\\\\uff09\\\\u3001category\\\\uff08travel\\\\u3001software\\\\u3001hardware\\\\u3001office\\\\u3001training\\\\u3001meals \\\\u5176\\\\u4e2d\\\\u4e4b\\\\u4e00\\\\uff09\\\\u3002\\\\n\\\\n\\\\u6587\\\\u5b57\\\\uff1a\\\\u5411\\\\u78d0\\\\u77f3\\\\u8cc7\\\\u5b89\\\\u8cfc\\\\u8cb7\\\\u9632\\\\u6bd2\\\\u8edf\\\\u9ad4\\\\u6388\\\\u6b0a 50 \\\\u5957\\\\uff0c\\\\u7e3d\\\\u8a08\\\\u65b0\\\\u53f0\\\\u5e63 35,000 \\\\u5143\\\\uff0c2026 \\\\u5e74 3 \\\\u6708 30 \\\\u65e5\\\\u4ed8\\\\u6b3e\\\\u3002\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u78d0\\\\u77f3\\\\u8cc7\\\\u5b89\\\\\\\", \\\\\\\"amount\\\\\\\": 35000, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-03-30\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"software\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u78d0\\\\u77f3\\\\u8cc7\\\\u5b89\\\\\\\", \\\\\\\"amount\\\\\\\": 35000, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-03-30\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"software\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted JSON exactly matches the correct answer in all fields and values.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "15",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 14,
+    "datasource_item": {
+      "id": "ext-15",
+      "category": "zh-TW",
+      "query": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026/04/25 向極光電子買了三支無線滑鼠，一共 2,070 元新台幣。",
+      "response": "{\"vendor\": \"極光電子\", \"amount\": 2070, \"currency\": \"TWD\", \"date\": \"2026-04-25\", \"category\": \"hardware\"}",
+      "ground_truth": "{\"vendor\": \"極光電子\", \"amount\": 2070, \"currency\": \"TWD\", \"date\": \"2026-04-25\", \"category\": \"hardware\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted JSON exactly matches the correct answer in all fields and values.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1123,
+            "completion_tokens": 83,
+            "total_tokens": 1206
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u5f9e\\u4e0b\\u5217\\u6587\\u5b57\\u64f7\\u53d6\\u8cc7\\u8a0a\\uff0c\\u53ea\\u8f38\\u51fa\\u4e00\\u500b JSON \\u7269\\u4ef6\\uff0c\\u6b04\\u4f4d\\u70ba\\uff1avendor\\uff08\\u5b57\\u4e32\\uff09\\u3001amount\\uff08\\u6578\\u5b57\\uff0c\\u4e0d\\u542b\\u5343\\u5206\\u4f4d\\uff09\\u3001currency\\uff08ISO 4217 \\u4ee3\\u78bc\\uff09\\u3001date\\uff08YYYY-MM-DD\\uff09\\u3001category\\uff08travel\\u3001software\\u3001hardware\\u3001office\\u3001training\\u3001meals \\u5176\\u4e2d\\u4e4b\\u4e00\\uff09\\u3002\\n\\n\\u6587\\u5b57\\uff1a2026/04/25 \\u5411\\u6975\\u5149\\u96fb\\u5b50\\u8cb7\\u4e86\\u4e09\\u652f\\u7121\\u7dda\\u6ed1\\u9f20\\uff0c\\u4e00\\u5171 2,070 \\u5143\\u65b0\\u53f0\\u5e63\\u3002\", \"response\": \"{\\\"vendor\\\": \\\"\\u6975\\u5149\\u96fb\\u5b50\\\", \\\"amount\\\": 2070, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-04-25\\\", \\\"category\\\": \\\"hardware\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"\\u6975\\u5149\\u96fb\\u5b50\\\", \\\"amount\\\": 2070, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-04-25\\\", \\\"category\\\": \\\"hardware\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted JSON exactly matches the correct answer in all fields and values.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1123,
+          "completion_tokens": 83,
+          "total_tokens": 1206,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u5f9e\\\\u4e0b\\\\u5217\\\\u6587\\\\u5b57\\\\u64f7\\\\u53d6\\\\u8cc7\\\\u8a0a\\\\uff0c\\\\u53ea\\\\u8f38\\\\u51fa\\\\u4e00\\\\u500b JSON \\\\u7269\\\\u4ef6\\\\uff0c\\\\u6b04\\\\u4f4d\\\\u70ba\\\\uff1avendor\\\\uff08\\\\u5b57\\\\u4e32\\\\uff09\\\\u3001amount\\\\uff08\\\\u6578\\\\u5b57\\\\uff0c\\\\u4e0d\\\\u542b\\\\u5343\\\\u5206\\\\u4f4d\\\\uff09\\\\u3001currency\\\\uff08ISO 4217 \\\\u4ee3\\\\u78bc\\\\uff09\\\\u3001date\\\\uff08YYYY-MM-DD\\\\uff09\\\\u3001category\\\\uff08travel\\\\u3001software\\\\u3001hardware\\\\u3001office\\\\u3001training\\\\u3001meals \\\\u5176\\\\u4e2d\\\\u4e4b\\\\u4e00\\\\uff09\\\\u3002\\\\n\\\\n\\\\u6587\\\\u5b57\\\\uff1a2026/04/25 \\\\u5411\\\\u6975\\\\u5149\\\\u96fb\\\\u5b50\\\\u8cb7\\\\u4e86\\\\u4e09\\\\u652f\\\\u7121\\\\u7dda\\\\u6ed1\\\\u9f20\\\\uff0c\\\\u4e00\\\\u5171 2,070 \\\\u5143\\\\u65b0\\\\u53f0\\\\u5e63\\\\u3002\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u6975\\\\u5149\\\\u96fb\\\\u5b50\\\\\\\", \\\\\\\"amount\\\\\\\": 2070, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-04-25\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"hardware\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u6975\\\\u5149\\\\u96fb\\\\u5b50\\\\\\\", \\\\\\\"amount\\\\\\\": 2070, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-04-25\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"hardware\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted JSON exactly matches the correct answer in all fields and values.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "16",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 15,
+    "datasource_item": {
+      "id": "ext-16",
+      "category": "zh-TW",
+      "query": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：專案慶功宴在海岸小館舉辦，2026 年 5 月 29 日刷卡新台幣 9,640 元。",
+      "response": "{\"vendor\": \"海岸小館\", \"amount\": 10640, \"currency\": \"TWD\", \"date\": \"2026-05-29\", \"category\": \"meals\"}",
+      "ground_truth": "{\"vendor\": \"海岸小館\", \"amount\": 9640, \"currency\": \"TWD\", \"date\": \"2026-05-29\", \"category\": \"meals\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 4,
+        "label": "pass",
+        "reason": "The predicted answer matches the vendor, currency, date, and category, but the amount is incorrect (10640 instead of 9640).",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1132,
+            "completion_tokens": 155,
+            "total_tokens": 1287
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u5f9e\\u4e0b\\u5217\\u6587\\u5b57\\u64f7\\u53d6\\u8cc7\\u8a0a\\uff0c\\u53ea\\u8f38\\u51fa\\u4e00\\u500b JSON \\u7269\\u4ef6\\uff0c\\u6b04\\u4f4d\\u70ba\\uff1avendor\\uff08\\u5b57\\u4e32\\uff09\\u3001amount\\uff08\\u6578\\u5b57\\uff0c\\u4e0d\\u542b\\u5343\\u5206\\u4f4d\\uff09\\u3001currency\\uff08ISO 4217 \\u4ee3\\u78bc\\uff09\\u3001date\\uff08YYYY-MM-DD\\uff09\\u3001category\\uff08travel\\u3001software\\u3001hardware\\u3001office\\u3001training\\u3001meals \\u5176\\u4e2d\\u4e4b\\u4e00\\uff09\\u3002\\n\\n\\u6587\\u5b57\\uff1a\\u5c08\\u6848\\u6176\\u529f\\u5bb4\\u5728\\u6d77\\u5cb8\\u5c0f\\u9928\\u8209\\u8fa6\\uff0c2026 \\u5e74 5 \\u6708 29 \\u65e5\\u5237\\u5361\\u65b0\\u53f0\\u5e63 9,640 \\u5143\\u3002\", \"response\": \"{\\\"vendor\\\": \\\"\\u6d77\\u5cb8\\u5c0f\\u9928\\\", \\\"amount\\\": 10640, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-05-29\\\", \\\"category\\\": \\\"meals\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"\\u6d77\\u5cb8\\u5c0f\\u9928\\\", \\\"amount\\\": 9640, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-05-29\\\", \\\"category\\\": \\\"meals\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"The predicted answer matches the vendor, currency, date, and category, but the amount is incorrect (10640 instead of 9640).\",\n  \"score\": 4,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1132,
+          "completion_tokens": 155,
+          "total_tokens": 1287,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u5f9e\\\\u4e0b\\\\u5217\\\\u6587\\\\u5b57\\\\u64f7\\\\u53d6\\\\u8cc7\\\\u8a0a\\\\uff0c\\\\u53ea\\\\u8f38\\\\u51fa\\\\u4e00\\\\u500b JSON \\\\u7269\\\\u4ef6\\\\uff0c\\\\u6b04\\\\u4f4d\\\\u70ba\\\\uff1avendor\\\\uff08\\\\u5b57\\\\u4e32\\\\uff09\\\\u3001amount\\\\uff08\\\\u6578\\\\u5b57\\\\uff0c\\\\u4e0d\\\\u542b\\\\u5343\\\\u5206\\\\u4f4d\\\\uff09\\\\u3001currency\\\\uff08ISO 4217 \\\\u4ee3\\\\u78bc\\\\uff09\\\\u3001date\\\\uff08YYYY-MM-DD\\\\uff09\\\\u3001category\\\\uff08travel\\\\u3001software\\\\u3001hardware\\\\u3001office\\\\u3001training\\\\u3001meals \\\\u5176\\\\u4e2d\\\\u4e4b\\\\u4e00\\\\uff09\\\\u3002\\\\n\\\\n\\\\u6587\\\\u5b57\\\\uff1a\\\\u5c08\\\\u6848\\\\u6176\\\\u529f\\\\u5bb4\\\\u5728\\\\u6d77\\\\u5cb8\\\\u5c0f\\\\u9928\\\\u8209\\\\u8fa6\\\\uff0c2026 \\\\u5e74 5 \\\\u6708 29 \\\\u65e5\\\\u5237\\\\u5361\\\\u65b0\\\\u53f0\\\\u5e63 9,640 \\\\u5143\\\\u3002\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u6d77\\\\u5cb8\\\\u5c0f\\\\u9928\\\\\\\", \\\\\\\"amount\\\\\\\": 10640, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-05-29\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"meals\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u6d77\\\\u5cb8\\\\u5c0f\\\\u9928\\\\\\\", \\\\\\\"amount\\\\\\\": 9640, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-05-29\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"meals\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"The predicted answer matches the vendor, currency, date, and category, but the amount is incorrect (10640 instead of 9640).\\\",\\n  \\\"score\\\": 4,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 0,
+        "label": "fail",
+        "reason": null,
+        "threshold": null,
+        "passed": false,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "17",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 16,
+    "datasource_item": {
+      "id": "ext-17",
+      "category": "zh-TW",
+      "query": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：購買知行出版的線上課程套組，價格 SGD 320，訂單日期 2026-06-17。",
+      "response": "{\"vendor\": \"知行出版\", \"amount\": 320, \"currency\": \"SGD\", \"date\": \"2026-06-17\", \"category\": \"training\"}",
+      "ground_truth": "{\"vendor\": \"知行出版\", \"amount\": 320, \"currency\": \"SGD\", \"date\": \"2026-06-17\", \"category\": \"training\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted JSON exactly matches the correct answer in all fields and values.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1119,
+            "completion_tokens": 72,
+            "total_tokens": 1191
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u5f9e\\u4e0b\\u5217\\u6587\\u5b57\\u64f7\\u53d6\\u8cc7\\u8a0a\\uff0c\\u53ea\\u8f38\\u51fa\\u4e00\\u500b JSON \\u7269\\u4ef6\\uff0c\\u6b04\\u4f4d\\u70ba\\uff1avendor\\uff08\\u5b57\\u4e32\\uff09\\u3001amount\\uff08\\u6578\\u5b57\\uff0c\\u4e0d\\u542b\\u5343\\u5206\\u4f4d\\uff09\\u3001currency\\uff08ISO 4217 \\u4ee3\\u78bc\\uff09\\u3001date\\uff08YYYY-MM-DD\\uff09\\u3001category\\uff08travel\\u3001software\\u3001hardware\\u3001office\\u3001training\\u3001meals \\u5176\\u4e2d\\u4e4b\\u4e00\\uff09\\u3002\\n\\n\\u6587\\u5b57\\uff1a\\u8cfc\\u8cb7\\u77e5\\u884c\\u51fa\\u7248\\u7684\\u7dda\\u4e0a\\u8ab2\\u7a0b\\u5957\\u7d44\\uff0c\\u50f9\\u683c SGD 320\\uff0c\\u8a02\\u55ae\\u65e5\\u671f 2026-06-17\\u3002\", \"response\": \"{\\\"vendor\\\": \\\"\\u77e5\\u884c\\u51fa\\u7248\\\", \\\"amount\\\": 320, \\\"currency\\\": \\\"SGD\\\", \\\"date\\\": \\\"2026-06-17\\\", \\\"category\\\": \\\"training\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"\\u77e5\\u884c\\u51fa\\u7248\\\", \\\"amount\\\": 320, \\\"currency\\\": \\\"SGD\\\", \\\"date\\\": \\\"2026-06-17\\\", \\\"category\\\": \\\"training\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted JSON exactly matches the correct answer in all fields and values.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1119,
+          "completion_tokens": 72,
+          "total_tokens": 1191,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u5f9e\\\\u4e0b\\\\u5217\\\\u6587\\\\u5b57\\\\u64f7\\\\u53d6\\\\u8cc7\\\\u8a0a\\\\uff0c\\\\u53ea\\\\u8f38\\\\u51fa\\\\u4e00\\\\u500b JSON \\\\u7269\\\\u4ef6\\\\uff0c\\\\u6b04\\\\u4f4d\\\\u70ba\\\\uff1avendor\\\\uff08\\\\u5b57\\\\u4e32\\\\uff09\\\\u3001amount\\\\uff08\\\\u6578\\\\u5b57\\\\uff0c\\\\u4e0d\\\\u542b\\\\u5343\\\\u5206\\\\u4f4d\\\\uff09\\\\u3001currency\\\\uff08ISO 4217 \\\\u4ee3\\\\u78bc\\\\uff09\\\\u3001date\\\\uff08YYYY-MM-DD\\\\uff09\\\\u3001category\\\\uff08travel\\\\u3001software\\\\u3001hardware\\\\u3001office\\\\u3001training\\\\u3001meals \\\\u5176\\\\u4e2d\\\\u4e4b\\\\u4e00\\\\uff09\\\\u3002\\\\n\\\\n\\\\u6587\\\\u5b57\\\\uff1a\\\\u8cfc\\\\u8cb7\\\\u77e5\\\\u884c\\\\u51fa\\\\u7248\\\\u7684\\\\u7dda\\\\u4e0a\\\\u8ab2\\\\u7a0b\\\\u5957\\\\u7d44\\\\uff0c\\\\u50f9\\\\u683c SGD 320\\\\uff0c\\\\u8a02\\\\u55ae\\\\u65e5\\\\u671f 2026-06-17\\\\u3002\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u77e5\\\\u884c\\\\u51fa\\\\u7248\\\\\\\", \\\\\\\"amount\\\\\\\": 320, \\\\\\\"currency\\\\\\\": \\\\\\\"SGD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-06-17\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"training\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u77e5\\\\u884c\\\\u51fa\\\\u7248\\\\\\\", \\\\\\\"amount\\\\\\\": 320, \\\\\\\"currency\\\\\\\": \\\\\\\"SGD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-06-17\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"training\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted JSON exactly matches the correct answer in all fields and values.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "18",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 17,
+    "datasource_item": {
+      "id": "ext-18",
+      "category": "zh-TW",
+      "query": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：2026 年 7 月 8 日向綠意園藝採購辦公室盆栽十盆，新台幣 5,500 元。",
+      "response": "{\"vendor\": \"綠意園藝\", \"amount\": 5500, \"currency\": \"TWD\", \"date\": \"2026-07-08\", \"category\": \"office\"}",
+      "ground_truth": "{\"vendor\": \"綠意園藝\", \"amount\": 5500, \"currency\": \"TWD\", \"date\": \"2026-07-08\", \"category\": \"office\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted JSON matches the correct answer exactly in all fields and values.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1131,
+            "completion_tokens": 79,
+            "total_tokens": 1210
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u5f9e\\u4e0b\\u5217\\u6587\\u5b57\\u64f7\\u53d6\\u8cc7\\u8a0a\\uff0c\\u53ea\\u8f38\\u51fa\\u4e00\\u500b JSON \\u7269\\u4ef6\\uff0c\\u6b04\\u4f4d\\u70ba\\uff1avendor\\uff08\\u5b57\\u4e32\\uff09\\u3001amount\\uff08\\u6578\\u5b57\\uff0c\\u4e0d\\u542b\\u5343\\u5206\\u4f4d\\uff09\\u3001currency\\uff08ISO 4217 \\u4ee3\\u78bc\\uff09\\u3001date\\uff08YYYY-MM-DD\\uff09\\u3001category\\uff08travel\\u3001software\\u3001hardware\\u3001office\\u3001training\\u3001meals \\u5176\\u4e2d\\u4e4b\\u4e00\\uff09\\u3002\\n\\n\\u6587\\u5b57\\uff1a2026 \\u5e74 7 \\u6708 8 \\u65e5\\u5411\\u7da0\\u610f\\u5712\\u85dd\\u63a1\\u8cfc\\u8fa6\\u516c\\u5ba4\\u76c6\\u683d\\u5341\\u76c6\\uff0c\\u65b0\\u53f0\\u5e63 5,500 \\u5143\\u3002\", \"response\": \"{\\\"vendor\\\": \\\"\\u7da0\\u610f\\u5712\\u85dd\\\", \\\"amount\\\": 5500, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-07-08\\\", \\\"category\\\": \\\"office\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"\\u7da0\\u610f\\u5712\\u85dd\\\", \\\"amount\\\": 5500, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-07-08\\\", \\\"category\\\": \\\"office\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted JSON matches the correct answer exactly in all fields and values.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1131,
+          "completion_tokens": 79,
+          "total_tokens": 1210,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u5f9e\\\\u4e0b\\\\u5217\\\\u6587\\\\u5b57\\\\u64f7\\\\u53d6\\\\u8cc7\\\\u8a0a\\\\uff0c\\\\u53ea\\\\u8f38\\\\u51fa\\\\u4e00\\\\u500b JSON \\\\u7269\\\\u4ef6\\\\uff0c\\\\u6b04\\\\u4f4d\\\\u70ba\\\\uff1avendor\\\\uff08\\\\u5b57\\\\u4e32\\\\uff09\\\\u3001amount\\\\uff08\\\\u6578\\\\u5b57\\\\uff0c\\\\u4e0d\\\\u542b\\\\u5343\\\\u5206\\\\u4f4d\\\\uff09\\\\u3001currency\\\\uff08ISO 4217 \\\\u4ee3\\\\u78bc\\\\uff09\\\\u3001date\\\\uff08YYYY-MM-DD\\\\uff09\\\\u3001category\\\\uff08travel\\\\u3001software\\\\u3001hardware\\\\u3001office\\\\u3001training\\\\u3001meals \\\\u5176\\\\u4e2d\\\\u4e4b\\\\u4e00\\\\uff09\\\\u3002\\\\n\\\\n\\\\u6587\\\\u5b57\\\\uff1a2026 \\\\u5e74 7 \\\\u6708 8 \\\\u65e5\\\\u5411\\\\u7da0\\\\u610f\\\\u5712\\\\u85dd\\\\u63a1\\\\u8cfc\\\\u8fa6\\\\u516c\\\\u5ba4\\\\u76c6\\\\u683d\\\\u5341\\\\u76c6\\\\uff0c\\\\u65b0\\\\u53f0\\\\u5e63 5,500 \\\\u5143\\\\u3002\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u7da0\\\\u610f\\\\u5712\\\\u85dd\\\\\\\", \\\\\\\"amount\\\\\\\": 5500, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-07-08\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"office\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u7da0\\\\u610f\\\\u5712\\\\u85dd\\\\\\\", \\\\\\\"amount\\\\\\\": 5500, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-07-08\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"office\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted JSON matches the correct answer exactly in all fields and values.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "19",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 18,
+    "datasource_item": {
+      "id": "ext-19",
+      "category": "zh-TW",
+      "query": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：機場接送由順風車行提供，2026-08-02 收費新台幣 1,300 元。",
+      "response": "{\"vendor\": \"順風車行\", \"amount\": 1300, \"currency\": \"TWD\", \"date\": \"2026-08-02\", \"category\": \"travel\"}",
+      "ground_truth": "{\"vendor\": \"順風車行\", \"amount\": 1300, \"currency\": \"TWD\", \"date\": \"2026-08-02\", \"category\": \"travel\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted JSON exactly matches the correct answer in all fields and values.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1123,
+            "completion_tokens": 78,
+            "total_tokens": 1201
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u5f9e\\u4e0b\\u5217\\u6587\\u5b57\\u64f7\\u53d6\\u8cc7\\u8a0a\\uff0c\\u53ea\\u8f38\\u51fa\\u4e00\\u500b JSON \\u7269\\u4ef6\\uff0c\\u6b04\\u4f4d\\u70ba\\uff1avendor\\uff08\\u5b57\\u4e32\\uff09\\u3001amount\\uff08\\u6578\\u5b57\\uff0c\\u4e0d\\u542b\\u5343\\u5206\\u4f4d\\uff09\\u3001currency\\uff08ISO 4217 \\u4ee3\\u78bc\\uff09\\u3001date\\uff08YYYY-MM-DD\\uff09\\u3001category\\uff08travel\\u3001software\\u3001hardware\\u3001office\\u3001training\\u3001meals \\u5176\\u4e2d\\u4e4b\\u4e00\\uff09\\u3002\\n\\n\\u6587\\u5b57\\uff1a\\u6a5f\\u5834\\u63a5\\u9001\\u7531\\u9806\\u98a8\\u8eca\\u884c\\u63d0\\u4f9b\\uff0c2026-08-02 \\u6536\\u8cbb\\u65b0\\u53f0\\u5e63 1,300 \\u5143\\u3002\", \"response\": \"{\\\"vendor\\\": \\\"\\u9806\\u98a8\\u8eca\\u884c\\\", \\\"amount\\\": 1300, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-08-02\\\", \\\"category\\\": \\\"travel\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"\\u9806\\u98a8\\u8eca\\u884c\\\", \\\"amount\\\": 1300, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-08-02\\\", \\\"category\\\": \\\"travel\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted JSON exactly matches the correct answer in all fields and values.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1123,
+          "completion_tokens": 78,
+          "total_tokens": 1201,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u5f9e\\\\u4e0b\\\\u5217\\\\u6587\\\\u5b57\\\\u64f7\\\\u53d6\\\\u8cc7\\\\u8a0a\\\\uff0c\\\\u53ea\\\\u8f38\\\\u51fa\\\\u4e00\\\\u500b JSON \\\\u7269\\\\u4ef6\\\\uff0c\\\\u6b04\\\\u4f4d\\\\u70ba\\\\uff1avendor\\\\uff08\\\\u5b57\\\\u4e32\\\\uff09\\\\u3001amount\\\\uff08\\\\u6578\\\\u5b57\\\\uff0c\\\\u4e0d\\\\u542b\\\\u5343\\\\u5206\\\\u4f4d\\\\uff09\\\\u3001currency\\\\uff08ISO 4217 \\\\u4ee3\\\\u78bc\\\\uff09\\\\u3001date\\\\uff08YYYY-MM-DD\\\\uff09\\\\u3001category\\\\uff08travel\\\\u3001software\\\\u3001hardware\\\\u3001office\\\\u3001training\\\\u3001meals \\\\u5176\\\\u4e2d\\\\u4e4b\\\\u4e00\\\\uff09\\\\u3002\\\\n\\\\n\\\\u6587\\\\u5b57\\\\uff1a\\\\u6a5f\\\\u5834\\\\u63a5\\\\u9001\\\\u7531\\\\u9806\\\\u98a8\\\\u8eca\\\\u884c\\\\u63d0\\\\u4f9b\\\\uff0c2026-08-02 \\\\u6536\\\\u8cbb\\\\u65b0\\\\u53f0\\\\u5e63 1,300 \\\\u5143\\\\u3002\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u9806\\\\u98a8\\\\u8eca\\\\u884c\\\\\\\", \\\\\\\"amount\\\\\\\": 1300, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-08-02\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"travel\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u9806\\\\u98a8\\\\u8eca\\\\u884c\\\\\\\", \\\\\\\"amount\\\\\\\": 1300, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-08-02\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"travel\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted JSON exactly matches the correct answer in all fields and values.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "20",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 19,
+    "datasource_item": {
+      "id": "ext-20",
+      "category": "zh-TW",
+      "query": "從下列文字擷取資訊，只輸出一個 JSON 物件，欄位為：vendor（字串）、amount（數字，不含千分位）、currency（ISO 4217 代碼）、date（YYYY-MM-DD）、category（travel、software、hardware、office、training、meals 其中之一）。\n\n文字：向聯訊通訊購買視訊會議攝影機一台，價格新台幣 8,990 元，日期為 2026 年 9 月 21 日。",
+      "response": "{\"vendor\": \"聯訊通訊\", \"amount\": 8990, \"currency\": \"TWD\", \"date\": \"2026-09-21\", \"category\": \"hardware\"}",
+      "ground_truth": "{\"vendor\": \"聯訊通訊\", \"amount\": 8990, \"currency\": \"TWD\", \"date\": \"2026-09-21\", \"category\": \"hardware\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted JSON exactly matches the correct answer in all fields and values.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1135,
+            "completion_tokens": 79,
+            "total_tokens": 1214
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"\\u5f9e\\u4e0b\\u5217\\u6587\\u5b57\\u64f7\\u53d6\\u8cc7\\u8a0a\\uff0c\\u53ea\\u8f38\\u51fa\\u4e00\\u500b JSON \\u7269\\u4ef6\\uff0c\\u6b04\\u4f4d\\u70ba\\uff1avendor\\uff08\\u5b57\\u4e32\\uff09\\u3001amount\\uff08\\u6578\\u5b57\\uff0c\\u4e0d\\u542b\\u5343\\u5206\\u4f4d\\uff09\\u3001currency\\uff08ISO 4217 \\u4ee3\\u78bc\\uff09\\u3001date\\uff08YYYY-MM-DD\\uff09\\u3001category\\uff08travel\\u3001software\\u3001hardware\\u3001office\\u3001training\\u3001meals \\u5176\\u4e2d\\u4e4b\\u4e00\\uff09\\u3002\\n\\n\\u6587\\u5b57\\uff1a\\u5411\\u806f\\u8a0a\\u901a\\u8a0a\\u8cfc\\u8cb7\\u8996\\u8a0a\\u6703\\u8b70\\u651d\\u5f71\\u6a5f\\u4e00\\u53f0\\uff0c\\u50f9\\u683c\\u65b0\\u53f0\\u5e63 8,990 \\u5143\\uff0c\\u65e5\\u671f\\u70ba 2026 \\u5e74 9 \\u6708 21 \\u65e5\\u3002\", \"response\": \"{\\\"vendor\\\": \\\"\\u806f\\u8a0a\\u901a\\u8a0a\\\", \\\"amount\\\": 8990, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-09-21\\\", \\\"category\\\": \\\"hardware\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"\\u806f\\u8a0a\\u901a\\u8a0a\\\", \\\"amount\\\": 8990, \\\"currency\\\": \\\"TWD\\\", \\\"date\\\": \\\"2026-09-21\\\", \\\"category\\\": \\\"hardware\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted JSON exactly matches the correct answer in all fields and values.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1135,
+          "completion_tokens": 79,
+          "total_tokens": 1214,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"\\\\u5f9e\\\\u4e0b\\\\u5217\\\\u6587\\\\u5b57\\\\u64f7\\\\u53d6\\\\u8cc7\\\\u8a0a\\\\uff0c\\\\u53ea\\\\u8f38\\\\u51fa\\\\u4e00\\\\u500b JSON \\\\u7269\\\\u4ef6\\\\uff0c\\\\u6b04\\\\u4f4d\\\\u70ba\\\\uff1avendor\\\\uff08\\\\u5b57\\\\u4e32\\\\uff09\\\\u3001amount\\\\uff08\\\\u6578\\\\u5b57\\\\uff0c\\\\u4e0d\\\\u542b\\\\u5343\\\\u5206\\\\u4f4d\\\\uff09\\\\u3001currency\\\\uff08ISO 4217 \\\\u4ee3\\\\u78bc\\\\uff09\\\\u3001date\\\\uff08YYYY-MM-DD\\\\uff09\\\\u3001category\\\\uff08travel\\\\u3001software\\\\u3001hardware\\\\u3001office\\\\u3001training\\\\u3001meals \\\\u5176\\\\u4e2d\\\\u4e4b\\\\u4e00\\\\uff09\\\\u3002\\\\n\\\\n\\\\u6587\\\\u5b57\\\\uff1a\\\\u5411\\\\u806f\\\\u8a0a\\\\u901a\\\\u8a0a\\\\u8cfc\\\\u8cb7\\\\u8996\\\\u8a0a\\\\u6703\\\\u8b70\\\\u651d\\\\u5f71\\\\u6a5f\\\\u4e00\\\\u53f0\\\\uff0c\\\\u50f9\\\\u683c\\\\u65b0\\\\u53f0\\\\u5e63 8,990 \\\\u5143\\\\uff0c\\\\u65e5\\\\u671f\\\\u70ba 2026 \\\\u5e74 9 \\\\u6708 21 \\\\u65e5\\\\u3002\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u806f\\\\u8a0a\\\\u901a\\\\u8a0a\\\\\\\", \\\\\\\"amount\\\\\\\": 8990, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-09-21\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"hardware\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"\\\\u806f\\\\u8a0a\\\\u901a\\\\u8a0a\\\\\\\", \\\\\\\"amount\\\\\\\": 8990, \\\\\\\"currency\\\\\\\": \\\\\\\"TWD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-09-21\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"hardware\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted JSON exactly matches the correct answer in all fields and values.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "21",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 20,
+    "datasource_item": {
+      "id": "ext-21",
+      "category": "en",
+      "query": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Paid Harbor Rail GBP 86.50 on 3 March 2026 for a return ticket to Manchester.",
+      "response": "{\"vendor\": \"Harbor Rail\", \"amount\": 865.0, \"currency\": \"GBP\", \"date\": \"2026-03-03\", \"category\": \"travel\"}",
+      "ground_truth": "{\"vendor\": \"Harbor Rail\", \"amount\": 86.5, \"currency\": \"GBP\", \"date\": \"2026-03-03\", \"category\": \"travel\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 4,
+        "label": "pass",
+        "reason": "The predicted JSON matches the vendor, currency, date, and category, but the amount is incorrect (865.0 instead of 86.5).",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1102,
+            "completion_tokens": 143,
+            "total_tokens": 1245
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\\n\\nText: Paid Harbor Rail GBP 86.50 on 3 March 2026 for a return ticket to Manchester.\", \"response\": \"{\\\"vendor\\\": \\\"Harbor Rail\\\", \\\"amount\\\": 865.0, \\\"currency\\\": \\\"GBP\\\", \\\"date\\\": \\\"2026-03-03\\\", \\\"category\\\": \\\"travel\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"Harbor Rail\\\", \\\"amount\\\": 86.5, \\\"currency\\\": \\\"GBP\\\", \\\"date\\\": \\\"2026-03-03\\\", \\\"category\\\": \\\"travel\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{ \"reason\": \"The predicted JSON matches the vendor, currency, date, and category, but the amount is incorrect (865.0 instead of 86.5).\", \"score\": 4, \"status\": \"completed\" }"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1102,
+          "completion_tokens": 143,
+          "total_tokens": 1245,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\\\\n\\\\nText: Paid Harbor Rail GBP 86.50 on 3 March 2026 for a return ticket to Manchester.\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"Harbor Rail\\\\\\\", \\\\\\\"amount\\\\\\\": 865.0, \\\\\\\"currency\\\\\\\": \\\\\\\"GBP\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-03-03\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"travel\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"Harbor Rail\\\\\\\", \\\\\\\"amount\\\\\\\": 86.5, \\\\\\\"currency\\\\\\\": \\\\\\\"GBP\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-03-03\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"travel\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{ \\\"reason\\\": \\\"The predicted JSON matches the vendor, currency, date, and category, but the amount is incorrect (865.0 instead of 86.5).\\\", \\\"score\\\": 4, \\\"status\\\": \\\"completed\\\" }\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 0,
+        "label": "fail",
+        "reason": null,
+        "threshold": null,
+        "passed": false,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "22",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 21,
+    "datasource_item": {
+      "id": "ext-22",
+      "category": "en",
+      "query": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Annual licence for the Tallyboard analytics tool renewed on 2026-04-01 for USD 2,400.",
+      "response": "{\"vendor\": \"Tallyboard\", \"amount\": 2400, \"currency\": \"USD\", \"date\": \"2026-04-01\", \"category\": \"software\"}",
+      "ground_truth": "{\"vendor\": \"Tallyboard\", \"amount\": 2400, \"currency\": \"USD\", \"date\": \"2026-04-01\", \"category\": \"software\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted JSON exactly matches the correct answer in all fields and values.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1103,
+            "completion_tokens": 76,
+            "total_tokens": 1179
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\\n\\nText: Annual licence for the Tallyboard analytics tool renewed on 2026-04-01 for USD 2,400.\", \"response\": \"{\\\"vendor\\\": \\\"Tallyboard\\\", \\\"amount\\\": 2400, \\\"currency\\\": \\\"USD\\\", \\\"date\\\": \\\"2026-04-01\\\", \\\"category\\\": \\\"software\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"Tallyboard\\\", \\\"amount\\\": 2400, \\\"currency\\\": \\\"USD\\\", \\\"date\\\": \\\"2026-04-01\\\", \\\"category\\\": \\\"software\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted JSON exactly matches the correct answer in all fields and values.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1103,
+          "completion_tokens": 76,
+          "total_tokens": 1179,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\\\\n\\\\nText: Annual licence for the Tallyboard analytics tool renewed on 2026-04-01 for USD 2,400.\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"Tallyboard\\\\\\\", \\\\\\\"amount\\\\\\\": 2400, \\\\\\\"currency\\\\\\\": \\\\\\\"USD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-04-01\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"software\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"Tallyboard\\\\\\\", \\\\\\\"amount\\\\\\\": 2400, \\\\\\\"currency\\\\\\\": \\\\\\\"USD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-04-01\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"software\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted JSON exactly matches the correct answer in all fields and values.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "23",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 22,
+    "datasource_item": {
+      "id": "ext-23",
+      "category": "en",
+      "query": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Bought a docking station from Pinecone Devices for USD 189.99 on May 14, 2026.",
+      "response": "{\"vendor\": \"Pinecone Devices\", \"amount\": 189.99, \"currency\": \"USD\", \"date\": \"2026-05-14\", \"category\": \"hardware\"}",
+      "ground_truth": "{\"vendor\": \"Pinecone Devices\", \"amount\": 189.99, \"currency\": \"USD\", \"date\": \"2026-05-14\", \"category\": \"hardware\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted JSON exactly matches the correct answer in all fields and values.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1105,
+            "completion_tokens": 78,
+            "total_tokens": 1183
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\\n\\nText: Bought a docking station from Pinecone Devices for USD 189.99 on May 14, 2026.\", \"response\": \"{\\\"vendor\\\": \\\"Pinecone Devices\\\", \\\"amount\\\": 189.99, \\\"currency\\\": \\\"USD\\\", \\\"date\\\": \\\"2026-05-14\\\", \\\"category\\\": \\\"hardware\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"Pinecone Devices\\\", \\\"amount\\\": 189.99, \\\"currency\\\": \\\"USD\\\", \\\"date\\\": \\\"2026-05-14\\\", \\\"category\\\": \\\"hardware\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted JSON exactly matches the correct answer in all fields and values.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1105,
+          "completion_tokens": 78,
+          "total_tokens": 1183,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\\\\n\\\\nText: Bought a docking station from Pinecone Devices for USD 189.99 on May 14, 2026.\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"Pinecone Devices\\\\\\\", \\\\\\\"amount\\\\\\\": 189.99, \\\\\\\"currency\\\\\\\": \\\\\\\"USD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-05-14\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"hardware\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"Pinecone Devices\\\\\\\", \\\\\\\"amount\\\\\\\": 189.99, \\\\\\\"currency\\\\\\\": \\\\\\\"USD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-05-14\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"hardware\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted JSON exactly matches the correct answer in all fields and values.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "24",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 23,
+    "datasource_item": {
+      "id": "ext-24",
+      "category": "en",
+      "query": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Team lunch at Olive & Thyme on 2026-06-05 came to EUR 214.",
+      "response": "{\"vendor\": \"Olive & Thyme\", \"amount\": 214, \"date\": \"2026-06-05\", \"category\": \"meals\"}",
+      "ground_truth": "{\"vendor\": \"Olive & Thyme\", \"amount\": 214, \"currency\": \"EUR\", \"date\": \"2026-06-05\", \"category\": \"meals\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 4,
+        "label": "pass",
+        "reason": "The predicted answer correctly extracts the vendor, amount, date, and category, but it omits the required currency field (EUR).",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1097,
+            "completion_tokens": 114,
+            "total_tokens": 1211
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\\n\\nText: Team lunch at Olive & Thyme on 2026-06-05 came to EUR 214.\", \"response\": \"{\\\"vendor\\\": \\\"Olive & Thyme\\\", \\\"amount\\\": 214, \\\"date\\\": \\\"2026-06-05\\\", \\\"category\\\": \\\"meals\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"Olive & Thyme\\\", \\\"amount\\\": 214, \\\"currency\\\": \\\"EUR\\\", \\\"date\\\": \\\"2026-06-05\\\", \\\"category\\\": \\\"meals\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\n  \"reason\": \"The predicted answer correctly extracts the vendor, amount, date, and category, but it omits the required currency field (EUR).\",\n  \"score\": 4,\n  \"status\": \"completed\"\n}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1097,
+          "completion_tokens": 114,
+          "total_tokens": 1211,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\\\\n\\\\nText: Team lunch at Olive & Thyme on 2026-06-05 came to EUR 214.\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"Olive & Thyme\\\\\\\", \\\\\\\"amount\\\\\\\": 214, \\\\\\\"date\\\\\\\": \\\\\\\"2026-06-05\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"meals\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"Olive & Thyme\\\\\\\", \\\\\\\"amount\\\\\\\": 214, \\\\\\\"currency\\\\\\\": \\\\\\\"EUR\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-06-05\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"meals\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"The predicted answer correctly extracts the vendor, amount, date, and category, but it omits the required currency field (EUR).\\\",\\n  \\\"score\\\": 4,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 0,
+        "label": "fail",
+        "reason": null,
+        "threshold": null,
+        "passed": false,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "25",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 24,
+    "datasource_item": {
+      "id": "ext-25",
+      "category": "en",
+      "query": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Registered for the Northgate Institute project management course; fee AUD 1,150, paid 19 July 2026.",
+      "response": "{\"vendor\": \"Northgate Institute\", \"amount\": 1150, \"currency\": \"AUD\", \"date\": \"2026-07-19\", \"category\": \"training\"}",
+      "ground_truth": "{\"vendor\": \"Northgate Institute\", \"amount\": 1150, \"currency\": \"AUD\", \"date\": \"2026-07-19\", \"category\": \"training\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted JSON exactly matches the correct answer in all fields and values.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1103,
+            "completion_tokens": 77,
+            "total_tokens": 1180
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\\n\\nText: Registered for the Northgate Institute project management course; fee AUD 1,150, paid 19 July 2026.\", \"response\": \"{\\\"vendor\\\": \\\"Northgate Institute\\\", \\\"amount\\\": 1150, \\\"currency\\\": \\\"AUD\\\", \\\"date\\\": \\\"2026-07-19\\\", \\\"category\\\": \\\"training\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"Northgate Institute\\\", \\\"amount\\\": 1150, \\\"currency\\\": \\\"AUD\\\", \\\"date\\\": \\\"2026-07-19\\\", \\\"category\\\": \\\"training\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted JSON exactly matches the correct answer in all fields and values.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1103,
+          "completion_tokens": 77,
+          "total_tokens": 1180,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\\\\n\\\\nText: Registered for the Northgate Institute project management course; fee AUD 1,150, paid 19 July 2026.\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"Northgate Institute\\\\\\\", \\\\\\\"amount\\\\\\\": 1150, \\\\\\\"currency\\\\\\\": \\\\\\\"AUD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-07-19\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"training\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"Northgate Institute\\\\\\\", \\\\\\\"amount\\\\\\\": 1150, \\\\\\\"currency\\\\\\\": \\\\\\\"AUD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-07-19\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"training\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted JSON exactly matches the correct answer in all fields and values.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "26",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 25,
+    "datasource_item": {
+      "id": "ext-26",
+      "category": "en",
+      "query": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Ordered whiteboard markers and notebooks from Paperlane on 8 August 2026, total CAD 73.20.",
+      "response": "{\"vendor\": \"Paperlane\", \"amount\": 73.2, \"currency\": \"CAD\", \"date\": \"2026-08-08\", \"category\": \"office\"}",
+      "ground_truth": "{\"vendor\": \"Paperlane\", \"amount\": 73.2, \"currency\": \"CAD\", \"date\": \"2026-08-08\", \"category\": \"office\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted JSON exactly matches the correct answer in all fields and values.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1102,
+            "completion_tokens": 83,
+            "total_tokens": 1185
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\\n\\nText: Ordered whiteboard markers and notebooks from Paperlane on 8 August 2026, total CAD 73.20.\", \"response\": \"{\\\"vendor\\\": \\\"Paperlane\\\", \\\"amount\\\": 73.2, \\\"currency\\\": \\\"CAD\\\", \\\"date\\\": \\\"2026-08-08\\\", \\\"category\\\": \\\"office\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"Paperlane\\\", \\\"amount\\\": 73.2, \\\"currency\\\": \\\"CAD\\\", \\\"date\\\": \\\"2026-08-08\\\", \\\"category\\\": \\\"office\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted JSON exactly matches the correct answer in all fields and values.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1102,
+          "completion_tokens": 83,
+          "total_tokens": 1185,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\\\\n\\\\nText: Ordered whiteboard markers and notebooks from Paperlane on 8 August 2026, total CAD 73.20.\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"Paperlane\\\\\\\", \\\\\\\"amount\\\\\\\": 73.2, \\\\\\\"currency\\\\\\\": \\\\\\\"CAD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-08-08\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"office\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"Paperlane\\\\\\\", \\\\\\\"amount\\\\\\\": 73.2, \\\\\\\"currency\\\\\\\": \\\\\\\"CAD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-08-08\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"office\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted JSON exactly matches the correct answer in all fields and values.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "27",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 26,
+    "datasource_item": {
+      "id": "ext-27",
+      "category": "en",
+      "query": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Two nights at the Cedar Court Hotel for the Berlin trip, EUR 318, paid on 2026-09-12.",
+      "response": "{\"vendor\": \"Cedar Court Hotel\", \"amount\": 318, \"currency\": \"EUR\", \"date\": \"2026-12-09\", \"category\": \"travel\"}",
+      "ground_truth": "{\"vendor\": \"Cedar Court Hotel\", \"amount\": 318, \"currency\": \"EUR\", \"date\": \"2026-09-12\", \"category\": \"travel\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 4,
+        "label": "pass",
+        "reason": "The predicted JSON matches the vendor, amount, currency, and category, but the date is incorrect (2026-12-09 instead of 2026-09-12).",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1104,
+            "completion_tokens": 160,
+            "total_tokens": 1264
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\\n\\nText: Two nights at the Cedar Court Hotel for the Berlin trip, EUR 318, paid on 2026-09-12.\", \"response\": \"{\\\"vendor\\\": \\\"Cedar Court Hotel\\\", \\\"amount\\\": 318, \\\"currency\\\": \\\"EUR\\\", \\\"date\\\": \\\"2026-12-09\\\", \\\"category\\\": \\\"travel\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"Cedar Court Hotel\\\", \\\"amount\\\": 318, \\\"currency\\\": \\\"EUR\\\", \\\"date\\\": \\\"2026-09-12\\\", \\\"category\\\": \\\"travel\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted JSON matches the vendor, amount, currency, and category, but the date is incorrect (2026-12-09 instead of 2026-09-12).\",\"score\":4,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1104,
+          "completion_tokens": 160,
+          "total_tokens": 1264,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\\\\n\\\\nText: Two nights at the Cedar Court Hotel for the Berlin trip, EUR 318, paid on 2026-09-12.\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"Cedar Court Hotel\\\\\\\", \\\\\\\"amount\\\\\\\": 318, \\\\\\\"currency\\\\\\\": \\\\\\\"EUR\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-12-09\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"travel\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"Cedar Court Hotel\\\\\\\", \\\\\\\"amount\\\\\\\": 318, \\\\\\\"currency\\\\\\\": \\\\\\\"EUR\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-09-12\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"travel\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted JSON matches the vendor, amount, currency, and category, but the date is incorrect (2026-12-09 instead of 2026-09-12).\\\",\\\"score\\\":4,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 0,
+        "label": "fail",
+        "reason": null,
+        "threshold": null,
+        "passed": false,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "28",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 27,
+    "datasource_item": {
+      "id": "ext-28",
+      "category": "en",
+      "query": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Purchased 10 seats of the Inkwell diagramming app for USD 600 on October 2, 2026.",
+      "response": "{\"vendor\": \"Inkwell\", \"amount\": 600, \"currency\": \"USD\", \"date\": \"2026-10-02\", \"category\": \"software\"}",
+      "ground_truth": "{\"vendor\": \"Inkwell\", \"amount\": 600, \"currency\": \"USD\", \"date\": \"2026-10-02\", \"category\": \"software\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted JSON matches the correct answer exactly in all fields and values.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1101,
+            "completion_tokens": 89,
+            "total_tokens": 1190
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\\n\\nText: Purchased 10 seats of the Inkwell diagramming app for USD 600 on October 2, 2026.\", \"response\": \"{\\\"vendor\\\": \\\"Inkwell\\\", \\\"amount\\\": 600, \\\"currency\\\": \\\"USD\\\", \\\"date\\\": \\\"2026-10-02\\\", \\\"category\\\": \\\"software\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"Inkwell\\\", \\\"amount\\\": 600, \\\"currency\\\": \\\"USD\\\", \\\"date\\\": \\\"2026-10-02\\\", \\\"category\\\": \\\"software\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted JSON matches the correct answer exactly in all fields and values.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1101,
+          "completion_tokens": 89,
+          "total_tokens": 1190,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\\\\n\\\\nText: Purchased 10 seats of the Inkwell diagramming app for USD 600 on October 2, 2026.\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"Inkwell\\\\\\\", \\\\\\\"amount\\\\\\\": 600, \\\\\\\"currency\\\\\\\": \\\\\\\"USD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-10-02\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"software\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"Inkwell\\\\\\\", \\\\\\\"amount\\\\\\\": 600, \\\\\\\"currency\\\\\\\": \\\\\\\"USD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-10-02\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"software\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted JSON matches the correct answer exactly in all fields and values.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "29",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 28,
+    "datasource_item": {
+      "id": "ext-29",
+      "category": "en",
+      "query": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: A replacement monitor from Brightfield Tech cost SGD 420 on 2026-11-23.",
+      "response": "{\"vendor\": \"Brightfield Tech\", \"amount\": 420, \"currency\": \"SGD\", \"date\": \"2026-11-23\", \"category\": \"hardware\"}",
+      "ground_truth": "{\"vendor\": \"Brightfield Tech\", \"amount\": 420, \"currency\": \"SGD\", \"date\": \"2026-11-23\", \"category\": \"hardware\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted JSON exactly matches the correct answer in all fields and values.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1098,
+            "completion_tokens": 82,
+            "total_tokens": 1180
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\\n\\nText: A replacement monitor from Brightfield Tech cost SGD 420 on 2026-11-23.\", \"response\": \"{\\\"vendor\\\": \\\"Brightfield Tech\\\", \\\"amount\\\": 420, \\\"currency\\\": \\\"SGD\\\", \\\"date\\\": \\\"2026-11-23\\\", \\\"category\\\": \\\"hardware\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"Brightfield Tech\\\", \\\"amount\\\": 420, \\\"currency\\\": \\\"SGD\\\", \\\"date\\\": \\\"2026-11-23\\\", \\\"category\\\": \\\"hardware\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted JSON exactly matches the correct answer in all fields and values.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1098,
+          "completion_tokens": 82,
+          "total_tokens": 1180,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\\\\n\\\\nText: A replacement monitor from Brightfield Tech cost SGD 420 on 2026-11-23.\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"Brightfield Tech\\\\\\\", \\\\\\\"amount\\\\\\\": 420, \\\\\\\"currency\\\\\\\": \\\\\\\"SGD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-11-23\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"hardware\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"Brightfield Tech\\\\\\\", \\\\\\\"amount\\\\\\\": 420, \\\\\\\"currency\\\\\\\": \\\\\\\"SGD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-11-23\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"hardware\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted JSON exactly matches the correct answer in all fields and values.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  },
+  {
+    "object": "eval.run.output_item",
+    "id": "30",
+    "run_id": "evalrun_20c664299c3c481e84d032b286e0ba96",
+    "eval_id": "eval_40431017d8bc40b0af8025f99b18d65f",
+    "created_at": 1798259161,
+    "status": "completed",
+    "datasource_item_id": 29,
+    "datasource_item": {
+      "id": "ext-30",
+      "category": "en",
+      "query": "Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\n\nText: Client dinner at The Copper Pot on 4 December 2026: USD 356.75.",
+      "response": "{\"vendor\": \"The Copper Pot\", \"amount\": 356.75, \"currency\": \"USD\", \"date\": \"2026-12-04\", \"category\": \"meals\"}",
+      "ground_truth": "{\"vendor\": \"The Copper Pot\", \"amount\": 356.75, \"currency\": \"USD\", \"date\": \"2026-12-04\", \"category\": \"meals\"}"
+    },
+    "results": [
+      {
+        "type": "azure_ai_evaluator",
+        "name": "similarity",
+        "metric": "similarity",
+        "score": 5,
+        "label": "pass",
+        "reason": "The predicted JSON exactly matches the correct answer in all fields and values.",
+        "threshold": 3,
+        "passed": true,
+        "status": "completed",
+        "sample": {
+          "usage": {
+            "prompt_tokens": 1102,
+            "completion_tokens": 73,
+            "total_tokens": 1175
+          },
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "input": [
+            {
+              "role": "user",
+              "content": "{\"query\": \"Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\\n\\nText: Client dinner at The Copper Pot on 4 December 2026: USD 356.75.\", \"response\": \"{\\\"vendor\\\": \\\"The Copper Pot\\\", \\\"amount\\\": 356.75, \\\"currency\\\": \\\"USD\\\", \\\"date\\\": \\\"2026-12-04\\\", \\\"category\\\": \\\"meals\\\"}\", \"ground_truth\": \"{\\\"vendor\\\": \\\"The Copper Pot\\\", \\\"amount\\\": 356.75, \\\"currency\\\": \\\"USD\\\", \\\"date\\\": \\\"2026-12-04\\\", \\\"category\\\": \\\"meals\\\"}\"}"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "{\"reason\":\"The predicted JSON exactly matches the correct answer in all fields and values.\",\"score\":5,\"status\":\"completed\"}"
+            }
+          ]
+        },
+        "properties": {
+          "prompt_tokens": 1102,
+          "completion_tokens": 73,
+          "total_tokens": 1175,
+          "finish_reason": "stop",
+          "model": "gpt-5.5-2026-04-24",
+          "sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"query\\\": \\\"Extract the details from the text below. Output one JSON object only, with the fields: vendor (string), amount (number, no thousands separator), currency (ISO 4217 code), date (YYYY-MM-DD), category (one of travel, software, hardware, office, training, meals).\\\\n\\\\nText: Client dinner at The Copper Pot on 4 December 2026: USD 356.75.\\\", \\\"response\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"The Copper Pot\\\\\\\", \\\\\\\"amount\\\\\\\": 356.75, \\\\\\\"currency\\\\\\\": \\\\\\\"USD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-12-04\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"meals\\\\\\\"}\\\", \\\"ground_truth\\\": \\\"{\\\\\\\"vendor\\\\\\\": \\\\\\\"The Copper Pot\\\\\\\", \\\\\\\"amount\\\\\\\": 356.75, \\\\\\\"currency\\\\\\\": \\\\\\\"USD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-12-04\\\\\\\", \\\\\\\"category\\\\\\\": \\\\\\\"meals\\\\\\\"}\\\"}\"}]",
+          "sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\\"reason\\\":\\\"The predicted JSON exactly matches the correct answer in all fields and values.\\\",\\\"score\\\":5,\\\"status\\\":\\\"completed\\\"}\"}]"
+        }
+      },
+      {
+        "type": "string_check",
+        "name": "exact_match",
+        "metric": "exact_match",
+        "score": 1,
+        "label": "pass",
+        "reason": null,
+        "threshold": null,
+        "passed": true,
+        "status": "completed"
+      }
+    ],
+    "sample": {
+      "error": null,
+      "finish_reason": "",
+      "input": [],
+      "max_completion_tokens": null,
+      "model": "",
+      "output": [],
+      "seed": null,
+      "temperature": null,
+      "top_p": null,
+      "usage": null,
+      "latency_ms": null
+    }
+  }
+]

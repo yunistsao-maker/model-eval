@@ -1,0 +1,52 @@
+{
+  "id": "evalrun_4d91c07423d34dad8bbdebd1103fc89e",
+  "eval_id": "eval_7e4c63ff6315474f869969024546c3f2",
+  "name": "byoi-gpt-5.5",
+  "status": "completed",
+  "model": null,
+  "duration": "PT4M31.8358924S",
+  "result_counts": {
+    "errored": 0,
+    "failed": 9,
+    "passed": 21,
+    "total": 30,
+    "skipped": 0
+  },
+  "per_testing_criteria_results": [
+    {
+      "failed": 9,
+      "passed": 21,
+      "testing_criteria": "similarity",
+      "errored": 0,
+      "skipped": 0
+    },
+    {
+      "failed": 9,
+      "passed": 21,
+      "testing_criteria": "response_completeness",
+      "errored": 0,
+      "skipped": 0
+    }
+  ],
+  "per_model_usage": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 7243,
+      "invocation_count": 60,
+      "run_model_name": "gpt-5.5-2026-04-24",
+      "prompt_tokens": 72981,
+      "total_tokens": 80224,
+      "model_name": "gpt-5.5-2026-04-24"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 7243,
+      "invocation_count": 60,
+      "run_model_name": "azure_ai_evaluation",
+      "prompt_tokens": 72981,
+      "total_tokens": 80224,
+      "model_name": "azure_ai_evaluation"
+    }
+  ],
+  "error": null
+}
